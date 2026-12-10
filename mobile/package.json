@@ -1,0 +1,30 @@
+{
+  "name": "tradewise-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TradeWise Notebook native shell for iOS and Android (Capacitor)",
+  "scripts": {
+    "build": "node scripts/build-www.mjs",
+    "sync": "npm run build && npx cap sync",
+    "assets": "npx capacitor-assets generate --iconBackgroundColor '#0a0c10' --iconBackgroundColorDark '#0a0c10' --splashBackgroundColor '#0a0c10' --splashBackgroundColorDark '#0a0c10'",
+    "ios": "npm run sync && npx cap open ios",
+    "android": "npm run sync && npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.1.1",
+    "@capacitor/preferences": "^9.0.2",
+    "@capacitor/share": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2",
+    "@revenuecat/purchases-capacitor": "^15.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.1"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "appId": "com.jointradewise.notebook",
+  "appName": "TradeWise",
+  "webDir": "www",
+  "backgroundColor": "#0a0c10",
+  "ios": { "contentInset": "never", "scheme": "TradeWise", "limitsNavigationsToAppBoundDomains": false },
+  "android": { "allowMixedContent": false, "captureInput": true },
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#0a0c10", "showSpinner": false },
+    "StatusBar": { "overlaysWebView": true, "style": "DEFAULT" }
+  }
+}

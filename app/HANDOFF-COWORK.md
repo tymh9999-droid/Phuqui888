@@ -44,5 +44,13 @@ GitHub: `tymh9999-droid/Phuqui888`, branch `javis/serene-albattani-5e0lg4`, fold
 ## Known limits / next ideas
 - Pro status is stored in localStorage, so a tech-savvy user can fake it. For stronger protection, verify the key on the server.
 - Translate the lesson texts (`LS` array) and coach notes.
-- Add Privacy, Terms, Refund and Risk disclaimer pages to the website.
+- `privacy.html` and `terms.html` now exist. Add a Refund and Risk disclaimer page too, and confirm the contact address `support@jointradewise.com` is a real inbox.
 - To add a language: append it to `LANGS`, `ORDER` and `LOCALE` in `i18n.js`, and add one more `|`-separated value to every entry.
+
+## App Store / Google Play (new)
+- The native project is in `mobile/` (Capacitor 9, app id `com.jointradewise.notebook`). Read `mobile/STORE-SUBMISSION.md` for the full step-by-step guide.
+- `native.js` connects the app to native features. In the iOS and Android builds:
+  - Pro is sold only via in-app subscription (RevenueCat, product `tradewise_pro_yearly`, entitlement `pro`). No Payhip/Gumroad links or license keys appear, as Apple guideline 3.1.1 requires.
+  - The paywall shows the auto-renew terms, Restore Purchases, and Terms/Privacy links, as guideline 3.1.2 requires.
+- Paste the RevenueCat public keys into `RC_KEYS` in `native.js`.
+- To rebuild after editing `app/`, run `cd mobile && npm run sync`, then build in Xcode (Mac) and Android Studio.

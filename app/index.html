@@ -41,6 +41,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .acts a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;flex:1 1 30%}
 .lockwrap{position:relative}.blur{filter:blur(5px);pointer-events:none;user-select:none;opacity:.7}
 .lockwrap .lockc{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%)}
+.legal{font-size:12px;line-height:1.45;color:var(--mute);margin:10px 2px 0}.legal a{color:var(--acc);font-weight:600}
+.doc h1{font-size:22px}.doc h2{font-size:17px;margin:16px 0 6px}
+.native .nav{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 .edv{margin:-4px 0 6px;font-size:12.5px;color:var(--mute)}
 .tiltg{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center}
 .ring.sm{width:84px;height:84px}.ring.sm b{font-size:24px}
@@ -430,6 +433,7 @@ svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:v
 <div class="scrim" id="scrim" hidden><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div></div>
 <div class="toast" id="toast" role="status" hidden><span id="toastT"></span><button id="toastB" hidden>Undo</button></div>
 
+<script src="native.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -450,6 +454,7 @@ const FUT={MNQ:2,MES:5,MYM:.5,M2K:5,MGC:10,MCL:100,NQ:20,ES:50,GC:100,CL:1000};
 const CI=['sMkt','sFut','sPip','sAcct','sRisk','sEntry','sStop','sTgt','pEntry','pExit','pQty','pMult','pFee','dNp','dNq','oWr','oAw','oAl','oRisk','oN','oDd','oK'];
 let S={set:{...DEF},accts:[],trades:[],read:[],ci:{},dca:{},pro:null};
 const PROD=['jointradewise.com','www.jointradewise.com'].includes(location.hostname);
+const NATIVE=!!(window.TW_NATIVE&&window.TW_NATIVE.isNative);
 const API='https://tradewise-license.educationtradewise.workers.dev/license';
 const isPro=()=>!!(S.pro&&S.pro.ok);
 let view='home',range='all',selA='all',jf='all',jq='',cal=null,lastRR=0,MC=null,mcSeed=11,toastTimer=0,undoFn=null;
@@ -468,7 +473,7 @@ const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+'
 const arrow=x=>x>=0?'<svg><use href="#tri-up"/></svg>':'<svg><use href="#tri-dn"/></svg>';
 const uid=()=>'a'+Date.now().toString(36)+Math.floor(Math.random()*1e4);
 
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let persistT=0;const save=()=>{try{const j=JSON.stringify(S);localStorage.setItem(KEY,j);if(NATIVE){clearTimeout(persistT);persistT=setTimeout(()=>TW_NATIVE.persist(KEY,j),400)}}catch(e){}};
 function adopt(j){
   S={set:{...DEF,...(j.set||{})},accts:Array.isArray(j.accts)?j.accts:[],trades:Array.isArray(j.trades)?j.trades:[],read:Array.isArray(j.read)?j.read:[],ci:j.ci||{},dca:(j.dca&&!Array.isArray(j.dca))?j.dca:{},pro:j.pro||null};
   if(Array.isArray(j.dca))S.dca.calc={rows:j.dca,cur:''};
@@ -761,10 +766,10 @@ function openLesson(i){
   openSheet(`<div class="lbl">${esc(x.g)} · ${x.m} min read</div><h2>${x.t}</h2><div class="prose">${x.b()}</div><div class="acts"><button class="btn acc" id="lDone">Mark as read</button></div>`);
   $('#lDone').onclick=()=>{if(!S.read.includes(i))S.read.push(i);save();closeSheet();renderLearn()};
 }
-function openPro(x,why){if(isPro()&&x)return openLesson(LS.indexOf(x));openSheet(paywall(x?`<div class="lbl">${esc(x.g)}</div><h2>${x.t}</h2><p class="sub">${esc(x.p)}</p>`:`<h2>TradeWise Pro</h2>${why?`<p class="sub">${esc(why)}: <b>Pro feature</b></p>`:''}`));$('#pKey').onclick=openUnlock}
+function openPro(x,why){if(isPro()&&x)return openLesson(LS.indexOf(x));openSheet(paywall(x?`<div class="lbl">${esc(x.g)}</div><h2>${x.t}</h2><p class="sub">${esc(x.p)}</p>`:`<h2>TradeWise Pro</h2>${why?`<p class="sub">${esc(why)}: <b>Pro feature</b></p>`:''}`));const pk=$('#pKey');if(pk)pk.onclick=openUnlock;if(NATIVE)wireStore()}
 async function verifyKey(key){
   key=String(key||'').trim();
-  if(!PROD&&key.toUpperCase()==='DEMO-PRO')return{ok:true,src:'demo'};
+  if(!PROD&&!NATIVE&&key.toUpperCase()==='DEMO-PRO')return{ok:true,src:'demo'};
   if(!/^[A-Za-z0-9-]{8,64}$/.test(key))return{ok:false,msg:"That doesn't look like a license key. Copy it from your Payhip or Gumroad receipt."};
   if(!PROD)return{ok:false,msg:'Key checks run on jointradewise.com. In this preview, use DEMO-PRO to try Pro.'};
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})});const j=await r.json().catch(()=>({}));return j.ok?{ok:true,src:j.src||'store'}:{ok:false,msg:r.status===429?'Too many tries. Please wait 10 minutes.':'Key not found, refunded or disabled. Check your receipt email.'}}catch(e){return{ok:false,net:true,msg:'Could not reach the server. Check your connection and try again.'}}
@@ -813,7 +818,7 @@ function openTrade(x,pre){
     const tm=/^\d{2}:\d{2}$/.test(v('tTime'))?v('tTime'):'';const stamp=tm?pd(dt).getTime()+(+tm.slice(0,2))*36e5+(+tm.slice(3,5))*6e4+(Date.now()%1000):(dt===today()?Date.now():pd(dt).getTime()+12*36e5);
     S.ci.lastAcct=o.acct;
     if(ed){x.t=stamp;Object.assign(x,o)}else S.trades.push({id:nextId(),t:stamp,...o});
-    save();closeSheet();toast(ed?'Trade updated':'Trade logged');render();
+    save();closeSheet();toast(ed?'Trade updated':'Trade logged');render();if(NATIVE)TW_NATIVE.tap();
   };
   if(ed)$('#tDel').onclick=()=>{const i=S.trades.indexOf(x);if(i<0)return;const rm=S.trades.splice(i,1)[0];save();closeSheet();render();toast('Trade deleted','Undo',()=>{S.trades.push(rm);save();render()})};
 }
@@ -857,21 +862,21 @@ function openSettings(){
   openSheet(`<h2>Settings</h2>
   <h3>Language</h3><button class="arow" id="xLang"><span><b data-noi18n>${esc((window.TW_I18N?.LANGS.find(l=>l[0]===window.TW_I18N.lang)||[,"English"])[1])}</b></span>›</button>
   <h3 style="margin-top:20px">Appearance</h3><div class="seg wide" id="xTheme">${[['light','Light'],['dark','Dark'],['auto','Auto']].map(([k,l])=>`<button data-t="${k}" aria-pressed="${s.theme===k}">${l}</button>`).join('')}</div>
-  <h3 style="margin-top:20px">TradeWise Pro</h3><div class="arow" style="cursor:default"><span><b>${isPro()?'Pro active':'Free plan'}</b><small>${isPro()?'License key ending '+esc(S.pro.key.slice(-5)):PRICE+' / year: Edge Lab, Tilt guard, all lessons, unlimited accounts'}</small></span><button class="btn ${isPro()?'ghost':'acc'}" id="xPro">${isPro()?'Remove key':'Unlock'}</button></div>
+  <h3 style="margin-top:20px">TradeWise Pro</h3>${proRow()}
   <div class="sec" style="margin-top:20px"><h3>Accounts</h3><button class="link" id="xAddA">+ Add account</button></div>
   <div class="alist">${S.accts.map(a=>{const i=acctInfo(a);return `<button class="arow" data-a="${esc(a.id)}"><span><b>${esc(a.name)}</b><small>${esc(a.type)} · started ${fm(a.start)}</small></span><b class="num">${fm(i.bal)}</b><span class="chg ${i.chg>=0?'up':'dn'}" style="margin:0">${arrow(i.chg)}</span></button>`}).join('')}</div>
   <h3 class="mt" style="margin-top:20px">Risk rules</h3><div class="fields">${fld('xA','Default balance for risk',s.acct)}${fld('xR','Risk per trade (%)',s.risk,'0.1')}${fld('xD','Daily loss limit',s.dll)}${fld('xM','Max trades per day',s.maxT,'1')}${fld('xC','Cool-down after losses in a row',s.cdN,'1')}${fld('xCm','Cool-down length (minutes)',s.cdMin,'1')}<div class="f full"><label for="xCur">Currency</label><select id="xCur">${['$','€','£'].map(c=>`<option${c===s.cur?' selected':''}>${c}</option>`).join('')}</select></div></div>
   <h3 class="mt" style="margin-top:20px">Your data</h3><p class="sub">Everything stays on this device. Nothing is uploaded.</p>
   <div class="acts"><button class="btn ghost" id="xDl">Download backup file</button><button class="btn ghost" id="xRs">Restore from file</button><input type="file" id="xRf" accept=".json,application/json" hidden></div>
-  <div class="acts"><button class="btn ghost" id="xInst">Install app</button></div>
+  ${NATIVE?'':'<div class="acts"><button class="btn ghost" id="xInst">Install app</button></div>'}
   <div class="acts"><button class="btn ghost" id="xCopy">Copy CSV backup</button><button class="btn ghost" id="xImp">Import CSV</button></div>
   <div class="f mt" id="impBox" hidden><label for="impT">Paste CSV with the same columns as the backup</label><textarea id="impT" placeholder="${COLS.join(',')}"></textarea><button class="btn" id="impGo">Import trades</button></div>
   <div class="f mt" id="outBox" hidden><label for="outT">Select all and copy</label><textarea id="outT" readonly></textarea></div>
   <div class="acts"><button class="btn ghost" id="xSample">${hs?'Remove sample data':'Load sample data'}</button><button class="btn danger" id="xClear">Clear all trades</button></div>
   <div class="acts"><button class="btn" data-close>Done</button></div>`);
   $('#xTheme').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.set.theme=b.dataset.t;save();applyTheme();$$('#xTheme button').forEach(o=>o.setAttribute('aria-pressed',o===b))};
-  $('#xLang').onclick=openLang;$('#xDl').onclick=downloadBackup;$('#xRs').onclick=()=>$('#xRf').click();$('#xRf').onchange=e=>{const f=e.target.files[0];if(f)restoreBackup(f)};$('#xInst').onclick=installApp;
-  $('#xPro').onclick=()=>{if(isPro()){S.pro=null;save();render();openSettings();toast('License key removed')}else openUnlock()};
+  $('#xLang').onclick=openLang;$('#xDl').onclick=downloadBackup;$('#xRs').onclick=()=>$('#xRf').click();$('#xRf').onchange=e=>{const f=e.target.files[0];if(f)restoreBackup(f)};if($('#xInst'))$('#xInst').onclick=installApp;
+  $('#xPro').onclick=()=>{if(NATIVE){if(isPro())TW_NATIVE.open(TW_NATIVE.manageUrl);else openPro()}else if(isPro()){S.pro=null;save();render();openSettings();toast('License key removed')}else openUnlock()};const xr=$('#xRestore');if(xr)xr.onclick=()=>doRestore(xr);
   $('#xAddA').onclick=()=>{if(!isPro()&&S.accts.filter(a=>!a.s).length>=1)return openPro(null,'The free plan includes one account of your own. Pro unlocks unlimited accounts.');openAccount()};
   $$('.alist .arow').forEach(b=>b.onclick=()=>openAccount(acctOf(b.dataset.a)));
   const map={xA:'acct',xR:'risk',xD:'dll',xM:'maxT',xC:'cdN',xCm:'cdMin'};
@@ -887,7 +892,7 @@ function openSettings(){
 }
 function applyTheme(){
   const t=S.set.theme,r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.dataset.theme=t;
-  const dark=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  const dark=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);if(NATIVE)TW_NATIVE.bar(dark);
   $('#thIco').innerHTML=dark?'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#0a0c10':'#f4f5f7';
   if(view==='home')drawEq();else if(view==='calc')drawMC();
@@ -917,8 +922,26 @@ const T=k=>window.TW_I18N?window.TW_I18N.t(k):k;
 function buyBtns(){const b=[];if(BUY.payhip)b.push(`<a class="btn acc" href="${BUY.payhip}" target="_blank" rel="noopener">Buy on Payhip</a>`);if(BUY.gumroad)b.push(`<a class="btn ${b.length?'ghost':'acc'}" href="${BUY.gumroad}" target="_blank" rel="noopener">Buy on Gumroad</a>`);if(!b.length)b.push(`<a class="btn acc" href="${SITE}" target="_blank" rel="noopener">Unlock Pro</a>`);return b.join('')}
 function paywall(head){
   const rows=[['Journal','✓','✓'],['Calculators','✓','✓'],['Lessons','11','19'],['Accounts','1','∞'],['Edge Lab','–','✓'],['Tilt guard','–','✓'],['Discipline streak','–','✓'],['Share card','–','✓'],['Cost of mistakes','–','✓'],['By session (New York time)','–','✓'],['Prop firm','–','✓']];
-  return `${head}<div class="pw"><div class="pwp"><span class="pwbig">${PRICE}</span><span>per year</span></div><p class="sub" style="margin:4px 0 12px">≈ $1 / month</p><table class="pwt"><tr><th></th><th>Free plan</th><th>Pro</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')}</table></div><div class="acts">${buyBtns()}</div><div class="acts"><button class="btn ghost" data-close>Not now</button><button class="btn ghost" id="pKey">Enter license key</button></div>`;
+  const table=`<div class="pw"><div class="pwp"><span class="pwbig" id="pwPrice">${PRICE}</span><span>per year</span></div><p class="sub" style="margin:4px 0 12px">Auto-renewing yearly subscription</p><table class="pwt"><tr><th></th><th>Free plan</th><th>Pro</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')}</table></div>`;
+  const docs=`<p class="legal"><a href="#" data-doc="terms.html">Terms of Use</a> · <a href="#" data-doc="privacy.html">Privacy Policy</a></p>`;
+  if(NATIVE)return `${head}${table}<div class="acts"><button class="btn acc" id="nBuy">Subscribe</button></div><p class="legal" id="nLegal">${legalText()}</p><div class="acts"><button class="btn ghost" id="nRestore">Restore purchases</button><button class="btn ghost" data-close>Not now</button></div>${docs}`;
+  return `${head}${table}<div class="acts">${buyBtns()}</div><div class="acts"><button class="btn ghost" data-close>Not now</button><button class="btn ghost" id="pKey">Enter license key</button></div>${docs}`;
 }
+function legalText(){const st=NATIVE?TW_NATIVE.store:'store';return `Payment is charged to your ${st} account when you confirm the purchase. The subscription renews automatically each year unless it is canceled at least 24 hours before the end of the current period, and renewal is charged within 24 hours before the period ends. Manage or cancel it any time in your ${st} account settings.`}
+function wireStore(){
+  const b=$('#nBuy'),r=$('#nRestore');if(!b)return;b.disabled=true;
+  TW_NATIVE.offer().then(o=>{if(!$('#nBuy'))return;if(o){$('#pwPrice').textContent=o.price;b.textContent=T('Subscribe')+' · '+o.price;b.disabled=false}else{b.textContent=T('Store unavailable. Try again later.')}});
+  b.onclick=async()=>{b.disabled=true;try{const res=await TW_NATIVE.buy();if(res&&res!=='cancelled'&&res.ok){S.pro=res;save();closeSheet();render();TW_NATIVE.tap();toast('TradeWise Pro unlocked')}else b.disabled=false}catch(e){b.disabled=false;toast('Purchase failed. Please try again.')}};
+  r.onclick=()=>doRestore(r);
+}
+async function doRestore(btn){if(btn)btn.disabled=true;try{const res=await TW_NATIVE.restorePurchases();if(res&&res.ok){S.pro=res;save();closeSheet();render();toast('TradeWise Pro unlocked')}else toast('No active subscription found')}catch(e){toast('Could not reach the store. Try again later.')}if(btn)btn.disabled=false}
+function proRow(){
+  if(NATIVE){const exp=isPro()&&S.pro.exp?new Date(S.pro.exp).toLocaleDateString(L(),{year:'numeric',month:'short',day:'numeric'}):'';
+    return `<div class="arow" style="cursor:default"><span><b>${isPro()?'Pro active':'Free plan'}</b><small>${isPro()?(exp?(S.pro.will?'Renews':'Expires')+' '+exp:'Subscription active'):PRICE+' / year: Edge Lab, Tilt guard, all lessons, unlimited accounts'}</small></span><button class="btn ${isPro()?'ghost':'acc'}" id="xPro">${isPro()?'Manage':'Unlock'}</button></div><div class="acts"><button class="btn ghost" id="xRestore">Restore purchases</button></div>`}
+  return `<div class="arow" style="cursor:default"><span><b>${isPro()?'Pro active':'Free plan'}</b><small>${isPro()?(S.pro.key?'License key ending '+esc(String(S.pro.key).slice(-5)):'Pro active'):PRICE+' / year: Edge Lab, Tilt guard, all lessons, unlimited accounts'}</small></span><button class="btn ${isPro()?'ghost':'acc'}" id="xPro">${isPro()?'Remove key':'Unlock'}</button></div>`;
+}
+async function openDoc(path){try{const r=await fetch(path);const h=await r.text();const d=new DOMParser().parseFromString(h,'text/html');const main=d.querySelector('main')||d.body;const plat=NATIVE?TW_NATIVE.platform:'web';main.querySelectorAll('[data-only]').forEach(el=>{if(!el.dataset.only.split(' ').includes(plat))el.remove()});openSheet(`<div class="prose doc">${main.innerHTML}</div><div class="acts"><button class="btn" data-close>Done</button></div>`)}catch(e){toast('Could not open the document')}}
+
 /* Edge Lab: Bayesian probability that each setup beats its breakeven win rate */
 function betaPost(a,b,be){const N=600,lg=[];let mx=-Infinity;for(let i=0;i<N;i++){const p=(i+.5)/N,v=(a-1)*Math.log(p)+(b-1)*Math.log(1-p);lg.push(v);if(v>mx)mx=v}let tot=0;const d=lg.map(v=>{const e=Math.exp(v-mx);tot+=e;return e});let c=0,lo=0,hi=1,above=0,gotLo=false;for(let i=0;i<N;i++){const p=(i+.5)/N;c+=d[i]/tot;if(!gotLo&&c>=.05){lo=p;gotLo=true}if(c<=.95)hi=p;if(p>be)above+=d[i]/tot}return{pEdge:above,lo,hi}}
 function edgeRows(T0){
@@ -963,6 +986,7 @@ function shareCard(){
 }
 /* File saving: Claude artifact downloads capability, else a normal browser download */
 async function saveFile(name,blob){
+  if(NATIVE){try{return await TW_NATIVE.shareFile(name,blob)}catch(e){toast('Could not share the file');return false}}
   if(window.claude&&typeof window.claude.use==='function'){try{const d=await window.claude.use('downloads');if(d){await d.save({filename:name,data:blob});return true}}catch(e){if(e&&e.code==='declined')return false}}
   try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true}catch(e){return false}
 }
@@ -976,9 +1000,11 @@ function openLang(){const I=window.TW_I18N;if(!I)return;openSheet(`<h2>Language<
 
 function init(){
   applyTheme();
-  if(S.pro&&PROD&&S.pro.src==='demo'){S.pro=null;save()}
-  if(isPro()&&PROD&&Date.now()-S.pro.ts>14*864e5)verifyKey(S.pro.key).then(r=>{if(r.ok){S.pro.ts=Date.now();save()}else if(!r.net){S.pro.ok=false;save();render();toast('Your Pro license is no longer active')}});
-  document.addEventListener('click',e=>{if(e.target.closest('[data-unlock]'))openPro()});
+  if(S.pro&&(PROD||NATIVE)&&S.pro.src==='demo'){S.pro=null;save()}
+  if(NATIVE){const chk=()=>TW_NATIVE.status().then(r=>{if(r===undefined)return;const was=isPro();S.pro=r;save();if(was!==isPro())render()});chk();TW_NATIVE.onResume(chk);
+    TW_NATIVE.onBack(()=>{if(!$('#scrim').hidden)closeSheet();else if(view!=='home')location.hash='home';else TW_NATIVE.exit()});}
+  if(!NATIVE&&isPro()&&PROD&&Date.now()-S.pro.ts>14*864e5)verifyKey(S.pro.key).then(r=>{if(r.ok){S.pro.ts=Date.now();save()}else if(!r.net){S.pro.ok=false;save();render();toast('Your Pro license is no longer active')}});
+  document.addEventListener('click',e=>{if(e.target.closest('[data-unlock]'))openPro();const dc=e.target.closest('[data-doc]');if(dc){e.preventDefault();openDoc(dc.dataset.doc)}});
   if(S.ci.sRisk===undefined){$('#sRisk').value=S.set.risk;$('#oRisk').value=S.set.risk;const st=stats(S.trades);if(st.n>=10){$('#oWr').value=Math.round(st.wr*100);$('#oAw').value=st.avgWR.toFixed(2);$('#oAl').value=st.avgLR.toFixed(2)}}
   for(const id of CI)if(S.ci[id]!==undefined)$('#'+id).value=S.ci[id];
   if(S.ci.pSide)$$('#pSide button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===S.ci.pSide));
@@ -1020,14 +1046,15 @@ function init(){
   setInterval(()=>{if(view!=='home'||!$('#scrim').hidden)return;const z=todayState(),el=$('#cdT');if(z.mode==='cool'&&el)el.textContent=mmss(z.left);else if((z.mode==='cool')!==$('#hStatus').classList.contains('cool'))renderStatus()},1000);
   $('#lgBtn').onclick=openLang;$('#shareBtn').onclick=shareCard;
   window.addEventListener('tw-lang',()=>render());
-  if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window.self)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if('serviceWorker' in navigator&&location.protocol==='https:'&&!NATIVE&&window.top===window.self)navigator.serviceWorker.register('sw.js').catch(()=>{});
   const offl=()=>{let b=$('#offl');if(navigator.onLine){if(b)b.remove()}else if(!b){b=document.createElement('div');b.id='offl';b.className='offl';b.textContent=T('Offline: your data is safe on this device');document.body.appendChild(b)}};window.addEventListener('online',offl);window.addEventListener('offline',offl);offl();
   setPane(S.ci.pane||'size');
   show(location.hash.slice(1)||'home');
+  if(NATIVE)TW_NATIVE.ready();
 }
 const start=d=>{if(d&&Array.isArray(d.trades))adopt(d);else if(!load()){S.accts=sampleAccts();S.trades=sample();S.dca=sampleDca();save()}init()};
 window.claude?.hot?.snapshot?.(()=>S);
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+if(NATIVE)TW_NATIVE.restore(KEY).then(()=>start({}));else window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
 <script src="i18n.js"></script>
