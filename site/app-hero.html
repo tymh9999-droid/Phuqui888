@@ -1,0 +1,60 @@
+<!-- APP HERO: the free app is the first thing visitors see -->
+<style>
+.app-hero{padding:48px 0 64px}
+.app-hero .pill b{background:var(--up);color:#fff;border-radius:999px;padding:2px 8px;font-size:11px;letter-spacing:.04em}
+.app-hero h1 em{font-style:italic;color:var(--up)}
+.app-hero .ctas{margin:28px 0 20px}
+.app-hero .btn-dark .arr{transition:transform .2s}.app-hero .btn-dark:hover .arr{transform:translateX(3px)}
+.app-pro{margin:18px 0 0;font-size:14px;color:var(--ink2);max-width:560px}
+.app-pro a,.app-fb a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.app-fb{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;border:1px dashed var(--line2);border-radius:12px;background:#fff;font-size:14px;color:var(--ink2);max-width:560px}
+.app-fb svg{flex:none;margin-top:2px;color:var(--up)}
+.app-phones{position:relative;height:560px;display:flex;justify-content:center;align-items:center}
+.phone{position:absolute;width:250px;aspect-ratio:560/1212;border-radius:38px;background:#0b0b0c;padding:9px;box-shadow:var(--sh2)}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px;background:#f3f4f6}
+.phone.front{z-index:2;transform:translateX(-62px) rotate(-3deg)}
+.phone.back{z-index:1;transform:translateX(92px) translateY(26px) rotate(5deg);opacity:.96}
+.app-badge{position:absolute;z-index:3;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--sh);font-size:13px;line-height:1.3}
+.app-badge b{display:block;font-size:15px}
+.app-badge.b1{left:4%;bottom:70px}.app-badge.b2{right:2%;top:40px}
+.app-badge .up{color:var(--up)}
+.app-install{display:grid;gap:12px;margin-top:36px;position:relative}
+.app-install .st{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;font-size:14px;color:var(--ink2)}
+.app-install .st b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+@media(min-width:760px){.app-install{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.app-phones{height:440px}.phone{width:190px;border-radius:30px;padding:7px}.phone img{border-radius:24px}.phone.front{transform:translateX(-48px) rotate(-3deg)}.phone.back{transform:translateX(70px) translateY(20px) rotate(5deg)}.app-badge.b1{left:0;bottom:30px}.app-badge.b2{right:0;top:10px}}
+@media(prefers-reduced-motion:reduce){.app-hero .btn-dark .arr{transition:none}}
+@media(max-width:999px){.app-hero .wrap{gap:0}.app-hero .wrap>div:first-child{display:contents}.app-hero .pill{order:1;justify-self:start}.app-hero h1{order:2}.app-hero .lead{order:3}.app-hero .ctas{order:4;margin-bottom:8px}.app-hero .app-phones{order:5;margin:8px 0 18px}.app-hero .trust{order:6}.app-hero .app-pro{order:7}.app-hero .app-fb{order:8}}
+.hero .h1x{font-size:clamp(34px,5.4vw,62px);margin:22px 0}
+</style>
+<header class="hero app-hero" id="app"><div class="wrap">
+  <div>
+    <span class="pill rv in"><b>FREE</b> New: the TradeWise Notebook app</span>
+    <h1 class="rv d1 in">Your trading journal. <em>Free, in your pocket.</em></h1>
+    <p class="lead rv d2 in">Log a trade in 10 seconds, size every position before you click, and see which setups really make money. Runs on any phone or computer, works offline, speaks 14 languages. No signup, no card.</p>
+    <div class="ctas rv d3 in">
+      <a href="/app/" class="btn btn-dark">Open the free app <span class="arr">→</span></a>
+      <a href="#app-install" class="btn btn-line">Install on my phone</a>
+    </div>
+    <div class="trust rv d4 in">
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>No signup</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Your data stays on your device</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>Works offline</span>
+    </div>
+    <p class="app-pro rv d4 in">Free forever. <b>Pro is $11.99 a year</b> and adds Edge Lab, Tilt guard, unlimited accounts, prop-firm tracking and all 19 lessons. <a href="https://payhip.com/b/v9Ark" target="_blank" rel="noopener">Get Pro</a></p>
+    <div class="app-fb rv d4 in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Try it, then tell us what to build next. We read every message. <a href="/app/#feedback">Give feedback</a></span></div>
+  </div>
+  <div class="app-phones rv d2 in" aria-label="TradeWise Notebook app screens">
+    <div class="phone back"><img src="/assets/app/screen-stats.webp" width="560" height="1212" alt="Edge Lab: the probability that each setup has a real edge" loading="eager" decoding="async"></div>
+    <div class="phone front"><img src="/assets/app/screen-home.webp" width="560" height="1212" alt="TradeWise app home: accounts, daily loss limit and Tilt guard" fetchpriority="high" decoding="async"></div>
+    <div class="app-badge b2"><span class="up">●</span> Clear to trade<b>Daily loss $0 / $300</b></div>
+    <div class="app-badge b1">Edge Lab<b>Is my setup real?</b></div>
+  </div>
+</div>
+<div class="wrap app-install" id="app-install">
+  <div class="st"><b>iPhone / iPad</b>Open the app in Safari, tap Share, then <i>Add to Home Screen</i>.</div>
+  <div class="st"><b>Android</b>Open the app in Chrome, tap the menu, then <i>Install app</i>.</div>
+  <div class="st"><b>Computer</b>Open the app in Chrome or Edge and click the install icon in the address bar.</div>
+</div>
+</header>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TradeWise Notebook","applicationCategory":"FinanceApplication","operatingSystem":"Web, iOS, Android","url":"https://jointradewise.com/app/","description":"Free trading journal and risk calculator that works offline in 14 languages. Pro adds Edge Lab, Tilt guard and prop-firm tracking.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro (1 year)","price":"11.99","priceCurrency":"USD","url":"https://payhip.com/b/v9Ark"}]}</script>

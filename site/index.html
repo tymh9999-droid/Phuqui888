@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="p:domain_verify" content="1784d4a977d9efd6d2b9a273167c1714"/>
+<meta charset="utf-8"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TradeWise — Free trading journal app + the NOTE TRADING method</title>
+<meta name="description" content="Free trading journal app that works offline in 14 languages, plus live charts, risk rules and the NOTE TRADING method for stocks, crypto, forex, gold and Nasdaq.">
+<meta property="og:title" content="TradeWise — Free trading journal app. One discipline, every market.">
+<meta property="og:description" content="Free trading journal app that works offline in 14 languages, plus live charts, risk rules and the NOTE TRADING method for stocks, crypto, forex, gold and Nasdaq.">
+<link rel="icon" href="assets/logo.svg">
+
+
+<link rel="stylesheet" href="/assets/tw.css?v=42">
+<style>
+.hero{padding:56px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 65%);-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 65%);opacity:.55;pointer-events:none}
+.hero .wrap{display:grid;gap:56px;position:relative}
+.hero h1{margin:22px 0 22px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 26px}
+.mkt-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.mkt-chips span{font:600 11px var(--sans);letter-spacing:.06em;padding:7px 12px;border:1px solid var(--line2);border-radius:999px;background:#fff;color:var(--ink2)}
+.scene{position:relative;perspective:1600px;min-height:400px}
+.scene .screen{transform:rotateY(-14deg) rotateX(7deg);transform-style:preserve-3d;transition:transform .25s ease-out;height:360px;display:flex;flex-direction:column}
+.scene .screen .cv{flex:1;position:relative}
+.ohlc{font:500 11px var(--sans);color:var(--mute);display:flex;gap:10px;padding:8px 14px 0}.ohlc b{font-weight:600}
+.scene .book{position:absolute;left:-10px;bottom:-30px;width:150px;height:205px;z-index:2}
+.scene .book .front{padding:18px 16px}.scene .book .t2{font-size:21px}.scene .book .pages{transform:rotateY(90deg) translateZ(136px)}
+.chk{position:absolute;right:-6px;bottom:-26px;z-index:3;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:16px 18px;font-size:13px;width:220px;animation:bob 6s ease-in-out infinite}
+.chk h5{font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.chk div{display:flex;gap:8px;align-items:center;padding:4px 0;opacity:0;animation:tick .5s forwards}
+.chk div:nth-child(2){animation-delay:1s}.chk div:nth-child(3){animation-delay:1.8s}.chk div:nth-child(4){animation-delay:2.6s}.chk div:nth-child(5){animation-delay:3.4s}
+.chk i{width:16px;height:16px;border-radius:50%;background:var(--upbg);color:var(--up);display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700}
+@keyframes tick{to{opacity:1}} @keyframes bob{50%{transform:translateY(-8px)}}
+@media(min-width:1000px){.hero{padding:80px 0 110px}.hero .wrap{grid-template-columns:1.05fr 1fr;align-items:center}.scene .screen{height:420px}}
+@media(max-width:600px){.chk{width:190px;right:0}.scene .book{width:120px;height:165px;left:0}.scene .book .t2{font-size:17px}.scene .book .pages{transform:rotateY(90deg) translateZ(106px)}.scene .screen{height:300px}}
+/* Live desk */
+.desk{border:1px solid var(--line2);border-radius:18px;background:#fff;box-shadow:var(--sh2);overflow:hidden}
+.desk-top{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-bottom:1px solid var(--line);background:var(--paper)}
+.desk-top button{padding:9px 14px;border-radius:10px;font:600 13px var(--sans);color:var(--ink2)}
+.desk-top button.on{background:var(--ink);color:#fff}
+.syms{display:flex;gap:6px;padding:10px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.syms::-webkit-scrollbar{display:none}
+.syms button{flex:none;padding:7px 12px;border:1px solid var(--line2);border-radius:999px;font:600 12px var(--sans);background:#fff;white-space:nowrap}
+.syms button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.syms button small{font-weight:500;opacity:.6;margin-left:4px}
+.pane{height:600px;position:relative}
+.pane[hidden]{display:none}
+.pane .tradingview-widget-container,.pane .tradingview-widget-container__widget{height:100%!important;width:100%!important}
+.pane .ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;z-index:0}
+.pane .tradingview-widget-container{position:relative;z-index:1;background:#fff}
+@media(max-width:700px){.pane{height:460px}}
+.desk-note{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;padding:12px 16px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
+/* Markets */
+.mk{display:grid;gap:40px}
+@media(min-width:1000px){.mk{grid-template-columns:1fr 1.5fr;align-items:start}}
+.mk-list{list-style:none;margin-top:26px}
+.mk-list li{padding:16px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.mk-list b{display:block;font:500 18px var(--serif);color:var(--ink);margin-bottom:2px}
+/* Quit section */
+.qstats{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;margin-bottom:22px}
+.qstats>div{padding:30px 26px;border-bottom:1px solid var(--line)}
+.qstats b{display:block;font:500 clamp(44px,5.4vw,64px)/1 var(--serif);letter-spacing:-.03em;margin-bottom:10px;color:var(--down)}
+.qstats span{font-size:14px;color:var(--ink2)}
+@media(min-width:900px){.qstats{grid-template-columns:repeat(3,1fr)}.qstats>div{border-bottom:0;border-right:1px solid var(--line)}.qstats>div:last-child{border-right:0}}
+.src{font-size:12px;color:var(--mute);margin-bottom:56px}.src a{text-decoration:underline}
+.topics{display:grid;gap:0;border-top:1px solid var(--line)}
+@media(min-width:700px){.topics{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.topics{grid-template-columns:repeat(4,1fr)}}
+.topics>div{padding:26px 22px 26px 0;border-bottom:1px solid var(--line)}
+.topics b{display:block;font:500 19px/1.3 var(--serif);margin-bottom:6px}
+.topics p{font-size:14px;color:var(--ink2)}
+.topics .n{font:500 12px var(--sans);color:var(--mute);display:block;margin-bottom:10px}
+.topics .n.r{color:var(--down)}
+.callout{margin-top:40px;padding:28px 30px;border-left:2px solid var(--ink);background:var(--paper);font:500 clamp(20px,2.4vw,25px)/1.45 var(--serif2)}
+/* Discipline cards */
+.dgrid{display:grid;gap:16px}
+@media(min-width:700px){.dgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1050px){.dgrid{grid-template-columns:repeat(4,1fr)}}
+.dcard{border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;background:#fff;transition:transform .2s,box-shadow .2s}
+.dcard:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.dcard .rule{font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--up);display:block;margin-bottom:12px}
+.dcard b{display:block;font:500 21px/1.25 var(--serif);margin-bottom:8px}
+.dcard p{font-size:14px;color:var(--ink2)}
+/* Tools: calculator + quiz */
+.tools{display:grid;gap:24px}
+@media(min-width:1000px){.tools{grid-template-columns:1fr 1fr;align-items:start}}
+.tool{border:1px solid var(--line2);border-radius:18px;background:#fff;padding:28px;box-shadow:var(--sh)}
+.tool h3{font-size:26px;margin:10px 0 6px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.f label{display:flex;flex-direction:column;gap:6px;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.f label.w{grid-column:1/-1}
+.f input,.f select{font:500 15px var(--sans);color:var(--ink);padding:11px 12px;border:1px solid var(--line2);border-radius:10px;background:#fff;width:100%;text-transform:none;letter-spacing:0}
+.f input:focus,.f select:focus{outline:none;border-color:var(--ink)}
+.out{margin-top:20px;border-radius:14px;background:var(--paper);border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}
+.out div{padding:16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+.out div:nth-child(odd){border-right:1px solid var(--line)}
+.out b{display:block;font:600 20px var(--sans);color:var(--ink);margin-top:4px}
+.out .big{grid-column:1/-1;border-right:0!important}
+.out .big b{font:500 34px var(--serif)}
+.warn{margin-top:12px;font-size:13px;color:var(--down);min-height:1em}
+.q{list-style:none;margin-top:18px}
+.q li{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.yn{display:flex;flex:none;border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+.yn button{padding:6px 12px;font:600 12px var(--sans)}
+.yn button.y.on{background:var(--up);color:#fff}.yn button.n.on{background:var(--down);color:#fff}
+.score{margin-top:20px;padding:20px;border-radius:14px;background:var(--paper);border:1px solid var(--line);display:none}
+.score.show{display:block}
+.score b{font:500 34px var(--serif)}
+/* Other existing blocks */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.stats>div{padding:30px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats b{display:block;font:500 clamp(36px,4.4vw,52px)/1 var(--serif);letter-spacing:-.03em;margin-bottom:8px}
+.stats span{font-size:14px;color:var(--mute)}
+@media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}.stats>div{border-bottom:0}.stats>div:last-child{border-right:0}}
+.ben{display:grid;gap:40px}
+@media(min-width:950px){.ben{grid-template-columns:1fr 1fr;gap:70px;align-items:start}}
+.blist{list-style:none}
+.blist li{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.blist li:first-child{border-top:1px solid var(--line)}
+.blist .ck{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;margin-top:2px}
+.blist b{display:block;font:500 19px/1.3 var(--serif);margin-bottom:4px}
+.blist p{font-size:15px;color:var(--ink2)}
+.wont{border:1px solid var(--line);border-radius:var(--r);padding:30px;background:var(--paper)}
+.wont li{list-style:none;display:flex;gap:12px;padding:9px 0;color:var(--ink2)}
+.wont li.no::before{content:"✕";color:var(--down);font-weight:700}
+.wont li.ok::before{content:"✓";color:var(--up);font-weight:700}
+.demo{display:grid;gap:40px;align-items:center}
+@media(min-width:950px){.demo{grid-template-columns:1fr 1.15fr}}
+.mini-dash{border:1px solid var(--line2);border-radius:16px;box-shadow:var(--sh2);overflow:hidden;background:#fff;transform:perspective(1400px) rotateY(-8deg) rotateX(4deg)}
+.mini-dash .k{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.mini-dash .k div{padding:16px;border-right:1px solid var(--line);font-size:12px;color:var(--mute)}
+.mini-dash .k b{display:block;font:600 20px var(--sans);color:var(--ink);margin-top:4px}
+.mini-dash canvas{height:220px;width:100%}
+.guar{display:grid;gap:30px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:40px 30px;background:#fff}
+.seal{width:130px;height:130px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;text-align:center;font:500 13px/1.2 var(--serif);position:relative;margin:auto}
+.seal b{display:block;font:500 44px/1 var(--serif)}
+.seal::after{content:"";position:absolute;inset:7px;border:1px dashed var(--line2);border-radius:50%}
+@media(min-width:800px){.guar{grid-template-columns:auto 1fr;padding:50px 56px;gap:50px}}
+.final{text-align:center;padding:110px 0}.final h2{max-width:780px;margin:18px auto 18px}
+.hd-row{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.hd-row .sec-head{margin-bottom:0}
+</style>
+<link rel="canonical" href="https://jointradewise.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TradeWise">
+<meta property="og:url" content="https://jointradewise.com/">
+<meta property="og:image" content="https://jointradewise.com/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jointradewise.com/og-cover.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"TradeWise","url":"https://jointradewise.com/","logo":"https://jointradewise.com/assets/logo.svg","email":"hello@jointradewise.com","slogan":"No Hype. Just Discipline.","sameAs":["https://www.facebook.com/profile.php?id=61591022512113","https://www.instagram.com/educationtradewise/","https://www.pinterest.com/jointradewise/","https://www.youtube.com/@Tradewiseoffice","https://www.tiktok.com/@educationtradewise","https://www.tiktok.com/@tradewisecapital"]},{"@type":"WebSite","name":"TradeWise","url":"https://jointradewise.com/"}]}</script>
+<script>window.ml=window.ml||function(){(window.ml.q=window.ml.q||[]).push(arguments)};ml('account','2749047');addEventListener('load',function(){setTimeout(function(){var l=document.createElement('script');l.async=1;l.src='https://assets.mailerlite.com/js/universal.js';document.head.appendChild(l)},1500)});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-P0R4V9TG0G');(function(){var d=0;function L(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-P0R4V9TG0G';document.head.appendChild(s)}addEventListener('load',function(){setTimeout(L,2500)});['scroll','pointerdown','keydown','touchstart'].forEach(function(e){addEventListener(e,L,{once:true,passive:true})})})();</script>
+</head>
+<body>
+<div id="tw-nav"></div>
+
+<!-- APP HERO: the free app is the first thing visitors see -->
+<style>
+.app-hero{padding:48px 0 64px}
+.app-hero .pill b{background:var(--up);color:#fff;border-radius:999px;padding:2px 8px;font-size:11px;letter-spacing:.04em}
+.app-hero h1 em{font-style:italic;color:var(--up)}
+.app-hero .ctas{margin:28px 0 20px}
+.app-hero .btn-dark .arr{transition:transform .2s}.app-hero .btn-dark:hover .arr{transform:translateX(3px)}
+.app-pro{margin:18px 0 0;font-size:14px;color:var(--ink2);max-width:560px}
+.app-pro a,.app-fb a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.app-fb{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;border:1px dashed var(--line2);border-radius:12px;background:#fff;font-size:14px;color:var(--ink2);max-width:560px}
+.app-fb svg{flex:none;margin-top:2px;color:var(--up)}
+.app-phones{position:relative;height:560px;display:flex;justify-content:center;align-items:center}
+.phone{position:absolute;width:250px;aspect-ratio:560/1212;border-radius:38px;background:#0b0b0c;padding:9px;box-shadow:var(--sh2)}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px;background:#f3f4f6}
+.phone.front{z-index:2;transform:translateX(-62px) rotate(-3deg)}
+.phone.back{z-index:1;transform:translateX(92px) translateY(26px) rotate(5deg);opacity:.96}
+.app-badge{position:absolute;z-index:3;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--sh);font-size:13px;line-height:1.3}
+.app-badge b{display:block;font-size:15px}
+.app-badge.b1{left:4%;bottom:70px}.app-badge.b2{right:2%;top:40px}
+.app-badge .up{color:var(--up)}
+.app-install{display:grid;gap:12px;margin-top:36px;position:relative}
+.app-install .st{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;font-size:14px;color:var(--ink2)}
+.app-install .st b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+@media(min-width:760px){.app-install{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.app-phones{height:440px}.phone{width:190px;border-radius:30px;padding:7px}.phone img{border-radius:24px}.phone.front{transform:translateX(-48px) rotate(-3deg)}.phone.back{transform:translateX(70px) translateY(20px) rotate(5deg)}.app-badge.b1{left:0;bottom:30px}.app-badge.b2{right:0;top:10px}}
+@media(prefers-reduced-motion:reduce){.app-hero .btn-dark .arr{transition:none}}
+@media(max-width:999px){.app-hero .wrap{gap:0}.app-hero .wrap>div:first-child{display:contents}.app-hero .pill{order:1;justify-self:start}.app-hero h1{order:2}.app-hero .lead{order:3}.app-hero .ctas{order:4;margin-bottom:8px}.app-hero .app-phones{order:5;margin:8px 0 18px}.app-hero .trust{order:6}.app-hero .app-pro{order:7}.app-hero .app-fb{order:8}}
+.hero .h1x{font-size:clamp(34px,5.4vw,62px);margin:22px 0}
+</style>
+<header class="hero app-hero" id="app"><div class="wrap">
+  <div>
+    <span class="pill rv in"><b>FREE</b> New: the TradeWise Notebook app</span>
+    <h1 class="rv d1 in">Your trading journal. <em>Free, in your pocket.</em></h1>
+    <p class="lead rv d2 in">Log a trade in 10 seconds, size every position before you click, and see which setups really make money. Runs on any phone or computer, works offline, speaks 14 languages. No signup, no card.</p>
+    <div class="ctas rv d3 in">
+      <a href="/app/" class="btn btn-dark">Open the free app <span class="arr">→</span></a>
+      <a href="#app-install" class="btn btn-line">Install on my phone</a>
+    </div>
+    <div class="trust rv d4 in">
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>No signup</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Your data stays on your device</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>Works offline</span>
+    </div>
+    <p class="app-pro rv d4 in">Free forever. <b>Pro is $11.99 a year</b> and adds Edge Lab, Tilt guard, unlimited accounts, prop-firm tracking and all 19 lessons. <a href="https://payhip.com/b/v9Ark" target="_blank" rel="noopener">Get Pro</a></p>
+    <div class="app-fb rv d4 in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Try it, then tell us what to build next. We read every message. <a href="/app/#feedback">Give feedback</a></span></div>
+  </div>
+  <div class="app-phones rv d2 in" aria-label="TradeWise Notebook app screens">
+    <div class="phone back"><img src="/assets/app/screen-stats.webp" width="560" height="1212" alt="Edge Lab: the probability that each setup has a real edge" loading="eager" decoding="async"></div>
+    <div class="phone front"><img src="/assets/app/screen-home.webp" width="560" height="1212" alt="TradeWise app home: accounts, daily loss limit and Tilt guard" fetchpriority="high" decoding="async"></div>
+    <div class="app-badge b2"><span class="up">●</span> Clear to trade<b>Daily loss $0 / $300</b></div>
+    <div class="app-badge b1">Edge Lab<b>Is my setup real?</b></div>
+  </div>
+</div>
+<div class="wrap app-install" id="app-install">
+  <div class="st"><b>iPhone / iPad</b>Open the app in Safari, tap Share, then <i>Add to Home Screen</i>.</div>
+  <div class="st"><b>Android</b>Open the app in Chrome, tap the menu, then <i>Install app</i>.</div>
+  <div class="st"><b>Computer</b>Open the app in Chrome or Edge and click the install icon in the address bar.</div>
+</div>
+</header>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TradeWise Notebook","applicationCategory":"FinanceApplication","operatingSystem":"Web, iOS, Android","url":"https://jointradewise.com/app/","description":"Free trading journal and risk calculator that works offline in 14 languages. Pro adds Edge Lab, Tilt guard and prop-firm tracking.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro (1 year)","price":"11.99","priceCurrency":"USD","url":"https://payhip.com/b/v9Ark"}]}</script>
+
+
+<!-- HERO -->
+<header class="hero" id="method"><div class="wrap">
+  <div>
+    <span class="pill rv in"><b>NEW</b> Live charts · available in your language</span>
+    <h2 class="rv d1 in h1x">One discipline. <em>Every market.</em></h2>
+    <p class="lead rv d2 in">Stocks, crypto, forex, gold or Nasdaq futures: most traders fail for the same three reasons. No context before the trade, no rules during it, no review after. TradeWise gives you live charts, a risk calculator, the NOTE TRADING method and a journal, so you can trade any market with a process instead of a hope.</p>
+    <div class="ctas rv d3 in">
+      <a data-buy="bundle" class="btn btn-dark">Get Instant Access · <span data-price="bundle"></span> <span class="arr">→</span></a>
+      <a href="#live" class="btn btn-line">Open live charts</a>
+    </div>
+    <div class="trust rv d4 in">
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>14-day fix-or-refund</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Instant PDF + Excel</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Secure checkout · PayPal & cards</span>
+    </div>
+    <div class="mkt-chips rv d4 in"><span>STOCKS</span><span>CRYPTO</span><span>FOREX</span><span>GOLD</span><span>INDICES</span><span>FUTURES</span><span>PROP FIRMS</span></div>
+  </div>
+  <div class="scene rv d2 in" id="scene">
+    <div class="screen">
+      <div class="screen-bar"><div class="dots"><i></i><i></i><i></i></div><span class="tkr notranslate" id="heroTkr">NQ1!</span><span>5m</span><span class="tag" id="heroTag">CME</span><span style="margin-left:auto" class="demo-badge">Illustrative</span></div>
+      <div class="ohlc"><span>O <b id="o">—</b></span><span>H <b id="h">—</b></span><span>L <b id="l">—</b></span><span>C <b id="c">—</b></span></div>
+      <div class="cv"><canvas id="heroChart"></canvas></div>
+    </div>
+    <div class="book"><div class="spine"></div><div class="pages"></div><div class="front notranslate"><span class="t1">TradeWise</span><span class="t2">NOTE<br><em>Trading</em></span><svg class="mini" viewBox="0 0 120 40"><path d="M0 32 L20 26 L32 30 L48 16 L60 22 L76 10 L92 14 L120 4" fill="none" stroke="#089981" stroke-width="2"/></svg><span class="t1" style="letter-spacing:.12em">Full Context Trading</span></div></div>
+    <div class="chk"><h5>Before every trade</h5><div><i>✓</i>Bias written down</div><div><i>✓</i>Liquidity taken</div><div><i>✓</i>Clear entry zone</div><div><i>✓</i>Risk fixed, stop placed</div></div>
+  </div>
+</div></header>
+
+<section class="wrap" style="padding:30px 0 6px"><div class="tw-cap" data-place="home-top"><div class="cap-in"><div class="cap-t"><span class="eyebrow">Free preview</span><h3>Get the first 14 pages of <em>Full Context Trading</em></h3><ul class="cap-l"><li>The 14-page preview of <em>Full Context Trading</em></li><li>3 short lessons: risk in R, the numbers that show your edge, a pre-session checklist</li><li>No signals, no hype. Unsubscribe in one click.</li></ul></div><form class="cap-f" data-place="home-top" novalidate><label class="cap-sr" for="cap-home-top">Email address</label><input id="cap-home-top" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required><input type="text" name="website" tabindex="-1" autocomplete="off" class="cap-hp" aria-hidden="true"><button type="submit" class="btn btn-dark">Send me the preview</button><p class="cap-msg" role="status" aria-live="polite"></p></form></div></div></section>
+
+<!-- TW SHOWCASE -->
+<section class="tw-show"><div class="wrap rv"><a data-buy="bundle" class="tw-media-link"><video class="tw-media" muted loop playsinline preload="none" data-lazy poster="assets/media/banner-bundle-hero-poster.webp" width="1600" height="900" aria-label="NOTE TRADING Complete Edition: the guide and Trading Journal Pro"><source src="assets/media/banner-bundle-hero.mp4" type="video/mp4"></video></a></div></section>
+
+<!-- LIVE MARKET DESK -->
+<section id="live" style="padding:80px 0"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">Free · Live market desk</span><h2>Real-time charts for <em>every market you trade.</em></h2><p class="lead">Full TradingView charts with drawing tools and indicators, plus stock and crypto heatmaps and the economic calendar. Pick a market, or type any symbol into the chart.</p></div>
+  <div class="desk rv">
+    <div class="desk-top">
+      <button class="on" data-pane="chart">Live chart</button>
+      <button data-pane="heat">Stock heatmap</button>
+      <button data-pane="crypto">Crypto heatmap</button>
+      <button data-pane="cal">Economic calendar</button>
+    </div>
+    <div class="syms notranslate" id="syms"></div>
+    <div class="pane" data-p="chart"><div class="ld">Loading live chart…</div></div>
+    <div class="pane" data-p="heat" hidden><div class="ld">Loading S&amp;P 500 heatmap…</div></div>
+    <div class="pane" data-p="crypto" hidden><div class="ld">Loading crypto heatmap…</div></div>
+    <div class="pane" data-p="cal" hidden><div class="ld">Loading economic calendar…</div></div>
+    <div class="desk-note"><span>Live market data by TradingView. Some exchanges show delayed quotes.</span><span>For education only. Not a signal, not advice.</span></div>
+  </div>
+</div></section>
+
+<!-- MARKETS -->
+<section id="markets" class="bg-paper" style="padding:80px 0"><div class="wrap mk">
+  <div class="rv">
+    <span class="eyebrow">Built for every trader</span>
+    <h2 style="margin:18px 0 14px">Different markets. <em>The same mistakes.</em></h2>
+    <p class="lead">Structure, liquidity and risk read the same way on Apple, EUR/USD, Solana or gold. What changes is the timing and the behaviour, so each market gets its own notes.</p>
+    <ul class="mk-list">
+      <li><b>Stocks &amp; ETFs</b>Earnings gaps, the opening range and sector rotation. Size by shares, never by "feeling".</li>
+      <li><b>Crypto</b>Open 24/7, thin on weekends, full of leverage traps. Fixed risk matters more here than anywhere.</li>
+      <li><b>Forex</b>London and New York sessions, news spikes, lots and pips. The calculator below does the maths.</li>
+      <li><b>Gold &amp; commodities</b>Driven by real yields, the dollar and fear. Clean liquidity runs around London and New York.</li>
+      <li><b>Indices &amp; futures</b>Nasdaq (NQ/MNQ), S&amp;P (ES/MES). Fixed point values, fast moves, prop-firm rules.</li>
+      <li><b>Prop-firm evaluations</b>Daily loss limits and trailing drawdown. Most accounts fail on rules, not on strategy.</li>
+    </ul>
+    <p class="mute" style="font-size:13px;margin-top:18px">Honest note: most worked examples in the guide use Nasdaq, Gold and Bitcoin charts. The framework, the risk rules and the journal work the same on any liquid market.</p>
+  </div>
+  <div class="rv d2"><div class="board" id="board"></div><p class="mute" style="font-size:12px;margin-top:10px">Live market data by TradingView. Quotes may be delayed by the exchange. For education only, not a signal.</p></div>
+</div></section>
+
+<!-- WHY TRADERS QUIT -->
+<section id="quit"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">The uncomfortable truth</span><h2>Why 99% never make it, <em>and most quit by month three.</em></h2><p class="lead">A study followed every person who started day trading futures in Brazil between 2013 and 2015: 19,646 new traders. The numbers are brutal, and the reasons behind them are almost always the same.</p></div>
+  <div class="qstats rv">
+    <div><b data-count="51" data-suf="%">0</b><span>stopped within their first 50 trading days, roughly two to three months</span></div>
+    <div><b data-count="97" data-suf="%">0</b><span>of those who kept going for more than 300 days lost money</span></div>
+    <div><b>1.1%</b><span>earned more than the minimum wage. About 99% never made a living from it</span></div>
+  </div>
+  <p class="src rv">Source: Chague, De-Losso &amp; Giovannetti, <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3423101" target="_blank" rel="noopener">"Day Trading for a Living?"</a> (FGV / USP, 2019–2020).</p>
+
+  <div class="tl rv" style="margin-bottom:60px">
+    <div><span class="t">Month 1</span><h3>The honeymoon</h3><p>Small size, a few lucky wins. It feels easy, so the plan stays in your head instead of on paper.</p></div>
+    <div><span class="t">Month 2</span><h3>The first real drawdown</h3><p>A normal losing streak arrives. Size goes up to "win it back", the stop gets moved, rules start to bend.</p></div>
+    <div><span class="t">Month 3</span><h3>Quit or rebuild</h3><p>This is where most people stop. The few who stay rebuild around fixed risk, a daily stop and a journal.</p></div>
+    <div><span class="t">Month 4+</span><h3>Process trader</h3><p>Fewer trades, smaller losses, honest numbers. Not exciting. That's exactly why it lasts.</p></div>
+  </div>
+
+  <div class="sec-head rv" style="margin-bottom:20px"><span class="eyebrow">The 8 reasons traders give up</span></div>
+  <div class="topics rv">
+    <div><span class="n r">01</span><b>No written plan</b><p>Every decision gets made during the trade, exactly when fear and greed are loudest.</p></div>
+    <div><span class="n r">02</span><b>Risking too much</b><p>5–10% per trade. Four losses in a row and the account, and the confidence, are gone.</p></div>
+    <div><span class="n r">03</span><b>Revenge trading</b><p>One loss turns into three because they have to win it back today.</p></div>
+    <div><span class="n r">04</span><b>Overtrading</b><p>Boredom trades. More screen time is not more edge; it's usually more fees and more mistakes.</p></div>
+    <div><span class="n r">05</span><b>Strategy hopping</b><p>A new indicator every week, so no method ever gets enough trades to be judged fairly.</p></div>
+    <div><span class="n r">06</span><b>No journal</b><p>The same mistake repeats every month, invisible because nobody wrote it down.</p></div>
+    <div><span class="n r">07</span><b>Unrealistic expectations</b><p>Expecting to double the account monthly, so a normal drawdown feels like total failure.</p></div>
+    <div><span class="n r">08</span><b>Money they can't afford to lose</b><p>Rent money turns every trade into a must-win. Pressure destroys execution.</p></div>
+  </div>
+  <p class="callout rv">None of this is a talent problem. It's a discipline problem: no context before the trade, no rules during it, no review after. Every one of the eight reasons is fixable, and fixing them is what TradeWise is built for.</p>
+</div></section>
+
+<!-- DISCIPLINE -->
+<section id="discipline" class="bg-paper"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">Discipline you can feel</span><h2>Eight rules that keep you <em>in the game.</em></h2><p class="lead">Simple enough to remember under pressure. Strict enough to save your account. These work on any market and any timeframe.</p></div>
+  <div class="dgrid">
+    <div class="dcard rv"><span class="rule">Risk</span><b>The 1% rule</b><p>Never risk more than 1% of the account on one trade (2% maximum). Ten losses in a row costs about 10%, which you can survive and recover from.</p></div>
+    <div class="dcard rv d1"><span class="rule">Protection</span><b>The daily stop</b><p>Decide before the session: two losses or −3% and the screen goes off. A bad day stays a bad day, not a bad month.</p></div>
+    <div class="dcard rv d2"><span class="rule">Accountability</span><b>The 3-strike rule</b><p>Three rule breaks in a week means next week is half size. Discipline needs a consequence, or it's only a wish.</p></div>
+    <div class="dcard rv d3"><span class="rule">Patience</span><b>No setup is a position</b><p>Sitting out is a decision, not a failure. Your account can't lose money on a trade you didn't take.</p></div>
+    <div class="dcard rv"><span class="rule">Review</span><b>The 2-minute journal</b><p>Screenshot, reason, emotion, grade A/B/C. Two minutes a trade turns random results into data.</p></div>
+    <div class="dcard rv d1"><span class="rule">Mindset</span><b>Process over P&amp;L</b><p>Judge the day by whether you followed your rules, not by the money. A good loss beats a lucky win.</p></div>
+    <div class="dcard rv d2"><span class="rule">Emotion</span><b>The 24-hour cool-down</b><p>After a big win or a big loss, no new trade until tomorrow. Both distort your judgement the same way.</p></div>
+    <div class="dcard rv d3"><span class="rule">Statistics</span><b>One setup, 100 trades</b><p>Don't judge a strategy on five trades. Run one setup for a meaningful sample before you change anything.</p></div>
+  </div>
+
+  <div class="sec-head rv" style="margin:70px 0 24px"><span class="eyebrow">Try it: the 30-day discipline challenge</span><h3 style="font-size:clamp(26px,3vw,34px)">Four weeks to <em class="serif2">build the habit.</em></h3></div>
+  <div class="tl rv">
+    <div><span class="t">Week 1</span><h3>Write the rules</h3><p>Max risk per trade, daily stop, setups allowed, trading hours. Trade at half your normal size.</p></div>
+    <div><span class="t">Week 2</span><h3>Journal everything</h3><p>Every trade, every emotion, a grade from A to C. No exceptions, including the embarrassing ones.</p></div>
+    <div><span class="t">Week 3</span><h3>Zero rule breaks</h3><p>The daily stop is now non-negotiable. The goal is a clean week, not a profitable one.</p></div>
+    <div><span class="t">Week 4</span><h3>Review and change one thing</h3><p>Read the journal. Keep what works, cut your most expensive mistake, change only one rule.</p></div>
+  </div>
+</div></section>
+
+<!-- TOOLS -->
+<section id="tools"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">Free tools</span><h2>Know your size and <em>your habits</em> before you click.</h2></div>
+  <div class="tools">
+    <div class="tool rv">
+      <span class="eyebrow">Position size calculator</span><h3>How big should this trade be?</h3>
+      <p class="mute" style="font-size:14px">Works for stocks, crypto, forex, gold and futures. Your risk is decided first, then the size follows.</p>
+      <div class="f">
+        <label class="w">Market
+          <select id="cMkt">
+            <option value="1|shares|1">Stocks / ETFs (shares)</option>
+            <option value="1|coins|1">Crypto: BTC, ETH, SOL… (coins)</option>
+            <option value="1|oz|100">Gold XAU/USD (oz · 1 lot = 100 oz)</option>
+            <option value="1|units|100000">Forex, USD-quoted e.g. EUR/USD (units · 1 lot = 100k)</option>
+            <option value="2|contracts|0">Micro Nasdaq MNQ ($2 per point)</option>
+            <option value="20|contracts|0">Nasdaq NQ ($20 per point)</option>
+            <option value="5|contracts|0">Micro S&amp;P MES ($5 per point)</option>
+            <option value="50|contracts|0">S&amp;P ES ($50 per point)</option>
+            <option value="10|contracts|0">Micro Gold MGC ($10 per $1)</option>
+          </select></label>
+        <label>Account size ($)<input id="cAcc" type="number" min="0" step="any" value="5000"></label>
+        <label>Risk per trade (%)<input id="cRisk" type="number" min="0" step="0.1" value="1"></label>
+        <label>Entry price<input id="cEn" type="number" step="any" value="228.40"></label>
+        <label>Stop-loss price<input id="cSl" type="number" step="any" value="225.90"></label>
+      </div>
+      <div class="out">
+        <div class="big">Position size<b id="oSize">—</b></div>
+        <div>Money at risk<b id="oRisk">—</b></div>
+        <div>Stop distance<b id="oDist">—</b></div>
+        <div>Target at 2R<b id="oTp" class="up">—</b></div>
+        <div>Position value<b id="oVal">—</b></div>
+      </div>
+      <p class="warn" id="cWarn"></p>
+    </div>
+
+    <div class="tool rv d2" id="check">
+      <span class="eyebrow">Discipline check · 1 minute</span><h3>Are you trading like the 99%?</h3>
+      <p class="mute" style="font-size:14px">Answer honestly. Nobody sees this but you.</p>
+      <ul class="q" id="quiz"></ul>
+      <div class="score" id="score"><span class="eyebrow">Your score</span><div style="display:flex;align-items:baseline;gap:12px;margin:8px 0"><b id="sNum">0/8</b><span id="sLbl" style="font-weight:600"></span></div><p id="sTxt" class="mute" style="font-size:14px;margin-bottom:16px"></p><a data-buy="free" class="btn btn-dark btn-sm">Read the free chapter <span class="arr">→</span></a></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- PROOF -->
+<section class="bg-paper" style="padding-bottom:60px"><div class="wrap">
+  <div class="sec-head center rv"><span class="eyebrow">What's actually in the box</span><h2>Built to be <em>used</em>, not skimmed.</h2></div>
+  <div class="stats rv">
+    <div><b data-count="24">0</b><span>Structured modules</span></div>
+    <div><b data-count="50000" data-suf="+">0</b><span>Words, with a chart for every key idea</span></div>
+    <div><b data-count="6">0</b><span>Market types the framework applies to</span></div>
+    <div><b data-count="14">0</b><span>Days to ask for a fix or a refund</span></div>
+  </div>
+</div></section>
+
+<!-- TOPICS -->
+<section id="inside"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">What the guide covers</span><h2>From the weekly chart <em>to the journal entry.</em></h2><p class="lead">Every topic comes with annotated charts, a short checklist and the common mistakes to avoid.</p></div>
+  <div class="topics rv">
+    <div><span class="n">01</span><b>Market structure</b><p>Highs, lows, trend and range. How to tell which one you're in, on any chart, before doing anything else.</p></div>
+    <div><span class="n">02</span><b>Liquidity</b><p>Where the stops are sitting and why price goes there first. The single biggest shift in how you'll see a chart.</p></div>
+    <div><span class="n">03</span><b>Fair value gaps &amp; order blocks</b><p>The ICT / SMC entry zones, explained simply and shown on real structures.</p></div>
+    <div><span class="n">04</span><b>Top-down bias</b><p>Weekly, daily, 1H, then the entry timeframe. Five minutes of prep that filters most bad trades.</p></div>
+    <div><span class="n">05</span><b>Time &amp; sessions</b><p>When markets actually move: the New York open, the London session, crypto's quiet hours. When to sit out.</p></div>
+    <div><span class="n">06</span><b>Risk &amp; prop-firm rules</b><p>Fixed risk per trade, daily loss limit, and a hard stop rule that protects personal and evaluation accounts.</p></div>
+    <div><span class="n">07</span><b>Journaling &amp; review</b><p>What to log, how to review weekly, and how to find the one mistake that costs the most.</p></div>
+    <div><span class="n">08</span><b>Psychology</b><p>Not motivation quotes. Practical rules for FOMO, revenge trading and overtrading.</p></div>
+  </div>
+  <div class="rv" style="margin-top:46px"><a data-buy="guide" class="tw-media-link"><video class="tw-media" muted loop playsinline preload="none" data-lazy data-poster="assets/media/banner-guide-poster.webp" width="1600" height="900" aria-label="Full Context Trading guide, 152 illustrated pages"><source src="assets/media/banner-guide.mp4" type="video/mp4"></video></a></div>
+</div></section>
+
+<!-- A TRADING DAY -->
+<section class="bg-paper"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">How it fits into your day</span><h2>A normal session, <em>step by step.</em></h2></div>
+  <div class="tl rv">
+    <div><span class="t">Before your session</span><h3>Set the bias</h3><p>Mark the key range, the liquidity above and below, and write one sentence: what do I expect today?</p></div>
+    <div><span class="t">Session opens</span><h3>Wait for the sweep</h3><p>Let price take one side's liquidity. No trade until it does and then shows a strong move away.</p></div>
+    <div><span class="t">The trade</span><h3>Enter with fixed risk</h3><p>Enter at your zone, stop behind the swing, risk the same amount you always risk. One or two trades, then done.</p></div>
+    <div><span class="t">After the close</span><h3>Log and review</h3><p>Two minutes in the journal. Once a week, look at the numbers and change one thing.</p></div>
+  </div>
+</div></section>
+
+<!-- BENEFITS -->
+<section><div class="wrap ben">
+  <div class="rv">
+    <span class="eyebrow">What changes</span><h2 style="margin:18px 0 30px">After working through it, <em>you'll…</em></h2>
+    <ul class="blist">
+      <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Know why you're in every trade</b><p>Same checklist every time: bias, liquidity, entry zone, risk.</p></div></li>
+      <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Take fewer trades, and better ones</b><p>Time windows and clear criteria cut most of the overtrading.</p></div></li>
+      <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Stop one bad day from ruining a month</b><p>A daily loss limit you set before the session, not during it.</p></div></li>
+      <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>See your real edge in numbers</b><p>The journal shows which setups pay and which habits cost you, in any market.</p></div></li>
+      <li><span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Understand the macro behind the move</b><p>Rates, inflation, the dollar. The <a href="/blog" style="text-decoration:underline">Learn library</a> covers the background for free.</p></div></li>
+    </ul>
+  </div>
+  <div class="rv d2"><div class="wont">
+    <span class="eyebrow">Who it's for</span>
+    <ul style="margin:14px 0 6px"><li class="ok">Stock, crypto, forex, gold and futures traders who want structure</li><li class="ok">New traders who want good habits from day one</li><li class="ok">Prop-firm traders who keep breaking the rules</li><li class="ok">ICT / SMC learners tired of 3-hour videos</li></ul>
+    <hr class="hair" style="margin:18px 0">
+    <span class="eyebrow">Who it's not for</span>
+    <ul style="margin:14px 0 6px"><li class="no">Anyone looking for signals or copy-trading</li><li class="no">Anyone expecting guaranteed profits</li><li class="no">Anyone not willing to journal their trades</li></ul>
+    <hr class="hair" style="margin:18px 0">
+    <p style="font:500 20px/1.45 var(--serif2)">No Hype. Just Discipline. You get a method, the tools to measure it, and an honest reminder that trading is hard.</p>
+  </div></div>
+</div></section>
+
+<!-- COMPARE -->
+<section class="bg-paper"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">Compared honestly</span><h2>Where TradeWise <em>sits.</em></h2></div>
+  <div class="cmpw rv"><table class="cmp">
+    <thead><tr><th></th><th class="us notranslate">TradeWise</th><th>Signal groups</th><th>Free YouTube</th><th>$500+ courses</th></tr></thead>
+    <tbody>
+      <tr><td>Price</td><td class="us">One-time, <span data-price="bundle"></span></td><td>Monthly fee</td><td>Free</td><td>$500 and up</td></tr>
+      <tr><td>Teaches you to decide</td><td class="us y">Yes</td><td class="n">No, you follow</td><td>Partly, scattered</td><td class="y">Usually</td></tr>
+      <tr><td>Works on any market</td><td class="us y">Yes</td><td>Per group</td><td>Varies</td><td>Often one market</td></tr>
+      <tr><td>Written risk rules</td><td class="us y">Yes</td><td class="n">Rarely</td><td class="n">Rarely</td><td>Sometimes</td></tr>
+      <tr><td>Journal included</td><td class="us y">Yes, Excel</td><td class="n">No</td><td class="n">No</td><td>Sometimes</td></tr>
+      <tr><td>Free live charts &amp; tools</td><td class="us y">Yes</td><td class="n">No</td><td class="n">No</td><td>Sometimes</td></tr>
+      <tr><td>Refund promise</td><td class="us y">14 days</td><td>Varies</td><td>—</td><td>Varies</td></tr>
+      <tr><td>Profit claims</td><td class="us y">None</td><td class="n">Often</td><td>Often</td><td>Often</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<!-- JOURNAL DEMO -->
+<section id="journal"><div class="wrap demo">
+  <div class="rv">
+    <span class="eyebrow">Trading Journal Pro</span><h2 style="margin:18px 0 18px">Your trades, <em>turned into answers.</em></h2>
+    <p class="lead">Log a trade from any market in under a minute. The sheet works out win rate, average R, profit factor, drawdown and your most expensive mistake, so you know what to keep doing and what to drop.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px"><a href="/dashboard" class="btn btn-dark">Try the interactive demo <span class="arr">→</span></a><a data-buy="journal" class="btn btn-line">Journal only · <span data-price="journal"></span></a></div>
+  </div>
+  <div class="rv d2"><a href="/dashboard" class="mini-dash" style="display:block">
+    <div class="screen-bar"><div class="dots"><i></i><i></i><i></i></div><span class="tkr">Journal · Overview</span><span style="margin-left:auto" class="demo-badge">Demo data</span></div>
+    <div class="k"><div>Win rate<b>48.6%</b></div><div>Avg R<b class="up">+0.37R</b></div><div>Profit factor<b>1.87</b></div></div>
+    <canvas id="miniChart"></canvas></a></div>
+</div></section>
+<section class="tw-show" style="padding-top:0"><div class="wrap rv"><a data-buy="journal" class="tw-media-link"><video class="tw-media" muted loop playsinline preload="none" data-lazy data-poster="assets/media/banner-journal-poster.webp" width="1600" height="900" aria-label="Trading Journal Pro dashboard"><source src="assets/media/banner-journal.mp4" type="video/mp4"></video></a></div></section>
+
+<!-- LEARN -->
+<section class="bg-paper"><div class="wrap">
+  <div class="hd-row"><div class="sec-head rv"><span class="eyebrow">Free · Learn library</span><h2>Understand the economy <em>behind the chart.</em></h2></div><a href="/blog" class="btn btn-line rv">All 25 articles →</a></div>
+  <div class="grid g3" id="learnGrid"></div>
+</div></section>
+
+<!-- PRINCIPLES + REVIEWS -->
+<section id="proof"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">From the guide</span><h2>The rules <em>we trade by.</em></h2></div>
+  <div class="car rv"><div class="car-track" id="carTrack"></div></div>
+  <div class="car-ctl"><button data-prev aria-label="Previous">←</button><button data-next aria-label="Next">→</button><div class="car-dots"></div></div>
+  <div style="margin-top:70px" class="rv"><span class="eyebrow">Reader reviews</span><h3 style="font-size:30px;margin:14px 0 22px">What readers say</h3><div id="tw-reviews" data-api="https://tradewise-reviews.educationtradewise.workers.dev"></div></div>
+</div></section>
+
+<!-- PRICING -->
+<section id="pricing" class="bg-paper"><div class="wrap">
+  <div class="sec-head center rv"><span class="eyebrow">Pricing</span><h2>Pay once. <em>Keep it forever.</em></h2><p class="lead center">No subscription. The files land in your inbox right after checkout.</p></div>
+  <div class="grid g3" style="align-items:stretch">
+    <div class="card price rv"><video class="tw-card-media" muted loop playsinline preload="none" data-lazy data-poster="assets/media/card-journal-poster.webp" width="800" height="800" aria-label="Trading Journal Pro"><source src="assets/media/card-journal.mp4" type="video/mp4"></video><span class="eyebrow">Tool</span><h3 style="margin-top:14px">Trading Journal Pro</h3><div class="amt"><span data-price="journal"></span><small>one-time</small></div><p class="mute">You already have a method and want the numbers.</p>
+      <ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--up)" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Excel journal for any market</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--up)" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>R-multiple, profit factor, drawdown</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--up)" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Mistake and setup tracking</li></ul>
+      <a data-buy="journal" class="btn btn-line">Buy the Journal</a></div>
+    <div class="card price feat rv d1"><span class="ribbon">Best value</span><video class="tw-card-media" muted loop playsinline preload="none" data-lazy data-poster="assets/media/card-bundle-poster.webp" width="800" height="800" aria-label="NOTE TRADING Complete Edition"><source src="assets/media/card-bundle.mp4" type="video/mp4"></video><span class="eyebrow" style="color:#a9a9ad">Guide + Journal + Toolkit</span><h3 style="margin-top:14px">Complete Edition</h3><div class="amt"><span data-price="bundle"></span><small>vs <span data-price="separate"></span> separately</small></div><p class="mute">The full method and the tool to measure it.</p>
+      <ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3ddc97" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Full Context Trading guide, 24 modules</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3ddc97" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Trading Journal Pro (Excel)</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3ddc97" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>NEW: 8-tool Trading Toolkit (Excel)</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3ddc97" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Fast Track guide</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3ddc97" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Risk rules and session playbooks</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3ddc97" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>14-day fix-or-refund</li></ul>
+      <a data-buy="bundle" class="btn btn-dark">Get the Complete Edition <span class="arr">→</span></a></div>
+    <div class="card price rv d2"><video class="tw-card-media" muted loop playsinline preload="none" data-lazy data-poster="assets/media/card-guide-poster.webp" width="800" height="800" aria-label="Full Context Guide"><source src="assets/media/card-guide.mp4" type="video/mp4"></video><span class="eyebrow">Method</span><h3 style="margin-top:14px">Full Context Guide</h3><div class="amt"><span data-price="guide"></span><small>one-time</small></div><p class="mute">The whole method, without the journal.</p>
+      <ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--up)" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>24 chart-illustrated modules</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--up)" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Fast Track guide</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--up)" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Risk rules and playbooks</li></ul>
+      <a data-buy="guide" class="btn btn-line">Buy the Guide</a></div>
+  </div>
+  <div class="trust" style="justify-content:center;margin-top:34px"><span>🔒 Checkout handled by Payhip</span><span>PayPal · Visa · Mastercard · Amex</span><span>Not sure? <a data-buy="free" style="text-decoration:underline">Read a free chapter</a></span></div>
+</div></section>
+
+<!-- GUARANTEE -->
+<section style="padding-bottom:40px"><div class="wrap"><div class="guar rv">
+  <div class="seal"><div><b>14</b>day<br>fix-or-refund</div></div>
+  <div><span class="eyebrow">Our promise</span><h2 style="font-size:clamp(28px,3.6vw,40px);margin:14px 0 12px">If it doesn't help, <em>we'll fix it or refund you.</em></h2><p class="lead">Write to us within 14 days. If a part of the guide is unclear, we'll explain it or rewrite it. If it still isn't right for you, you get your money back. No forms, no arguing.</p></div>
+</div></div></section>
+
+<!-- FAQ -->
+<section class="wrap" id="free-chapter" style="padding:56px 0 72px"><div class="ml-embedded" data-form="1L1reP"></div></section>
+<section id="faq"><div class="wrap" style="max-width:860px">
+  <div class="sec-head center rv"><span class="eyebrow">FAQ</span><h2>Straight <em>answers.</em></h2></div>
+  <div class="acc rv">
+    <div class="acc-i open"><button class="acc-q" aria-expanded="true">I trade stocks, forex or crypto, not Nasdaq. Is this for me?<span class="pm"></span></button><div class="acc-a"><div><p>Yes. Market structure, liquidity, fixed risk and journaling work the same on any liquid market. Most worked examples in the guide use Nasdaq, Gold and Bitcoin charts, and the journal and the risk rules work for every market.</p></div></div></div>
+    <div class="acc-i"><button class="acc-q" aria-expanded="false">I'm a beginner. Is this too advanced?<span class="pm"></span></button><div class="acc-a"><div><p>No. It starts with market structure and builds up slowly. If you're short on time, the Fast Track guide takes you through the essentials first. If you already trade, you'll probably get the most from the risk rules and the journal.</p></div></div></div>
+    <div class="acc-i"><button class="acc-q" aria-expanded="false">Are the charts on this site really live?<span class="pm"></span></button><div class="acc-a"><div><p>Yes, the live desk uses official TradingView charts. Crypto and many forex prices are real-time; some exchanges, such as certain stock and futures markets, show delayed quotes. They're free to use for learning and practice.</p></div></div></div>
+    <div class="acc-i"><button class="acc-q" aria-expanded="false">Can I read this site in my language?<span class="pm"></span></button><div class="acc-a"><div><p>Yes. The site translates itself automatically based on your phone or browser language. Tap the globe button at the top to switch to Vietnamese, Chinese, Thai, Indonesian, Malay and many more. The guide itself is written in English.</p></div></div></div>
+    <div class="acc-i"><button class="acc-q" aria-expanded="false">Do you send trade signals?<span class="pm"></span></button><div class="acc-a"><div><p>No, and we never will. Signals make you dependent on someone else. The goal here is that you can read a chart and make the call yourself.</p></div></div></div>
+    <div class="acc-i"><button class="acc-q" aria-expanded="false">Will this make me profitable?<span class="pm"></span></button><div class="acc-a"><div><p>Nobody honest can promise that. Most traders lose money. What we give you is structure: clear rules for when to trade, how much to risk, and a journal that shows what's working. That's the foundation every consistent trader has.</p></div></div></div>
+    <div class="acc-i"><button class="acc-q" aria-expanded="false">Does it work for prop-firm evaluations?<span class="pm"></span></button><div class="acc-a"><div><p>The risk section is written with evaluation rules in mind: daily loss limits, trailing drawdown and consistency. It won't pass an evaluation for you, but it will help you stop breaking the rules that fail most accounts.</p></div></div></div>
+    <div class="acc-i"><button class="acc-q" aria-expanded="false">How do I get the files?<span class="pm"></span></button><div class="acc-a"><div><p>Right after you pay, Payhip emails you a download link: the guide as a PDF and the journal as an Excel file. The journal also opens in Google Sheets and most spreadsheet apps.</p></div></div></div>
+    <div class="acc-i"><button class="acc-q" aria-expanded="false">Can I read some of it before buying?<span class="pm"></span></button><div class="acc-a"><div><p>Yes. Grab the free chapter. It's the real thing, not a teaser, so you can judge the writing and the charts for yourself.</p></div></div></div>
+    <div class="acc-i"><button class="acc-q" aria-expanded="false">What payment methods do you accept?<span class="pm"></span></button><div class="acc-a"><div><p>Checkout runs on Payhip and takes PayPal and the major cards. We never see your card details.</p></div></div></div>
+    <div class="acc-i"><button class="acc-q" aria-expanded="false">How does the 14-day promise work?<span class="pm"></span></button><div class="acc-a"><div><p>Message us within 14 days of buying. We'll first try to fix whatever isn't working for you. If you're still not happy, we refund you in full.</p></div></div></div>
+  </div>
+</div></section>
+
+<!-- FINAL -->
+<section class="final bg-paper"><div class="wrap">
+  <span class="eyebrow rv">Next step</span>
+  <h2 class="rv d1">Be the trader who's still here <em>in month four.</em></h2>
+  <p class="lead center rv d2" style="margin-bottom:34px">The full method plus the journal to measure it, for any market, covered by a 14-day promise.</p>
+  <div class="rv d3" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a data-buy="bundle" class="btn btn-dark">Get Instant Access · <span data-price="bundle"></span> <span class="arr">→</span></a><a href="/product" class="btn btn-line">See full product details</a></div>
+  <div class="rv d4" style="max-width:860px;margin:46px auto 0"><a data-buy="free" class="tw-media-link"><video class="tw-media" muted loop playsinline preload="none" data-lazy data-poster="assets/media/banner-preview-poster.webp" width="1600" height="900" aria-label="Free 14-page preview of the guide"><source src="assets/media/banner-preview.mp4" type="video/mp4"></video></a></div>
+</div></section>
+
+<div id="tw-foot"></div>
+<div class="scta"><div><b>NOTE TRADING · Complete Edition</b><small class="hide-s">Guide + Journal + Toolkit · 14-day fix-or-refund</small></div><a data-buy="bundle" class="btn btn-sm">Get it · <span data-price="bundle"></span></a></div>
+
+<script src="/assets/articles-index.js?v=30"></script>
+<script>
+document.getElementById('learnGrid').innerHTML=[0,2,5,10,11,8].map((k,i)=>TW_card(TW_ARTICLES[k],i)).join('');
+const PR=[["Context first, entry last. A perfect entry in the wrong direction is still a loss.","Context"],["Ask where the stops are before you ask where to buy.","Liquidity"],["Risk is decided before the trade. Never during it.","Risk"],["No setup is a position too. Sitting out keeps the account alive for tomorrow.","Discipline"],["If it's not in the journal, it didn't teach you anything.","Review"],["Trade the session, not the screen. Most of the day is noise.","Time"]];
+document.getElementById('carTrack').innerHTML=PR.map(([q,t],i)=>`<div class="car-slide"><div class="quote"><p>“${q}”</p><div class="who"><span class="av">${i+1}</span>NOTE TRADING · ${t}</div></div></div>`).join('');
+const QZ=["I write my plan (bias, levels, max loss) before the session starts.","I risk the same small amount on every trade (1–2% or less).","I have a daily loss limit, and I stop when I hit it.","I never move my stop further away or add to a losing trade.","I log every trade, including the ones I'm not proud of.","I review my journal at least once a week.","I've used the same strategy for 60+ days without switching.","I can sit out a whole day with no setup and feel fine."];
+document.getElementById('quiz').innerHTML=QZ.map((t,i)=>`<li><span>${t}</span><span class="yn" data-i="${i}"><button class="y">Yes</button><button class="n">No</button></span></li>`).join('');
+</script>
+<script src="/assets/tw.js?v=42"></script>
+<script>
+TW_board(document.getElementById('board'));
+const set=(id,v)=>document.getElementById(id).textContent=v.toFixed(2);
+TWChart(document.getElementById('heroChart'),{ict:true,seed:11,onTick:c=>{set('o',c.o);set('h',c.h);set('l',c.l);const e=document.getElementById('c');e.textContent=c.c.toFixed(2);e.className=c.c>=c.o?'up':'down'}});
+TWChart(document.getElementById('miniChart'),{seed:3,count:48,start:2650,step:3,axis:false,speed:700});
+const sc=document.querySelector('#scene .screen');
+if(matchMedia('(pointer:fine)').matches)document.getElementById('scene').addEventListener('mousemove',e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sc.style.transform=`rotateY(${-14+x*10}deg) rotateX(${7-y*8}deg)`});
+/* Hero ticker label rotates through markets */
+(()=>{const T=[['NQ1!','CME'],['AAPL','NASDAQ'],['BTCUSDT','BINANCE'],['XAUUSD','OANDA'],['EURUSD','FX']];let k=0;setInterval(()=>{k=(k+1)%T.length;document.getElementById('heroTkr').textContent=T[k][0];document.getElementById('heroTag').textContent=T[k][1]},4000)})();
+
+/* ---------- Live market desk (TradingView) ---------- */
+(()=>{const L=window.TW_TVLOC||'en';
+  const SYM=[['FOREXCOM:NSXUSD','Nasdaq 100','NQ'],['OANDA:XAUUSD','Gold','XAU'],['BINANCE:BTCUSDT','Bitcoin','BTC'],['FOREXCOM:SPXUSD','S&P 500','SPX'],['BINANCE:ETHUSDT','Ethereum','ETH'],['NASDAQ:NVDA','Nvidia','NVDA'],['NASDAQ:AAPL','Apple','AAPL'],['NASDAQ:TSLA','Tesla','TSLA'],['FX:EURUSD','EUR/USD','FX'],['BINANCE:SOLUSDT','Solana','SOL'],['OANDA:XAGUSD','Silver','XAG'],['TVC:USOIL','WTI Oil','OIL']];
+  const symEl=document.getElementById('syms'),pane=n=>document.querySelector(`.pane[data-p="${n}"]`);
+  let cur=SYM[0][0],built={};
+  const chart=()=>{const p=pane('chart');p.querySelectorAll('.tradingview-widget-container').forEach(x=>x.remove());
+    TW_TV(p,'advanced-chart',{autosize:true,symbol:cur,interval:'15',timezone:'Etc/UTC',theme:'light',style:'1',locale:L,allow_symbol_change:true,withdateranges:true,hide_side_toolbar:false,details:false,calendar:false,save_image:false,support_host:'https://www.tradingview.com'})};
+  symEl.innerHTML=SYM.map(([s,n,t],i)=>`<button data-s="${s}"${i?'':' class="on"'}>${n}<small>${t}</small></button>`).join('');
+  symEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.s;symEl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));chart()});
+  const W={heat:['stock-heatmap',{exchanges:[],dataSource:'SPX500',grouping:'sector',blockSize:'market_cap_basic',blockColor:'change',locale:L,symbolUrl:'',colorTheme:'light',hasTopBar:false,isDataSetEnabled:false,isZoomEnabled:true,hasSymbolTooltip:true,isMonoSize:false,width:'100%',height:'100%'}],
+    crypto:['crypto-coins-heatmap',{dataSource:'Crypto',blockSize:'market_cap_calc',blockColor:'24h_close_change|5',locale:L,symbolUrl:'',colorTheme:'light',hasTopBar:false,isDataSetEnabled:false,isZoomEnabled:true,hasSymbolTooltip:true,isMonoSize:false,width:'100%',height:'100%'}],
+    cal:['events',{colorTheme:'light',isTransparent:false,width:'100%',height:'100%',locale:L,importanceFilter:'0,1',countryFilter:'us,eu,gb,jp,cn,au,ca'}]};
+  document.querySelectorAll('.desk-top button').forEach(b=>b.onclick=()=>{const n=b.dataset.pane;
+    document.querySelectorAll('.desk-top button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('.pane').forEach(p=>p.hidden=p.dataset.p!==n);symEl.style.display=n==='chart'?'':'none';
+    if(n!=='chart'&&!built[n]){built[n]=1;TW_TV(pane(n),W[n][0],W[n][1])}});
+  /* Load the chart only when the desk scrolls into view (keeps the page fast) */
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){chart();io.disconnect()}},{rootMargin:'300px'});io.observe(document.getElementById('live'));
+})();
+
+/* ---------- Position size calculator ---------- */
+(()=>{const g=id=>document.getElementById(id),f=(v,d=2)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const PRE={'1|shares|1':[228.40,225.90],'1|coins|1':[68400,67100],'1|oz|100':[2650,2638],'1|units|100000':[1.0840,1.0815],'2|contracts|0':[21480,21455],'20|contracts|0':[21480,21455],'5|contracts|0':[5920,5910],'50|contracts|0':[5920,5910],'10|contracts|0':[2650,2642]};
+  const calc=()=>{const [pv,unit,lot]=g('cMkt').value.split('|'),P=+pv,LOT=+lot,acc=+g('cAcc').value,rk=+g('cRisk').value,en=+g('cEn').value,sl=+g('cSl').value;
+    const risk=acc*rk/100,dist=+Math.abs(en-sl).toFixed(10),w=g('cWarn');w.textContent='';
+    if(!(acc>0&&rk>0&&en>0&&dist>0)){['oSize','oRisk','oDist','oTp','oVal'].forEach(i=>g(i).textContent='—');w.textContent='Enter an account size, risk %, and different entry and stop prices.';return}
+    let size=risk/(dist*P),label;
+    if(unit==='contracts'){size=Math.floor(size+1e-9);label=size+' contract'+(size===1?'':'s');if(size<1)w.textContent='Even 1 contract risks more than your limit. Skip the trade, use a tighter valid stop, or trade the micro.'}
+    else{const d=unit==='shares'?0:unit==='units'?0:4;size=unit==='shares'||unit==='units'?Math.floor(size+1e-9):Math.floor(size*1e4+1e-6)/1e4;label=f(size,d)+' '+unit+(LOT>1?' · '+f(size/LOT,2)+' lots':'')}
+    const real=size*dist*P,tp=en+(en>sl?1:-1)*dist*2,val=unit==='contracts'?null:size*en;
+    g('oSize').textContent=label;g('oRisk').textContent='$'+f(real);g('oDist').textContent=f(dist,dist<1?4:2);g('oTp').textContent=f(tp,tp<10?4:2);g('oVal').textContent=val==null?'Margin-based':'$'+f(val,0);
+    if(rk>2)w.textContent='Risking more than 2% per trade is how most accounts die in month two. Consider 1%.';
+    else if(val!=null&&val>acc&&!w.textContent)w.textContent='Position value is larger than your account, so this uses leverage. Make sure you understand margin.'};
+  g('cMkt').onchange=()=>{const p=PRE[g('cMkt').value];if(p){g('cEn').value=p[0];g('cSl').value=p[1]}calc()};
+  ['cAcc','cRisk','cEn','cSl'].forEach(i=>g(i).addEventListener('input',calc));calc();
+})();
+
+/* ---------- Discipline check ---------- */
+(()=>{const ans={};const box=document.getElementById('quiz');
+  box.querySelectorAll('.yn').forEach(yn=>yn.querySelectorAll('button').forEach(b=>b.onclick=()=>{yn.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));ans[yn.dataset.i]=b.classList.contains('y');
+    const n=Object.keys(ans).length;if(n<8)return;const s=Object.values(ans).filter(Boolean).length,el=document.getElementById('score');
+    document.getElementById('sNum').textContent=s+'/8';
+    const [lbl,txt,col]=s<=3?['High quit risk','Right now you trade like the 99%: decisions made in the moment, no limits, no review. The good news: every point here is a habit you can build in 30 days.','var(--down)']:s<=6?['Getting there','You have some structure, but the gaps are exactly where accounts break in month two. Close them before you add size.','#b7791f']:['Process trader','You already think like the few who last. Keep the journal honest and keep risk boring.','var(--up)'];
+    const l=document.getElementById('sLbl');l.textContent=lbl;l.style.color=col;document.getElementById('sTxt').textContent=txt;el.classList.add('show')}));
+})();
+</script>
+<script src="/assets/reviews.js?v=23" defer></script>
+<script src="/assets/engage.js?v=30" defer></script>
+<script>(function(){var R=matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);var V=[].slice.call(document.querySelectorAll('video[data-lazy]'));if(!('IntersectionObserver' in window)){V.forEach(function(v){if(v.dataset.poster)v.poster=v.dataset.poster});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(R)return;v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(!v.paused)v.pause()})},{rootMargin:'200px 0px',threshold:.2});var pio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var v=e.target;if(v.dataset.poster){v.poster=v.dataset.poster;v.removeAttribute('data-poster')}pio.unobserve(v)}})},{rootMargin:'900px 0px'});V.forEach(function(v){io.observe(v);pio.observe(v)})})();</script>
+<script src="/assets/capture.js?v=29" defer></script>
+</body>
+</html>

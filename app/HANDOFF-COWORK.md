@@ -54,3 +54,10 @@ GitHub: `tymh9999-droid/Phuqui888`, branch `javis/serene-albattani-5e0lg4`, fold
   - The paywall shows the auto-renew terms, Restore Purchases, and Terms/Privacy links, as guideline 3.1.2 requires.
 - Paste the RevenueCat public keys into `RC_KEYS` in `native.js`.
 - To rebuild after editing `app/`, run `cd mobile && npm run sync`, then build in Xcode (Mac) and Android Studio.
+
+## Website launch (2026-12-10)
+Read **`site/DEPLOY.md`** first. In short:
+- Upload `site/app/` to `jointradewise.com/app/`.
+- Use the new app-first homepage `site/index.html`.
+- Redeploy both workers from `cloudflare/`.
+- Bind KV `LIC` to the license worker.

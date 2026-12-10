@@ -33,6 +33,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .up{color:var(--up)}.dn{color:var(--dn)}.mt{margin-top:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.stars{display:flex;gap:6px}.star{font-size:30px;line-height:1;background:none;border:0;color:var(--line,#ccc);cursor:pointer;padding:2px}.star.on{color:#f5b301}.fbchk{display:flex;gap:8px;align-items:flex-start;font-size:13px}.fberr{color:#f23645;font-size:13px;margin:4px 0}
 </style>
 <style>
 .pw{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
@@ -456,6 +457,8 @@ let S={set:{...DEF},accts:[],trades:[],read:[],ci:{},dca:{},pro:null};
 const PROD=['jointradewise.com','www.jointradewise.com'].includes(location.hostname);
 const NATIVE=!!(window.TW_NATIVE&&window.TW_NATIVE.isNative);
 const API='https://tradewise-license.educationtradewise.workers.dev/license';
+const REVIEWS_API='https://tradewise-reviews.educationtradewise.workers.dev/reviews';
+const DEV=(()=>{try{let d=localStorage.getItem('tw_dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem('tw_dev',d)}return d}catch(e){return ''}})();
 const isPro=()=>!!(S.pro&&S.pro.ok);
 let view='home',range='all',selA='all',jf='all',jq='',cal=null,lastRR=0,MC=null,mcSeed=11,toastTimer=0,undoFn=null;
 
@@ -772,7 +775,7 @@ async function verifyKey(key){
   if(!PROD&&!NATIVE&&key.toUpperCase()==='DEMO-PRO')return{ok:true,src:'demo'};
   if(!/^[A-Za-z0-9-]{8,64}$/.test(key))return{ok:false,msg:"That doesn't look like a license key. Copy it from your Payhip or Gumroad receipt."};
   if(!PROD)return{ok:false,msg:'Key checks run on jointradewise.com. In this preview, use DEMO-PRO to try Pro.'};
-  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})});const j=await r.json().catch(()=>({}));return j.ok?{ok:true,src:j.src||'store'}:{ok:false,msg:r.status===429?'Too many tries. Please wait 10 minutes.':'Key not found, refunded or disabled. Check your receipt email.'}}catch(e){return{ok:false,net:true,msg:'Could not reach the server. Check your connection and try again.'}}
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,dev:DEV})});const j=await r.json().catch(()=>({}));return j.ok?{ok:true,src:j.src||'store',exp:j.exp||null}:{ok:false,msg:r.status===429?'Too many tries. Please wait 10 minutes.':j.error==='expired'?'This Pro key has expired. Renew Pro to keep the full features.':j.error==='device_limit'?'This key is already active on 3 devices. Contact support to move it to a new device.':'Key not found, refunded or disabled. Check your receipt email.'}}catch(e){return{ok:false,net:true,msg:'Could not reach the server. Check your connection and try again.'}}
 }
 function openUnlock(){
   openSheet(`<h2>Unlock TradeWise Pro</h2><p class="sub">Bought Pro or the Full Context Bundle on Payhip or Gumroad? Paste the license key from your receipt email.</p><form id="uf" class="fields mt" novalidate><div class="f full"><label for="uKey">License key</label><input id="uKey" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="64" placeholder="XXXXX-XXXXX-XXXXX-XXXXX"></div><p class="err full" id="uErr" hidden></p><div class="acts full"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn acc" type="submit" id="uGo">Unlock Pro</button></div></form><p class="sub mt">No key yet? Get Pro at <a href="https://jointradewise.com" target="_blank" rel="noopener">jointradewise.com</a>.${PROD?'':' This preview accepts the key DEMO-PRO.'}</p>`);
@@ -818,7 +821,7 @@ function openTrade(x,pre){
     const tm=/^\d{2}:\d{2}$/.test(v('tTime'))?v('tTime'):'';const stamp=tm?pd(dt).getTime()+(+tm.slice(0,2))*36e5+(+tm.slice(3,5))*6e4+(Date.now()%1000):(dt===today()?Date.now():pd(dt).getTime()+12*36e5);
     S.ci.lastAcct=o.acct;
     if(ed){x.t=stamp;Object.assign(x,o)}else S.trades.push({id:nextId(),t:stamp,...o});
-    save();closeSheet();toast(ed?'Trade updated':'Trade logged');render();if(NATIVE)TW_NATIVE.tap();
+    save();closeSheet();toast(ed?'Trade updated':'Trade logged');render();if(NATIVE)TW_NATIVE.tap();if(!ed)maybeAskFeedback();
   };
   if(ed)$('#tDel').onclick=()=>{const i=S.trades.indexOf(x);if(i<0)return;const rm=S.trades.splice(i,1)[0];save();closeSheet();render();toast('Trade deleted','Undo',()=>{S.trades.push(rm);save();render()})};
 }
@@ -860,6 +863,7 @@ function openSettings(){
   const s=S.set,hs=S.trades.some(x=>x.s)||S.accts.some(a=>a.s);let armed=false;
   const fld=(id,l,val,st='any')=>`<div class="f"><label for="${id}">${l}</label><input id="${id}" type="number" inputmode="decimal" step="${st}" min="0" value="${val}"></div>`;
   openSheet(`<h2>Settings</h2>
+  <h3>Feedback</h3><button class="arow" id="xFb"><span><b>Rate TradeWise</b><br><small>Tell us what to build next</small></span>›</button>
   <h3>Language</h3><button class="arow" id="xLang"><span><b data-noi18n>${esc((window.TW_I18N?.LANGS.find(l=>l[0]===window.TW_I18N.lang)||[,"English"])[1])}</b></span>›</button>
   <h3 style="margin-top:20px">Appearance</h3><div class="seg wide" id="xTheme">${[['light','Light'],['dark','Dark'],['auto','Auto']].map(([k,l])=>`<button data-t="${k}" aria-pressed="${s.theme===k}">${l}</button>`).join('')}</div>
   <h3 style="margin-top:20px">TradeWise Pro</h3>${proRow()}
@@ -875,7 +879,7 @@ function openSettings(){
   <div class="acts"><button class="btn ghost" id="xSample">${hs?'Remove sample data':'Load sample data'}</button><button class="btn danger" id="xClear">Clear all trades</button></div>
   <div class="acts"><button class="btn" data-close>Done</button></div>`);
   $('#xTheme').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.set.theme=b.dataset.t;save();applyTheme();$$('#xTheme button').forEach(o=>o.setAttribute('aria-pressed',o===b))};
-  $('#xLang').onclick=openLang;$('#xDl').onclick=downloadBackup;$('#xRs').onclick=()=>$('#xRf').click();$('#xRf').onchange=e=>{const f=e.target.files[0];if(f)restoreBackup(f)};if($('#xInst'))$('#xInst').onclick=installApp;
+  $('#xLang').onclick=openLang;$('#xFb').onclick=openFeedback;$('#xDl').onclick=downloadBackup;$('#xRs').onclick=()=>$('#xRf').click();$('#xRf').onchange=e=>{const f=e.target.files[0];if(f)restoreBackup(f)};if($('#xInst'))$('#xInst').onclick=installApp;
   $('#xPro').onclick=()=>{if(NATIVE){if(isPro())TW_NATIVE.open(TW_NATIVE.manageUrl);else openPro()}else if(isPro()){S.pro=null;save();render();openSettings();toast('License key removed')}else openUnlock()};const xr=$('#xRestore');if(xr)xr.onclick=()=>doRestore(xr);
   $('#xAddA').onclick=()=>{if(!isPro()&&S.accts.filter(a=>!a.s).length>=1)return openPro(null,'The free plan includes one account of your own. Pro unlocks unlimited accounts.');openAccount()};
   $$('.alist .arow').forEach(b=>b.onclick=()=>openAccount(acctOf(b.dataset.a)));
@@ -914,15 +918,37 @@ function setPane(p){
 }
 
 /* ===== Pro pricing, Edge Lab, Tilt guard, Share card, backups, install ===== */
+function fbState(){try{return JSON.parse(localStorage.getItem('tw_fb')||'{}')}catch(e){return{}}}
+function fbSet(o){try{localStorage.setItem('tw_fb',JSON.stringify({...fbState(),...o}))}catch(e){}}
+function maybeAskFeedback(){const f=fbState();if(f.sent||f.asked||S.trades.length<10)return;fbSet({asked:Date.now()});setTimeout(()=>toast('Enjoying TradeWise? Leave a quick rating','Rate',openFeedback),900)}
+function openFeedback(){
+  const st=[1,2,3,4,5].map(n=>`<button type="button" class="star" data-n="${n}" aria-label="${n} stars">★</button>`).join('');
+  openSheet(`<h2>Rate TradeWise</h2><p class="sub">Your honest feedback shapes the next update. Reviews are checked before they appear on jointradewise.com.</p><form id="fbf" class="fields mt" novalidate>
+  <div class="f full"><label>Rating</label><div class="stars" id="fbStars">${st}</div></div>
+  <div class="f full"><label for="fbName">Name or nickname</label><input id="fbName" maxlength="40" autocomplete="nickname"></div>
+  <div class="f full"><label for="fbText">What do you like, and what should we improve?</label><textarea id="fbText" rows="4" maxlength="800"></textarea></div>
+  <input id="fbWeb" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+  <label class="f full fbchk"><input type="checkbox" id="fbOk"> <span>This is my honest experience. No links or contact details.</span></label>
+  <p class="fberr" id="fbErr" hidden></p><button class="btn acc" style="width:100%" id="fbGo">Send feedback</button></form>`);
+  let rate=0;document.querySelectorAll('#fbStars .star').forEach(b=>b.onclick=()=>{rate=+b.dataset.n;document.querySelectorAll('#fbStars .star').forEach(x=>x.classList.toggle('on',+x.dataset.n<=rate))});
+  document.getElementById('fbf').onsubmit=async e=>{e.preventDefault();const er=document.getElementById('fbErr'),go=document.getElementById('fbGo'),show=m=>{er.textContent=m;er.hidden=false};er.hidden=true;
+    const name=document.getElementById('fbName').value.trim(),text=document.getElementById('fbText').value.trim();
+    if(!rate)return show('Please choose a star rating.');if(name.length<2)return show('Please enter your name (2+ characters).');if(text.length<20)return show('Please write at least 20 characters.');if(!document.getElementById('fbOk').checked)return show('Please confirm this is your honest experience.');
+    if(!PROD&&!NATIVE)return show('Feedback is sent from the app on jointradewise.com. This preview cannot send it.');
+    go.disabled=true;go.textContent='Sending…';
+    try{const send=(product,t)=>fetch(REVIEWS_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,rating:rate,text:t,product,consent:true,website:document.getElementById('fbWeb').value})}).then(r=>r.json().catch(()=>({})));let j=await send('TradeWise Notebook App',text);if(!j.ok&&/what you are reviewing/i.test(j.error||''))j=await send('Free articles & tools','[App] '+text);
+      if(j.ok){fbSet({sent:Date.now()});closeSheet();toast('Thank you! Your feedback was sent.')}else{go.disabled=false;go.textContent='Send feedback';show(j.error||'Could not send. Please try again.')}}
+    catch(_){go.disabled=false;go.textContent='Send feedback';show('Could not reach the server. Check your connection and try again.')}};
+}
 const PRICE='$11.99';
-const BUY={payhip:'',gumroad:''}; // paste your product URLs here
+const BUY={payhip:'https://payhip.com/b/v9Ark',gumroad:''}; // add the Gumroad product URL when ready
 const SITE='https://jointradewise.com';
 const L=()=>window.TW_I18N?window.TW_I18N.locale:'en-US';
 const T=k=>window.TW_I18N?window.TW_I18N.t(k):k;
 function buyBtns(){const b=[];if(BUY.payhip)b.push(`<a class="btn acc" href="${BUY.payhip}" target="_blank" rel="noopener">Buy on Payhip</a>`);if(BUY.gumroad)b.push(`<a class="btn ${b.length?'ghost':'acc'}" href="${BUY.gumroad}" target="_blank" rel="noopener">Buy on Gumroad</a>`);if(!b.length)b.push(`<a class="btn acc" href="${SITE}" target="_blank" rel="noopener">Unlock Pro</a>`);return b.join('')}
 function paywall(head){
   const rows=[['Journal','✓','✓'],['Calculators','✓','✓'],['Lessons','11','19'],['Accounts','1','∞'],['Edge Lab','–','✓'],['Tilt guard','–','✓'],['Discipline streak','–','✓'],['Share card','–','✓'],['Cost of mistakes','–','✓'],['By session (New York time)','–','✓'],['Prop firm','–','✓']];
-  const table=`<div class="pw"><div class="pwp"><span class="pwbig" id="pwPrice">${PRICE}</span><span>per year</span></div><p class="sub" style="margin:4px 0 12px">Auto-renewing yearly subscription</p><table class="pwt"><tr><th></th><th>Free plan</th><th>Pro</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')}</table></div>`;
+  const table=`<div class="pw"><div class="pwp"><span class="pwbig" id="pwPrice">${PRICE}</span><span>per year</span></div><p class="sub" style="margin:4px 0 12px">${NATIVE?'Auto-renewing yearly subscription':'One payment · 1 year of Pro · no auto-renew'}</p><table class="pwt"><tr><th></th><th>Free plan</th><th>Pro</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')}</table></div>`;
   const docs=`<p class="legal"><a href="#" data-doc="terms.html">Terms of Use</a> · <a href="#" data-doc="privacy.html">Privacy Policy</a></p>`;
   if(NATIVE)return `${head}${table}<div class="acts"><button class="btn acc" id="nBuy">Subscribe</button></div><p class="legal" id="nLegal">${legalText()}</p><div class="acts"><button class="btn ghost" id="nRestore">Restore purchases</button><button class="btn ghost" data-close>Not now</button></div>${docs}`;
   return `${head}${table}<div class="acts">${buyBtns()}</div><div class="acts"><button class="btn ghost" data-close>Not now</button><button class="btn ghost" id="pKey">Enter license key</button></div>${docs}`;
@@ -1042,13 +1068,14 @@ function init(){
   $('#toastB').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('#toast').hidden=true};
   const roEq=new ResizeObserver(()=>drawEq());roEq.observe($('#eq'));
   const roMc=new ResizeObserver(()=>drawMC());roMc.observe($('#mc'));
-  window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+  window.addEventListener('hashchange',()=>{if(location.hash==='#feedback'){history.replaceState(null,'','#home');show('home');openFeedback();return}show(location.hash.slice(1))});
   setInterval(()=>{if(view!=='home'||!$('#scrim').hidden)return;const z=todayState(),el=$('#cdT');if(z.mode==='cool'&&el)el.textContent=mmss(z.left);else if((z.mode==='cool')!==$('#hStatus').classList.contains('cool'))renderStatus()},1000);
   $('#lgBtn').onclick=openLang;$('#shareBtn').onclick=shareCard;
   window.addEventListener('tw-lang',()=>render());
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!NATIVE&&window.top===window.self)navigator.serviceWorker.register('sw.js').catch(()=>{});
   const offl=()=>{let b=$('#offl');if(navigator.onLine){if(b)b.remove()}else if(!b){b=document.createElement('div');b.id='offl';b.className='offl';b.textContent=T('Offline: your data is safe on this device');document.body.appendChild(b)}};window.addEventListener('online',offl);window.addEventListener('offline',offl);offl();
   setPane(S.ci.pane||'size');
+  if(location.hash==='#feedback'){history.replaceState(null,'','#home');setTimeout(openFeedback,400)}
   show(location.hash.slice(1)||'home');
   if(NATIVE)TW_NATIVE.ready();
 }
