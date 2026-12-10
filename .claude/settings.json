@@ -1,0 +1,16 @@
+{
+  "extraKnownMarketplaces": {
+    "graphify": {
+      "source": {
+        "source": "github",
+        "repo": "Graphify-Labs/graphify"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "graphify@graphify": true
+  },
+  "env": {
+    "GRAPHIFY_QUERY_LOG_DISABLE": "1"
+  }
+}

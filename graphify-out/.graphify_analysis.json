@@ -1,0 +1,56 @@
+{
+  "communities": {
+    "0": [
+      "main",
+      "main_animateels",
+      "main_fadein",
+      "main_nav",
+      "main_navlinks",
+      "main_observer",
+      "main_sections"
+    ]
+  },
+  "cohesion": {
+    "0": 0.2857142857142857
+  },
+  "gods": [
+    {
+      "id": "main_animateels",
+      "label": "animateEls",
+      "degree": 1
+    },
+    {
+      "id": "main_fadein",
+      "label": "fadeIn",
+      "degree": 1
+    },
+    {
+      "id": "main_nav",
+      "label": "nav",
+      "degree": 1
+    },
+    {
+      "id": "main_navlinks",
+      "label": "navLinks",
+      "degree": 1
+    },
+    {
+      "id": "main_observer",
+      "label": "observer",
+      "degree": 1
+    },
+    {
+      "id": "main_sections",
+      "label": "sections",
+      "degree": 1
+    }
+  ],
+  "surprises": [],
+  "questions": [
+    {
+      "type": "no_signal",
+      "question": null,
+      "why": "Not enough signal to generate questions. This usually means the corpus has no AMBIGUOUS edges, no bridge nodes, no INFERRED relationships, and all communities are tightly cohesive. Add more files or run with --mode deep to extract richer edges."
+    }
+  ]
+}
