@@ -273,6 +273,7 @@ const PAT=[ // [regex, per-lang template with $1..]
  [/^(\d+) losses$/,'$1 thua|$1 perdidas|$1 perdas|$1 pertes|$1 Verluste|$1 负|$1敗|$1패|$1 rugi|แพ้ $1|$1 हार|$1 убыточных|$1 خاسرة'],
  [/^Today (.+)$/,'Hôm nay $1|Hoy $1|Hoje $1|Aujourd\'hui $1|Heute $1|今天 $1|今日 $1|오늘 $1|Hari ini $1|วันนี้ $1|आज $1|Сегодня $1|اليوم $1']
 ];
+if(window.TW_D2)Object.assign(D,window.TW_D2);if(window.TW_P2)PAT.unshift(...window.TW_P2);
 const KEY='tw_lang';
 let lang=localStorage.getItem(KEY)||'';
 if(!lang){const nav=(navigator.languages||[navigator.language||'en']).map(x=>String(x).slice(0,2).toLowerCase());lang=nav.find(x=>LANGS.some(l=>l[0]===x))||'en'}

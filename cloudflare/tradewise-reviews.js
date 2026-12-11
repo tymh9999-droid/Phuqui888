@@ -8,7 +8,7 @@
 // Change from the previous version: "TradeWise Notebook App" is accepted as a product, so the
 // in-app "Rate TradeWise" form can send feedback into the same moderation queue.
 
-const ORIGINS = ['https://jointradewise.com', 'https://www.jointradewise.com'];
+const ORIGINS = ['https://jointradewise.com', 'https://www.jointradewise.com', 'https://app.jointradewise.com'];
 const PRODUCTS = ['TradeWise Notebook App', 'Full Context Trading Guide', 'Trading Journal Pro', 'Complete Bundle', 'Free articles & tools'];
 const MAX_APPROVED = 300;
 

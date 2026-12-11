@@ -1,0 +1,58 @@
+<!-- TradeWise /tools: "use every tool inside the free app" block.
+     Paste right after the page intro (above "TOOL 1"), keep the existing 9 tools below it.
+     Needs the app live at /app/ on this same domain (the iframe is same-origin, allowed by the app CSP frame-ancestors 'self'). -->
+<section id="tools-app" class="twt" aria-labelledby="twt-h">
+<style>
+.twt{margin:28px 0 40px;border:1px solid #e6e8ec;border-radius:20px;background:#fafbfc;overflow:hidden}
+.twt-in{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;padding:32px}
+.twt-k{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#0b8a6a}
+.twt-k b{background:#0b8a6a;color:#fff;border-radius:99px;padding:4px 9px;letter-spacing:.04em}
+.twt h2{font:600 clamp(26px,3.2vw,38px)/1.12 "Playfair Display",Georgia,serif;margin:14px 0 12px;color:#0b0b0b}
+.twt p{font:400 16px/1.6 Inter,system-ui,sans-serif;color:#40444c;margin:0 0 14px}
+.twt ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px;font:500 15px/1.4 Inter,system-ui,sans-serif;color:#1b1e24}
+.twt li:before{content:"✓";color:#0b8a6a;font-weight:700;margin-right:9px}
+.twt-cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.twt-b{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:13px 22px;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none}
+.twt-b1{background:#0b0b0b;color:#fff}.twt-b2{border:1px solid #cfd3da;color:#0b0b0b;background:#fff}
+.twt-pro{border:1px solid #e6e8ec;background:#fff;border-radius:14px;padding:14px 16px;font:400 14px/1.5 Inter,system-ui,sans-serif;color:#40444c}
+.twt-pro b{color:#0b0b0b}.twt-pro a{color:#0b0b0b;font-weight:600}
+.twt-fb{margin-top:10px;font:400 14px/1.5 Inter,system-ui,sans-serif;color:#5b606a}.twt-fb a{color:#0b0b0b;font-weight:600}
+.twt-ph{justify-self:center;width:360px;height:720px;border:10px solid #111;border-radius:44px;overflow:hidden;background:#111;box-shadow:0 30px 60px -20px rgba(0,0,0,.35)}
+.twt-ph iframe{width:100%;height:100%;border:0;border-radius:34px;background:#f4f5f7}
+.twt-tabs{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.twt-tabs button{border:1px solid #cfd3da;background:#fff;border-radius:99px;padding:7px 12px;font:500 13px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.twt-tabs button[aria-pressed=true]{background:#0b0b0b;color:#fff;border-color:#0b0b0b}
+@media (max-width:860px){.twt-in{grid-template-columns:1fr;padding:22px}.twt-live{display:none}}
+</style>
+<div class="twt-in">
+  <div>
+    <span class="twt-k"><b>FREE</b> TradeWise Notebook app</span>
+    <h2 id="twt-h">All these tools, plus a trade journal, in one free app.</h2>
+    <p>Use the calculators below for a quick number. Open the app when you want them to remember your accounts, log every trade and show which setups really make money.</p>
+    <ul>
+      <li>Position size, P&amp;L, DCA and Monte Carlo odds calculators</li>
+      <li>Trade journal, equity curve, P&amp;L calendar and daily loss guard</li>
+      <li>Works offline on iPhone, Android and computer, in 14 languages</li>
+      <li>No signup, no card. Your data stays on your device</li>
+    </ul>
+    <div class="twt-cta">
+      <a class="twt-b twt-b1" href="/app/">Open the free app →</a>
+      <a class="twt-b twt-b2" href="/#app-install">Install on my phone</a>
+    </div>
+    <div class="twt-pro"><b>Pro $11.99 a year</b> adds Edge Lab (the odds each setup has a real edge), Tilt guard, unlimited accounts, prop-firm tracking and all 19 lessons. One payment, no auto-renew. <a href="https://payhip.com/b/v9Ark" rel="noopener">Get Pro</a></div>
+    <p class="twt-fb">Something to fix or a tool you want? <a href="/app/#feedback">Tell us in the app</a>. We read every message.</p>
+  </div>
+  <div class="twt-live">
+    <div class="twt-ph"><iframe id="twt-frame" src="/app/#calc" title="TradeWise Notebook app, live" loading="lazy"></iframe></div>
+    <div class="twt-tabs" role="group" aria-label="Show in the app">
+      <button type="button" data-v="calc" aria-pressed="true">Calculators</button>
+      <button type="button" data-v="home" aria-pressed="false">Home</button>
+      <button type="button" data-v="journal" aria-pressed="false">Journal</button>
+      <button type="button" data-v="stats" aria-pressed="false">Stats</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){var f=document.getElementById('twt-frame');if(!f)return;document.querySelectorAll('#tools-app [data-v]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#tools-app [data-v]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});try{f.contentWindow.location.hash=b.dataset.v}catch(e){f.src='/app/#'+b.dataset.v}})})})();
+</script>
+</section>
