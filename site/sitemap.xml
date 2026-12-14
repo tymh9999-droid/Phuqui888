@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jointradewise.com/app/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://jointradewise.com/backtest/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://jointradewise.com/about</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://jointradewise.com/academy</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://jointradewise.com/blog</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://jointradewise.com/blog</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://jointradewise.com/calendar</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://jointradewise.com/contact</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://jointradewise.com/dashboard</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://jointradewise.com/glossary</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://jointradewise.com/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://jointradewise.com/</loc><lastmod>2026-12-14</lastmod><priority>1.0</priority></url>
   <url><loc>https://jointradewise.com/markets</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://jointradewise.com/privacy</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://jointradewise.com/product</loc><lastmod>2026-12-06</lastmod></url>
@@ -63,4 +61,8 @@
 <url><loc>https://jointradewise.com/learn/risk-reward-ratio-calculator</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://jointradewise.com/learn/how-to-read-candlestick-charts</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://jointradewise.com/learn/trading-psychology-mistakes</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://jointradewise.com/backtest/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://jointradewise.com/learn/ai-chips-explained</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://jointradewise.com/learn/ai-chip-stocks-nasdaq-nq</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://jointradewise.com/learn/ai-chip-export-controls-memory-shortage</loc><lastmod>2026-12-14</lastmod></url>
 </urlset>

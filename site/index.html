@@ -2,30 +2,85 @@
 <html lang="en">
 <head>
 <meta name="p:domain_verify" content="1784d4a977d9efd6d2b9a273167c1714"/>
-<meta charset="utf-8"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TradeWise — Free trading journal app + the NOTE TRADING method</title>
-<meta name="description" content="Free trading journal app that works offline in 14 languages, plus live charts, risk rules and the NOTE TRADING method for stocks, crypto, forex, gold and Nasdaq.">
-<meta property="og:title" content="TradeWise — Free trading journal app. One discipline, every market.">
-<meta property="og:description" content="Free trading journal app that works offline in 14 languages, plus live charts, risk rules and the NOTE TRADING method for stocks, crypto, forex, gold and Nasdaq.">
+<meta charset="utf-8"><script>/*tw-theme*/(function(){var d=document.documentElement,t;try{t=localStorage.getItem("tw-theme")}catch(e){}if(t!=="dark"&&t!=="light")t="light";d.dataset.theme=t;d.classList.toggle("dark",t==="dark");window.TW_TH=function(){return d.dataset.theme==="dark"?"dark":"light"};if(t==="dark"&&window.MutationObserver){var o=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==="SCRIPT"&&/tradingview\.com\/external-embedding/.test(n.src||"")&&n.textContent)n.textContent=n.textContent.replace(/"colorTheme":\s*"light"/g,'"colorTheme": "dark"')})})});o.observe(d,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",function(){o.disconnect()})}})()</script><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Backtesting Simulator + Trading Journal App ($9.99/yr) | TradeWise</title>
+<meta name="description" content="Backtest crypto, forex, gold, futures and stocks free, bar by bar, in your browser. Journal every trade and learn the full NOTE TRADING course in the TradeWise app for $9.99 a year.">
+<meta property="og:title" content="TradeWise: backtest any market free, journal every trade for $9.99 a year">
+<meta property="og:description" content="Backtest crypto, forex, gold, futures and stocks free, bar by bar, in your browser. Journal every trade and learn the full NOTE TRADING course in the TradeWise app for $9.99 a year.">
 <link rel="icon" href="assets/logo.svg">
 
 
-<link rel="stylesheet" href="/assets/tw.css?v=42">
+<link rel="stylesheet" href="/assets/tw.css?v=45">
 <style>
+/* backtest-first hero + plans */
+.hx{padding:40px 0 48px;border-bottom:1px solid var(--line)}
+.hx-in{display:grid;gap:36px;align-items:center}
+@media(min-width:980px){.hx-in{grid-template-columns:1.02fr 1fr}}
+.hx h1{font-size:clamp(32px,4vw,52px);line-height:1.06;margin:16px 0 16px}
+.hx h1 em{display:block;font-size:.72em;color:var(--ink2)}
+.hx .lead{max-width:620px}
+.hx-cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 22px}
+.hx-cta .btn{width:auto;margin:0}
+.hx-facts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.hx-facts{grid-template-columns:repeat(4,1fr)}}
+.hx-facts li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.hx-facts b{display:block;font:700 22px/1.1 var(--sans);color:var(--ink)}
+.hx-facts span{display:block;font-size:12px;line-height:1.35;color:var(--mute);margin-top:4px}
+.hx-fig{display:block;border:1px solid var(--line2);border-radius:18px;background:var(--card);box-shadow:var(--sh);overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .2s}
+.hx-fig:hover{transform:translateY(-2px)}
+.hx-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);font:600 12px var(--sans);color:var(--ink2)}
+.hx-bar i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+.hx-bar span{margin-left:8px}.hx-bar em{margin-left:auto;font-style:normal;border:1px solid var(--line2);border-radius:999px;padding:2px 8px}
+.hx-fig svg{display:block;width:100%;height:auto;padding:8px 10px 0}
+.hx-grid path{stroke:var(--line)}.hx-ink{stroke:var(--ink)}
+.hx-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.hx-stats div{padding:10px 12px;border-right:1px solid var(--line)}.hx-stats div:last-child{border-right:0}
+.hx-stats small{display:block;font-size:11px;color:var(--mute)}.hx-stats b{font:700 17px var(--sans)}
+.hx-note{display:block;font-size:11px;color:var(--mute);padding:0 12px 10px}
+.hx-sec{padding:56px 0}
+.hx-head{max-width:760px;margin-bottom:26px}.hx-head h2{margin:12px 0 10px;font-size:clamp(28px,3.6vw,42px)}.hx-head p{color:var(--ink2);font-size:16px}
+.hx-plans{display:grid;gap:16px}
+@media(min-width:900px){.hx-plans{grid-template-columns:1fr 1.12fr 1fr;align-items:stretch}}
+.hx-plan{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card)}
+.hx-plan.feat{border:2px solid var(--ink);box-shadow:var(--sh)}
+.hx-tag{align-self:flex-start;font:700 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line2);border-radius:999px;padding:4px 9px;color:var(--ink2)}
+.hx-plan.feat .hx-tag{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hx-plan h3{font-size:21px;margin:12px 0 4px}
+.hx-price{font:700 38px/1.1 var(--sans);color:var(--ink);margin:4px 0 6px}.hx-price small{font:500 13px var(--sans);color:var(--mute);margin-left:8px}
+.hx-plan p{color:var(--ink2);font-size:14px;margin:0 0 12px}
+.hx-plan ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:7px;font-size:14px}
+.hx-plan li{padding-left:22px;position:relative}.hx-plan li:before{content:"✓";position:absolute;left:0;font-weight:700;color:var(--ink)}
+.hx-plan .btn{margin-top:auto;width:100%}
+.hx-sub{display:block;text-align:center;font-size:13px;color:var(--mute);margin-top:10px;text-decoration:underline}
+.hx-fine{font-size:12px;color:var(--mute);margin-top:16px;max-width:860px}
+.hx-tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.hx-tbl table{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+.hx-tbl th,.hx-tbl td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+.hx-tbl th{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:var(--card2)}
+.hx-tbl tr:last-child td{border-bottom:0}.hx-tbl tr.me td{background:var(--cream);font-weight:600}
+.hx-prob{display:grid;gap:14px}
+@media(min-width:760px){.hx-prob{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.hx-prob{grid-template-columns:repeat(4,1fr)}}
+.hx-prob>div{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card);font-size:14px;line-height:1.55}
+.hx-prob span{font:700 12px var(--sans);color:var(--mute)}.hx-prob h3{font-size:18px;margin:6px 0 8px;line-height:1.25}
+.hx-prob p{color:var(--ink2);margin:0 0 10px}.hx-prob a{display:block;margin-top:10px;font-weight:600;text-decoration:underline}
+.hx-steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.hx-steps li{border-left:3px solid var(--ink);padding:6px 12px;background:var(--card);border-radius:0 10px 10px 0}
+.hx-steps b{display:block;font-size:14px}.hx-steps span{font-size:13px;color:var(--ink2)}
 .hero{padding:56px 0 80px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 65%);-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 65%);opacity:.55;pointer-events:none}
 .hero .wrap{display:grid;gap:56px;position:relative}
 .hero h1{margin:22px 0 22px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 26px}
 .mkt-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.mkt-chips span{font:600 11px var(--sans);letter-spacing:.06em;padding:7px 12px;border:1px solid var(--line2);border-radius:999px;background:#fff;color:var(--ink2)}
+.mkt-chips span{font:600 11px var(--sans);letter-spacing:.06em;padding:7px 12px;border:1px solid var(--line2);border-radius:999px;background:var(--card);color:var(--ink2)}
 .scene{position:relative;perspective:1600px;min-height:400px}
 .scene .screen{transform:rotateY(-14deg) rotateX(7deg);transform-style:preserve-3d;transition:transform .25s ease-out;height:360px;display:flex;flex-direction:column}
 .scene .screen .cv{flex:1;position:relative}
 .ohlc{font:500 11px var(--sans);color:var(--mute);display:flex;gap:10px;padding:8px 14px 0}.ohlc b{font-weight:600}
 .scene .book{position:absolute;left:-10px;bottom:-30px;width:150px;height:205px;z-index:2}
 .scene .book .front{padding:18px 16px}.scene .book .t2{font-size:21px}.scene .book .pages{transform:rotateY(90deg) translateZ(136px)}
-.chk{position:absolute;right:-6px;bottom:-26px;z-index:3;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:16px 18px;font-size:13px;width:220px;animation:bob 6s ease-in-out infinite}
+.chk{position:absolute;right:-6px;bottom:-26px;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:16px 18px;font-size:13px;width:220px;animation:bob 6s ease-in-out infinite}
 .chk h5{font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
 .chk div{display:flex;gap:8px;align-items:center;padding:4px 0;opacity:0;animation:tick .5s forwards}
 .chk div:nth-child(2){animation-delay:1s}.chk div:nth-child(3){animation-delay:1.8s}.chk div:nth-child(4){animation-delay:2.6s}.chk div:nth-child(5){animation-delay:3.4s}
@@ -34,20 +89,20 @@
 @media(min-width:1000px){.hero{padding:80px 0 110px}.hero .wrap{grid-template-columns:1.05fr 1fr;align-items:center}.scene .screen{height:420px}}
 @media(max-width:600px){.chk{width:190px;right:0}.scene .book{width:120px;height:165px;left:0}.scene .book .t2{font-size:17px}.scene .book .pages{transform:rotateY(90deg) translateZ(106px)}.scene .screen{height:300px}}
 /* Live desk */
-.desk{border:1px solid var(--line2);border-radius:18px;background:#fff;box-shadow:var(--sh2);overflow:hidden}
+.desk{border:1px solid var(--line2);border-radius:18px;background:var(--card);box-shadow:var(--sh2);overflow:hidden}
 .desk-top{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-bottom:1px solid var(--line);background:var(--paper)}
 .desk-top button{padding:9px 14px;border-radius:10px;font:600 13px var(--sans);color:var(--ink2)}
-.desk-top button.on{background:var(--ink);color:#fff}
+.desk-top button.on{background:var(--ink);color:var(--bg)}
 .syms{display:flex;gap:6px;padding:10px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .syms::-webkit-scrollbar{display:none}
-.syms button{flex:none;padding:7px 12px;border:1px solid var(--line2);border-radius:999px;font:600 12px var(--sans);background:#fff;white-space:nowrap}
-.syms button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.syms button{flex:none;padding:7px 12px;border:1px solid var(--line2);border-radius:999px;font:600 12px var(--sans);background:var(--card);white-space:nowrap}
+.syms button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .syms button small{font-weight:500;opacity:.6;margin-left:4px}
 .pane{height:600px;position:relative}
 .pane[hidden]{display:none}
 .pane .tradingview-widget-container,.pane .tradingview-widget-container__widget{height:100%!important;width:100%!important}
 .pane .ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;z-index:0}
-.pane .tradingview-widget-container{position:relative;z-index:1;background:#fff}
+.pane .tradingview-widget-container{position:relative;z-index:1;background:var(--card)}
 @media(max-width:700px){.pane{height:460px}}
 .desk-note{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;padding:12px 16px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
 /* Markets */
@@ -57,7 +112,7 @@
 .mk-list li{padding:16px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
 .mk-list b{display:block;font:500 18px var(--serif);color:var(--ink);margin-bottom:2px}
 /* Quit section */
-.qstats{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;margin-bottom:22px}
+.qstats{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card);margin-bottom:22px}
 .qstats>div{padding:30px 26px;border-bottom:1px solid var(--line)}
 .qstats b{display:block;font:500 clamp(44px,5.4vw,64px)/1 var(--serif);letter-spacing:-.03em;margin-bottom:10px;color:var(--down)}
 .qstats span{font-size:14px;color:var(--ink2)}
@@ -76,7 +131,7 @@
 .dgrid{display:grid;gap:16px}
 @media(min-width:700px){.dgrid{grid-template-columns:1fr 1fr}}
 @media(min-width:1050px){.dgrid{grid-template-columns:repeat(4,1fr)}}
-.dcard{border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;background:#fff;transition:transform .2s,box-shadow .2s}
+.dcard{border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;background:var(--card);transition:transform .2s,box-shadow .2s}
 .dcard:hover{transform:translateY(-3px);box-shadow:var(--sh)}
 .dcard .rule{font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--up);display:block;margin-bottom:12px}
 .dcard b{display:block;font:500 21px/1.25 var(--serif);margin-bottom:8px}
@@ -84,12 +139,12 @@
 /* Tools: calculator + quiz */
 .tools{display:grid;gap:24px}
 @media(min-width:1000px){.tools{grid-template-columns:1fr 1fr;align-items:start}}
-.tool{border:1px solid var(--line2);border-radius:18px;background:#fff;padding:28px;box-shadow:var(--sh)}
+.tool{border:1px solid var(--line2);border-radius:18px;background:var(--card);padding:28px;box-shadow:var(--sh)}
 .tool h3{font-size:26px;margin:10px 0 6px}
 .f{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 .f label{display:flex;flex-direction:column;gap:6px;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .f label.w{grid-column:1/-1}
-.f input,.f select{font:500 15px var(--sans);color:var(--ink);padding:11px 12px;border:1px solid var(--line2);border-radius:10px;background:#fff;width:100%;text-transform:none;letter-spacing:0}
+.f input,.f select{font:500 15px var(--sans);color:var(--ink);padding:11px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card);width:100%;text-transform:none;letter-spacing:0}
 .f input:focus,.f select:focus{outline:none;border-color:var(--ink)}
 .out{margin-top:20px;border-radius:14px;background:var(--paper);border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}
 .out div{padding:16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
@@ -107,7 +162,7 @@
 .score.show{display:block}
 .score b{font:500 34px var(--serif)}
 /* Other existing blocks */
-.stats{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
 .stats>div{padding:30px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stats b{display:block;font:500 clamp(36px,4.4vw,52px)/1 var(--serif);letter-spacing:-.03em;margin-bottom:8px}
 .stats span{font-size:14px;color:var(--mute)}
@@ -117,7 +172,7 @@
 .blist{list-style:none}
 .blist li{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
 .blist li:first-child{border-top:1px solid var(--line)}
-.blist .ck{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;margin-top:2px}
+.blist .ck{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;margin-top:2px}
 .blist b{display:block;font:500 19px/1.3 var(--serif);margin-bottom:4px}
 .blist p{font-size:15px;color:var(--ink2)}
 .wont{border:1px solid var(--line);border-radius:var(--r);padding:30px;background:var(--paper)}
@@ -126,12 +181,12 @@
 .wont li.ok::before{content:"✓";color:var(--up);font-weight:700}
 .demo{display:grid;gap:40px;align-items:center}
 @media(min-width:950px){.demo{grid-template-columns:1fr 1.15fr}}
-.mini-dash{border:1px solid var(--line2);border-radius:16px;box-shadow:var(--sh2);overflow:hidden;background:#fff;transform:perspective(1400px) rotateY(-8deg) rotateX(4deg)}
+.mini-dash{border:1px solid var(--line2);border-radius:16px;box-shadow:var(--sh2);overflow:hidden;background:var(--card);transform:perspective(1400px) rotateY(-8deg) rotateX(4deg)}
 .mini-dash .k{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
 .mini-dash .k div{padding:16px;border-right:1px solid var(--line);font-size:12px;color:var(--mute)}
 .mini-dash .k b{display:block;font:600 20px var(--sans);color:var(--ink);margin-top:4px}
 .mini-dash canvas{height:220px;width:100%}
-.guar{display:grid;gap:30px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:40px 30px;background:#fff}
+.guar{display:grid;gap:30px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:40px 30px;background:var(--card)}
 .seal{width:130px;height:130px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;text-align:center;font:500 13px/1.2 var(--serif);position:relative;margin:auto}
 .seal b{display:block;font:500 44px/1 var(--serif)}
 .seal::after{content:"";position:absolute;inset:7px;border:1px dashed var(--line2);border-radius:50%}
@@ -149,102 +204,106 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://jointradewise.com/og-cover.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"TradeWise","url":"https://jointradewise.com/","logo":"https://jointradewise.com/assets/logo.svg","email":"hello@jointradewise.com","slogan":"No Hype. Just Discipline.","sameAs":["https://www.facebook.com/profile.php?id=61591022512113","https://www.instagram.com/educationtradewise/","https://www.pinterest.com/jointradewise/","https://www.youtube.com/@Tradewiseoffice","https://www.tiktok.com/@educationtradewise","https://www.tiktok.com/@tradewisecapital"]},{"@type":"WebSite","name":"TradeWise","url":"https://jointradewise.com/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"TradeWise","url":"https://jointradewise.com/","logo":"https://jointradewise.com/assets/logo.svg","email":"hello@jointradewise.com","slogan":"No Hype. Just Discipline.","sameAs":["https://www.facebook.com/profile.php?id=61591022512113","https://www.instagram.com/educationtradewise/","https://www.pinterest.com/jointradewise/","https://www.youtube.com/@Tradewiseoffice","https://www.tiktok.com/@educationtradewise","https://www.tiktok.com/@tradewisecapital"]},{"@type":"WebSite","name":"TradeWise","url":"https://jointradewise.com/"},{"@type":"WebApplication","name":"TradeWise Backtest","url":"https://jointradewise.com/backtest/","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free bar-by-bar backtesting simulator for crypto, forex, gold, futures, indices and stocks with a full statistics report."},{"@type":"SoftwareApplication","name":"TradeWise Notebook","url":"https://app.jointradewise.com/app/","applicationCategory":"FinanceApplication","operatingSystem":"Web, iOS, Android","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro (1 year)","price":"9.99","priceCurrency":"USD","url":"https://payhip.com/b/v9Ark"}],"description":"Trading journal app with backtest import, broker CSV import, risk tools and the 28-module NOTE TRADING course."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the backtest simulator really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Replay, orders, sizing, the statistics report and CSV export are free with no account. Sessions are saved in your browser. Crypto data is always available; forex, metals, indices, futures and stocks load through our data service."}},{"@type":"Question","name":"What markets and timeframes can I backtest?","acceptedAnswer":{"@type":"Answer","text":"89 markets: 33 crypto pairs, 7 major forex pairs, gold, silver, WTI oil, 14 CME futures contracts (NQ, MNQ, ES, MES, YM, RTY, GC, MGC and more), 4 US indices, 20 US stocks and 8 ETFs. Timeframes from 1 minute to 1 week. You can also upload your own CSV of candles."}},{"@type":"Question","name":"What does TradeWise Notebook Pro include for $9.99?","acceptedAnswer":{"@type":"Answer","text":"One year of Pro in the journal app: the full 28-module NOTE TRADING course, unlimited accounts, one-click import of your backtest trades, broker CSV import, Edge Lab, tilt guard, cost-of-mistakes and session statistics. It is a one-time payment for 12 months and does not renew automatically."}},{"@type":"Question","name":"How do backtest trades get into the app?","acceptedAnswer":{"@type":"Answer","text":"Finish a session and press Send to TradeWise Notebook. The app opens and imports the trades into a separate backtest account, so they never mix with your live results and you can compare the two."}},{"@type":"Question","name":"I trade stocks, forex or crypto, not Nasdaq. Is this for me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Market structure, liquidity, fixed risk and journaling work the same on any liquid market. Most worked examples in the guide use Nasdaq, Gold and Bitcoin charts, and the journal and the risk rules work for every market."}},{"@type":"Question","name":"I'm a beginner. Is this too advanced?","acceptedAnswer":{"@type":"Answer","text":"No. It starts with market structure and builds up slowly. If you're short on time, the Fast Track guide takes you through the essentials first. If you already trade, you'll probably get the most from the risk rules and the journal."}},{"@type":"Question","name":"Are the charts on this site really live?","acceptedAnswer":{"@type":"Answer","text":"Yes, the live desk uses official TradingView charts. Crypto and many forex prices are real-time; some exchanges, such as certain stock and futures markets, show delayed quotes. They're free to use for learning and practice."}},{"@type":"Question","name":"Can I read this site in my language?","acceptedAnswer":{"@type":"Answer","text":"Yes. The site translates itself automatically based on your phone or browser language. Tap the globe button at the top to switch to Vietnamese, Chinese, Thai, Indonesian, Malay and many more. The guide itself is written in English."}},{"@type":"Question","name":"Do you send trade signals?","acceptedAnswer":{"@type":"Answer","text":"No, and we never will. Signals make you dependent on someone else. The goal here is that you can read a chart and make the call yourself."}},{"@type":"Question","name":"Will this make me profitable?","acceptedAnswer":{"@type":"Answer","text":"Nobody honest can promise that. Most traders lose money. What we give you is structure: clear rules for when to trade, how much to risk, and a journal that shows what's working. That's the foundation every consistent trader has."}},{"@type":"Question","name":"Does it work for prop-firm evaluations?","acceptedAnswer":{"@type":"Answer","text":"The risk section is written with evaluation rules in mind: daily loss limits, trailing drawdown and consistency. It won't pass an evaluation for you, but it will help you stop breaking the rules that fail most accounts."}},{"@type":"Question","name":"How do I get the files?","acceptedAnswer":{"@type":"Answer","text":"Right after you pay, Payhip emails you a download link: the guide as a PDF and the journal as an Excel file. The journal also opens in Google Sheets and most spreadsheet apps."}},{"@type":"Question","name":"Can I read some of it before buying?","acceptedAnswer":{"@type":"Answer","text":"Yes. Grab the free chapter. It's the real thing, not a teaser, so you can judge the writing and the charts for yourself."}},{"@type":"Question","name":"What payment methods do you accept?","acceptedAnswer":{"@type":"Answer","text":"Checkout runs on Payhip and takes PayPal and the major cards. We never see your card details."}},{"@type":"Question","name":"How does the 14-day promise work?","acceptedAnswer":{"@type":"Answer","text":"Message us within 14 days of buying. We'll first try to fix whatever isn't working for you. If you're still not happy, we refund you in full."}}]}]}</script>
 <script>window.ml=window.ml||function(){(window.ml.q=window.ml.q||[]).push(arguments)};ml('account','2749047');addEventListener('load',function(){setTimeout(function(){var l=document.createElement('script');l.async=1;l.src='https://assets.mailerlite.com/js/universal.js';document.head.appendChild(l)},1500)});</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-P0R4V9TG0G');(function(){var d=0;function L(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-P0R4V9TG0G';document.head.appendChild(s)}addEventListener('load',function(){setTimeout(L,2500)});['scroll','pointerdown','keydown','touchstart'].forEach(function(e){addEventListener(e,L,{once:true,passive:true})})})();</script>
 </head>
 <body>
 <div id="tw-nav"></div>
 
-<!-- APP HERO: the free app is the first thing visitors see -->
-<style>
-.app-hero{padding:48px 0 64px}
-.app-hero .pill b{background:var(--up);color:#fff;border-radius:999px;padding:2px 8px;font-size:11px;letter-spacing:.04em}
-.app-hero h1 em{font-style:italic;color:var(--up)}
-.app-hero .ctas{margin:28px 0 20px}
-.app-hero .btn-dark .arr{transition:transform .2s}.app-hero .btn-dark:hover .arr{transform:translateX(3px)}
-.app-pro{margin:18px 0 0;font-size:14px;color:var(--ink2);max-width:560px}
-.app-pro a,.app-fb a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.app-fb{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;border:1px dashed var(--line2);border-radius:12px;background:#fff;font-size:14px;color:var(--ink2);max-width:560px}
-.app-fb svg{flex:none;margin-top:2px;color:var(--up)}
-.app-phones{position:relative;height:560px;display:flex;justify-content:center;align-items:center}
-.phone{position:absolute;width:250px;aspect-ratio:560/1212;border-radius:38px;background:#0b0b0c;padding:9px;box-shadow:var(--sh2)}
-.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px;background:#f3f4f6}
-.phone.front{z-index:2;transform:translateX(-62px) rotate(-3deg)}
-.phone.back{z-index:1;transform:translateX(92px) translateY(26px) rotate(5deg);opacity:.96}
-.app-badge{position:absolute;z-index:3;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--sh);font-size:13px;line-height:1.3}
-.app-badge b{display:block;font-size:15px}
-.app-badge.b1{left:4%;bottom:70px}.app-badge.b2{right:2%;top:40px}
-.app-badge .up{color:var(--up)}
-.app-install{display:grid;gap:12px;margin-top:36px;position:relative}
-.app-install .st{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;font-size:14px;color:var(--ink2)}
-.app-install .st b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
-@media(min-width:760px){.app-install{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){.app-phones{height:440px}.phone{width:190px;border-radius:30px;padding:7px}.phone img{border-radius:24px}.phone.front{transform:translateX(-48px) rotate(-3deg)}.phone.back{transform:translateX(70px) translateY(20px) rotate(5deg)}.app-badge.b1{left:0;bottom:30px}.app-badge.b2{right:0;top:10px}}
-@media(prefers-reduced-motion:reduce){.app-hero .btn-dark .arr{transition:none}}
-@media(max-width:999px){.app-hero .wrap{gap:0}.app-hero .wrap>div:first-child{display:contents}.app-hero .pill{order:1;justify-self:start}.app-hero h1{order:2}.app-hero .lead{order:3}.app-hero .ctas{order:4;margin-bottom:8px}.app-hero .app-phones{order:5;margin:8px 0 18px}.app-hero .trust{order:6}.app-hero .app-pro{order:7}.app-hero .app-fb{order:8}}
-.hero .h1x{font-size:clamp(34px,5.4vw,62px);margin:22px 0}
-</style>
-<header class="hero app-hero" id="app"><div class="wrap">
-  <div>
-    <span class="pill rv in"><b>FREE</b> New: the TradeWise Notebook app</span>
-    <h1 class="rv d1 in">Your trading journal. <em>Free, in your pocket.</em></h1>
-    <p class="lead rv d2 in">Log a trade in 10 seconds, size every position before you click, and see which setups really make money. Runs on any phone or computer, works offline, speaks 14 languages. No signup, no card.</p>
-    <div class="ctas rv d3 in">
-      <a href="/app/" class="btn btn-dark">Open the free app <span class="arr">→</span></a>
-      <a href="#app-install" class="btn btn-line">Install on my phone</a>
+<!-- HERO: backtest first -->
+<header class="hx" id="top"><div class="wrap hx-in">
+  <div class="hx-copy">
+    <span class="pill"><b>FREE</b> Backtest simulator · no sign-up</span>
+    <h1>Backtest any market free.<br><em>Journal every trade for $9.99 a year.</em></h1>
+    <p class="lead">Replay real price history bar by bar, place trades with stop loss and take profit, and see your win rate, expectancy and drawdown before you risk real money. Then send every trade to the TradeWise Notebook app to tag mistakes and learn the full NOTE TRADING course.</p>
+    <div class="hx-cta">
+      <a href="/backtest/" class="btn btn-dark">Start backtesting free <span class="arr">→</span></a>
+      <a href="#plans" class="btn btn-line">Get the app · $9.99/yr</a>
     </div>
-    <div class="trust rv d4 in">
-      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>No signup</span>
-      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Your data stays on your device</span>
-      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>Works offline</span>
-    </div>
-    <p class="app-pro rv d4 in">Free forever. <b>Pro is $11.99 a year</b> and adds Edge Lab, Tilt guard, unlimited accounts, prop-firm tracking and all 19 lessons. <a href="https://payhip.com/b/v9Ark" target="_blank" rel="noopener">Get Pro</a></p>
-    <div class="app-fb rv d4 in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Try it, then tell us what to build next. We read every message. <a href="/app/#feedback">Give feedback</a></span></div>
+    <ul class="hx-facts">
+      <li><b>89</b><span>markets: crypto, forex, gold, silver, oil, index futures, stocks, ETFs</span></li>
+      <li><b>1m–1W</b><span>timeframes, intraday replay included free</span></li>
+      <li><b>15+</b><span>report metrics: profit factor, expectancy in R, max drawdown, Monte Carlo</span></li>
+      <li><b>28</b><span>course modules inside the app (Pro)</span></li>
+    </ul>
   </div>
-  <div class="app-phones rv d2 in" aria-label="TradeWise Notebook app screens">
-    <div class="phone back"><img src="/assets/app/screen-stats.webp" width="560" height="1212" alt="Edge Lab: the probability that each setup has a real edge" loading="eager" decoding="async"></div>
-    <div class="phone front"><img src="/assets/app/screen-home.webp" width="560" height="1212" alt="TradeWise app home: accounts, daily loss limit and Tilt guard" fetchpriority="high" decoding="async"></div>
-    <div class="app-badge b2"><span class="up">●</span> Clear to trade<b>Daily loss $0 / $300</b></div>
-    <div class="app-badge b1">Edge Lab<b>Is my setup real?</b></div>
-  </div>
-</div>
-<div class="wrap app-install" id="app-install">
-  <div class="st"><b>iPhone / iPad</b>Open the app in Safari, tap Share, then <i>Add to Home Screen</i>.</div>
-  <div class="st"><b>Android</b>Open the app in Chrome, tap the menu, then <i>Install app</i>.</div>
-  <div class="st"><b>Computer</b>Open the app in Chrome or Edge and click the install icon in the address bar.</div>
-</div>
-</header>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TradeWise Notebook","applicationCategory":"FinanceApplication","operatingSystem":"Web, iOS, Android","url":"https://jointradewise.com/app/","description":"Free trading journal and risk calculator that works offline in 14 languages. Pro adds Edge Lab, Tilt guard and prop-firm tracking.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro (1 year)","price":"11.99","priceCurrency":"USD","url":"https://payhip.com/b/v9Ark"}]}</script>
-
-
-<!-- HERO -->
-<header class="hero" id="method"><div class="wrap">
-  <div>
-    <span class="pill rv in"><b>NEW</b> Live charts · available in your language</span>
-    <h2 class="rv d1 in h1x">One discipline. <em>Every market.</em></h2>
-    <p class="lead rv d2 in">Stocks, crypto, forex, gold or Nasdaq futures: most traders fail for the same three reasons. No context before the trade, no rules during it, no review after. TradeWise gives you live charts, a risk calculator, the NOTE TRADING method and a journal, so you can trade any market with a process instead of a hope.</p>
-    <div class="ctas rv d3 in">
-      <a data-buy="bundle" class="btn btn-dark">Get Instant Access · <span data-price="bundle"></span> <span class="arr">→</span></a>
-      <a href="#live" class="btn btn-line">Open live charts</a>
-    </div>
-    <div class="trust rv d4 in">
-      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>14-day fix-or-refund</span>
-      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Instant PDF + Excel</span>
-      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Secure checkout · PayPal & cards</span>
-    </div>
-    <div class="mkt-chips rv d4 in"><span>STOCKS</span><span>CRYPTO</span><span>FOREX</span><span>GOLD</span><span>INDICES</span><span>FUTURES</span><span>PROP FIRMS</span></div>
-  </div>
-  <div class="scene rv d2 in" id="scene">
-    <div class="screen">
-      <div class="screen-bar"><div class="dots"><i></i><i></i><i></i></div><span class="tkr notranslate" id="heroTkr">NQ1!</span><span>5m</span><span class="tag" id="heroTag">CME</span><span style="margin-left:auto" class="demo-badge">Illustrative</span></div>
-      <div class="ohlc"><span>O <b id="o">—</b></span><span>H <b id="h">—</b></span><span>L <b id="l">—</b></span><span>C <b id="c">—</b></span></div>
-      <div class="cv"><canvas id="heroChart"></canvas></div>
-    </div>
-    <div class="book"><div class="spine"></div><div class="pages"></div><div class="front notranslate"><span class="t1">TradeWise</span><span class="t2">NOTE<br><em>Trading</em></span><svg class="mini" viewBox="0 0 120 40"><path d="M0 32 L20 26 L32 30 L48 16 L60 22 L76 10 L92 14 L120 4" fill="none" stroke="#089981" stroke-width="2"/></svg><span class="t1" style="letter-spacing:.12em">Full Context Trading</span></div></div>
-    <div class="chk"><h5>Before every trade</h5><div><i>✓</i>Bias written down</div><div><i>✓</i>Liquidity taken</div><div><i>✓</i>Clear entry zone</div><div><i>✓</i>Risk fixed, stop placed</div></div>
-  </div>
+  <a class="hx-fig" href="/backtest/" aria-label="Open the free backtest simulator">
+    <div class="hx-bar"><i></i><i></i><i></i><span class="notranslate">BTCUSDT · 1h · Replay</span><em>▶ 4×</em></div>
+    <svg viewBox="0 0 560 300" role="img" aria-label="Illustration of a replayed chart with an open trade, stop loss and take profit"><g class="hx-grid"><path d="M0 60H560M0 120H560M0 180H560M0 240H560"/></g><g id="hxC"></g>
+      <rect x="330" y="92" width="200" height="54" fill="#089981" opacity=".14"/><rect x="330" y="146" width="200" height="28" fill="#f23645" opacity=".14"/>
+      <path d="M330 92H530" stroke="#089981" stroke-dasharray="5 4"/><path class="hx-ink" d="M330 146H530" stroke-width="2"/><path d="M330 174H530" stroke="#f23645" stroke-dasharray="5 4"/>
+      <text x="472" y="86" fill="#089981" font-size="11" font-family="monospace">TP +2R</text><text x="488" y="188" fill="#f23645" font-size="11" font-family="monospace">SL −1R</text>
+      <path class="hx-ink" d="M330 20V290" stroke-dasharray="3 3" opacity=".5"/></svg>
+    <div class="hx-stats"><div><small>Win rate</small><b>46.2%</b></div><div><small>Profit factor</small><b>1.71</b></div><div><small>Expectancy</small><b>+0.38R</b></div><div><small>Max DD</small><b>−6.4%</b></div></div>
+    <span class="hx-note">Illustrative example, not a real result.</span>
+  </a>
 </div></header>
+
+<!-- PLANS -->
+<section id="plans" class="hx-sec bg-paper"><div class="wrap">
+  <div class="hx-head"><span class="eyebrow">Plans</span><h2>Practice free. <em>Upgrade when you want the whole system.</em></h2><p>Every plan uses the same backtest engine. Pro adds the journal analytics, the full course and unlimited accounts in the app.</p></div>
+  <div class="hx-plans">
+    <div class="hx-plan">
+      <span class="hx-tag">Free</span><h3>Backtest</h3><div class="hx-price">$0<small>forever</small></div>
+      <p>Train your eye and test a setup before you trade it.</p>
+      <ul><li>Bar-by-bar replay, 1m to 1W</li><li>Crypto, forex, metals, energy, futures, indices, stocks</li><li>Market, limit and stop orders with SL/TP</li><li>Risk % sizing and R-multiples</li><li>Full statistics report + CSV export</li><li>Sessions saved in your browser</li></ul>
+      <a href="/backtest/" class="btn btn-line">Open the simulator</a>
+    </div>
+    <div class="hx-plan feat">
+      <span class="hx-tag">Most popular</span><h3>TradeWise Notebook Pro</h3><div class="hx-price">$9.99<small>per year · no auto-renew</small></div>
+      <p>The journal app that turns backtests and live trades into a plan.</p>
+      <ul><li>Everything in Free</li><li>One-click import of your backtest trades</li><li>NOTE TRADING course: all 28 modules</li><li>Unlimited accounts: prop, futures, forex, crypto, DCA</li><li>Edge Lab, tilt guard, cost of mistakes, session stats</li><li>Broker CSV import: Tradovate, NinjaTrader, Binance, Bybit, IBKR, MT4/5</li><li>Works offline, 14 languages, PDF reports</li></ul>
+      <a href="https://payhip.com/b/v9Ark" class="btn btn-dark" rel="noopener">Get Pro · $9.99/yr <span class="arr">→</span></a>
+      <a href="https://app.jointradewise.com/app/" class="hx-sub">or try the app free first</a>
+    </div>
+    <div class="hx-plan">
+      <span class="hx-tag">Best value</span><h3>Complete Edition</h3><div class="hx-price"><span data-price="bundle">$27</span><small>one payment</small></div>
+      <p>The book, the Excel journal and lifetime app Pro.</p>
+      <ul><li>Full Context Trading guide (PDF)</li><li>Trading Journal Pro (Excel)</li><li>Lifetime TradeWise Notebook Pro</li><li>All future guide updates</li><li>14-day fix-or-refund</li></ul>
+      <a data-buy="bundle" class="btn btn-line">Get the Complete Edition</a>
+    </div>
+  </div>
+  <p class="hx-fine">Checkout by Payhip (PayPal, Visa, Mastercard, Amex). Your license key arrives by email and unlocks Pro on up to 3 devices. Backtest and journal data stay on your device.</p>
+</div></section>
+
+<!-- COMPARE -->
+<section id="compare" class="hx-sec"><div class="wrap">
+  <div class="hx-head"><span class="eyebrow">Compare</span><h2>Same job, <em>a fraction of the monthly bill.</em></h2><p>Most replay and journal tools charge every month. TradeWise keeps practice free and the journal under $1 a month.</p></div>
+  <div class="hx-tbl" role="region" aria-label="Price comparison" tabindex="0"><table>
+    <thead><tr><th>Tool</th><th>Free intraday replay</th><th>Journal</th><th>Course included</th><th>Entry price</th></tr></thead>
+    <tbody>
+      <tr class="me"><td><b>TradeWise</b></td><td>Yes</td><td>Yes (app)</td><td>Yes, 28 modules</td><td><b>$0 · Pro $9.99/yr</b></td></tr>
+      <tr><td>TradingView</td><td>Paid plans only</td><td>No</td><td>No</td><td>Paid plans billed monthly or yearly</td></tr>
+      <tr><td>FX Replay</td><td>Limited free tier</td><td>Basic</td><td>No</td><td>From about $18/mo</td></tr>
+      <tr><td>TradeZella</td><td>No free plan</td><td>Yes</td><td>Some education</td><td>From about $35/mo</td></tr>
+      <tr><td>TraderSync</td><td>No</td><td>Yes</td><td>No</td><td>From about $30/mo</td></tr>
+      <tr><td>Edgewonk</td><td>No</td><td>Yes</td><td>No</td><td>About $197/yr</td></tr>
+    </tbody></table></div>
+  <p class="hx-fine">Competitor information from each vendor's public pricing or help pages, checked December 2026. Prices and plans change; check the vendor's site before you buy. Trademarks belong to their owners.</p>
+</div></section>
+
+<!-- NEWBIE PATH -->
+<section id="start" class="hx-sec bg-paper"><div class="wrap">
+  <div class="hx-head"><span class="eyebrow">New to trading?</span><h2>The 4 problems that blow up <em>most new accounts</em>, and the fix for each.</h2></div>
+  <div class="hx-prob">
+    <div><span>01</span><h3>Trading a strategy you never tested</h3><p>You see a setup on social media and trade it live the same day.</p><b>Fix:</b> replay 100+ trades of it in the free simulator first. If expectancy is not positive there, it will not be live. <a href="/backtest/">Backtest now →</a></div>
+    <div><span>02</span><h3>Risking too much per trade</h3><p>At 5% risk, an ordinary losing streak of 8 costs a third of the account.</p><b>Fix:</b> size every trade from risk %, not from a feeling. The simulator and app do the math for any market. <a href="/tools.html">Position size calculator →</a></div>
+    <div><span>03</span><h3>Repeating the same mistake</h3><p>Without a record, a moved stop or revenge trade never shows up as a cost.</p><b>Fix:</b> tag each trade in the journal and the app shows how much each mistake cost you in dollars. <a href="https://app.jointradewise.com/app/">Open the app →</a></div>
+    <div><span>04</span><h3>Learning from random videos</h3><p>Ten traders, ten methods, no structure.</p><b>Fix:</b> follow one path: market structure, liquidity, risk, then testing. The NOTE TRADING course in the app goes in that order. <a href="/learn/">Free lessons →</a></div>
+  </div>
+  <ol class="hx-steps">
+    <li><b>1 · Learn</b><span>Read a free lesson or the 3 free course modules.</span></li>
+    <li><b>2 · Backtest</b><span>Replay the setup for 100 trades. Free.</span></li>
+    <li><b>3 · Journal</b><span>Send trades to the app and tag every mistake.</span></li>
+    <li><b>4 · Go live small</b><span>Trade 0.5–1% risk. Compare live vs backtest monthly.</span></li>
+  </ol>
+</div></section>
+<script>
+(function(){var g=document.getElementById('hxC');if(!g)return;var y=200,h='';for(var i=0;i<26;i++){var o=y,c=y+((i*37)%23-11)*1.6-(i>12?3:0);var hi=Math.min(o,c)-6-(i*13)%9,lo=Math.max(o,c)+6+(i*7)%8,x=12+i*12.2,up=c<o,col=up?'#089981':'#f23645';
+h+='<path d="M'+(x+3)+' '+hi+'V'+lo+'" stroke="'+col+'"/><rect x="'+x+'" y="'+Math.min(o,c)+'" width="7" height="'+Math.max(2,Math.abs(c-o))+'" fill="'+col+'"/>';y=c;}g.innerHTML=h;})();
+</script>
+
 
 <section class="wrap" style="padding:30px 0 6px"><div class="tw-cap" data-place="home-top"><div class="cap-in"><div class="cap-t"><span class="eyebrow">Free preview</span><h3>Get the first 14 pages of <em>Full Context Trading</em></h3><ul class="cap-l"><li>The 14-page preview of <em>Full Context Trading</em></li><li>3 short lessons: risk in R, the numbers that show your edge, a pre-session checklist</li><li>No signals, no hype. Unsubscribe in one click.</li></ul></div><form class="cap-f" data-place="home-top" novalidate><label class="cap-sr" for="cap-home-top">Email address</label><input id="cap-home-top" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required><input type="text" name="website" tabindex="-1" autocomplete="off" class="cap-hp" aria-hidden="true"><button type="submit" class="btn btn-dark">Send me the preview</button><p class="cap-msg" role="status" aria-live="polite"></p></form></div></div></section>
 
@@ -252,7 +311,7 @@
 <section class="tw-show"><div class="wrap rv"><a data-buy="bundle" class="tw-media-link"><video class="tw-media" muted loop playsinline preload="none" data-lazy poster="assets/media/banner-bundle-hero-poster.webp" width="1600" height="900" aria-label="NOTE TRADING Complete Edition: the guide and Trading Journal Pro"><source src="assets/media/banner-bundle-hero.mp4" type="video/mp4"></video></a></div></section>
 
 <!-- LIVE MARKET DESK -->
-<section id="live" style="padding:80px 0"><div class="wrap">
+<section id="live" style="padding:56px 0"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">Free · Live market desk</span><h2>Real-time charts for <em>every market you trade.</em></h2><p class="lead">Full TradingView charts with drawing tools and indicators, plus stock and crypto heatmaps and the economic calendar. Pick a market, or type any symbol into the chart.</p></div>
   <div class="desk rv">
     <div class="desk-top">
@@ -271,7 +330,7 @@
 </div></section>
 
 <!-- MARKETS -->
-<section id="markets" class="bg-paper" style="padding:80px 0"><div class="wrap mk">
+<section id="markets" class="bg-paper" style="padding:56px 0"><div class="wrap mk">
   <div class="rv">
     <span class="eyebrow">Built for every trader</span>
     <h2 style="margin:18px 0 14px">Different markets. <em>The same mistakes.</em></h2>
@@ -344,6 +403,7 @@
 </div></section>
 
 <!-- TOOLS -->
+
 <section id="tools"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">Free tools</span><h2>Know your size and <em>your habits</em> before you click.</h2></div>
   <div class="tools">
@@ -495,13 +555,13 @@
 
 <!-- PRICING -->
 <section id="pricing" class="bg-paper"><div class="wrap">
-  <div class="sec-head center rv"><span class="eyebrow">Pricing</span><h2>Pay once. <em>Keep it forever.</em></h2><p class="lead center">No subscription. The files land in your inbox right after checkout.</p></div>
+  <div class="sec-head center rv"><span class="eyebrow">Pricing</span><h2>The e-books. <em>Pay once, keep forever.</em></h2><p class="lead center">PDF guide and Excel journal, no subscription. The Complete Edition also unlocks lifetime TradeWise Notebook Pro.</p></div>
   <div class="grid g3" style="align-items:stretch">
     <div class="card price rv"><video class="tw-card-media" muted loop playsinline preload="none" data-lazy data-poster="assets/media/card-journal-poster.webp" width="800" height="800" aria-label="Trading Journal Pro"><source src="assets/media/card-journal.mp4" type="video/mp4"></video><span class="eyebrow">Tool</span><h3 style="margin-top:14px">Trading Journal Pro</h3><div class="amt"><span data-price="journal"></span><small>one-time</small></div><p class="mute">You already have a method and want the numbers.</p>
       <ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--up)" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Excel journal for any market</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--up)" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>R-multiple, profit factor, drawdown</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--up)" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Mistake and setup tracking</li></ul>
       <a data-buy="journal" class="btn btn-line">Buy the Journal</a></div>
     <div class="card price feat rv d1"><span class="ribbon">Best value</span><video class="tw-card-media" muted loop playsinline preload="none" data-lazy data-poster="assets/media/card-bundle-poster.webp" width="800" height="800" aria-label="NOTE TRADING Complete Edition"><source src="assets/media/card-bundle.mp4" type="video/mp4"></video><span class="eyebrow" style="color:#a9a9ad">Guide + Journal + Toolkit</span><h3 style="margin-top:14px">Complete Edition</h3><div class="amt"><span data-price="bundle"></span><small>vs <span data-price="separate"></span> separately</small></div><p class="mute">The full method and the tool to measure it.</p>
-      <ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3ddc97" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Full Context Trading guide, 24 modules</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3ddc97" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Trading Journal Pro (Excel)</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3ddc97" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>NEW: 8-tool Trading Toolkit (Excel)</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3ddc97" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Fast Track guide</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3ddc97" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Risk rules and session playbooks</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3ddc97" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>14-day fix-or-refund</li></ul>
+      <ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Full Context Trading guide, 24 modules</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Trading Journal Pro (Excel)</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>NEW: 8-tool Trading Toolkit (Excel)</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Fast Track guide</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Risk rules and session playbooks</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>14-day fix-or-refund</li></ul>
       <a data-buy="bundle" class="btn btn-dark">Get the Complete Edition <span class="arr">→</span></a></div>
     <div class="card price rv d2"><video class="tw-card-media" muted loop playsinline preload="none" data-lazy data-poster="assets/media/card-guide-poster.webp" width="800" height="800" aria-label="Full Context Guide"><source src="assets/media/card-guide.mp4" type="video/mp4"></video><span class="eyebrow">Method</span><h3 style="margin-top:14px">Full Context Guide</h3><div class="amt"><span data-price="guide"></span><small>one-time</small></div><p class="mute">The whole method, without the journal.</p>
       <ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--up)" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>24 chart-illustrated modules</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--up)" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Fast Track guide</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--up)" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>Risk rules and playbooks</li></ul>
@@ -521,6 +581,10 @@
 <section id="faq"><div class="wrap" style="max-width:860px">
   <div class="sec-head center rv"><span class="eyebrow">FAQ</span><h2>Straight <em>answers.</em></h2></div>
   <div class="acc rv">
+    <div class="acc-i"><button class="acc-q" aria-expanded="false">Is the backtest simulator really free?<span class="pm"></span></button><div class="acc-a"><div><p>Yes. Replay, orders, sizing, the statistics report and CSV export are free with no account. Sessions are saved in your browser. Crypto data is always available; forex, metals, indices, futures and stocks load through our data service.</p></div></div></div>
+    <div class="acc-i"><button class="acc-q" aria-expanded="false">What markets and timeframes can I backtest?<span class="pm"></span></button><div class="acc-a"><div><p>89 markets: 33 crypto pairs, 7 major forex pairs, gold, silver, WTI oil, 14 CME futures contracts (NQ, MNQ, ES, MES, YM, RTY, GC, MGC and more), 4 US indices, 20 US stocks and 8 ETFs. Timeframes from 1 minute to 1 week. You can also upload your own CSV of candles.</p></div></div></div>
+    <div class="acc-i"><button class="acc-q" aria-expanded="false">What does TradeWise Notebook Pro include for $9.99?<span class="pm"></span></button><div class="acc-a"><div><p>One year of Pro in the journal app: the full 28-module NOTE TRADING course, unlimited accounts, one-click import of your backtest trades, broker CSV import, Edge Lab, tilt guard, cost-of-mistakes and session statistics. It is a one-time payment for 12 months and does not renew automatically.</p></div></div></div>
+    <div class="acc-i"><button class="acc-q" aria-expanded="false">How do backtest trades get into the app?<span class="pm"></span></button><div class="acc-a"><div><p>Finish a session and press Send to TradeWise Notebook. The app opens and imports the trades into a separate backtest account, so they never mix with your live results and you can compare the two.</p></div></div></div>
     <div class="acc-i open"><button class="acc-q" aria-expanded="true">I trade stocks, forex or crypto, not Nasdaq. Is this for me?<span class="pm"></span></button><div class="acc-a"><div><p>Yes. Market structure, liquidity, fixed risk and journaling work the same on any liquid market. Most worked examples in the guide use Nasdaq, Gold and Bitcoin charts, and the journal and the risk rules work for every market.</p></div></div></div>
     <div class="acc-i"><button class="acc-q" aria-expanded="false">I'm a beginner. Is this too advanced?<span class="pm"></span></button><div class="acc-a"><div><p>No. It starts with market structure and builds up slowly. If you're short on time, the Fast Track guide takes you through the essentials first. If you already trade, you'll probably get the most from the risk rules and the journal.</p></div></div></div>
     <div class="acc-i"><button class="acc-q" aria-expanded="false">Are the charts on this site really live?<span class="pm"></span></button><div class="acc-a"><div><p>Yes, the live desk uses official TradingView charts. Crypto and many forex prices are real-time; some exchanges, such as certain stock and futures markets, show delayed quotes. They're free to use for learning and practice.</p></div></div></div>
@@ -539,15 +603,15 @@
 <section class="final bg-paper"><div class="wrap">
   <span class="eyebrow rv">Next step</span>
   <h2 class="rv d1">Be the trader who's still here <em>in month four.</em></h2>
-  <p class="lead center rv d2" style="margin-bottom:34px">The full method plus the journal to measure it, for any market, covered by a 14-day promise.</p>
-  <div class="rv d3" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a data-buy="bundle" class="btn btn-dark">Get Instant Access · <span data-price="bundle"></span> <span class="arr">→</span></a><a href="/product" class="btn btn-line">See full product details</a></div>
+  <p class="lead center rv d2" style="margin-bottom:34px">Test the setup for free, journal every trade in the app, and learn the method in order. Any market.</p>
+  <div class="rv d3" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="/backtest/" class="btn btn-dark">Start backtesting free <span class="arr">→</span></a><a href="#plans" class="btn btn-line">Get the app · $9.99/yr</a><a data-buy="bundle" class="btn btn-line">Complete Edition · <span data-price="bundle"></span></a></div>
   <div class="rv d4" style="max-width:860px;margin:46px auto 0"><a data-buy="free" class="tw-media-link"><video class="tw-media" muted loop playsinline preload="none" data-lazy data-poster="assets/media/banner-preview-poster.webp" width="1600" height="900" aria-label="Free 14-page preview of the guide"><source src="assets/media/banner-preview.mp4" type="video/mp4"></video></a></div>
 </div></section>
 
 <div id="tw-foot"></div>
-<div class="scta"><div><b>NOTE TRADING · Complete Edition</b><small class="hide-s">Guide + Journal + Toolkit · 14-day fix-or-refund</small></div><a data-buy="bundle" class="btn btn-sm">Get it · <span data-price="bundle"></span></a></div>
+<div class="scta"><div><b>TradeWise Notebook Pro</b><small class="hide-s">Journal + 28-module course + backtest import · $9.99 per year</small></div><a href="/#plans" class="btn btn-sm">Get the app · $9.99</a></div>
 
-<script src="/assets/articles-index.js?v=30"></script>
+<script src="/assets/articles-index.js?v=31"></script>
 <script>
 document.getElementById('learnGrid').innerHTML=[0,2,5,10,11,8].map((k,i)=>TW_card(TW_ARTICLES[k],i)).join('');
 const PR=[["Context first, entry last. A perfect entry in the wrong direction is still a loss.","Context"],["Ask where the stops are before you ask where to buy.","Liquidity"],["Risk is decided before the trade. Never during it.","Risk"],["No setup is a position too. Sitting out keeps the account alive for tomorrow.","Discipline"],["If it's not in the journal, it didn't teach you anything.","Review"],["Trade the session, not the screen. Most of the day is noise.","Time"]];
@@ -555,16 +619,10 @@ document.getElementById('carTrack').innerHTML=PR.map(([q,t],i)=>`<div class="car
 const QZ=["I write my plan (bias, levels, max loss) before the session starts.","I risk the same small amount on every trade (1–2% or less).","I have a daily loss limit, and I stop when I hit it.","I never move my stop further away or add to a losing trade.","I log every trade, including the ones I'm not proud of.","I review my journal at least once a week.","I've used the same strategy for 60+ days without switching.","I can sit out a whole day with no setup and feel fine."];
 document.getElementById('quiz').innerHTML=QZ.map((t,i)=>`<li><span>${t}</span><span class="yn" data-i="${i}"><button class="y">Yes</button><button class="n">No</button></span></li>`).join('');
 </script>
-<script src="/assets/tw.js?v=42"></script>
+<script src="/assets/tw.js?v=45"></script>
 <script>
 TW_board(document.getElementById('board'));
-const set=(id,v)=>document.getElementById(id).textContent=v.toFixed(2);
-TWChart(document.getElementById('heroChart'),{ict:true,seed:11,onTick:c=>{set('o',c.o);set('h',c.h);set('l',c.l);const e=document.getElementById('c');e.textContent=c.c.toFixed(2);e.className=c.c>=c.o?'up':'down'}});
 TWChart(document.getElementById('miniChart'),{seed:3,count:48,start:2650,step:3,axis:false,speed:700});
-const sc=document.querySelector('#scene .screen');
-if(matchMedia('(pointer:fine)').matches)document.getElementById('scene').addEventListener('mousemove',e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;sc.style.transform=`rotateY(${-14+x*10}deg) rotateX(${7-y*8}deg)`});
-/* Hero ticker label rotates through markets */
-(()=>{const T=[['NQ1!','CME'],['AAPL','NASDAQ'],['BTCUSDT','BINANCE'],['XAUUSD','OANDA'],['EURUSD','FX']];let k=0;setInterval(()=>{k=(k+1)%T.length;document.getElementById('heroTkr').textContent=T[k][0];document.getElementById('heroTag').textContent=T[k][1]},4000)})();
 
 /* ---------- Live market desk (TradingView) ---------- */
 (()=>{const L=window.TW_TVLOC||'en';
@@ -572,12 +630,12 @@ if(matchMedia('(pointer:fine)').matches)document.getElementById('scene').addEven
   const symEl=document.getElementById('syms'),pane=n=>document.querySelector(`.pane[data-p="${n}"]`);
   let cur=SYM[0][0],built={};
   const chart=()=>{const p=pane('chart');p.querySelectorAll('.tradingview-widget-container').forEach(x=>x.remove());
-    TW_TV(p,'advanced-chart',{autosize:true,symbol:cur,interval:'15',timezone:'Etc/UTC',theme:'light',style:'1',locale:L,allow_symbol_change:true,withdateranges:true,hide_side_toolbar:false,details:false,calendar:false,save_image:false,support_host:'https://www.tradingview.com'})};
+    TW_TV(p,'advanced-chart',{autosize:true,symbol:cur,interval:'15',timezone:'Etc/UTC',theme:(window.TW_TH?TW_TH():'light'),style:'1',locale:L,allow_symbol_change:true,withdateranges:true,hide_side_toolbar:false,details:false,calendar:false,save_image:false,support_host:'https://www.tradingview.com'})};
   symEl.innerHTML=SYM.map(([s,n,t],i)=>`<button data-s="${s}"${i?'':' class="on"'}>${n}<small>${t}</small></button>`).join('');
   symEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.s;symEl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));chart()});
-  const W={heat:['stock-heatmap',{exchanges:[],dataSource:'SPX500',grouping:'sector',blockSize:'market_cap_basic',blockColor:'change',locale:L,symbolUrl:'',colorTheme:'light',hasTopBar:false,isDataSetEnabled:false,isZoomEnabled:true,hasSymbolTooltip:true,isMonoSize:false,width:'100%',height:'100%'}],
-    crypto:['crypto-coins-heatmap',{dataSource:'Crypto',blockSize:'market_cap_calc',blockColor:'24h_close_change|5',locale:L,symbolUrl:'',colorTheme:'light',hasTopBar:false,isDataSetEnabled:false,isZoomEnabled:true,hasSymbolTooltip:true,isMonoSize:false,width:'100%',height:'100%'}],
-    cal:['events',{colorTheme:'light',isTransparent:false,width:'100%',height:'100%',locale:L,importanceFilter:'0,1',countryFilter:'us,eu,gb,jp,cn,au,ca'}]};
+  const W={heat:['stock-heatmap',{exchanges:[],dataSource:'SPX500',grouping:'sector',blockSize:'market_cap_basic',blockColor:'change',locale:L,symbolUrl:'',colorTheme:(window.TW_TH?TW_TH():"light"),hasTopBar:false,isDataSetEnabled:false,isZoomEnabled:true,hasSymbolTooltip:true,isMonoSize:false,width:'100%',height:'100%'}],
+    crypto:['crypto-coins-heatmap',{dataSource:'Crypto',blockSize:'market_cap_calc',blockColor:'24h_close_change|5',locale:L,symbolUrl:'',colorTheme:(window.TW_TH?TW_TH():"light"),hasTopBar:false,isDataSetEnabled:false,isZoomEnabled:true,hasSymbolTooltip:true,isMonoSize:false,width:'100%',height:'100%'}],
+    cal:['events',{colorTheme:(window.TW_TH?TW_TH():"light"),isTransparent:false,width:'100%',height:'100%',locale:L,importanceFilter:'0,1',countryFilter:'us,eu,gb,jp,cn,au,ca'}]};
   document.querySelectorAll('.desk-top button').forEach(b=>b.onclick=()=>{const n=b.dataset.pane;
     document.querySelectorAll('.desk-top button').forEach(x=>x.classList.toggle('on',x===b));
     document.querySelectorAll('.pane').forEach(p=>p.hidden=p.dataset.p!==n);symEl.style.display=n==='chart'?'':'none';

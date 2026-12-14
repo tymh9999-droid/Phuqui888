@@ -2,7 +2,7 @@
 
 ## 1. What you are selling
 
-| | Free | Pro: $11.99 a year |
+| | Free | Pro: $9.99 a year |
 |---|---|---|
 | Trade journal, calendar, equity curve | ✓ | ✓ |
 | Size, P&L, DCA and Monte Carlo odds calculators | ✓ | ✓ |
@@ -33,7 +33,7 @@ const BUY={payhip:'https://payhip.com/b/XXXX',gumroad:'https://yourname.gumroad.
 
 ## 3. Payhip listing
 
-- **Product type:** Membership / subscription, billed yearly at $11.99, with license keys turned on.
+- **Product type:** Membership / subscription, billed yearly at $9.99, with license keys turned on.
 - **Title:** TradeWise Notebook Pro: Trading Journal + Edge Lab (1 year)
 - **Description:**
 
@@ -48,14 +48,14 @@ const BUY={payhip:'https://payhip.com/b/XXXX',gumroad:'https://yourname.gumroad.
 > • 19 lessons on risk, probability and market structure
 > • 14 languages, works offline, and your data never leaves your device
 >
-> Free plan available. Pro is $11.99 a year (about $1 a month).
+> Free plan available. Pro is $9.99 a year (about $1 a month).
 > After purchase you get a license key and the app link. Paste the key in Settings → Unlock.
 >
 > Education only, not financial advice. Trading carries a real risk of loss.
 
 ## 4. Gumroad listing
 
-- **Type:** Membership, yearly at $11.99. Turn on "Generate a unique license key per sale".
+- **Type:** Membership, yearly at $9.99. Turn on "Generate a unique license key per sale".
 - **Name:** TradeWise Notebook Pro (yearly)
 - **Summary line:** The trading journal that tells you if your edge is real.
 - Use the same description as Payhip. Add 3 or 4 screenshots: Home, Edge Lab, Calculators and Share card.
@@ -66,7 +66,7 @@ const BUY={payhip:'https://payhip.com/b/XXXX',gumroad:'https://yourname.gumroad.
 **Facebook / Instagram (carousel of 4 screenshots)**
 > Your win rate means nothing after 20 trades. 📉
 > TradeWise Edge Lab shows the *probability* that your setup really works, from your own journal.
-> Free to start. Pro $11.99/year. Link in bio → jointradewise.com
+> Free to start. Pro $9.99/year. Link in bio → jointradewise.com
 > #tradingjournal #daytrading #futurestrading #propfirm #forex #crypto
 
 **TikTok / Reels (15–25 s script)**
@@ -89,7 +89,7 @@ I couldn't reach the site from this session (DNS lookup failed), so check these 
 
 - [ ] Does the domain resolve? Open it on your phone with Wi-Fi off.
 - [ ] `/app/` serves these files: `index.html, i18n.js, sw.js, manifest.webmanifest, icon-*.png`.
-- [ ] The homepage has a clear "Open free app" button and a "Get Pro $11.99/yr" button.
+- [ ] The homepage has a clear "Open free app" button and a "Get Pro $9.99/yr" button.
 - [ ] Pages exist: Privacy policy, Terms, Refund policy, and a risk disclaimer in the footer.
 - [ ] `<title>`, meta description, Open Graph image, `robots.txt` and `sitemap.xml` are set, and the sitemap is submitted in Google Search Console.
 - [ ] The Cloudflare license worker allows the `https://jointradewise.com` origin and rejects expired yearly memberships.

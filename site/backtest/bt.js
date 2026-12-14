@@ -76,7 +76,7 @@
 
   /* ---------------- state ---------------- */
   const S = { sess: null, sym: null, src: null, base: [], cur: -1, disp: [], dtf: '1h', eng: null, playing: false, timer: 0, busy: false, more: null, ended: false,
-    side: 'long', otype: 'market', smode: 'risk', pick: null, tool: '', trend1: null, ind: LS.get('twbt1.ind', null), theme: LS.get('twbt1.theme', 'dark'),
+    side: 'long', otype: 'market', smode: 'risk', pick: null, tool: '', trend1: null, ind: LS.get('twbt1.ind', null), theme: (function(){ try { const v = localStorage.getItem('tw-theme'); return v === 'light' || v === 'dark' ? v : 'dark'; } catch (e) { return 'dark'; } })(),
     speed: LS.get('twbt1.speed', 500), tab: 'pos', meta: {}, lines: [], drawLines: [], trendSeries: [], indSeries: {}, dirty: 0 };
   if (!S.ind) S.ind = { ema1: { on: true, n: 20 }, ema2: { on: true, n: 50 }, ema3: { on: false, n: 200 }, sma: { on: false, n: 20 }, bb: { on: false, n: 20, k: 2 }, vwap: { on: false }, rsi: { on: false, n: 14 }, vol: { on: true } };
   const SETUPS = ['Breakout', 'Pullback', 'Reversal', 'Trend continuation', 'Range', 'Liquidity sweep', 'Fair value gap', 'Order block', 'Supply / demand', 'News', 'Other'];
@@ -113,18 +113,18 @@
   function rsi(c, n) { const o = new Array(c.length).fill(null); if (c.length <= n) return o; let g = 0, l = 0; for (let i = 1; i <= n; i++) { const d = c[i] - c[i - 1]; if (d > 0) g += d; else l -= d; } g /= n; l /= n; o[n] = l === 0 ? 100 : 100 - 100 / (1 + g / l);
     for (let i = n + 1; i < c.length; i++) { const d = c[i] - c[i - 1]; g = (g * (n - 1) + Math.max(d, 0)) / n; l = (l * (n - 1) + Math.max(-d, 0)) / n; o[i] = l === 0 ? 100 : 100 - 100 / (1 + g / l); } return o; }
   function vwap(b) { const o = []; let day = -1, pv = 0, vv = 0; for (const x of b) { const d = Math.floor(x.t / 86400); if (d !== day) { day = d; pv = 0; vv = 0; } pv += (x.h + x.l + x.c) / 3 * (x.v || 0); vv += x.v || 0; o.push(vv > 0 ? pv / vv : null); } return o; }
-  const IND_DEF = { ema1: ['EMA', '#f0b90b'], ema2: ['EMA', '#7aa2ff'], ema3: ['EMA', '#c084fc'], sma: ['SMA', '#e5e7eb'], vwap: ['VWAP', '#22d3ee'] };
+  const IND_DEF = { ema1: ['EMA', '#f0b90b'], ema2: ['EMA', '#a3a3a3'], ema3: ['EMA', '#c084fc'], sma: ['SMA', '#e5e7eb'], vwap: ['VWAP', '#e879a6'] };
   function buildIndicators() {
     for (const s of Object.values(S.indSeries)) chart.removeSeries(s);
     S.indSeries = {};
     const line = (c, w, ls, pane) => chart.addSeries(LC.LineSeries, { color: c, lineWidth: w || 1, lineStyle: ls || 0, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false }, pane || 0);
     for (const k of ['ema1', 'ema2', 'ema3', 'sma', 'vwap']) if (S.ind[k].on) S.indSeries[k] = line(IND_DEF[k][1], 1.5);
-    if (S.ind.bb.on) { S.indSeries.bbm = line('#94a3b8', 1, 2); S.indSeries.bbu = line('#64748b', 1); S.indSeries.bbl = line('#64748b', 1); }
+    if (S.ind.bb.on) { S.indSeries.bbm = line('#a3a3a3', 1, 2); S.indSeries.bbu = line('#737373', 1); S.indSeries.bbl = line('#737373', 1); }
     if (S.ind.vol.on) { S.indSeries.vol = chart.addSeries(LC.HistogramSeries, { priceScaleId: 'vol', priceFormat: { type: 'volume' }, lastValueVisible: false, priceLineVisible: false }); chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } }); }
     if (S.ind.rsi.on) {
       S.indSeries.rsi = line('#c084fc', 1.5, 0, 1);
-      S.indSeries.rsi.createPriceLine({ price: 70, color: '#64748b', lineStyle: 2, lineWidth: 1, axisLabelVisible: false });
-      S.indSeries.rsi.createPriceLine({ price: 30, color: '#64748b', lineStyle: 2, lineWidth: 1, axisLabelVisible: false });
+      S.indSeries.rsi.createPriceLine({ price: 70, color: '#737373', lineStyle: 2, lineWidth: 1, axisLabelVisible: false });
+      S.indSeries.rsi.createPriceLine({ price: 30, color: '#737373', lineStyle: 2, lineWidth: 1, axisLabelVisible: false });
       try { chart.panes()[1].setHeight(110); } catch (e) { /* older layout */ }
     }
     indData(true);
@@ -218,7 +218,7 @@
       let a = D.bucket(d.t1, sec), b = D.bucket(d.t2, sec);
       if (a === b || a > last || b > last) continue;
       let p1 = d.p1, p2 = d.p2; if (a > b) { [a, b] = [b, a]; [p1, p2] = [p2, p1]; }
-      const s = chart.addSeries(LC.LineSeries, { color: '#7aa2ff', lineWidth: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+      const s = chart.addSeries(LC.LineSeries, { color: css('--ac'), lineWidth: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
       s.setData([{ time: ct(a), value: p1 }, { time: ct(b), value: p2 }]);
       S.trendSeries.push(s);
     }
@@ -563,7 +563,7 @@
   function svgHist(items, w, h) {          // items: [{k,n,pos}]
     const m = Math.max(1, ...items.map(x => x.n)), bw = (w - 20) / items.length;
     return `<svg viewBox="0 0 ${w} ${h}" role="img">${items.map((x, i) => { const hh = x.n / m * (h - 34), cx = 10 + i * bw;
-      return `<rect x="${(cx + bw * .12).toFixed(1)}" y="${(h - 18 - hh).toFixed(1)}" width="${(bw * .76).toFixed(1)}" height="${hh.toFixed(1)}" rx="2" fill="${x.pos ? '#089981' : x.pos === false ? '#f23645' : '#64748b'}"/><text x="${(cx + bw / 2).toFixed(1)}" y="${(h - 22 - hh).toFixed(1)}" text-anchor="middle" font-size="10" fill="var(--tx2)">${x.n || ''}</text><text x="${(cx + bw / 2).toFixed(1)}" y="${h - 4}" text-anchor="middle" font-size="10" fill="var(--mu)">${x.k}</text>`; }).join('')}</svg>`;
+      return `<rect x="${(cx + bw * .12).toFixed(1)}" y="${(h - 18 - hh).toFixed(1)}" width="${(bw * .76).toFixed(1)}" height="${hh.toFixed(1)}" rx="2" fill="${x.pos ? '#089981' : x.pos === false ? '#f23645' : '#737373'}"/><text x="${(cx + bw / 2).toFixed(1)}" y="${(h - 22 - hh).toFixed(1)}" text-anchor="middle" font-size="10" fill="var(--tx2)">${x.n || ''}</text><text x="${(cx + bw / 2).toFixed(1)}" y="${h - 4}" text-anchor="middle" font-size="10" fill="var(--mu)">${x.k}</text>`; }).join('')}</svg>`;
   }
   function monteCarlo(pnls, start, runs) {
     if (pnls.length < 5) return null;
@@ -748,7 +748,7 @@
     $('#bInd').onclick = e => { e.stopPropagation(); if ($('#dd')) closeDD(); else openInd(e.currentTarget); };
     document.addEventListener('click', e => { if ($('#dd') && !e.target.closest('#dd')) closeDD(); });
     $('#bLang').onclick = () => { lang = lang === 'vi' ? 'en' : 'vi'; LS.set('twbt1.lang', lang); applyLang(); renderTicket(); renderTables(); renderKpis(); legend(null); };
-    $('#bTheme').onclick = () => { S.theme = S.theme === 'light' ? 'dark' : 'light'; LS.set('twbt1.theme', S.theme); applyTheme(); };
+    $('#bTheme').onclick = () => { S.theme = S.theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('tw-theme', S.theme); } catch (e) {} applyTheme(); };
     $('#bCloseAll').onclick = () => { if (!S.eng || !S.eng.pos.length) return; S.eng.closeAll('manual'); afterChange(true); };
     $('#bClearDraw').onclick = () => { if (!S.sess) return; S.sess.draws = []; drawLines(); drawTrends(); saveSoon(); };
     $('#bFit').onclick = () => chart.timeScale().scrollToRealTime();
@@ -797,7 +797,7 @@
     });
     window.addEventListener('beforeunload', () => { if (S.sess) saveNow(); });
   }
-  function applyTheme() { document.body.classList.toggle('light', S.theme === 'light'); if (chart) chart.applyOptions(chartTheme()); $('meta[name=theme-color]').setAttribute('content', css('--bg')); }
+  function applyTheme() { document.body.classList.toggle('light', S.theme === 'light'); document.documentElement.setAttribute('data-theme', S.theme); if (chart) chart.applyOptions(chartTheme()); $('meta[name=theme-color]').setAttribute('content', css('--bg')); }
 
   /* ---------------- boot ---------------- */
   function boot() {

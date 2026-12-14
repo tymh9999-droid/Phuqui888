@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Free Backtesting Simulator: replay crypto, forex, gold, futures and stocks | TradeWise</title>
-<meta name="description" content="Free bar-by-bar backtesting in your browser. Replay crypto, forex, gold, futures, indices and stocks, place market, limit and stop orders with stop loss and take profit, and get a full statistics report. Send the trades to your TradeWise Notebook journal.">
+<meta name="description" content="Free bar-by-bar backtesting in your browser for crypto, forex, gold, futures and stocks. Trade the replay and get win rate, expectancy and drawdown.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://jointradewise.com/backtest/">
 <meta property="og:title" content="TradeWise Backtest: free market replay and strategy statistics">
 <meta property="og:description" content="Replay the market bar by bar, trade it, and see your win rate, profit factor, expectancy and drawdown. Free, in your browser.">
 <meta property="og:url" content="https://jointradewise.com/backtest/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0b0e14">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="/assets/logo.svg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TradeWise Backtest","url":"https://jointradewise.com/backtest/","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free bar-by-bar trading backtest simulator with statistics for crypto, forex, gold, futures, indices and stocks."}</script>
 <script>
 /* Site settings. dataApi = URL of the tradewise-data Worker (forex, gold, futures, indices, stocks). Empty = crypto and CSV only. */
-window.TWBT_CFG = { dataApi: '', appUrl: 'https://app.jointradewise.com/app/', productUrl: '/product' };
+window.TWBT_CFG = { dataApi: 'https://tradewise-data.educationtradewise.workers.dev', appUrl: 'https://app.jointradewise.com/app/', productUrl: '/product' };
 </script>
 <style>
-:root{--bg:#0b0e14;--p1:#0f131b;--p2:#161b26;--p3:#1c2230;--ln:#1f2633;--ln2:#273042;--tx:#d6dbe6;--tx2:#aab2c3;--mu:#8b93a7;--up:#089981;--up2:#3ddc97;--dn:#f23645;--dn2:#ff8a95;--ac:#3b6ef5;--ac2:#7aa2ff;--wa:#f0a020;
+:root{--bg:#000000;--p1:#0b0b0b;--p2:#141414;--p3:#1c1c1c;--ln:#222222;--ln2:#303030;--tx:#ededed;--tx2:#b4b4b4;--mu:#8a8a8a;--up:#089981;--up2:#3ddc97;--dn:#f23645;--dn2:#ff8a95;--ac:#f2f2f2;--ac2:#d4d4d4;--acink:#000;--wa:#f0a020;
   --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
-body.light{--bg:#f4f6fa;--p1:#ffffff;--p2:#f3f5f9;--p3:#e9edf4;--ln:#e3e7ee;--ln2:#d5dbe5;--tx:#141821;--tx2:#3b4352;--mu:#6b7385;--up2:#0a8f63;--dn2:#d92635;--ac2:#2f5fe0;color-scheme:light}
+body.light{--bg:#ffffff;--p1:#ffffff;--p2:#f5f5f5;--p3:#ebebeb;--ln:#e5e5e5;--ln2:#d4d4d4;--tx:#111111;--tx2:#3a3a3a;--mu:#6b6b6b;--up2:#0a8f63;--dn2:#d92635;--ac:#111111;--ac2:#3a3a3a;--acink:#fff;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -35,7 +35,7 @@ a{color:var(--ac2);text-decoration:none}
 /* top bar */
 .top{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--p1);border-bottom:1px solid var(--ln);flex-wrap:wrap;position:relative;z-index:5}
 .brand{display:flex;align-items:center;gap:8px;color:var(--tx);font-weight:700;font-size:15px;white-space:nowrap}
-.brand i{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--up2),var(--ac));display:grid;place-items:center;color:#fff;font:800 13px var(--sans);font-style:normal}
+.brand i{width:26px;height:26px;border-radius:7px;background:var(--ac);display:grid;place-items:center;color:var(--acink);font:800 13px var(--sans);font-style:normal}
 .brand span{font-weight:500;color:var(--mu)}
 .sym{display:flex;flex-direction:column;align-items:flex-start;padding:4px 10px;border:1px solid var(--ln2);border-radius:8px;background:var(--p2);min-width:120px;line-height:1.2}
 .sym b{font-size:14px}.sym small{color:var(--mu);font-size:11px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -47,7 +47,7 @@ a{color:var(--ac2);text-decoration:none}
 .rp{display:flex;align-items:center;gap:4px}
 .ib{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--ln2);background:var(--p2);font-size:14px}
 .ib:hover{border-color:var(--ac)}
-.ib.play{background:var(--ac);border-color:var(--ac);color:#fff;width:38px}
+.ib.play{background:var(--ac);border-color:var(--ac);color:var(--acink);width:38px}
 .ib svg{width:16px;height:16px;fill:currentColor}
 select.sp{height:32px;border:1px solid var(--ln2);border-radius:8px;background:var(--p2);padding:0 6px;font-size:12px}
 .clock{font-size:12px;color:var(--tx2);padding:0 6px;white-space:nowrap}
@@ -60,7 +60,7 @@ select.sp{height:32px;border:1px solid var(--ln2);border-radius:8px;background:v
 .tb{display:flex;gap:6px;align-items:center}
 .btn{height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--ln2);background:var(--p2);font-weight:600;font-size:12px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .btn:hover{border-color:var(--ac)}
-.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--acink)}
 .btn.grn{background:var(--up);border-color:var(--up);color:#fff}
 /* workspace */
 .ws{flex:1;display:grid;grid-template-columns:44px minmax(0,1fr) 312px;grid-template-rows:minmax(320px,1fr) auto;min-height:0}
@@ -75,7 +75,7 @@ select.sp{height:32px;border:1px solid var(--ln2);border-radius:8px;background:v
 .legend .l1{display:flex;gap:10px;flex-wrap:wrap}
 .legend b{font-weight:700}
 .legend .ind{display:flex;gap:10px;flex-wrap:wrap;font-size:11px}
-.pickhint{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:4;background:var(--ac);color:#fff;padding:6px 12px;border-radius:999px;font-weight:600;font-size:12px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.pickhint{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:4;background:var(--ac);color:var(--acink);padding:6px 12px;border-radius:999px;font-weight:600;font-size:12px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .ovl{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 86%,transparent);text-align:center;padding:20px}
 .ovl[hidden]{display:none}.ovl .card{max-width:420px}
 .ovl h2{font-size:20px;margin-bottom:8px}
@@ -118,7 +118,7 @@ select.sp{height:32px;border:1px solid var(--ln2);border-radius:8px;background:v
 .mini div{display:flex;flex-direction:column}
 .mini span{font-size:10px;color:var(--mu)}
 .mini b{font-family:var(--mono);font-size:14px}
-.cta{background:linear-gradient(135deg,color-mix(in srgb,var(--up) 22%,var(--p2)),var(--p2));border-color:color-mix(in srgb,var(--up) 40%,var(--ln))}
+.cta{background:var(--p2);border-color:var(--ln2)}
 .cta p{font-size:12px;color:var(--tx2);margin:4px 0 10px}
 .cta .btn{width:100%;justify-content:center}
 /* bottom */
@@ -267,7 +267,7 @@ table.t input{width:92px;border:1px solid var(--ln2);background:var(--p2);border
     <button class="go" id="oGo">Buy</button>
     <p class="hint"><kbd>Space</kbd> <span data-t>play / pause</span> · <kbd>→</kbd> <span data-t>next bar</span> · <kbd>Shift</kbd>+<kbd>→</kbd> <span data-t>next candle</span> · <kbd>Esc</kbd> <span data-t>cancel</span></p>
     <div class="box"><h4><span data-t>This session</span><button class="sb" id="bStats2" data-t>Full report</button></h4><div class="mini" id="mini"></div></div>
-    <div class="box cta"><h4 data-t>Journal it</h4><p data-t>Send these trades to TradeWise Notebook to tag mistakes, track emotions and compare backtest with live results.</p><button class="btn grn" id="bSend" data-t>Send to TradeWise Notebook</button></div>
+    <div class="box cta"><h4 data-t>Journal it</h4><p data-t>Send these trades to TradeWise Notebook to tag mistakes, track emotions and compare backtest with live results.</p><button class="btn pri" id="bSend" data-t>Send to TradeWise Notebook</button></div>
   </aside>
 
   <section class="bt">
