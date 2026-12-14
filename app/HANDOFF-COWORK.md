@@ -1,3 +1,20 @@
+# Handoff for Cowork: TradeWise Notebook v8 (Dec 14, 2026)
+
+Deploy `TradeWise-Notebook.zip` (14 app files, same list as v7) to `summer-mouse-79d5`. `sw.js` is `tradewise-v8`.
+Changes (only `index.html`, `i18n2.js`, `sw.js`):
+1. **Backtest import:**
+   - Opens `/app/#bt=...` links from jointradewise.com/backtest/.
+   - Shows a confirmation sheet; nothing is saved before the user taps Import.
+   - Trades go into a separate "Backtest · SYMBOL" account.
+   - The link is read only on the device; all text is escaped and every number is checked.
+2. **Backtest accounts** are left out of the All accounts total and out of the free plan's one-account limit. Importing the same backtest again replaces its trades.
+3. **Journal → Trading files** links to the free Backtest (web only).
+4. **Translations:** new strings in all 14 languages.
+
+Full backtest guide: `backtest-handoff/HANDOFF-BACKTEST.md`.
+
+---
+
 # Handoff for Cowork: TradeWise Notebook v7 (Dec 11, 2026)
 
 ## Deploy rules (read first)

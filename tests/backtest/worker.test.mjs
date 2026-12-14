@@ -1,0 +1,27 @@
+// node tests/backtest/worker.test.mjs  — runs the data Worker against a fake Twelve Data API
+import W from '../../cloudflare/tradewise-data.js';
+let pass = 0, fail = 0; const ok = (n, c) => { if (c) pass++; else { fail++; console.log('FAIL', n); } };
+const store = new Map(); globalThis.caches = { default: { match: async k => store.get(k.url)?.clone(), put: async (k, r) => { store.set(k.url, r); } } };
+let calls = 0, lastUrl = '';
+globalThis.fetch = async (u) => { calls++; lastUrl = String(u); const p = new URL(u).searchParams;
+  if (p.get('symbol') === 'NDX' && p.get('interval') === '1min') return new Response(JSON.stringify({ status: 'error', code: 403, message: 'plan' }));
+  if (p.get('symbol') === 'SPY' && p.get('interval') === '1day') return new Response(JSON.stringify({ status: 'error', code: 400, message: 'No data is available on the specified dates' }));
+  return new Response(JSON.stringify({ status: 'ok', values: [{ datetime: '2024-01-02 10:00:00', open: '1.1', high: '1.2', low: '1.0', close: '1.15', volume: '0' }, { datetime: '2024-01-02 09:00:00', open: '1.0', high: '1.1', low: '0.9', close: '1.1' }] })); };
+const env = { TWELVEDATA_KEY: 'k' }, ctx = { waitUntil: p => p };
+const call = (q, origin = 'https://jointradewise.com', e = env) => W.fetch(new Request('https://data.x/' + q, { headers: origin ? { Origin: origin } : {} }), e, ctx);
+const from = Date.UTC(2024, 0, 2) / 1000, to = from + 86400;
+let r = await call(`bars?s=EURUSD&tf=1h&from=${from}&to=${to}`); let j = await r.json();
+ok('200', r.status === 200); ok('sorted bars', j.bars.length === 2 && j.bars[0][0] === from + 9 * 3600 && j.bars[1][1] === 1.1);
+ok('cors', r.headers.get('access-control-allow-origin') === 'https://jointradewise.com'); ok('symbol mapped', /symbol=EUR%2FUSD/.test(lastUrl)); ok('utc', /timezone=UTC/.test(lastUrl));
+const c0 = calls; r = await call(`bars?s=EURUSD&tf=1h&from=${from}&to=${to}`, 'https://app.jointradewise.com'); ok('cache hit', calls === c0 && r.headers.get('access-control-allow-origin') === 'https://app.jointradewise.com');
+ok('bad symbol', (await call(`bars?s=DOGE&tf=1h&from=${from}&to=${to}`)).status === 400);
+ok('bad tf', (await call(`bars?s=EURUSD&tf=2h&from=${from}&to=${to}`)).status === 400);
+ok('bad range', (await call(`bars?s=EURUSD&tf=1h&from=${to}&to=${from}`)).status === 400);
+ok('bad origin', (await call(`bars?s=EURUSD&tf=1h&from=${from}&to=${to}`, 'https://evil.example')).status === 403);
+ok('no key', (await call(`bars?s=GBPUSD&tf=1h&from=${from}&to=${to}`, undefined, {})).status === 503);
+ok('plan error', (await call(`bars?s=NQ&tf=1m&from=${from}&to=${from + 3600}`)).status === 502);
+r = await call(`bars?s=SPY&tf=1D&from=${from}&to=${to + 86400 * 5}`); ok('no data -> empty', r.status === 200 && (await r.json()).bars.length === 0);
+ok('health', (await (await call('health')).json()).key === true);
+ok('key not leaked', !JSON.stringify([...store.keys()]).includes('apikey'));
+ok('post refused', (await W.fetch(new Request('https://data.x/bars', { method: 'POST' }), env, ctx)).status === 405);
+console.log(`${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

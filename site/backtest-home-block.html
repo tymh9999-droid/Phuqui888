@@ -1,0 +1,49 @@
+<!-- TradeWise homepage: "Free Backtest" block. Paste it on the homepage below the app hero (or above the tools section).
+     Also add a nav link:  <a href="/backtest/">Backtest</a>  next to Tools in the site menu. -->
+<section id="tw-backtest" class="twb" aria-labelledby="twb-h">
+<style>
+.twb{margin:40px auto;max-width:1160px;border:1px solid #e6e8ec;border-radius:20px;background:#0b0e14;color:#d6dbe6;overflow:hidden}
+.twb-in{display:grid;grid-template-columns:1fr 1.05fr;gap:32px;align-items:center;padding:36px}
+.twb-k{display:inline-flex;gap:8px;align-items:center;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#3ddc97}
+.twb-k b{background:#3ddc97;color:#0b0e14;border-radius:99px;padding:4px 9px;letter-spacing:.04em}
+.twb h2{font:600 clamp(26px,3.2vw,38px)/1.12 "Playfair Display",Georgia,serif;margin:14px 0 12px;color:#fff}
+.twb p{font:400 16px/1.6 Inter,system-ui,sans-serif;color:#aab2c3;margin:0 0 14px}
+.twb ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;font:500 15px/1.4 Inter,system-ui,sans-serif;color:#e6e9f0}
+.twb li:before{content:"✓";color:#3ddc97;font-weight:700;margin-right:10px}
+.twb-cta{display:flex;flex-wrap:wrap;gap:10px}
+.twb-cta a{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:12px;font:600 15px Inter,system-ui,sans-serif;text-decoration:none}
+.twb-cta .p{background:#3ddc97;color:#0b0e14}.twb-cta .s{border:1px solid #273042;color:#d6dbe6}
+.twb-fig{background:#0f131b;border:1px solid #1f2633;border-radius:14px;padding:14px}
+.twb-fig svg{width:100%;height:auto;display:block}
+.twb small{display:block;margin-top:14px;font:400 12px/1.5 Inter,system-ui,sans-serif;color:#8b93a7}
+@media (max-width:860px){.twb-in{grid-template-columns:1fr;padding:24px}.twb{margin:24px 12px}}
+</style>
+<div class="twb-in">
+  <div>
+    <span class="twb-k"><b>FREE</b> Backtest simulator</span>
+    <h2 id="twb-h">Replay the market. Trade it bar by bar. See if your strategy has an edge.</h2>
+    <p>Pick a market and a date, then trade the chart as it unfolds, without seeing what comes next.</p>
+    <ul>
+      <li>Crypto, forex, gold, silver, oil, index futures, indices, stocks and ETFs</li>
+      <li>Market, limit and stop orders with stop loss, take profit and risk-based sizing</li>
+      <li>Full report: win rate, profit factor, expectancy in R, drawdown, Monte Carlo</li>
+      <li>Send every trade to TradeWise Notebook to journal it next to your live trades</li>
+    </ul>
+    <div class="twb-cta"><a class="p" href="/backtest/">Start backtesting free</a><a class="s" href="/app/">Open the journal app</a></div>
+    <small>Runs in your browser. Sessions are saved on your device. Backtest results are hypothetical and do not guarantee future results.</small>
+  </div>
+  <div class="twb-fig" aria-hidden="true">
+    <svg viewBox="0 0 560 300"><g stroke="#1f2633"><path d="M0 60H560M0 120H560M0 180H560M0 240H560"/></g>
+      <g id="c"></g>
+      <rect x="330" y="92" width="200" height="54" fill="#089981" opacity=".16"/><rect x="330" y="146" width="200" height="28" fill="#f23645" opacity=".16"/>
+      <path d="M330 92H530" stroke="#089981" stroke-dasharray="5 4"/><path d="M330 146H530" stroke="#3ddc97" stroke-width="2"/><path d="M330 174H530" stroke="#f23645" stroke-dasharray="5 4"/>
+      <text x="536" y="96" fill="#3ddc97" font-size="11" font-family="monospace">TP +2R</text><text x="536" y="178" fill="#ff8a95" font-size="11" font-family="monospace">SL</text>
+      <path d="M330 20V290" stroke="#3b6ef5" stroke-dasharray="3 3"/>
+    </svg>
+  </div>
+</div>
+<script>
+(function(){var g=document.querySelector('#tw-backtest #c');if(!g)return;var y=200,h='';for(var i=0;i<26;i++){var o=y,c=y+((i*37)%23-11)*1.6-(i>12?3:0);var hi=Math.min(o,c)-6-(i*13)%9,lo=Math.max(o,c)+6+(i*7)%8,x=12+i*12.2,up=c<o;
+h+='<path d="M'+(x+3)+' '+hi+'V'+lo+'" stroke="'+(up?'#089981':'#f23645')+'"/><rect x="'+x+'" y="'+Math.min(o,c)+'" width="7" height="'+Math.max(2,Math.abs(c-o))+'" fill="'+(up?'#089981':'#f23645')+'"/>';y=c;}g.innerHTML=h;})();
+</script>
+</section>

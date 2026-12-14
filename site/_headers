@@ -9,3 +9,15 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://tradewise-license.educationtradewise.workers.dev https://tradewise-reviews.educationtradewise.workers.dev; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'
+
+# Backtest page (jointradewise.com/backtest). Crypto candles come straight from Binance's public API;
+# other markets come from the tradewise-data Worker. Replace the workers.dev host below if the Worker
+# gets a custom route (for example https://data.jointradewise.com) and put the same URL in TWBT_CFG.dataApi.
+/backtest/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://data-api.binance.vision https://api.binance.com https://tradewise-data.educationtradewise.workers.dev; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'
+
+/backtest/lib/*
+  Cache-Control: public, max-age=2592000

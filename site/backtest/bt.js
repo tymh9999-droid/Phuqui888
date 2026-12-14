@@ -1,0 +1,812 @@
+/* TradeWise Backtest UI. Uses LightweightCharts (TradingView), TWBT (engine.js), TWSYM (symbols.js), TWD (data.js). */
+(function () {
+  'use strict';
+  const LC = window.LightweightCharts, E = window.TWBT, SY = window.TWSYM, D = window.TWD;
+  const CFG = Object.assign({ dataApi: '', appUrl: '/app/', productUrl: '/product' }, window.TWBT_CFG || {});
+  const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fin = x => typeof x === 'number' && Number.isFinite(x);
+  const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }, del(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } } };
+
+  /* ---------------- language ---------------- */
+  const VI = {
+    'Balance': 'Số dư', 'Open P&L': 'Lãi/lỗ mở', 'Net P&L': 'Lãi/lỗ ròng', 'Indicators': 'Chỉ báo', 'Statistics': 'Thống kê', 'Sessions': 'Phiên',
+    'New session': 'Phiên mới', 'Buy': 'Mua', 'Sell': 'Bán', 'Market': 'Thị trường', 'Limit': 'Giới hạn', 'Stop': 'Dừng', 'Order price': 'Giá đặt lệnh',
+    'Size': 'Khối lượng', 'Risk %': 'Rủi ro %', 'Risk $': 'Rủi ro $', 'Units': 'Số lượng', 'Stop loss': 'Cắt lỗ', 'Take profit': 'Chốt lời', 'No TP': 'Không TP',
+    'Setup': 'Setup', 'Note': 'Ghi chú', 'play / pause': 'chạy / dừng', 'next bar': 'nến kế', 'next candle': 'nến khung này', 'cancel': 'hủy',
+    'This session': 'Phiên này', 'Full report': 'Báo cáo đầy đủ', 'Journal it': 'Ghi nhật ký',
+    'Send these trades to TradeWise Notebook to tag mistakes, track emotions and compare backtest with live results.': 'Gửi các lệnh này sang TradeWise Notebook để gắn lỗi, theo dõi cảm xúc và so sánh backtest với giao dịch thật.',
+    'Send to TradeWise Notebook': 'Gửi sang TradeWise Notebook', 'Positions': 'Vị thế', 'Orders': 'Lệnh chờ', 'History': 'Lịch sử', 'Close all': 'Đóng tất cả',
+    'Backtest results are hypothetical and do not include every real trading cost. Past performance does not guarantee future results. Not financial advice.': 'Kết quả backtest là giả định và không gồm mọi chi phí giao dịch thật. Kết quả quá khứ không đảm bảo tương lai. Không phải lời khuyên tài chính.',
+    'How fills work': 'Cách khớp lệnh', 'Trades': 'Số lệnh', 'Win rate': 'Tỷ lệ thắng', 'Profit factor': 'Hệ số lợi nhuận', 'Max drawdown': 'Sụt giảm tối đa',
+    'Expectancy': 'Kỳ vọng', 'Avg R': 'R trung bình', 'Side': 'Chiều', 'Qty': 'KL', 'Entry': 'Giá vào', 'Exit': 'Giá ra', 'P&L': 'Lãi/lỗ', 'Opened': 'Mở lúc',
+    'Closed': 'Đóng lúc', 'Reason': 'Lý do', 'Type': 'Loại', 'Price': 'Giá', 'No open positions.': 'Chưa có vị thế mở.', 'No pending orders.': 'Không có lệnh chờ.',
+    'No closed trades yet.': 'Chưa có lệnh đóng.', 'Long': 'Mua', 'Short': 'Bán', 'Start backtest': 'Bắt đầu backtest', 'Cancel': 'Hủy', 'Close': 'Đóng',
+    'Market to replay': 'Thị trường để replay', 'Search symbol or name': 'Tìm mã hoặc tên', 'Replay timeframe': 'Khung thời gian replay', 'Start date': 'Ngày bắt đầu',
+    'Random date': 'Ngày ngẫu nhiên', 'Starting balance': 'Số dư ban đầu', 'Commission per side': 'Phí mỗi chiều', 'Slippage': 'Trượt giá',
+    'Stop loss and take profit in the same bar': 'Cắt lỗ và chốt lời trong cùng một nến', 'Stop loss first (conservative)': 'Ưu tiên cắt lỗ (thận trọng)',
+    'Follow the bar path': 'Theo đường đi của nến', 'Session name': 'Tên phiên', 'Upload CSV': 'Tải file CSV', 'All': 'Tất cả', 'Needs data server': 'Cần máy chủ dữ liệu',
+    'Loading candles…': 'Đang tải nến…', 'End of available data.': 'Đã hết dữ liệu.', 'Position closed': 'Đã đóng vị thế', 'Order filled': 'Lệnh đã khớp',
+    'Saved sessions': 'Các phiên đã lưu', 'Resume': 'Tiếp tục', 'Delete': 'Xóa', 'No saved sessions yet.': 'Chưa có phiên nào được lưu.',
+    'Backtest report': 'Báo cáo backtest', 'Equity curve': 'Đường vốn', 'Drawdown': 'Sụt giảm', 'R-multiple distribution': 'Phân bố R', 'By weekday': 'Theo thứ',
+    'By hour of entry': 'Theo giờ vào lệnh', 'By session': 'Theo phiên', 'Long vs short': 'Mua và bán', 'Exit reasons': 'Lý do thoát', 'All trades': 'Tất cả lệnh',
+    'Export CSV': 'Xuất CSV', 'TradeWise CSV': 'CSV TradeWise', 'Print / PDF': 'In / PDF', 'Net profit': 'Lợi nhuận ròng', 'Return': 'Lợi suất',
+    'Avg win': 'Lãi TB', 'Avg loss': 'Lỗ TB', 'Payoff ratio': 'Tỷ lệ lãi/lỗ', 'Largest win': 'Lãi lớn nhất', 'Largest loss': 'Lỗ lớn nhất',
+    'Max wins in a row': 'Thắng liên tiếp tối đa', 'Max losses in a row': 'Thua liên tiếp tối đa', 'Recovery factor': 'Hệ số hồi phục', 'Commissions': 'Phí',
+    'Avg holding time': 'Thời gian giữ TB', 'Breakeven win rate': 'Tỷ lệ thắng hòa vốn', 'Wins': 'Thắng', 'Losses': 'Thua',
+    'Close the open positions first, or they are not in the report.': 'Vị thế đang mở chưa được tính vào báo cáo.', 'Indicators on chart': 'Chỉ báo trên biểu đồ',
+    'Volume': 'Khối lượng', 'Language': 'Ngôn ngữ', 'Session': 'Phiên', 'Net': 'Ròng', 'Click the chart to set the price': 'Bấm vào biểu đồ để đặt giá',
+    'Click a second candle to finish the line': 'Bấm nến thứ hai để hoàn tất đường', 'Click the chart to place a horizontal line': 'Bấm vào biểu đồ để vẽ đường ngang',
+    'Click the first candle of the trend line': 'Bấm nến đầu tiên của đường xu hướng', 'Monte Carlo (1,000 reshuffles of your trades)': 'Monte Carlo (xáo trộn 1.000 lần)',
+    'For a buy, the stop loss must be below the entry price.': 'Lệnh mua: cắt lỗ phải thấp hơn giá vào.', 'For a buy, the take profit must be above the entry price.': 'Lệnh mua: chốt lời phải cao hơn giá vào.',
+    'For a sell, the stop loss must be above the entry price.': 'Lệnh bán: cắt lỗ phải cao hơn giá vào.', 'For a sell, the take profit must be below the entry price.': 'Lệnh bán: chốt lời phải thấp hơn giá vào.',
+    'For a buy, the stop loss must be below the current price.': 'Lệnh mua: cắt lỗ phải thấp hơn giá hiện tại.', 'For a buy, the take profit must be above the current price.': 'Lệnh mua: chốt lời phải cao hơn giá hiện tại.',
+    'For a sell, the stop loss must be above the current price.': 'Lệnh bán: cắt lỗ phải cao hơn giá hiện tại.', 'For a sell, the take profit must be below the current price.': 'Lệnh bán: chốt lời phải thấp hơn giá hiện tại.',
+    'A buy limit must be below the current price. Use a buy stop or a market order.': 'Lệnh mua giới hạn phải thấp hơn giá hiện tại. Hãy dùng lệnh mua dừng hoặc lệnh thị trường.',
+    'A sell limit must be above the current price. Use a sell stop or a market order.': 'Lệnh bán giới hạn phải cao hơn giá hiện tại. Hãy dùng lệnh bán dừng hoặc lệnh thị trường.',
+    'A buy stop must be above the current price. Use a buy limit or a market order.': 'Lệnh mua dừng phải cao hơn giá hiện tại. Hãy dùng lệnh mua giới hạn hoặc lệnh thị trường.',
+    'A sell stop must be below the current price. Use a sell limit or a market order.': 'Lệnh bán dừng phải thấp hơn giá hiện tại. Hãy dùng lệnh bán giới hạn hoặc lệnh thị trường.',
+    'Stop loss must be a positive price.': 'Cắt lỗ phải là giá dương.', 'Take profit must be a positive price.': 'Chốt lời phải là giá dương.',
+    'Account equity is zero or below. Reset the session to trade again.': 'Vốn tài khoản đã về 0 hoặc âm. Hãy mở phiên mới để giao dịch tiếp.', 'Enter an order price.': 'Nhập giá đặt lệnh.',
+    'Risk': 'Rủi ro', 'Reward': 'Lợi nhuận', 'Commission (est.)': 'Phí (ước tính)', 'Entry (est.)': 'Giá vào (ước tính)'
+  };
+  let lang = LS.get('twbt1.lang', (navigator.language || '').toLowerCase().startsWith('vi') ? 'vi' : 'en');
+  const T = s => (lang === 'vi' && VI[s]) || s;
+  function applyLang() {
+    document.documentElement.lang = lang;
+    for (const el of $$('[data-t]')) { if (!el.dataset.en) el.dataset.en = el.textContent.trim(); el.textContent = T(el.dataset.en); }
+    $('#bLang').textContent = lang === 'vi' ? 'EN' : 'VI';
+    const ib = $('#bInd'); if (ib) ib.title = T('Indicators');
+  }
+
+  /* ---------------- formatting ---------------- */
+  let PREC = 2;
+  const nf = (d, min) => new Intl.NumberFormat(lang === 'vi' ? 'vi-VN' : 'en-US', { minimumFractionDigits: min == null ? d : min, maximumFractionDigits: d });
+  const fm = (v, sign) => { if (!fin(v)) return '–'; const s = nf(2).format(Math.abs(v)); return (v < 0 ? '−$' : sign && v > 0 ? '+$' : '$') + s; };
+  const fp = v => fin(v) ? nf(PREC).format(v) : '–';
+  const fq = v => fin(v) ? nf(8, 0).format(v) : '–';
+  const pc = (v, d) => fin(v) ? nf(d == null ? 1 : d).format(v * 100) + '%' : '–';
+  const fr = v => fin(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + nf(2).format(Math.abs(v)) + 'R' : '–';
+  const cls = v => v > 0 ? 'up' : v < 0 ? 'dn' : '';
+  const TZ = -new Date().getTimezoneOffset() * 60;            // chart shows local time
+  const dts = t => { const d = new Date(t * 1000); return d.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-GB', { year: '2-digit', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }); };
+  const dur = s => s < 3600 ? Math.round(s / 60) + 'm' : s < 86400 ? (s / 3600).toFixed(1) + 'h' : (s / 86400).toFixed(1) + 'd';
+  const rnd = (v, p) => { const k = Math.pow(10, p); return Math.round(v * k) / k; };
+
+  /* ---------------- state ---------------- */
+  const S = { sess: null, sym: null, src: null, base: [], cur: -1, disp: [], dtf: '1h', eng: null, playing: false, timer: 0, busy: false, more: null, ended: false,
+    side: 'long', otype: 'market', smode: 'risk', pick: null, tool: '', trend1: null, ind: LS.get('twbt1.ind', null), theme: LS.get('twbt1.theme', 'dark'),
+    speed: LS.get('twbt1.speed', 500), tab: 'pos', meta: {}, lines: [], drawLines: [], trendSeries: [], indSeries: {}, dirty: 0 };
+  if (!S.ind) S.ind = { ema1: { on: true, n: 20 }, ema2: { on: true, n: 50 }, ema3: { on: false, n: 200 }, sma: { on: false, n: 20 }, bb: { on: false, n: 20, k: 2 }, vwap: { on: false }, rsi: { on: false, n: 14 }, vol: { on: true } };
+  const SETUPS = ['Breakout', 'Pullback', 'Reversal', 'Trend continuation', 'Range', 'Liquidity sweep', 'Fair value gap', 'Order block', 'Supply / demand', 'News', 'Other'];
+  const TFS = ['1m', '5m', '15m', '30m', '1h', '4h', '1D', '1W'];
+  const BASE_TFS = ['1m', '5m', '15m', '30m', '1h', '4h', '1D'];
+  const SPEEDS = [[1500, '0.7×'], [1000, '1×'], [500, '2×'], [250, '4×'], [100, '10×'], [40, '25×']];
+
+  /* ---------------- chart ---------------- */
+  let chart, cs, vol, mk;
+  const css = n => getComputedStyle(document.body).getPropertyValue(n).trim();
+  function chartTheme() {
+    return { layout: { background: { color: css('--bg') }, textColor: css('--mu'), fontFamily: getComputedStyle(document.body).fontFamily, attributionLogo: true },
+      grid: { vertLines: { color: css('--ln') }, horzLines: { color: css('--ln') } }, rightPriceScale: { borderColor: css('--ln2') }, timeScale: { borderColor: css('--ln2') } };
+  }
+  function initChart() {
+    chart = LC.createChart($('#chart'), Object.assign({ autoSize: true, crosshair: { mode: 0 }, timeScale: { timeVisible: true, secondsVisible: false, rightOffset: 12, borderColor: css('--ln2') },
+      localization: { priceFormatter: p => fp(p) } }, chartTheme()));
+    cs = chart.addSeries(LC.CandlestickSeries, { upColor: '#089981', downColor: '#f23645', borderVisible: false, wickUpColor: '#089981', wickDownColor: '#f23645' });
+    mk = LC.createSeriesMarkers(cs, []);
+    chart.subscribeClick(onChartClick);
+    chart.subscribeCrosshairMove(p => legend(p && p.time != null ? p.seriesData.get(cs) : null));
+  }
+  function setPrec() {
+    PREC = S.sym ? S.sym.prec : 2;
+    cs.applyOptions({ priceFormat: { type: 'price', precision: PREC, minMove: Math.pow(10, -PREC) } });
+  }
+  const ct = t => t + TZ;                                    // chart time
+  const cbar = b => ({ time: ct(b.t), open: b.o, high: b.h, low: b.l, close: b.c });
+
+  /* ---------------- indicators ---------------- */
+  function ema(c, n) { const o = new Array(c.length).fill(null); if (c.length < n) return o; let s = 0; for (let i = 0; i < n; i++) s += c[i]; let v = s / n; o[n - 1] = v; const k = 2 / (n + 1); for (let i = n; i < c.length; i++) { v = c[i] * k + v * (1 - k); o[i] = v; } return o; }
+  function sma(c, n) { const o = new Array(c.length).fill(null); let s = 0; for (let i = 0; i < c.length; i++) { s += c[i]; if (i >= n) s -= c[i - n]; if (i >= n - 1) o[i] = s / n; } return o; }
+  function bb(c, n, k) { const m = sma(c, n), up = m.slice(), lo = m.slice(); for (let i = n - 1; i < c.length; i++) { let v = 0; for (let j = i - n + 1; j <= i; j++) v += (c[j] - m[i]) ** 2; const s = Math.sqrt(v / n); up[i] = m[i] + k * s; lo[i] = m[i] - k * s; } return [m, up, lo]; }
+  function rsi(c, n) { const o = new Array(c.length).fill(null); if (c.length <= n) return o; let g = 0, l = 0; for (let i = 1; i <= n; i++) { const d = c[i] - c[i - 1]; if (d > 0) g += d; else l -= d; } g /= n; l /= n; o[n] = l === 0 ? 100 : 100 - 100 / (1 + g / l);
+    for (let i = n + 1; i < c.length; i++) { const d = c[i] - c[i - 1]; g = (g * (n - 1) + Math.max(d, 0)) / n; l = (l * (n - 1) + Math.max(-d, 0)) / n; o[i] = l === 0 ? 100 : 100 - 100 / (1 + g / l); } return o; }
+  function vwap(b) { const o = []; let day = -1, pv = 0, vv = 0; for (const x of b) { const d = Math.floor(x.t / 86400); if (d !== day) { day = d; pv = 0; vv = 0; } pv += (x.h + x.l + x.c) / 3 * (x.v || 0); vv += x.v || 0; o.push(vv > 0 ? pv / vv : null); } return o; }
+  const IND_DEF = { ema1: ['EMA', '#f0b90b'], ema2: ['EMA', '#7aa2ff'], ema3: ['EMA', '#c084fc'], sma: ['SMA', '#e5e7eb'], vwap: ['VWAP', '#22d3ee'] };
+  function buildIndicators() {
+    for (const s of Object.values(S.indSeries)) chart.removeSeries(s);
+    S.indSeries = {};
+    const line = (c, w, ls, pane) => chart.addSeries(LC.LineSeries, { color: c, lineWidth: w || 1, lineStyle: ls || 0, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false }, pane || 0);
+    for (const k of ['ema1', 'ema2', 'ema3', 'sma', 'vwap']) if (S.ind[k].on) S.indSeries[k] = line(IND_DEF[k][1], 1.5);
+    if (S.ind.bb.on) { S.indSeries.bbm = line('#94a3b8', 1, 2); S.indSeries.bbu = line('#64748b', 1); S.indSeries.bbl = line('#64748b', 1); }
+    if (S.ind.vol.on) { S.indSeries.vol = chart.addSeries(LC.HistogramSeries, { priceScaleId: 'vol', priceFormat: { type: 'volume' }, lastValueVisible: false, priceLineVisible: false }); chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } }); }
+    if (S.ind.rsi.on) {
+      S.indSeries.rsi = line('#c084fc', 1.5, 0, 1);
+      S.indSeries.rsi.createPriceLine({ price: 70, color: '#64748b', lineStyle: 2, lineWidth: 1, axisLabelVisible: false });
+      S.indSeries.rsi.createPriceLine({ price: 30, color: '#64748b', lineStyle: 2, lineWidth: 1, axisLabelVisible: false });
+      try { chart.panes()[1].setHeight(110); } catch (e) { /* older layout */ }
+    }
+    indData(true);
+  }
+  let indCache = {};
+  function indData(full) {
+    const b = S.disp, c = b.map(x => x.c), out = {};
+    const put = (k, arr) => { out[k] = arr; const s = S.indSeries[k]; if (!s) return; const n = b.length;
+      if (full) s.setData(b.map((x, i) => arr[i] == null ? { time: ct(x.t) } : { time: ct(x.t), value: arr[i] }));
+      else if (n && arr[n - 1] != null) s.update({ time: ct(b[n - 1].t), value: arr[n - 1] }); };
+    for (const k of ['ema1', 'ema2', 'ema3']) if (S.ind[k].on) put(k, ema(c, S.ind[k].n));
+    if (S.ind.sma.on) put('sma', sma(c, S.ind.sma.n));
+    if (S.ind.vwap.on) put('vwap', vwap(b));
+    if (S.ind.bb.on) { const [m, u, l] = bb(c, S.ind.bb.n, S.ind.bb.k); put('bbm', m); put('bbu', u); put('bbl', l); }
+    if (S.ind.rsi.on) put('rsi', rsi(c, S.ind.rsi.n));
+    if (S.indSeries.vol) { const vs = S.indSeries.vol, col = x => x.c >= x.o ? 'rgba(8,153,129,.45)' : 'rgba(242,54,69,.45)';
+      if (full) vs.setData(b.map(x => ({ time: ct(x.t), value: x.v || 0, color: col(x) }))); else if (b.length) { const x = b[b.length - 1]; vs.update({ time: ct(x.t), value: x.v || 0, color: col(x) }); } }
+    indCache = out;
+  }
+
+  /* ---------------- display bars ---------------- */
+  const tfSec = tf => D.TF[tf];
+  function rebuildDisp() {
+    const sec = tfSec(S.dtf);
+    S.disp = S.dtf === S.sess.tf ? S.base.slice(0, S.cur + 1).map(b => Object.assign({}, b)) : D.resample(S.base.slice(0, S.cur + 1), sec);
+    cs.setData(S.disp.map(cbar));
+    indData(true); drawMarkers(); drawTrends(); legend(null);
+  }
+  function pushDisp(b) {
+    const sec = tfSec(S.dtf), k = D.bucket(b.t, sec), last = S.disp[S.disp.length - 1];
+    if (last && last.t === k) { last.h = Math.max(last.h, b.h); last.l = Math.min(last.l, b.l); last.c = b.c; last.v = (last.v || 0) + (b.v || 0); cs.update(cbar(last)); }
+    else { const n = { t: k, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v || 0 }; S.disp.push(n); cs.update(cbar(n)); }
+  }
+  function legend(p) {
+    const el = $('#legend'); if (!S.sym) { el.innerHTML = ''; return; }
+    let b = null;
+    if (p && fin(p.open)) b = { o: p.open, h: p.high, l: p.low, c: p.close };
+    else if (S.disp.length) b = S.disp[S.disp.length - 1];
+    if (!b) return;
+    const ch = (b.c - b.o) / b.o, c = b.c >= b.o ? 'up' : 'dn';
+    const inds = Object.entries(S.ind).filter(([k, v]) => v.on && IND_DEF[k]).map(([k]) => { const a = indCache[k], v = a && a[a.length - 1]; return `<span style="color:${IND_DEF[k][1]}">${IND_DEF[k][0]}${S.ind[k].n ? ' ' + S.ind[k].n : ''} ${fp(v)}</span>`; }).join('');
+    el.innerHTML = `<div class="l1"><b>${esc(S.sym.s)} · ${esc(S.dtf)}</b><span>O <b class="num ${c}">${fp(b.o)}</b></span><span>H <b class="num ${c}">${fp(b.h)}</b></span><span>L <b class="num ${c}">${fp(b.l)}</b></span><span>C <b class="num ${c}">${fp(b.c)}</b></span><span class="num ${c}">${ch >= 0 ? '+' : ''}${pc(ch, 2)}</span></div><div class="ind">${inds}</div>`;
+  }
+
+  /* ---------------- lines and markers ---------------- */
+  function priceLine(price, color, style, title, w) { return cs.createPriceLine({ price, color, lineWidth: w || 1, lineStyle: style, axisLabelVisible: true, title: title || '' }); }
+  function usdAt(side, entry, px, qty) { return (px - entry) * (side === 'long' ? 1 : -1) * qty * S.eng.vpu(px); }
+  function drawLines() {
+    for (const l of S.lines) cs.removePriceLine(l);
+    S.lines = [];
+    if (!S.eng) return;
+    for (const p of S.eng.pos) {
+      const L = p.side === 'long';
+      S.lines.push(priceLine(p.entry, L ? '#3ddc97' : '#ff8a95', 0, `${L ? T('Buy') : T('Sell')} ${fq(p.qty)}`, 2));
+      if (p.sl != null) S.lines.push(priceLine(p.sl, '#f23645', 2, 'SL ' + fm(usdAt(p.side, p.entry, p.sl, p.qty), 1)));
+      if (p.tp != null) S.lines.push(priceLine(p.tp, '#089981', 2, 'TP ' + fm(usdAt(p.side, p.entry, p.tp, p.qty), 1)));
+    }
+    for (const o of S.eng.orders) {
+      S.lines.push(priceLine(o.price, '#f0a020', 2, `${o.side === 'long' ? T('Buy') : T('Sell')} ${o.type} ${fq(o.qty)}`));
+      if (o.sl != null) S.lines.push(priceLine(o.sl, 'rgba(242,54,69,.55)', 1, 'SL'));
+      if (o.tp != null) S.lines.push(priceLine(o.tp, 'rgba(8,153,129,.6)', 1, 'TP'));
+    }
+    const pv = preview();
+    if (pv && pv.ok) {
+      if (S.otype !== 'market') S.lines.push(priceLine(pv.entry, 'rgba(122,162,255,.9)', 1, T('Entry')));
+      if (pv.sl != null) S.lines.push(priceLine(pv.sl, 'rgba(242,54,69,.8)', 1, '− ' + fm(Math.abs(pv.riskUsd))));
+      if (pv.tp != null) S.lines.push(priceLine(pv.tp, 'rgba(61,220,151,.85)', 1, '+ ' + fm(Math.abs(pv.rewUsd))));
+    }
+    for (const d of (S.sess && S.sess.draws || [])) if (d.k === 'h') S.lines.push(priceLine(d.p, css('--mu'), 0, ''));
+  }
+  function drawMarkers() {
+    if (!S.eng) { mk.setMarkers([]); return; }
+    const sec = tfSec(S.dtf), last = S.disp.length ? S.disp[S.disp.length - 1].t : 0, M = [];
+    const at = t => { const k = D.bucket(t, sec); return k <= last ? ct(k) : null; };
+    for (const t of S.eng.trades.slice(-250)) {
+      const ti = at(t.tIn), to = at(t.tOut), L = t.side === 'long';
+      if (ti != null) M.push({ time: ti, position: L ? 'belowBar' : 'aboveBar', color: L ? '#089981' : '#f23645', shape: L ? 'arrowUp' : 'arrowDown', text: '' });
+      if (to != null) M.push({ time: to, position: L ? 'aboveBar' : 'belowBar', color: t.pnl >= 0 ? '#3ddc97' : '#ff8a95', shape: 'circle', text: (t.pnl >= 0 ? '+' : '') + Math.round(t.pnl) });
+    }
+    for (const p of S.eng.pos) { const ti = at(p.tIn), L = p.side === 'long'; if (ti != null) M.push({ time: ti, position: L ? 'belowBar' : 'aboveBar', color: L ? '#089981' : '#f23645', shape: L ? 'arrowUp' : 'arrowDown', text: '' }); }
+    M.sort((a, b) => a.time - b.time);
+    mk.setMarkers(M);
+  }
+  function drawTrends() {
+    for (const s of S.trendSeries) chart.removeSeries(s);
+    S.trendSeries = [];
+    if (!S.sess) return;
+    const sec = tfSec(S.dtf), last = S.disp.length ? S.disp[S.disp.length - 1].t : 0;
+    for (const d of S.sess.draws || []) {
+      if (d.k !== 't') continue;
+      let a = D.bucket(d.t1, sec), b = D.bucket(d.t2, sec);
+      if (a === b || a > last || b > last) continue;
+      let p1 = d.p1, p2 = d.p2; if (a > b) { [a, b] = [b, a]; [p1, p2] = [p2, p1]; }
+      const s = chart.addSeries(LC.LineSeries, { color: '#7aa2ff', lineWidth: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+      s.setData([{ time: ct(a), value: p1 }, { time: ct(b), value: p2 }]);
+      S.trendSeries.push(s);
+    }
+  }
+
+  /* ---------------- order ticket ---------------- */
+  const val = id => { const v = $('#' + id).value.trim().replace(',', '.'); return v === '' ? null : +v; };
+  function refPrice() { if (!S.eng || !S.eng.last) return null; return S.otype === 'market' ? S.eng.last.c + (S.side === 'long' ? 1 : -1) * S.eng.cfg.slip : val('oPrice'); }
+  function preview() {
+    if (!S.eng || !S.eng.last) return null;
+    const entry = refPrice(); if (!fin(entry) || entry <= 0) return { err: '', silent: 1 };
+    const sl = val('oSL'), tp = val('oTP');
+    const chk = E.checkLevels(S.side, entry, sl, tp); if (chk) return { err: T(chk), entry, sl, tp };
+    const size = val('oSize'); let qty = 0;
+    if (S.smode === 'qty') qty = S.eng.floorQty(size || 0);
+    else {
+      if (sl == null) return { err: lang === 'vi' ? 'Đặt cắt lỗ để tính khối lượng theo rủi ro, hoặc chọn Số lượng.' : 'Set a stop loss to size by risk, or switch to Units.', entry, sl, tp };
+      const riskUsd = S.smode === 'risk' ? S.eng.equity() * (size || 0) / 100 : (size || 0);
+      qty = S.eng.sizeForRisk(entry, sl, riskUsd);
+    }
+    if (!(qty > 0)) return { err: (lang === 'vi' ? 'Khối lượng nhỏ hơn mức tối thiểu ' : 'Size is below the minimum of ') + fq(S.eng.cfg.lotStep) + ' ' + S.sym.unit, entry, sl, tp };
+    const riskUsd = sl != null ? usdAt(S.side, entry, sl, qty) : null, rewUsd = tp != null ? usdAt(S.side, entry, tp, qty) : null;
+    const comm = S.eng.commFor(entry, qty) * 2;
+    return { ok: true, entry, sl, tp, qty, riskUsd, rewUsd, comm, rr: riskUsd && rewUsd ? Math.abs(rewUsd / riskUsd) : null };
+  }
+  function renderTicket() {
+    const L = S.side === 'long';
+    for (const [id, v] of [['oSide', S.side], ['oType', S.otype], ['oSizeMode', S.smode]]) for (const b of $$('#' + id + ' button')) b.setAttribute('aria-pressed', b.dataset.v === v);
+    $('#fPrice').hidden = S.otype === 'market';
+    $('#sizeU').textContent = S.smode === 'risk' ? '%' : S.smode === 'usd' ? '$' : (S.sym ? S.sym.unit : '');
+    $('#unitLbl').textContent = S.sym ? `1 ${S.sym.unit} · ${lang === 'vi' ? 'tối thiểu' : 'min'} ${fq(S.eng ? S.eng.cfg.lotStep : S.sym.lotStep)}` : '';
+    const pv = preview(), go = $('#oGo');
+    go.className = 'go' + (L ? '' : ' short');
+    const unit = S.sym ? S.sym.unit : '';
+    const tl = { market: '', limit: ' limit', stop: ' stop' }[S.otype];
+    go.textContent = (L ? T('Buy') : T('Sell')) + tl + (pv && pv.ok ? ' ' + fq(pv.qty) + ' ' + unit : '');
+    go.disabled = !pv || !pv.ok || S.ended;
+    $('#oErr').textContent = pv && !pv.ok && (val('oSL') != null || val('oTP') != null || S.otype !== 'market' || S.smode === 'qty') ? pv.err : '';
+    const pip = S.sym ? S.sym.pip : 1, pipLbl = S.sym && (S.sym.c === 'Forex' || S.sym.c === 'Metals') ? 'pips' : 'pts';
+    const dist = (a, b) => fin(a) && fin(b) ? nf(1).format(Math.abs(a - b) / pip) + ' ' + pipLbl : '';
+    $('#slInfo').textContent = pv && pv.sl != null ? dist(pv.entry, pv.sl) : '';
+    $('#tpInfo').textContent = pv && pv.tp != null ? dist(pv.entry, pv.tp) : '';
+    $('#pxRef').textContent = S.eng && S.eng.last ? T('Price') + ' ' + fp(S.eng.last.c) : '';
+    $('#oSum').innerHTML = pv && pv.ok ? `<span>${T('Entry (est.)')}</span><b>${fp(pv.entry)}</b><span>${T('Size')}</span><b>${fq(pv.qty)} ${esc(unit)}</b>
+      <span>${T('Risk')}</span><b class="dn">${pv.riskUsd != null ? fm(-Math.abs(pv.riskUsd)) + ' · ' + pc(Math.abs(pv.riskUsd) / S.eng.equity(), 2) : '–'}</b>
+      <span>${T('Reward')}</span><b class="up">${pv.rewUsd != null ? fm(Math.abs(pv.rewUsd), 1) : '–'}</b><span>R:R</span><b>${pv.rr ? '1 : ' + nf(2).format(pv.rr) : '–'}</b>
+      <span>${T('Commission (est.)')}</span><b>${fm(pv.comm)}</b>` : `<span>${T('Size')}</span><b>–</b><span>${T('Risk')}</span><b>–</b>`;
+    drawLines();
+  }
+  function placeOrder() {
+    const pv = preview(); if (!pv || !pv.ok) return;
+    const r = S.eng.place({ side: S.side, type: S.otype, qty: pv.qty, price: pv.entry, sl: pv.sl, tp: pv.tp });
+    if (r.err) { $('#oErr').textContent = T(r.err); return; }
+    const id = r.pos ? r.pos.id : r.order.id;
+    S.meta[id] = { s: $('#oSetup').value, n: $('#oNote').value.trim().slice(0, 200) };
+    $('#oNote').value = '';
+    toast(r.pos ? `${T(S.side === 'long' ? 'Buy' : 'Sell')} ${fq(r.pos.qty)} @ ${fp(r.pos.entry)}` : `${T(S.side === 'long' ? 'Buy' : 'Sell')} ${S.otype} @ ${fp(r.order.price)}`);
+    if (S.otype !== 'market') $('#oPrice').value = '';
+    afterChange(true);
+  }
+  function setRR(k) {
+    const e = refPrice(), sl = val('oSL');
+    if (!k) { $('#oTP').value = ''; renderTicket(); return; }
+    if (!fin(e) || sl == null) { toast(lang === 'vi' ? 'Đặt giá vào và cắt lỗ trước' : 'Set the entry and stop loss first'); return; }
+    $('#oTP').value = rnd(e + (e - sl) * k, PREC); renderTicket();
+  }
+
+  /* ---------------- tables ---------------- */
+  function renderTables() {
+    if (!S.eng) { $('#tbl').innerHTML = ''; return; }
+    const e = S.eng, c = e.last ? e.last.c : null;
+    $('#nPos').textContent = e.pos.length || ''; $('#nOrd').textContent = e.orders.length || ''; $('#nHis').textContent = e.trades.length || '';
+    for (const b of $$('.tabs [role=tab]')) b.setAttribute('aria-selected', b.dataset.tab === S.tab);
+    const side = s => `<span class="tag ${s}">${T(s === 'long' ? 'Buy' : 'Sell')}</span>`;
+    let h = '';
+    if (S.tab === 'pos') {
+      h = e.pos.length ? `<table class="t"><thead><tr><th>${T('Side')}</th><th class="r">${T('Qty')}</th><th class="r">${T('Entry')}</th><th>SL</th><th>TP</th><th class="r">${T('P&L')}</th><th class="r">R</th><th>${T('Opened')}</th><th></th></tr></thead><tbody>${e.pos.map(p => {
+        const u = e.unreal(p, c), r = p.risk0 > 0 ? u / p.risk0 : null;
+        return `<tr><td>${side(p.side)}</td><td class="r num">${fq(p.qty)}</td><td class="r num">${fp(p.entry)}</td><td><input data-sl="${p.id}" value="${p.sl == null ? '' : p.sl}" placeholder="–" aria-label="SL"></td><td><input data-tp="${p.id}" value="${p.tp == null ? '' : p.tp}" placeholder="–" aria-label="TP"></td><td class="r num ${cls(u)}">${fm(u, 1)}</td><td class="r num ${cls(r)}">${fr(r)}</td><td class="num">${dts(p.tIn)}</td><td class="r"><button class="sb" data-be="${p.id}" title="Move stop loss to entry">BE</button><button class="sb" data-half="${p.id}" title="Close half">½</button><button class="sb x" data-close="${p.id}">${T('Close')}</button></td></tr>`;
+      }).join('')}</tbody></table>` : `<div class="empty">${T('No open positions.')}</div>`;
+    } else if (S.tab === 'ord') {
+      h = e.orders.length ? `<table class="t"><thead><tr><th>${T('Side')}</th><th>${T('Type')}</th><th class="r">${T('Qty')}</th><th class="r">${T('Price')}</th><th class="r">SL</th><th class="r">TP</th><th>${T('Opened')}</th><th></th></tr></thead><tbody>${e.orders.map(o => `<tr><td>${side(o.side)}</td><td>${o.type}</td><td class="r num">${fq(o.qty)}</td><td class="r num">${fp(o.price)}</td><td class="r num">${fp(o.sl)}</td><td class="r num">${fp(o.tp)}</td><td class="num">${dts(o.t)}</td><td class="r"><button class="sb x" data-cancel="${o.id}">${T('Cancel')}</button></td></tr>`).join('')}</tbody></table>` : `<div class="empty">${T('No pending orders.')}</div>`;
+    } else {
+      const tr = e.trades.slice().reverse();
+      h = tr.length ? `<table class="t"><thead><tr><th>#</th><th>${T('Side')}</th><th class="r">${T('Qty')}</th><th class="r">${T('Entry')}</th><th class="r">${T('Exit')}</th><th>${T('Reason')}</th><th class="r">${T('P&L')}</th><th class="r">R</th><th>${T('Opened')}</th><th>${T('Closed')}</th><th>${T('Setup')}</th></tr></thead><tbody>${tr.map((t, i) => `<tr><td class="mu">${tr.length - i}</td><td>${side(t.side)}</td><td class="r num">${fq(t.qty)}</td><td class="r num">${fp(t.entry)}</td><td class="r num">${fp(t.exit)}</td><td>${esc(t.reason.toUpperCase())}</td><td class="r num ${cls(t.pnl)}">${fm(t.pnl, 1)}</td><td class="r num ${cls(t.R)}">${fr(t.R)}</td><td class="num">${dts(t.tIn)}</td><td class="num">${dts(t.tOut)}</td><td>${esc((S.meta[t.id] || {}).s || '')}</td></tr>`).join('')}</tbody></table>` : `<div class="empty">${T('No closed trades yet.')}</div>`;
+    }
+    const keep = document.activeElement && document.activeElement.closest('#tbl') ? document.activeElement.dataset : null;
+    if (keep && (keep.sl || keep.tp)) return;                 // do not wipe an input the user is typing in
+    $('#tbl').innerHTML = h;
+  }
+  function renderKpis() {
+    if (!S.eng) return;
+    const e = S.eng, c = e.last ? e.last.c : 0, open = e.pos.reduce((a, p) => a + e.unreal(p, c), 0), net = e.balance - e.cfg.balance;
+    $('#kBal').textContent = fm(e.balance); $('#kOpen').textContent = fm(open, 1); $('#kOpen').className = 'num ' + cls(open);
+    $('#kNet').textContent = fm(net, 1); $('#kNet').className = 'num ' + cls(net);
+    const s = E.stats(e.trades, e.cfg.balance);
+    $('#mini').innerHTML = `<div><span>${T('Trades')}</span><b>${s.n}</b></div><div><span>${T('Win rate')}</span><b>${s.n ? pc(s.winRate) : '–'}</b></div>
+      <div><span>${T('Profit factor')}</span><b>${s.pf == null ? '–' : s.pf === Infinity ? '∞' : nf(2).format(s.pf)}</b></div><div><span>${T('Avg R')}</span><b class="${cls(s.avgR)}">${s.nR ? fr(s.avgR) : '–'}</b></div>
+      <div><span>${T('Net')}</span><b class="${cls(s.net)}">${fm(s.net, 1)}</b></div><div><span>${T('Max drawdown')}</span><b>${s.n ? pc(s.mddPct) : '–'}</b></div>`;
+    const b = e.last; $('#clock').textContent = b ? dts(b.t + tfSec(S.sess.tf)) : '–';
+  }
+  function afterChange(evt) {
+    renderTicket(); renderTables(); renderKpis();
+    if (evt) { drawMarkers(); saveSoon(); }
+  }
+
+  /* ---------------- replay ---------------- */
+  async function ensureMore() {
+    if (S.more || S.ended) return S.more;
+    if (S.sess.csv) { if (S.cur >= S.base.length - 1) S.ended = true; return null; }
+    const last = S.base[S.base.length - 1];
+    S.more = S.src.forward(last.t + 1).then(add => {
+      add = add.filter(b => b.t > last.t);
+      if (add.length) S.base.push(...add); else if (S.cur >= S.base.length - 1) S.ended = true;
+    }).catch(err => { toast((lang === 'vi' ? 'Không tải được thêm dữ liệu: ' : 'Could not load more data: ') + err.message); pause(); })
+      .finally(() => { S.more = null; });
+    return S.more;
+  }
+  async function step(n, toCandle) {
+    if (S.busy || !S.eng) return;
+    S.busy = true;
+    let ev = false;
+    try {
+      for (let i = 0; i < (toCandle ? 100000 : n); i++) {
+        if (S.cur + 1 >= S.base.length) { await ensureMore(); if (S.cur + 1 >= S.base.length) { if (S.ended) { pause(); toast(T('End of available data.')); } break; } }
+        S.cur++;
+        const b = S.base[S.cur], r = S.eng.onBar(b);
+        pushDisp(b);
+        if (r.fills.length || r.exits.length) {
+          ev = true;
+          for (const t of r.exits) toast(`${T('Position closed')} · ${t.reason.toUpperCase()} · ${fm(t.pnl, 1)}${t.R != null ? ' · ' + fr(t.R) : ''}`);
+          if (r.fills.length && !r.exits.length) toast(`${T('Order filled')} @ ${fp(r.fills[0].entry)}`);
+          if (S.playing && S.sess.pauseOnEvent !== false) pause();
+          break;
+        }
+        if (toCandle) { const nx = S.base[S.cur + 1]; if (!nx || D.bucket(nx.t, tfSec(S.dtf)) !== D.bucket(b.t, tfSec(S.dtf))) break; }
+      }
+      if (S.base.length - S.cur < 300) ensureMore();
+      indData(false); legend(null);
+      afterChange(ev);
+      if (++S.dirty % 25 === 0) saveSoon();
+    } finally { S.busy = false; }
+  }
+  function play() {
+    if (S.playing || !S.eng || S.ended) return;
+    S.playing = true; setPlayIcon();
+    const tick = async () => { if (!S.playing) return; await step(1); if (S.playing) S.timer = setTimeout(tick, S.speed); };
+    tick();
+  }
+  function pause() { S.playing = false; clearTimeout(S.timer); setPlayIcon(); }
+  function setPlayIcon() { $('#bPlay').innerHTML = S.playing ? '<svg viewBox="0 0 16 16"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>' : '<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>'; $('#bPlay').setAttribute('aria-label', S.playing ? 'Pause' : 'Play'); }
+
+  /* ---------------- sessions ---------------- */
+  const IDX = 'twbt1.idx';
+  let saveT = 0;
+  function saveSoon() { clearTimeout(saveT); saveT = setTimeout(saveNow, 1200); }
+  function saveNow() {
+    if (!S.sess || !S.eng) return;
+    const s = S.sess;
+    s.eng = S.eng.toJSON(); s.meta = S.meta; s.dtf = S.dtf; s.updated = Date.now();
+    const st = E.stats(S.eng.trades, S.eng.cfg.balance);
+    if (s.csv && !s.csvBars) { const j = JSON.stringify(S.base.map(b => [b.t, b.o, b.h, b.l, b.c, b.v])); s.csvBars = j.length < 1.8e6 ? j : null; s.csvBig = !s.csvBars; }
+    const ok = LS.set('twbt1.s.' + s.id, s);
+    const idx = LS.get(IDX, []).filter(x => x.id !== s.id);
+    idx.unshift({ id: s.id, name: s.name, sym: s.symS, tf: s.tf, start: s.start, at: s.updated, n: st.n, net: st.net, csv: !!s.csv });
+    LS.set(IDX, idx.slice(0, 60));
+    if (!ok) toast(lang === 'vi' ? 'Bộ nhớ trình duyệt đầy: hãy xóa bớt phiên cũ' : 'Browser storage is full: delete old sessions');
+  }
+  function newId() { return 's' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); }
+
+  async function begin(sess) {
+    pause(); S.ended = false; S.more = null;
+    overlay(`<div class="spin"></div><p>${T('Loading candles…')}</p>`);
+    const base = sess.csv ? { s: sess.symS, n: sess.csv, c: sess.cls || 'Stocks', src: 'csv', mult: sess.mult || 1, unit: sess.unit || 'unit', lotStep: sess.lotStep || 0.01, commType: 'none', comm: 0 } : SY.find(sess.symS);
+    if (!base) { S.retry = null; overlay(errCard('Unknown market: ' + esc(sess.symS))); return; }
+    try {
+      let bars;
+      if (sess.csv) {
+        if (!sess._bars && sess.csvBars) sess._bars = JSON.parse(sess.csvBars).map(a => ({ t: a[0], o: a[1], h: a[2], l: a[3], c: a[4], v: a[5] }));
+        if (!sess._bars) throw new Error(lang === 'vi' ? 'Phiên CSV này quá lớn để lưu. Hãy tải lại file CSV để tiếp tục.' : 'This CSV session was too large to store. Upload the CSV again to continue.');
+        bars = sess._bars;
+        S.cur = Math.max(0, bars.findIndex(b => b.t >= sess.start) - 1);
+        if (bars[S.cur + 1] === undefined) S.cur = Math.max(0, bars.length - 2);
+        S.src = null;
+      } else {
+        S.src = new D.Source(base, sess.tf, { api: CFG.dataApi });
+        const [hist, fwd] = await Promise.all([S.src.history(sess.start, 300), S.src.forward(sess.start)]);
+        if (!fwd.length) throw new Error(lang === 'vi' ? 'Không có dữ liệu sau ngày bắt đầu. Hãy chọn ngày sớm hơn.' : 'No candles after the start date. Pick an earlier date.');
+        bars = D.clean(hist.concat(fwd));
+        S.cur = hist.length ? hist.length - 1 : 0;
+      }
+      S.base = bars;
+      if (sess.eng) {                                     // resume: load forward until the saved bar
+        const tgt = sess.eng.last && sess.eng.last.t;
+        for (let g = 0; g < 200 && tgt && S.base[S.base.length - 1].t < tgt && S.src; g++) {
+          const add = (await S.src.forward(S.base[S.base.length - 1].t + 1)).filter(b => b.t > S.base[S.base.length - 1].t);
+          if (!add.length) break; S.base.push(...add);
+        }
+        const i = S.base.findIndex(b => b.t === tgt);
+        S.cur = i >= 0 ? i : Math.max(0, S.base.length - 1);
+      }
+      S.sym = SY.tune(base, S.base[S.cur].c);
+      if (sess.lotStep) S.sym.lotStep = sess.lotStep;
+      S.eng = sess.eng ? E.Engine.from(sess.eng) : new E.Engine(Object.assign({}, sess.cfg, { mult: S.sym.mult, conv: S.sym.conv, lotStep: S.sym.lotStep }));
+      if (!sess.eng) S.eng.onBar(S.base[S.cur]);
+      for (const id of ['oPrice', 'oSL', 'oTP', 'oNote']) $('#' + id).value = '';
+      S.sess = sess; S.meta = sess.meta || {}; S.dtf = sess.dtf && tfSec(sess.dtf) >= tfSec(sess.tf) ? sess.dtf : sess.tf;
+      if (!sess.draws) sess.draws = [];
+      setPrec(); renderTfs(); rebuildDisp(); chart.timeScale().scrollToRealTime();
+      $('#symS').textContent = S.sym.s; $('#symN').textContent = S.sym.n + (S.sym.proxy ? ' · proxy' : '');
+      $('#srcNote').textContent = sess.csv ? 'Data: ' + sess.csv : S.sym.src === 'binance' ? 'Data: Binance spot' : 'Data: ' + (S.sym.px ? S.sym.px + ' (price proxy)' : 'market data');
+      overlay(null); afterChange(true); saveNow();
+      LS.set('twbt1.last', sess.id);
+    } catch (err) {
+      S.retry = sess;
+      const net = err.name === 'AbortError' || err.name === 'TypeError' || /fetch|network/i.test(err.message || '');
+      const msg = net ? (lang === 'vi' ? 'Không kết nối được nguồn dữ liệu. Kiểm tra mạng rồi thử lại.' : 'Could not reach the data source. Check your connection and try again.') : err.code === 'NO_API' ? (lang === 'vi' ? 'Thị trường này cần máy chủ dữ liệu, hiện chưa được bật trên trang. Hãy dùng crypto hoặc tải file CSV.' : 'This market needs the data server, which is not switched on for this site yet. Use crypto or upload a CSV file.') : esc(err.message || String(err));
+      overlay(errCard(msg));
+    }
+  }
+  function errCard(msg) { return `<div class="card"><h2>${lang === 'vi' ? 'Không tải được dữ liệu' : 'Could not load the market'}</h2><p>${msg}</p><div style="display:flex;gap:8px;justify-content:center">${S.retry ? `<button class="btn" data-act="retry">${lang === 'vi' ? 'Thử lại' : 'Try again'}</button>` : ''}<button class="btn pri" data-act="new">${T('New session')}</button></div></div>`; }
+  function overlay(h) { const o = $('#ovl'); if (h == null) { o.hidden = true; return; } o.hidden = false; o.innerHTML = h.startsWith('<div class="card') ? h : `<div class="card">${h}</div>`; }
+
+  /* ---------------- new session dialog ---------------- */
+  const DEF_BACK = { '1m': 2, '5m': 7, '15m': 21, '30m': 45, '1h': 90, '4h': 365, '1D': 1095 };
+  function isoLocal(sec) { const d = new Date(sec * 1000), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`; }
+  function openNew(pre) {
+    pause();
+    const cur = pre || (S.sess ? { symS: S.sess.csv ? 'BTCUSDT' : S.sess.symS, tf: S.sess.tf, cfg: S.sess.cfg } : { symS: 'BTCUSDT', tf: '1h' });
+    let cls = (SY.find(cur.symS) || {}).c || 'Crypto', pick = cur.symS, q = '', csvRes = null;
+    const c0 = Object.assign({ balance: 10000, sameBar: 'conservative', slip: 0 }, cur.cfg || {});
+    modal(`<div class="mh"><h2>${T('New session')}</h2><button class="ib" data-close aria-label="${T('Close')}">✕</button></div><div class="mb">
+      <div class="fld"><div class="lb">${T('Market to replay')}</div>
+        <div class="pills" id="nCls" style="flex-wrap:wrap"></div>
+        <div class="inp"><input id="nQ" placeholder="${T('Search symbol or name')}" autocomplete="off" style="font-family:var(--sans)"></div>
+        <div class="slist" id="nList"></div>
+        <div id="nCsv" hidden class="box"><div class="grid2"><div class="fld"><label>${T('Upload CSV')}</label><input type="file" id="nFile" accept=".csv,.txt,text/csv"></div>
+          <div class="fld"><label>Symbol</label><div class="inp"><input id="nCsvSym" maxlength="16" value="MYDATA"></div></div></div>
+          <div class="grid3" style="margin-top:8px"><div class="fld"><label>${lang === 'vi' ? 'Thị trường' : 'Market'}</label><div class="inp"><select id="nCsvCls">${SY.CLASSES.map(c => `<option>${c}</option>`).join('')}</select></div></div>
+          <div class="fld"><label>$ ${lang === 'vi' ? 'cho 1 đơn vị giá × 1 lot' : 'per 1.0 price move × 1 unit'}</label><div class="inp"><input id="nCsvMult" value="1" inputmode="decimal"></div></div>
+          <div class="fld"><label>${lang === 'vi' ? 'Bước khối lượng' : 'Size step'}</label><div class="inp"><input id="nCsvStep" value="0.01" inputmode="decimal"></div></div></div>
+          <p class="hint" id="nCsvInfo" style="margin-top:8px">TradingView (Export chart data), MetaTrader (History Center export), NinjaTrader or any CSV with time, open, high, low, close. ${lang === 'vi' ? 'Giờ được đọc theo UTC.' : 'Times are read as UTC.'}</p></div>
+      </div>
+      <div class="grid3">
+        <div class="fld"><label for="nTf">${T('Replay timeframe')}</label><div class="inp"><select id="nTf">${BASE_TFS.map(t => `<option${t === cur.tf ? ' selected' : ''}>${t}</option>`).join('')}</select></div></div>
+        <div class="fld"><label for="nStart">${T('Start date')}</label><div class="inp"><input type="datetime-local" id="nStart" style="font-family:var(--sans)"></div></div>
+        <div class="fld"><div class="lb">&nbsp;</div><button class="btn" id="nRand" style="height:36px">🎲 ${T('Random date')}</button></div>
+      </div>
+      <div class="grid3">
+        <div class="fld"><label for="nBal">${T('Starting balance')}</label><div class="inp"><span class="u">$</span><input id="nBal" value="${c0.balance}" inputmode="decimal"></div></div>
+        <div class="fld"><label for="nComm">${T('Commission per side')} <small class="mu" id="nCommU"></small></label><div class="inp"><input id="nComm" inputmode="decimal"><select id="nCommT" style="flex:0 0 auto;max-width:120px"><option value="perUnit">$ / unit</option><option value="pct">% notional</option><option value="none">none</option></select></div></div>
+        <div class="fld"><label for="nSlip">${T('Slippage')} <small class="mu">${lang === 'vi' ? 'đơn vị giá' : 'price units'}</small></label><div class="inp"><input id="nSlip" value="${c0.slip || 0}" inputmode="decimal"></div></div>
+      </div>
+      <div class="grid2">
+        <div class="fld"><label for="nSame">${T('Stop loss and take profit in the same bar')}</label><div class="inp"><select id="nSame"><option value="conservative">${T('Stop loss first (conservative)')}</option><option value="path"${c0.sameBar === 'path' ? ' selected' : ''}>${T('Follow the bar path')}</option></select></div></div>
+        <div class="fld"><label for="nName">${T('Session name')}</label><div class="inp"><input id="nName" maxlength="60" style="font-family:var(--sans)" placeholder="e.g. London breakout test"></div></div>
+      </div>
+      <p class="note" id="nNote"></p><p class="err" id="nErr"></p>
+    </div><div class="mf"><button class="btn" data-close>${T('Cancel')}</button><button class="btn pri" id="nGo">${T('Start backtest')}</button></div>`);
+    const setStart = () => { const tf = $('#nTf').value, now = Date.now() / 1000; $('#nStart').value = isoLocal(Math.floor((now - DEF_BACK[tf] * 86400) / 60) * 60); };
+    setStart();
+    $('#nTf').onchange = setStart;
+    $('#nRand').onclick = () => { const tf = $('#nTf').value, now = Date.now() / 1000, span = Math.min(3 * 365, Math.max(30, DEF_BACK[tf] * 8)) * 86400; $('#nStart').value = isoLocal(Math.floor((now - DEF_BACK[tf] * 86400 - Math.random() * span) / 3600) * 3600); };
+    const fillComm = () => { const s = SY.find(pick); if (!s) return; $('#nCommT').value = s.commType; $('#nComm').value = s.comm; $('#nCommU').textContent = s.unit ? '1 ' + s.unit : ''; };
+    const clsBtns = () => { $('#nCls').innerHTML = [...SY.CLASSES, 'CSV'].map(c => `<button data-c="${c}" aria-pressed="${c === cls}">${c === 'CSV' ? T('Upload CSV') : c}</button>`).join(''); };
+    const list = () => {
+      $('#nCsv').hidden = cls !== 'CSV'; $('#nList').hidden = cls === 'CSV'; $('#nQ').parentElement.hidden = cls === 'CSV';
+      const qq = q.toLowerCase();
+      const L = SY.list.filter(s => (qq ? (s.s.toLowerCase().includes(qq) || s.n.toLowerCase().includes(qq)) : s.c === cls));
+      $('#nList').innerHTML = L.map(s => { const off = s.src === 'api' && !CFG.dataApi; return `<button data-s="${s.s}" aria-pressed="${s.s === pick}"${off ? ' disabled' : ''}><b>${s.s}</b><small>${esc(s.n)}${s.proxy ? ' · ' + (lang === 'vi' ? 'giá tham chiếu ' : 'price from ') + s.px : ''}</small>${off ? `<em>${T('Needs data server')}</em>` : `<small>${s.c}</small>`}</button>`; }).join('') || `<div class="empty">–</div>`;
+      const s = SY.find(pick);
+      $('#nNote').innerHTML = cls === 'CSV' ? (lang === 'vi' ? 'Dữ liệu CSV chỉ nằm trên máy của bạn, không được tải lên.' : 'CSV data stays on your device and is never uploaded.') :
+        s && s.proxy ? (lang === 'vi' ? `Giá ${s.s} lấy từ ${s.px} làm tham chiếu; hợp đồng tương lai có chênh lệch (basis) nhỏ so với chỉ số. Lãi/lỗ dùng đúng giá trị điểm của hợp đồng.` : `${s.s} uses ${s.px} prices as a proxy. Futures trade at a small basis to the index; P&L uses the real contract point value.`) :
+        !CFG.dataApi ? (lang === 'vi' ? 'Crypto dùng dữ liệu công khai của Binance. Forex, vàng, hợp đồng tương lai và cổ phiếu sẽ mở khi máy chủ dữ liệu được bật; trong lúc đó bạn có thể tải file CSV.' : 'Crypto uses free Binance data. Forex, gold, futures and stocks open once the data server is on; until then you can upload a CSV.') :
+        (lang === 'vi' ? 'Mỗi lần replay một nến. Bạn có thể xem khung lớn hơn bất cứ lúc nào mà không lộ giá tương lai.' : 'Replays one bar at a time. You can switch to a higher timeframe at any moment without seeing future prices.');
+    };
+    clsBtns(); list(); fillComm();
+    $('#nCls').onclick = e => { const b = e.target.closest('button'); if (!b) return; cls = b.dataset.c; q = ''; $('#nQ').value = ''; clsBtns(); list(); };
+    $('#nQ').oninput = e => { q = e.target.value.trim(); list(); };
+    $('#nList').onclick = e => { const b = e.target.closest('button[data-s]'); if (!b || b.disabled) return; pick = b.dataset.s; list(); fillComm(); };
+    $('#nFile').onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      if (f.size > 25e6) { $('#nErr').textContent = lang === 'vi' ? 'File lớn hơn 25 MB.' : 'File is larger than 25 MB.'; return; }
+      const r = new FileReader(); r.onload = () => {
+        csvRes = D.parseCSV(r.result); $('#nErr').textContent = csvRes.err || '';
+        if (!csvRes.err) { const b = csvRes.bars; $('#nCsvInfo').textContent = `${f.name}: ${b.length} candles · ${csvRes.tf || dur(csvRes.step)} · ${dts(b[0].t)} → ${dts(b[b.length - 1].t)}${csvRes.skipped ? ' · ' + csvRes.skipped + ' rows skipped' : ''}`;
+          $('#nCsvSym').value = f.name.replace(/\.[^.]+$/, '').replace(/[^A-Za-z0-9]/g, '').slice(0, 12).toUpperCase() || 'MYDATA';
+          $('#nStart').value = isoLocal(b[Math.min(b.length - 2, Math.max(1, Math.floor(b.length * 0.3)))].t); csvRes.name = f.name; }
+      }; r.readAsText(f);
+    };
+    $('#nGo').onclick = () => {
+      const tf = $('#nTf').value, startMs = new Date($('#nStart').value).getTime();
+      if (!fin(startMs)) { $('#nErr').textContent = T('Start date'); return; }
+      const bal = +$('#nBal').value.replace(/[, ]/g, ''); if (!(bal > 0) || bal > 1e9) { $('#nErr').textContent = T('Starting balance'); return; }
+      const cfg = { balance: bal, commType: $('#nCommT').value, comm: Math.max(0, +$('#nComm').value || 0), slip: Math.max(0, +$('#nSlip').value || 0), sameBar: $('#nSame').value };
+      const sess = { id: newId(), created: Date.now(), tf, start: Math.floor(startMs / 1000), cfg, draws: [], meta: {} };
+      if (cls === 'CSV') {
+        if (!csvRes || csvRes.err) { $('#nErr').textContent = lang === 'vi' ? 'Hãy chọn một file CSV hợp lệ.' : 'Choose a valid CSV file.'; return; }
+        const csvTf = csvRes.tf || '1h';
+        sess.tf = csvTf; sess.csv = csvRes.name; sess.symS = ($('#nCsvSym').value || 'MYDATA').toUpperCase().replace(/[^A-Z0-9._-]/g, '').slice(0, 16) || 'MYDATA';
+        sess.cls = $('#nCsvCls').value; sess.mult = Math.max(1e-9, +$('#nCsvMult').value || 1); sess.lotStep = Math.max(1e-8, +$('#nCsvStep').value || 0.01); sess.unit = 'unit';
+        sess._bars = csvRes.bars;
+      } else {
+        const s = SY.find(pick); if (!s) { $('#nErr').textContent = T('Market to replay'); return; }
+        if (s.src === 'api' && !CFG.dataApi) { $('#nErr').textContent = T('Needs data server'); return; }
+        sess.symS = s.s;
+      }
+      sess.name = $('#nName').value.trim().slice(0, 60) || `${sess.symS} ${sess.tf} · ${new Date(sess.start * 1000).toLocaleDateString()}`;
+      closeModal(); S.tool = ''; begin(sess);
+    };
+  }
+
+  function openSessions() {
+    pause(); saveNow();
+    const idx = LS.get(IDX, []);
+    modal(`<div class="mh"><h2>${T('Saved sessions')}</h2><button class="ib" data-close>✕</button></div><div>${idx.length ? idx.map(x => `<div class="sess-row"><span><b>${esc(x.name)}</b><small>${esc(x.sym)} · ${esc(x.tf)} · ${x.n} ${T('Trades').toLowerCase()} · <span class="${cls(x.net)}">${fm(x.net, 1)}</span> · ${new Date(x.at).toLocaleString()}</small></span><button class="btn" data-res="${esc(x.id)}">${T('Resume')}</button><button class="btn" data-delsess="${esc(x.id)}">${T('Delete')}</button></div>`).join('') : `<div class="empty">${T('No saved sessions yet.')}</div>`}</div>
+      <div class="mf"><button class="btn pri" data-act="new">${T('New session')}</button></div>`);
+  }
+  function resume(id) {
+    const s = LS.get('twbt1.s.' + id, null);
+    if (!s) { toast('Not found'); return; }
+    closeModal(); begin(s);
+  }
+
+  /* ---------------- statistics report ---------------- */
+  function svgLine(pts, w, h, color, fillTo) {
+    if (pts.length < 2) return `<svg viewBox="0 0 ${w} ${h}"></svg>`;
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const X = x => 46 + (x - x0) / ((x1 - x0) || 1) * (w - 56), Y = y => 10 + (1 - (y - y0) / ((y1 - y0) || 1)) * (h - 30);
+    const d = pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('');
+    const area = fillTo != null ? `<path d="${d}L${X(x1).toFixed(1)} ${Y(Math.max(y0, Math.min(y1, fillTo))).toFixed(1)}L${X(x0).toFixed(1)} ${Y(Math.max(y0, Math.min(y1, fillTo))).toFixed(1)}Z" fill="${color}" opacity=".14"/>` : '';
+    const gl = [y0, (y0 + y1) / 2, y1].map(v => `<line x1="46" x2="${w - 10}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--ln)"/><text x="40" y="${Y(v) + 4}" text-anchor="end" font-size="10" fill="var(--mu)">${Math.abs(v) >= 1000 ? nf(0).format(v) : nf(2).format(v)}</text>`).join('');
+    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img">${gl}${area}<path d="${d}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+  }
+  function svgBars(items, w, h) {          // items: [{k,v,n}]
+    const m = Math.max(1e-9, ...items.map(x => Math.abs(x.v))), bw = (w - 20) / items.length, mid = h / 2 - 6;
+    return `<svg viewBox="0 0 ${w} ${h}" role="img"><line x1="10" x2="${w - 10}" y1="${mid}" y2="${mid}" stroke="var(--ln2)"/>${items.map((x, i) => {
+      const hh = Math.abs(x.v) / m * (mid - 8), y = x.v >= 0 ? mid - hh : mid, cx = 10 + i * bw;
+      return `<rect x="${(cx + bw * 0.15).toFixed(1)}" y="${y.toFixed(1)}" width="${(bw * 0.7).toFixed(1)}" height="${Math.max(x.n ? 1 : 0, hh).toFixed(1)}" rx="2" fill="${x.v >= 0 ? '#089981' : '#f23645'}" opacity="${x.n ? 1 : .2}"><title>${esc(x.k)}: ${fm(x.v, 1)} · ${x.n} trades</title></rect><text x="${(cx + bw / 2).toFixed(1)}" y="${h - 2}" text-anchor="middle" font-size="10" fill="var(--mu)">${esc(x.k)}</text>`;
+    }).join('')}</svg>`;
+  }
+  function svgHist(items, w, h) {          // items: [{k,n,pos}]
+    const m = Math.max(1, ...items.map(x => x.n)), bw = (w - 20) / items.length;
+    return `<svg viewBox="0 0 ${w} ${h}" role="img">${items.map((x, i) => { const hh = x.n / m * (h - 34), cx = 10 + i * bw;
+      return `<rect x="${(cx + bw * .12).toFixed(1)}" y="${(h - 18 - hh).toFixed(1)}" width="${(bw * .76).toFixed(1)}" height="${hh.toFixed(1)}" rx="2" fill="${x.pos ? '#089981' : x.pos === false ? '#f23645' : '#64748b'}"/><text x="${(cx + bw / 2).toFixed(1)}" y="${(h - 22 - hh).toFixed(1)}" text-anchor="middle" font-size="10" fill="var(--tx2)">${x.n || ''}</text><text x="${(cx + bw / 2).toFixed(1)}" y="${h - 4}" text-anchor="middle" font-size="10" fill="var(--mu)">${x.k}</text>`; }).join('')}</svg>`;
+  }
+  function monteCarlo(pnls, start, runs) {
+    if (pnls.length < 5) return null;
+    let seed = 12345; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const dd = [], a = pnls.slice();
+    for (let k = 0; k < runs; k++) {
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      let eq = start, pk = start, m = 0; for (const p of a) { eq += p; if (eq > pk) pk = eq; if (pk - eq > m) m = pk - eq; }
+      dd.push(m);
+    }
+    dd.sort((x, y) => x - y);
+    const q = f => dd[Math.min(dd.length - 1, Math.floor(f * dd.length))];
+    return { p50: q(0.5), p95: q(0.95), p99: q(0.99) };
+  }
+  function openStats() {
+    if (!S.eng) return;
+    pause();
+    const e = S.eng, s = E.stats(e.trades, e.cfg.balance, TZ / 60), tr = s.n ? e.trades.slice().sort((a, b) => a.tOut - b.tOut || a.id - b.id) : [];
+    if (!s.n) {
+      modal(`<div class="mh"><h2>${T('Backtest report')}</h2><button class="ib" data-close>✕</button></div><div class="mb"><div class="empty" style="padding:30px 10px"><p style="font-size:15px;color:var(--tx);margin-bottom:8px">${T('No closed trades yet.')}</p><p>${lang === 'vi' ? 'Bấm ▶ để replay, đặt lệnh Mua hoặc Bán với cắt lỗ và chốt lời. Báo cáo sẽ có tỷ lệ thắng, hệ số lợi nhuận, kỳ vọng theo R, sụt giảm và Monte Carlo ngay khi có lệnh đóng.' : 'Press ▶ to replay, then Buy or Sell with a stop loss and take profit. The report fills in with win rate, profit factor, expectancy in R, drawdown and Monte Carlo as soon as trades close.'}</p>${e.pos.length ? `<p class="note warn" style="margin-top:12px">${e.pos.length} ${lang === 'vi' ? 'vị thế đang mở.' : 'open position(s).'}</p>` : ''}</div></div><div class="mf"><button class="btn pri" data-close>${T('Close')}</button></div>`);
+      return;
+    }
+    const k = (l, v, c, sub) => `<div class="kc"><span>${l}</span><b class="${c || ''}">${v}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
+    const pf = s.pf == null ? '–' : s.pf === Infinity ? '∞' : nf(2).format(s.pf);
+    const be = s.payoff ? 1 / (1 + s.payoff) : null;
+    const bins = [['≤−2R', r => r < -1.5], ['−1R', r => r >= -1.5 && r < -0.5], ['0R', r => r >= -0.5 && r < 0.5], ['+1R', r => r >= 0.5 && r < 1.5], ['+2R', r => r >= 1.5 && r < 2.5], ['+3R', r => r >= 2.5 && r < 3.5], ['≥+4R', r => r >= 3.5]]
+      .map(([kk, f], i) => ({ k: kk, n: s.Rs.filter(f).length, pos: i > 2 ? true : i < 2 ? false : undefined }));
+    const days = (lang === 'vi' ? ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']);
+    const dow = [1, 2, 3, 4, 5, 6, 0].map(i => ({ k: days[i], v: s.byDow[i].net, n: s.byDow[i].n }));
+    const hrs = s.byHour.map((x, i) => ({ k: String(i), v: x.net, n: x.n }));
+    const mc = monteCarlo(tr.map(t => t.pnl), s.start, 1000);
+    const eqPts = s.curve.map((p, i) => [i, p.v]);
+    let pk = s.start; const ddPts = s.curve.map((p, i) => { pk = Math.max(pk, p.v); return [i, p.v - pk]; });
+    const row = (l, b) => `<tr><td>${l}</td><td class="r num">${b.n}</td><td class="r num">${b.n ? pc(b.winRate) : '–'}</td><td class="r num ${cls(b.net)}">${fm(b.net, 1)}</td><td class="r num">${b.pf == null ? '–' : b.pf === Infinity ? '∞' : nf(2).format(b.pf)}</td></tr>`;
+    const th = `<thead><tr><th style="width:34%"></th><th class="r" style="width:14%">${T('Trades')}</th><th class="r" style="width:18%">${T('Win rate')}</th><th class="r" style="width:20%">${T('Net')}</th><th class="r" style="width:14%">PF</th></tr></thead>`;
+    const sessN = { 'Asia': 'Asia (00–07 UTC)', 'London': 'London (07–13 UTC)', 'New York': 'New York (13–21 UTC)', 'Late': 'Late (21–24 UTC)' };
+    const range = tr.length ? `${dts(tr[0].tIn)} → ${dts(tr[tr.length - 1].tOut)}` : '–';
+    const small = s.n < 30 ? `<p class="note warn">${lang === 'vi' ? `Mới có ${s.n} lệnh. Dưới 30 lệnh, các con số này có thể thay đổi nhiều khi bạn backtest thêm.` : `Only ${s.n} trades. Below 30 trades these numbers can change a lot as you test more.`}</p>` : '';
+    const edge = s.n && be != null ? `<p class="note">${lang === 'vi' ? `Với tỷ lệ lãi/lỗ ${nf(2).format(s.payoff)}, bạn cần thắng trên ${pc(be)} để hòa vốn. Tỷ lệ thắng của bạn là ${pc(s.winRate)}${s.ci90 ? `; kỳ vọng mỗi lệnh nằm trong khoảng ${fm(s.ci90[0], 1)} đến ${fm(s.ci90[1], 1)} (độ tin cậy 90%)` : ''}.` : `With a payoff ratio of ${nf(2).format(s.payoff)} you need to win more than ${pc(be)} of trades to break even. You won ${pc(s.winRate)}${s.ci90 ? `; the expected result per trade is between ${fm(s.ci90[0], 1)} and ${fm(s.ci90[1], 1)} (90% confidence)` : ''}.`}</p>` : '';
+    modal(`<div class="mh"><div><h2>${T('Backtest report')} · ${esc(S.sess.name)}</h2><small class="mu">${esc(S.sym.s)} · ${esc(S.sess.tf)} · ${range} · ${lang === 'vi' ? 'Vốn' : 'Start'} ${fm(s.start)} · ${S.eng.cfg.sameBar === 'path' ? T('Follow the bar path') : T('Stop loss first (conservative)')}</small></div><button class="ib" data-close>✕</button></div><div class="mb">
+      ${e.pos.length ? `<p class="note warn">${e.pos.length} ${lang === 'vi' ? 'vị thế đang mở.' : 'open position(s).'} ${T('Close the open positions first, or they are not in the report.')}</p>` : ''}${small}
+      <div class="kg">${k(T('Net profit'), fm(s.net, 1), cls(s.net), pc(s.ret, 2) + ' ' + T('Return').toLowerCase())}${k(T('Trades'), s.n, '', `${s.wins} ${T('Wins').toLowerCase()} · ${s.losses} ${T('Losses').toLowerCase()}`)}${k(T('Win rate'), s.n ? pc(s.winRate) : '–', '', be != null ? T('Breakeven win rate') + ' ' + pc(be) : '')}
+        ${k(T('Profit factor'), pf, s.pf > 1 ? 'up' : s.pf != null && s.pf < 1 ? 'dn' : '')}${k(T('Expectancy'), fm(s.avg, 1), cls(s.avg), s.nR ? fr(s.avgR) + ' / trade' : '')}${k(T('Max drawdown'), fm(-s.mdd), s.mdd ? 'dn' : '', pc(s.mddPct, 2))}</div>
+      ${edge}
+      <div class="rg"><div class="pane"><h3>${T('Equity curve')} <small>${fm(s.start)} → ${fm(s.end)}</small></h3>${svgLine(eqPts, 760, 230, '#3ddc97', s.start)}<h3 style="margin-top:8px">${T('Drawdown')}</h3>${svgLine(ddPts, 760, 110, '#f23645', 0)}</div>
+        <div class="pane"><h3>${lang === 'vi' ? 'Chi tiết' : 'Details'}</h3><div class="kv">
+          <span>${T('Avg win')}</span><b class="up">${fm(s.avgWin)}</b><span>${T('Avg loss')}</span><b class="dn">${fm(-s.avgLoss)}</b><span>${T('Payoff ratio')}</span><b>${s.payoff == null ? '–' : nf(2).format(s.payoff)}</b>
+          <span>${T('Largest win')}</span><b class="up">${fm(s.best, 1)}</b><span>${T('Largest loss')}</span><b class="dn">${fm(s.worst, 1)}</b>
+          <span>${T('Max wins in a row')}</span><b>${s.maxConsWins}</b><span>${T('Max losses in a row')}</span><b>${s.maxConsLosses}</b>
+          <span>${T('Avg R')}</span><b class="${cls(s.avgR)}">${s.nR ? fr(s.avgR) : '–'}</b><span>${lang === 'vi' ? 'Tổng R' : 'Total R'}</span><b class="${cls(s.sumR)}">${s.nR ? fr(s.sumR) : '–'}</b>
+          <span>SQN</span><b>${s.sqn == null ? '–' : nf(2).format(s.sqn)}</b><span>${T('Recovery factor')}</span><b>${s.recovery == null ? '–' : nf(2).format(s.recovery)}</b>
+          <span>${T('Commissions')}</span><b>${fm(-s.comm)}</b><span>${T('Avg holding time')}</span><b>${s.n ? dur(s.avgHoldSec) : '–'}</b>
+          <span>${lang === 'vi' ? 'Độ lệch chuẩn / lệnh' : 'Std dev per trade'}</span><b>${s.n > 1 ? fm(s.sd) : '–'}</b>
+        </div>${mc ? `<h3 style="margin-top:14px">${T('Monte Carlo (1,000 reshuffles of your trades)')}</h3><div class="kv"><span>${lang === 'vi' ? 'Sụt giảm trung vị' : 'Median max drawdown'}</span><b>${fm(-mc.p50)}</b><span>${lang === 'vi' ? 'Sụt giảm 95%' : '95% worst max drawdown'}</span><b class="dn">${fm(-mc.p95)}</b><span>${lang === 'vi' ? 'Sụt giảm 99%' : '99% worst max drawdown'}</span><b class="dn">${fm(-mc.p99)}</b></div><p class="hint" style="margin-top:6px">${lang === 'vi' ? 'Cùng các lệnh này theo thứ tự khác có thể sụt giảm sâu hơn. Hãy chọn mức rủi ro chịu được mức 95%.' : 'The same trades in a different order can draw down deeper. Size so you can live with the 95% figure.'}</p>` : ''}</div></div>
+      <div class="rg"><div class="pane"><h3>${T('By hour of entry')} <small>${lang === 'vi' ? 'giờ máy bạn' : 'your local time'}</small></h3>${svgBars(hrs, 760, 150)}</div><div class="pane"><h3>${T('R-multiple distribution')}</h3>${svgHist(bins, 380, 150)}</div></div>
+      <div class="grid3" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="pane"><h3>${T('By weekday')}</h3>${svgBars(dow, 380, 140)}</div>
+        <div class="pane"><h3>${T('Long vs short')}</h3><table class="t">${th}<tbody>${row(T('Long'), s.long)}${row(T('Short'), s.short)}</tbody></table><h3 style="margin-top:10px">${T('Exit reasons')}</h3><table class="t">${th}<tbody>${Object.entries(s.reasons).map(([kk, v]) => row(kk.toUpperCase(), v)).join('')}</tbody></table></div>
+        <div class="pane"><h3>${T('By session')}</h3><table class="t">${th}<tbody>${s.sess.map(x => row(sessN[x.k], x)).join('')}</tbody></table>${(() => { const g = {}; for (const t of tr) { const st = (S.meta[t.id] || {}).s || '–'; (g[st] = g[st] || []).push(t); } const ent = Object.entries(g); return ent.length ? `<h3 style="margin-top:10px">${T('Setup')}</h3><table class="t">${th}<tbody>${ent.map(([kk, v]) => row(esc(kk), E.stats(v, 0))).join('')}</tbody></table>` : ''; })()}</div>
+      </div>
+      <div class="pane"><h3>${T('All trades')} <small>${s.n}</small></h3><div style="overflow:auto;max-height:420px"><table class="t"><thead><tr><th>#</th><th>${T('Side')}</th><th class="r">${T('Qty')}</th><th class="r">${T('Entry')}</th><th class="r">${T('Exit')}</th><th>${T('Reason')}</th><th class="r">${T('P&L')}</th><th class="r">R</th><th class="r">MAE</th><th class="r">MFE</th><th>${T('Opened')}</th><th>${T('Closed')}</th><th>${T('Setup')}</th><th>${T('Note')}</th></tr></thead><tbody>${tr.map((t, i) => `<tr><td class="mu">${i + 1}</td><td><span class="tag ${t.side}">${T(t.side === 'long' ? 'Buy' : 'Sell')}</span></td><td class="r num">${fq(t.qty)}</td><td class="r num">${fp(t.entry)}</td><td class="r num">${fp(t.exit)}</td><td>${t.reason.toUpperCase()}</td><td class="r num ${cls(t.pnl)}">${fm(t.pnl, 1)}</td><td class="r num ${cls(t.R)}">${fr(t.R)}</td><td class="r num">${fp(t.mae)}</td><td class="r num">${fp(t.mfe)}</td><td class="num">${dts(t.tIn)}</td><td class="num">${dts(t.tOut)}</td><td>${esc((S.meta[t.id] || {}).s || '')}</td><td>${esc((S.meta[t.id] || {}).n || '')}</td></tr>`).join('')}</tbody></table></div></div>
+      <div class="box cta"><h4>${lang === 'vi' ? 'Bước tiếp theo' : 'Next step'}</h4><p>${lang === 'vi' ? 'Đưa các lệnh backtest vào TradeWise Notebook như một tài khoản Backtest riêng, tách khỏi tài khoản thật. Ở đó bạn gắn lỗi, cảm xúc và so sánh với kết quả giao dịch thật.' : 'Put these trades into TradeWise Notebook as a separate Backtest account, kept apart from your live accounts. Tag mistakes and emotions there and compare with your live results.'}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn grn" data-act="send" style="width:auto">${T('Send to TradeWise Notebook')}</button><a class="btn" href="${esc(CFG.productUrl)}" style="width:auto">${lang === 'vi' ? 'Tìm hiểu về app' : 'About the app'}</a></div></div>
+      <p class="hint">${T('Backtest results are hypothetical and do not include every real trading cost. Past performance does not guarantee future results. Not financial advice.')}</p>
+    </div><div class="mf"><button class="btn" data-act="csv">${T('Export CSV')}</button><button class="btn" data-act="twcsv">${T('TradeWise CSV')}</button><button class="btn" data-act="print">${T('Print / PDF')}</button><button class="btn pri" data-close>${T('Close')}</button></div>`, true);
+  }
+
+  /* ---------------- export and app hand-off ---------------- */
+  function download(name, text, type) {
+    const a = document.createElement('a'), u = URL.createObjectURL(new Blob([text], { type: type || 'text/csv' }));
+    a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000);
+  }
+  const cq = v => { v = String(v == null ? '' : v); return /[",\n\r]/.test(v) || /^[=+\-@]/.test(v) ? '"' + (/^[=+\-@]/.test(v) && !/^-?[\d.]+$/.test(v) ? "'" : '') + v.replace(/"/g, '""') + '"' : v; };
+  const iso = t => new Date(t * 1000).toISOString().replace('.000Z', 'Z');
+  const ymd = t => { const d = new Date(t * 1000), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
+  const fileBase = () => ('tradewise-backtest-' + S.sym.s + '-' + S.sess.tf).replace(/[^A-Za-z0-9._-]/g, '');
+  function exportCSV() {
+    const tr = S.eng.trades.slice().sort((a, b) => a.tOut - b.tOut || a.id - b.id);
+    const h = ['n', 'symbol', 'side', 'qty', 'entry', 'exit', 'entry_time_utc', 'exit_time_utc', 'reason', 'stop_loss', 'take_profit', 'gross_usd', 'commission_usd', 'pnl_usd', 'risk_usd', 'r_multiple', 'mae_price', 'mfe_price', 'bars', 'setup', 'note'];
+    download(fileBase() + '.csv', [h.join(',')].concat(tr.map((t, i) => [i + 1, S.sym.s, t.side, t.qty, t.entry, t.exit, iso(t.tIn), iso(t.tOut), t.reason, t.sl == null ? '' : t.sl, t.tp == null ? '' : t.tp, rnd(t.gross, 2), rnd(t.comm, 2), rnd(t.pnl, 2), rnd(t.risk, 2), t.R == null ? '' : rnd(t.R, 3), t.mae, t.mfe, t.bars, (S.meta[t.id] || {}).s || '', (S.meta[t.id] || {}).n || ''].map(cq).join(','))).join('\n'));
+  }
+  const mktOf = () => SY.MARKET[S.sym.c] || 'Stocks';
+  function noteOf(t) { const m = S.meta[t.id] || {}; return `Backtest ${S.sess.tf} · ${t.side === 'long' ? 'Buy' : 'Sell'} ${t.qty} @ ${t.entry} → ${t.exit} (${t.reason.toUpperCase()})${t.R != null ? ' · ' + rnd(t.R, 2) + 'R' : ''}${m.n ? ' · ' + m.n : ''}`.slice(0, 480); }
+  function exportTW() {
+    const acct = ('Backtest · ' + S.sym.s).slice(0, 28), tr = S.eng.trades.slice().sort((a, b) => a.tOut - b.tOut || a.id - b.id);
+    const rows = tr.map(t => [ymd(t.tOut), acct, S.sym.s, mktOf(), t.side === 'long' ? 'Long' : 'Short', (S.meta[t.id] || {}).s || '', '', '', 'yes', rnd(t.pnl, 2), rnd(t.risk, 2), noteOf(t)].map(cq).join(','));
+    download(fileBase() + '-tradewise.csv', ['date,account,symbol,market,side,setup,emotion,mistakes,followed_plan,pnl,risk,note'].concat(rows).join('\n'));
+  }
+  function b64url(str) { const b = new TextEncoder().encode(str); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function sendToApp() {
+    if (!S.eng) return;
+    const tr = S.eng.trades.slice().sort((a, b) => a.tOut - b.tOut || a.id - b.id);
+    if (!tr.length) { toast(lang === 'vi' ? 'Chưa có lệnh đóng nào để gửi' : 'No closed trades to send yet'); return; }
+    const pay = { v: 1, src: 'tradewise-backtest', name: S.sess.name.slice(0, 60), sym: S.sym.s, mkt: mktOf(), tf: S.sess.tf, bal: S.eng.cfg.balance, sid: S.sess.id,
+      trades: tr.slice(-2000).map(t => ({ t: t.tOut, ti: t.tIn, side: t.side === 'long' ? 'Long' : 'Short', pnl: rnd(t.pnl, 2), risk: rnd(t.risk, 2), setup: ((S.meta[t.id] || {}).s || '').slice(0, 40), note: noteOf(t), k: t.id + '.' + t.tOut + '.' + rnd(t.qty, 8) })) };
+    const enc = b64url(JSON.stringify(pay));
+    if (enc.length > 1.5e6) { exportTW(); toast(lang === 'vi' ? 'Quá nhiều lệnh: đã tải file CSV TradeWise để nhập vào app' : 'Too many trades for a link: downloaded a TradeWise CSV to import in the app'); return; }
+    const a = document.createElement('a'); a.href = CFG.appUrl + '#bt=' + enc; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  /* ---------------- indicators menu ---------------- */
+  function openInd(btn) {
+    closeDD();
+    const r = btn.getBoundingClientRect(), dd = document.createElement('div');
+    dd.className = 'dd'; dd.id = 'dd'; dd.style.top = (r.bottom + 6 + scrollY) + 'px'; dd.style.left = Math.max(8, Math.min(innerWidth - 250, r.left)) + 'px';
+    const row = (k, label, num) => `<label><input type="checkbox" data-ind="${k}"${S.ind[k].on ? ' checked' : ''}> <span style="flex:1">${label}</span>${num ? `<input data-indn="${k}" value="${S.ind[k].n}" style="width:46px;background:var(--p2);border:1px solid var(--ln2);border-radius:5px;padding:2px 5px" inputmode="numeric">` : ''}</label>`;
+    dd.innerHTML = `<div class="hint" style="padding:4px 8px">${T('Indicators on chart')}</div>${row('ema1', 'EMA', 1)}${row('ema2', 'EMA', 1)}${row('ema3', 'EMA', 1)}${row('sma', 'SMA', 1)}${row('bb', 'Bollinger Bands (2σ)', 1)}${row('vwap', 'VWAP (UTC day)')}${row('rsi', 'RSI', 1)}${row('vol', T('Volume'))}`;
+    document.body.appendChild(dd);
+    dd.onchange = e => {
+      const k = e.target.dataset.ind || e.target.dataset.indn; if (!k) return;
+      if (e.target.dataset.ind) S.ind[k].on = e.target.checked; else { const n = Math.round(+e.target.value); if (n >= 2 && n <= 500) S.ind[k].n = n; }
+      LS.set('twbt1.ind', S.ind); buildIndicators(); legend(null);
+    };
+  }
+  function closeDD() { const d = $('#dd'); if (d) d.remove(); }
+
+  /* ---------------- chart clicks: pick prices, drawings ---------------- */
+  function onChartClick(p) {
+    if (!p || !p.point || !S.eng) return;
+    const price = cs.coordinateToPrice(p.point.y); if (!fin(price)) return;
+    const px = rnd(price, PREC);
+    if (S.pick) { $('#' + S.pick).value = px; setPick(null); renderTicket(); return; }
+    if (S.tool === 'hline') { S.sess.draws.push({ k: 'h', p: px }); drawLines(); saveSoon(); setTool(''); return; }
+    if (S.tool === 'trend') {
+      if (p.time == null) { toast(lang === 'vi' ? 'Hãy bấm vào một nến' : 'Click on a candle'); return; }
+      const t = p.time - TZ;
+      if (!S.trend1) { S.trend1 = { t, p: px }; hint(T('Click a second candle to finish the line')); return; }
+      if (t !== S.trend1.t) { S.sess.draws.push({ k: 't', t1: S.trend1.t, p1: S.trend1.p, t2: t, p2: px }); drawTrends(); saveSoon(); }
+      S.trend1 = null; setTool('');
+    }
+  }
+  function hint(t) { const h = $('#pickHint'); h.hidden = !t; h.textContent = t || ''; }
+  function setPick(id) { S.pick = id; for (const b of $$('[data-pick]')) b.setAttribute('aria-pressed', b.dataset.pick === id); hint(id ? T('Click the chart to set the price') : ''); if (id) setTool('', true); }
+  function setTool(t, keepPick) { S.tool = t; S.trend1 = null; for (const b of $$('.dt [data-tool]')) b.setAttribute('aria-pressed', b.dataset.tool === t); if (!keepPick && S.pick) setPick(null); hint(t === 'hline' ? T('Click the chart to place a horizontal line') : t === 'trend' ? T('Click the first candle of the trend line') : S.pick ? T('Click the chart to set the price') : ''); }
+
+  /* ---------------- modal / toast ---------------- */
+  function modal(h, wide) { const m = $('#md'); $('#mc').className = 'mc' + (wide ? ' wide' : ''); $('#mc').innerHTML = h; m.hidden = false; $('#mc').scrollTop = 0; const f = $('#mc input, #mc button'); if (f) f.focus({ preventScroll: true }); }
+  function closeModal() { $('#md').hidden = true; $('#mc').innerHTML = ''; }
+  let toastT = 0;
+  function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 2600); }
+  function openHow() {
+    modal(`<div class="mh"><h2>${T('How fills work')}</h2><button class="ib" data-close>✕</button></div><div class="mb" style="font-size:13px;line-height:1.6">${lang === 'vi' ? `
+      <p><b>Lệnh thị trường</b> khớp ở giá đóng cửa của nến cuối cùng đang hiện, cộng trượt giá theo chiều bất lợi.</p>
+      <p><b>Lệnh chờ, cắt lỗ và chốt lời</b> được kiểm tra từ nến kế tiếp. Mỗi nến được đi theo một đường: nến tăng mở → thấp → cao → đóng, nến giảm mở → cao → thấp → đóng.</p>
+      <p><b>Gap:</b> nếu giá mở cửa đã vượt qua mức giá, lệnh khớp tại giá mở (lệnh giới hạn được giá tốt hơn, lệnh dừng chịu giá xấu hơn).</p>
+      <p><b>Cắt lỗ và chốt lời cùng nằm trong một nến:</b> chế độ thận trọng luôn tính là cắt lỗ. Chế độ “theo đường đi của nến” lấy mức nào đến trước theo đường ở trên.</p>
+      <p><b>Trượt giá</b> áp dụng cho lệnh thị trường, lệnh dừng và cắt lỗ; không áp dụng cho lệnh giới hạn và chốt lời. <b>Phí</b> tính cả lúc vào và lúc ra.</p>
+      <p><b>Khung lớn hơn:</b> nến đang hình thành được dựng từ các nến nhỏ đã chạy qua, nên đổi khung không lộ giá tương lai.</p>
+      <p><b>Lãi/lỗ tính bằng USD.</b> Forex: 1 lot = 100.000 đơn vị; cặp có USD đứng trước (USDJPY…) được quy đổi theo giá thoát. Vàng: 1 lot = 100 oz. Hợp đồng tương lai dùng đúng giá trị điểm của CME.</p>
+      <p><b>Kiểm chứng:</b> bộ máy khớp lệnh được kiểm thử tự động bằng các ví dụ tính tay và đối chiếu với một bản cài đặt độc lập trên hàng chục nghìn lệnh ngẫu nhiên.</p>` : `
+      <p><b>Market orders</b> fill at the close of the last visible bar, plus slippage against you.</p>
+      <p><b>Pending orders, stop loss and take profit</b> are checked from the next bar. Each bar is walked along a path: a rising bar goes open → low → high → close, a falling bar open → high → low → close.</p>
+      <p><b>Gaps:</b> if the open is already past a level, the order fills at the open (limit orders get the better price, stops the worse one).</p>
+      <p><b>Stop loss and take profit inside the same bar:</b> conservative mode always counts the stop loss. “Follow the bar path” takes whichever level the path above reaches first.</p>
+      <p><b>Slippage</b> applies to market orders, stop entries and stop losses, not to limit orders or take profits. <b>Commission</b> is charged on entry and on exit.</p>
+      <p><b>Higher timeframes:</b> the forming candle is built only from the smaller bars already replayed, so switching timeframe never shows future prices.</p>
+      <p><b>P&amp;L is in USD.</b> Forex: 1 lot = 100,000 units; pairs with USD first (USDJPY…) are converted at the exit price. Gold: 1 lot = 100 oz. Futures use the real CME point values.</p>
+      <p><b>Verified:</b> the fill engine is tested automatically against hand-worked examples and cross-checked with an independent implementation on tens of thousands of random trades.</p>`}</div>`);
+  }
+
+  /* ---------------- timeframe pills ---------------- */
+  function renderTfs() {
+    const base = S.sess ? tfSec(S.sess.tf) : 60;
+    $('#tfs').innerHTML = TFS.map(t => `<button data-tf="${t}" aria-pressed="${t === S.dtf}"${tfSec(t) < base || tfSec(t) % base ? ' disabled title="Lower than the replay timeframe"' : ''}>${t}</button>`).join('');
+  }
+
+  /* ---------------- events ---------------- */
+  function bind() {
+    $('#speed').innerHTML = SPEEDS.map(([v, l]) => `<option value="${v}"${v === S.speed ? ' selected' : ''}>${l}</option>`).join('');
+    $('#speed').onchange = e => { S.speed = +e.target.value; LS.set('twbt1.speed', S.speed); };
+    $('#oSetup').innerHTML = `<option value="">–</option>` + SETUPS.map(s => `<option>${s}</option>`).join('');
+    $('#bPlay').onclick = () => S.playing ? pause() : play();
+    $('#bStep').onclick = () => { pause(); step(1); };
+    $('#bStepD').onclick = () => { pause(); step(1, true); };
+    $('#tfs').onclick = e => { const b = e.target.closest('button[data-tf]'); if (!b || b.disabled || !S.sess) return; S.dtf = b.dataset.tf; renderTfs(); rebuildDisp(); drawLines(); chart.timeScale().scrollToRealTime(); saveSoon(); };
+    $('#symBtn').onclick = () => openNew();
+    $('#bNew').onclick = () => openNew();
+    $('#bSess').onclick = openSessions;
+    $('#bStats').onclick = openStats; $('#bStats2').onclick = openStats;
+    $('#bSend').onclick = sendToApp;
+    $('#bHow').onclick = e => { e.preventDefault(); openHow(); };
+    $('#bInd').onclick = e => { e.stopPropagation(); if ($('#dd')) closeDD(); else openInd(e.currentTarget); };
+    document.addEventListener('click', e => { if ($('#dd') && !e.target.closest('#dd')) closeDD(); });
+    $('#bLang').onclick = () => { lang = lang === 'vi' ? 'en' : 'vi'; LS.set('twbt1.lang', lang); applyLang(); renderTicket(); renderTables(); renderKpis(); legend(null); };
+    $('#bTheme').onclick = () => { S.theme = S.theme === 'light' ? 'dark' : 'light'; LS.set('twbt1.theme', S.theme); applyTheme(); };
+    $('#bCloseAll').onclick = () => { if (!S.eng || !S.eng.pos.length) return; S.eng.closeAll('manual'); afterChange(true); };
+    $('#bClearDraw').onclick = () => { if (!S.sess) return; S.sess.draws = []; drawLines(); drawTrends(); saveSoon(); };
+    $('#bFit').onclick = () => chart.timeScale().scrollToRealTime();
+    for (const b of $$('.dt [data-tool]')) b.onclick = () => setTool(S.tool === b.dataset.tool ? '' : b.dataset.tool);
+    const seg = (id, key) => { $('#' + id).onclick = e => { const b = e.target.closest('button'); if (!b) return; S[key] = b.dataset.v;
+      if (key === 'smode') $('#oSize').value = S.smode === 'risk' ? '1' : S.smode === 'usd' ? '100' : String(S.eng ? S.eng.cfg.lotStep : 1);
+      if (key === 'otype' && S.otype !== 'market' && !$('#oPrice').value && S.eng) $('#oPrice').value = S.eng.last.c;
+      renderTicket(); }; };
+    seg('oSide', 'side'); seg('oType', 'otype'); seg('oSizeMode', 'smode');
+    for (const id of ['oPrice', 'oSL', 'oTP', 'oSize']) $('#' + id).oninput = renderTicket;
+    for (const b of $$('[data-pick]')) b.onclick = () => setPick(S.pick === b.dataset.pick ? null : b.dataset.pick);
+    $('#rrChips').onclick = e => { const b = e.target.closest('button'); if (b) setRR(+b.dataset.rr); };
+    $('#oGo').onclick = placeOrder;
+    $$('.tabs [role=tab]').forEach(b => { b.onclick = () => { S.tab = b.dataset.tab; renderTables(); }; });
+    $('#tbl').onclick = e => {
+      const b = e.target.closest('button'); if (!b || !S.eng) return; const d = b.dataset;
+      if (d.close) S.eng.closePos(+d.close);
+      else if (d.half) { const p = S.eng.pos.find(x => x.id === +d.half); if (p) { const q = S.eng.floorQty(p.qty / 2); if (q > 0) S.eng.closePos(p.id, q); else toast('Size too small to split'); } }
+      else if (d.be) { const r = S.eng.breakeven(+d.be); if (r.err) toast(T(r.err)); }
+      else if (d.cancel) S.eng.cancel(+d.cancel);
+      else return;
+      afterChange(true);
+    };
+    $('#tbl').addEventListener('change', e => {
+      const d = e.target.dataset, id = +(d.sl || d.tp); if (!id || !S.eng) return;
+      const p = S.eng.pos.find(x => x.id === id); if (!p) return;
+      const v = e.target.value.trim() === '' ? null : +e.target.value.replace(',', '.');
+      const r = S.eng.modify(id, d.sl ? v : p.sl, d.tp ? v : p.tp);
+      if (r.err) toast(T(r.err));
+      e.target.blur(); afterChange(true);
+    });
+    $('#md').onclick = e => {
+      if (e.target === $('#md') || e.target.closest('[data-close]')) { closeModal(); return; }
+      const b = e.target.closest('[data-act],[data-res],[data-delsess]'); if (!b) return;
+      if (b.dataset.res) resume(b.dataset.res);
+      else if (b.dataset.delsess) { const id = b.dataset.delsess; if (!confirm(lang === 'vi' ? 'Xóa phiên này?' : 'Delete this session?')) return; LS.del('twbt1.s.' + id); LS.set(IDX, LS.get(IDX, []).filter(x => x.id !== id)); openSessions(); }
+      else if (b.dataset.act === 'csv') exportCSV(); else if (b.dataset.act === 'twcsv') exportTW(); else if (b.dataset.act === 'print') window.print();
+      else if (b.dataset.act === 'send') sendToApp(); else if (b.dataset.act === 'new') openNew();
+    };
+    $('#ovl').onclick = e => { if (e.target.closest('[data-act=new]')) openNew(); else if (e.target.closest('[data-act=retry]') && S.retry) begin(S.retry); };
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { if (!$('#md').hidden) closeModal(); else { setPick(null); setTool(''); closeDD(); } return; }
+      if (e.target.closest('input,select,textarea') || !$('#md').hidden || !S.eng) return;
+      if (e.code === 'Space') { e.preventDefault(); S.playing ? pause() : play(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); pause(); step(1, e.shiftKey); }
+    });
+    window.addEventListener('beforeunload', () => { if (S.sess) saveNow(); });
+  }
+  function applyTheme() { document.body.classList.toggle('light', S.theme === 'light'); if (chart) chart.applyOptions(chartTheme()); $('meta[name=theme-color]').setAttribute('content', css('--bg')); }
+
+  /* ---------------- boot ---------------- */
+  function boot() {
+    if (!LC || !E || !SY || !D) { document.body.innerHTML = '<p style="padding:20px">Could not load the backtest scripts. Reload the page.</p>'; return; }
+    applyTheme(); applyLang(); initChart(); bind(); renderTfs(); renderTicket();
+    const last = LS.get('twbt1.last', null), s = last && LS.get('twbt1.s.' + last, null);
+    if (s && !(s.csv && !s.csvBars)) begin(s);
+    else begin({ id: newId(), created: Date.now(), symS: 'BTCUSDT', tf: '1h', start: Math.floor((Date.now() / 1000 - 90 * 86400) / 3600) * 3600, cfg: { balance: 10000, commType: 'pct', comm: 0.1, slip: 0, sameBar: 'conservative' }, draws: [], meta: {}, name: 'BTCUSDT 1h · ' + (lang === 'vi' ? 'phiên đầu tiên' : 'first session') });
+  }
+  window.TWBT_UI = { S, step, openStats, sendToApp, begin, exportTW };   // used by tests
+  boot();
+})();

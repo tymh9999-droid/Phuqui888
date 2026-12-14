@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Free Backtesting Simulator: replay crypto, forex, gold, futures and stocks | TradeWise</title>
+<meta name="description" content="Free bar-by-bar backtesting in your browser. Replay crypto, forex, gold, futures, indices and stocks, place market, limit and stop orders with stop loss and take profit, and get a full statistics report. Send the trades to your TradeWise Notebook journal.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://jointradewise.com/backtest/">
+<meta property="og:title" content="TradeWise Backtest: free market replay and strategy statistics">
+<meta property="og:description" content="Replay the market bar by bar, trade it, and see your win rate, profit factor, expectancy and drawdown. Free, in your browser.">
+<meta property="og:url" content="https://jointradewise.com/backtest/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0e14">
+<link rel="icon" href="/assets/logo.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TradeWise Backtest","url":"https://jointradewise.com/backtest/","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free bar-by-bar trading backtest simulator with statistics for crypto, forex, gold, futures, indices and stocks."}</script>
+<script>
+/* Site settings. dataApi = URL of the tradewise-data Worker (forex, gold, futures, indices, stocks). Empty = crypto and CSV only. */
+window.TWBT_CFG = { dataApi: '', appUrl: 'https://app.jointradewise.com/app/', productUrl: '/product' };
+</script>
+<style>
+:root{--bg:#0b0e14;--p1:#0f131b;--p2:#161b26;--p3:#1c2230;--ln:#1f2633;--ln2:#273042;--tx:#d6dbe6;--tx2:#aab2c3;--mu:#8b93a7;--up:#089981;--up2:#3ddc97;--dn:#f23645;--dn2:#ff8a95;--ac:#3b6ef5;--ac2:#7aa2ff;--wa:#f0a020;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+body.light{--bg:#f4f6fa;--p1:#ffffff;--p2:#f3f5f9;--p3:#e9edf4;--ln:#e3e7ee;--ln2:#d5dbe5;--tx:#141821;--tx2:#3b4352;--mu:#6b7385;--up2:#0a8f63;--dn2:#d92635;--ac2:#2f5fe0;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font:13px/1.45 var(--sans);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:var(--ac2);text-decoration:none}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.up{color:var(--up2)}.dn{color:var(--dn2)}.mu{color:var(--mu)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--p1);border-bottom:1px solid var(--ln);flex-wrap:wrap;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:8px;color:var(--tx);font-weight:700;font-size:15px;white-space:nowrap}
+.brand i{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--up2),var(--ac));display:grid;place-items:center;color:#fff;font:800 13px var(--sans);font-style:normal}
+.brand span{font-weight:500;color:var(--mu)}
+.sym{display:flex;flex-direction:column;align-items:flex-start;padding:4px 10px;border:1px solid var(--ln2);border-radius:8px;background:var(--p2);min-width:120px;line-height:1.2}
+.sym b{font-size:14px}.sym small{color:var(--mu);font-size:11px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sym:hover{border-color:var(--ac)}
+.pills{display:flex;background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:2px;gap:1px}
+.pills button{padding:5px 9px;border-radius:6px;color:var(--mu);font-weight:600;font-size:12px}
+.pills button[aria-pressed=true]{background:var(--p3);color:var(--tx)}
+.pills button:disabled{opacity:.35;cursor:default}
+.rp{display:flex;align-items:center;gap:4px}
+.ib{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--ln2);background:var(--p2);font-size:14px}
+.ib:hover{border-color:var(--ac)}
+.ib.play{background:var(--ac);border-color:var(--ac);color:#fff;width:38px}
+.ib svg{width:16px;height:16px;fill:currentColor}
+select.sp{height:32px;border:1px solid var(--ln2);border-radius:8px;background:var(--p2);padding:0 6px;font-size:12px}
+.clock{font-size:12px;color:var(--tx2);padding:0 6px;white-space:nowrap}
+.kp{display:flex;gap:14px;margin-left:auto;align-items:center}
+@media (max-width:1500px){.brand span{display:none}.kp{gap:10px}.top .btn{padding:0 9px}.pills button{padding:5px 7px}.sym{min-width:104px}}
+@media (max-width:1380px) and (min-width:861px){.kp div:nth-child(2){display:none}.brand{font-size:0;gap:0}}
+.kp div{display:flex;flex-direction:column;line-height:1.15}
+.kp span{font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
+.kp b{font-size:14px}
+.tb{display:flex;gap:6px;align-items:center}
+.btn{height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--ln2);background:var(--p2);font-weight:600;font-size:12px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--ac)}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.grn{background:var(--up);border-color:var(--up);color:#fff}
+/* workspace */
+.ws{flex:1;display:grid;grid-template-columns:44px minmax(0,1fr) 312px;grid-template-rows:minmax(320px,1fr) auto;min-height:0}
+.dt{grid-row:1;grid-column:1;background:var(--p1);border-right:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0}
+.dt button{width:32px;height:32px;border-radius:7px;display:grid;place-items:center;color:var(--mu)}
+.dt button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7}
+.dt button[aria-pressed=true],.dt button:hover{background:var(--p3);color:var(--tx)}
+.dt hr{width:24px;border:0;border-top:1px solid var(--ln);margin:4px 0}
+.cw{grid-row:1;grid-column:2;position:relative;min-height:320px;background:var(--bg)}
+#chart{position:absolute;inset:0}
+.legend{position:absolute;left:10px;top:8px;z-index:3;pointer-events:none;font-size:12px;display:flex;flex-direction:column;gap:2px}
+.legend .l1{display:flex;gap:10px;flex-wrap:wrap}
+.legend b{font-weight:700}
+.legend .ind{display:flex;gap:10px;flex-wrap:wrap;font-size:11px}
+.pickhint{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:4;background:var(--ac);color:#fff;padding:6px 12px;border-radius:999px;font-weight:600;font-size:12px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.ovl{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 86%,transparent);text-align:center;padding:20px}
+.ovl[hidden]{display:none}.ovl .card{max-width:420px}
+.ovl h2{font-size:20px;margin-bottom:8px}
+.ovl p{color:var(--tx2);margin-bottom:16px}
+.spin{width:28px;height:28px;border:3px solid var(--ln2);border-top-color:var(--ac);border-radius:50%;animation:sp 0.8s linear infinite;margin:0 auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* order panel */
+.pn{grid-row:1/3;grid-column:3;background:var(--p1);border-left:1px solid var(--ln);overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--p2);border:1px solid var(--ln);border-radius:9px;padding:3px;gap:3px}
+.seg button{padding:7px 4px;border-radius:6px;font-weight:600;color:var(--mu);font-size:12px}
+.seg button[aria-pressed=true]{background:var(--p3);color:var(--tx)}
+.seg.bs button{padding:10px 4px;font-size:14px}
+.seg.bs button[data-v=long][aria-pressed=true]{background:var(--up);color:#fff}
+.seg.bs button[data-v=short][aria-pressed=true]{background:var(--dn);color:#fff}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld>label,.fld>.lb{font-size:11px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.05em;display:flex;justify-content:space-between;gap:6px}
+.fld>label small,.fld>.lb small{text-transform:none;letter-spacing:0;font-weight:500}
+.inp{display:flex;align-items:center;border:1px solid var(--ln2);border-radius:8px;background:var(--p2);overflow:hidden}
+.inp:focus-within{border-color:var(--ac)}
+.inp input,.inp select{flex:1;min-width:0;border:0;background:none;padding:8px 10px;outline:0;font-family:var(--mono);font-size:13px}
+.inp select{font-family:var(--sans)}
+.inp .u{padding:0 8px;color:var(--mu);font-size:12px}
+.inp .pk{padding:0 9px;align-self:stretch;border-left:1px solid var(--ln2);color:var(--mu);font-size:15px}
+.inp .pk:hover,.inp .pk[aria-pressed=true]{color:var(--ac2);background:var(--p3)}
+.inp.sl{border-left:3px solid var(--dn)}.inp.tp{border-left:3px solid var(--up)}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chips button{padding:3px 8px;border-radius:999px;border:1px solid var(--ln2);font-size:11px;color:var(--tx2)}
+.chips button:hover{border-color:var(--ac);color:var(--tx)}
+.sum{background:var(--p2);border:1px solid var(--ln);border-radius:9px;padding:8px 10px;display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:12px}
+.sum span{color:var(--mu)}.sum b{text-align:right;font-family:var(--mono);font-weight:600}
+.go{width:100%;padding:12px;border-radius:9px;font-weight:700;font-size:14px;color:#fff;background:var(--up)}
+.go.short{background:var(--dn)}
+.go:disabled{opacity:.5;cursor:default}
+.err{color:var(--dn2);font-size:12px;min-height:0}.err:empty{display:none}.pn .grid2>*{min-width:0}.pn>*{flex-shrink:0}.grid2>*,.grid3>*{min-width:0}
+.hint{font-size:11px;color:var(--mu)}
+.hint kbd{font-family:var(--mono);background:var(--p3);border:1px solid var(--ln2);border-radius:4px;padding:0 4px;font-size:10px}
+.box{border:1px solid var(--ln);border-radius:10px;padding:10px;background:var(--p2)}
+.box h4{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;display:flex;justify-content:space-between}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini div{display:flex;flex-direction:column}
+.mini span{font-size:10px;color:var(--mu)}
+.mini b{font-family:var(--mono);font-size:14px}
+.cta{background:linear-gradient(135deg,color-mix(in srgb,var(--up) 22%,var(--p2)),var(--p2));border-color:color-mix(in srgb,var(--up) 40%,var(--ln))}
+.cta p{font-size:12px;color:var(--tx2);margin:4px 0 10px}
+.cta .btn{width:100%;justify-content:center}
+/* bottom */
+.bt{grid-row:2;grid-column:1/3;background:var(--p1);border-top:1px solid var(--ln);min-height:150px;max-height:34vh;display:flex;flex-direction:column}
+.tabs{display:flex;gap:2px;padding:0 8px;border-bottom:1px solid var(--ln);align-items:center}
+.tabs button{padding:9px 12px;font-weight:600;color:var(--mu);font-size:12px;border-bottom:2px solid transparent}
+.tabs button[aria-selected=true]{color:var(--tx);border-bottom-color:var(--ac)}
+.tabs .sp2{margin-left:auto;display:flex;gap:6px}
+.tw{overflow:auto;flex:1}
+table.t{width:100%;border-collapse:collapse;font-size:12px}
+table.t th{position:sticky;top:0;background:var(--p1);text-align:left;font-weight:600;color:var(--mu);padding:6px 10px;border-bottom:1px solid var(--ln);white-space:nowrap;font-size:11px}
+table.t td{padding:5px 10px;border-bottom:1px solid var(--ln);white-space:nowrap}
+table.t td.r,table.t th.r{text-align:right}
+table.t tr:hover td{background:var(--p2)}
+table.t input{width:92px;border:1px solid var(--ln2);background:var(--p2);border-radius:6px;padding:3px 6px;font-family:var(--mono);font-size:12px}
+.tag{display:inline-block;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:700}
+.tag.long{background:color-mix(in srgb,var(--up) 22%,transparent);color:var(--up2)}
+.tag.short{background:color-mix(in srgb,var(--dn) 22%,transparent);color:var(--dn2)}
+.sb{padding:3px 8px;border-radius:6px;border:1px solid var(--ln2);font-size:11px;font-weight:600;margin-left:3px}
+.sb:hover{border-color:var(--ac)}
+.sb.x:hover{border-color:var(--dn);color:var(--dn2)}
+.empty{padding:22px;text-align:center;color:var(--mu)}
+/* modal */
+.md{position:fixed;inset:0;z-index:50;background:rgba(5,7,12,.62);display:grid;place-items:center;padding:16px}
+.md[hidden]{display:none}
+.mc{background:var(--p1);border:1px solid var(--ln2);border-radius:14px;width:min(760px,100%);max-height:min(92vh,900px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.mc.wide{width:min(1200px,100%)}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:var(--p1);z-index:2;gap:10px}
+.mh h2{font-size:17px}
+.mb{padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.slist{display:flex;flex-direction:column;max-height:300px;overflow:auto;border:1px solid var(--ln);border-radius:10px}
+.slist button{display:grid;grid-template-columns:110px 1fr auto;gap:10px;padding:8px 12px;text-align:left;border-bottom:1px solid var(--ln);align-items:center}
+.slist button:hover,.slist button[aria-pressed=true]{background:var(--p3)}
+.slist button b{font-family:var(--mono)}
+.slist button small{color:var(--mu)}
+.slist button em{font-style:normal;font-size:10px;color:var(--wa);border:1px solid color-mix(in srgb,var(--wa) 45%,transparent);border-radius:5px;padding:0 5px}
+.slist button:disabled{opacity:.45;cursor:default}
+.note{font-size:12px;color:var(--tx2);background:var(--p2);border:1px solid var(--ln);border-radius:9px;padding:9px 11px}
+.note.warn{border-color:color-mix(in srgb,var(--wa) 45%,var(--ln))}
+.mf{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--ln);position:sticky;bottom:0;background:var(--p1)}
+/* report */
+.kg{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.kc{background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:10px 12px}
+.kc span{display:block;font-size:10.5px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
+.kc b{display:block;font-family:var(--mono);font-size:18px;margin-top:3px}
+.kc small{color:var(--mu);font-size:11px}
+.rg{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.pane{background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:12px}
+.pane h3{font-size:12px;color:var(--tx2);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.pane h3 small{color:var(--mu);font-weight:500}
+.pane svg{width:100%;display:block}
+.pane table.t th{background:var(--p2)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-size:12px}
+.kv span{color:var(--mu)}.kv b{font-family:var(--mono);text-align:right}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--p3);border:1px solid var(--ln2);color:var(--tx);padding:9px 14px;border-radius:10px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.4);font-weight:600;max-width:90vw}
+.toast[hidden]{display:none}
+.dd{position:absolute;z-index:40;background:var(--p1);border:1px solid var(--ln2);border-radius:10px;padding:8px;box-shadow:0 14px 40px rgba(0,0,0,.45);min-width:220px}
+.dd label{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer}
+.dd label:hover{background:var(--p3)}
+.foot{padding:10px 14px;color:var(--mu);font-size:11px;border-top:1px solid var(--ln);background:var(--p1);display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.foot a{color:var(--mu);text-decoration:underline}
+.sess-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--ln)}
+.sess-row small{display:block;color:var(--mu)}
+@media (max-width:1100px){.kg{grid-template-columns:repeat(3,1fr)}.rg{grid-template-columns:1fr}.kp{gap:10px}.kp div:nth-child(3){display:none}}
+@media (max-width:860px){
+  .ws{flex:none;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 56vh auto auto}
+  .pn{overflow:visible}.pn .hint{display:none}.legend{right:70px}.dt{min-height:44px;flex-shrink:0}.dt button{flex:none}
+  .dt{grid-row:1;grid-column:1;flex-direction:row;justify-content:flex-start;padding:4px 8px;border-right:0;border-bottom:1px solid var(--ln);overflow-x:auto}
+  .dt hr{width:1px;height:20px;border:0;border-left:1px solid var(--ln);margin:0 4px}
+  .cw{grid-row:2;grid-column:1;min-height:0}
+  .pn{grid-row:3;grid-column:1;border-left:0;border-top:1px solid var(--ln)}
+  .bt{grid-row:4;grid-column:1;max-height:none;min-height:220px}
+  .top{gap:8px}.brand span{display:none}.kp{margin-left:0;width:100%;justify-content:space-between;order:9}.kp div:nth-child(3){display:flex}
+  .tb{width:100%;overflow-x:auto}.grid3{grid-template-columns:1fr 1fr}.kg{grid-template-columns:1fr 1fr}
+  .slist button{grid-template-columns:90px 1fr}.slist button em{display:none}
+}
+@media print{
+  body{background:#fff;color:#000}.top,.ws,.foot,.mh button,.mf,.toast{display:none!important}
+  .md{position:static;background:none;padding:0;display:block}.mc{box-shadow:none;border:0;max-height:none;width:100%}
+  .kc,.pane{break-inside:avoid;border-color:#ccc;background:#fff}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" title="TradeWise home"><i>TW</i>TradeWise <span>Backtest</span></a>
+  <button class="sym" id="symBtn" title="Change market"><b id="symS">BTCUSDT</b><small id="symN">Choose a market</small></button>
+  <div class="pills" id="tfs" role="group" aria-label="Chart timeframe"></div>
+  <div class="rp">
+    <button class="ib play" id="bPlay" title="Play / pause (Space)" aria-label="Play"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button>
+    <button class="ib" id="bStep" title="Next bar (→)" aria-label="Next bar"><svg viewBox="0 0 16 16"><path d="M3 2.5v11l7.5-5.5zM11.5 2.5h2v11h-2z"/></svg></button>
+    <button class="ib" id="bStepD" title="Next candle on this timeframe (Shift + →)" aria-label="Next candle"><svg viewBox="0 0 16 16"><path d="M1.5 2.5v11l6-5.5zM8 2.5v11l6-5.5z"/></svg></button>
+    <select class="sp" id="speed" aria-label="Replay speed"></select>
+    <span class="clock num" id="clock">–</span>
+  </div>
+  <div class="kp" aria-live="polite">
+    <div><span data-t>Balance</span><b class="num" id="kBal">–</b></div>
+    <div><span data-t>Open P&amp;L</span><b class="num" id="kOpen">–</b></div>
+    <div><span data-t>Net P&amp;L</span><b class="num" id="kNet">–</b></div>
+  </div>
+  <div class="tb">
+    <button class="btn" id="bStats" data-t>Statistics</button>
+    <button class="btn" id="bSess" data-t>Sessions</button>
+    <button class="btn pri" id="bNew" data-t>New session</button>
+    <button class="ib" id="bLang" title="Language" style="font-size:11px;font-weight:700">VI</button>
+    <button class="ib" id="bTheme" title="Light / dark" aria-label="Light or dark theme"><svg viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 0 0 13zM8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0z"/></svg></button>
+  </div>
+</header>
+
+<main class="ws">
+  <nav class="dt" aria-label="Drawing tools">
+    <button id="bInd" title="Indicators"><svg viewBox="0 0 20 20"><path d="M2 15c3-1 4-9 7-9s3 6 5 6 3-4 4-5"/></svg></button>
+    <hr>
+    <button data-tool="" aria-pressed="true" title="Cursor (Esc)"><svg viewBox="0 0 20 20"><path d="M5 3l10 6-4.5 1.2L8.5 15z"/></svg></button>
+    <button data-tool="hline" title="Horizontal line"><svg viewBox="0 0 20 20"><path d="M2 10h16"/><circle cx="10" cy="10" r="2"/></svg></button>
+    <button data-tool="trend" title="Trend line (click two candles)"><svg viewBox="0 0 20 20"><path d="M3 16L17 4"/><circle cx="3" cy="16" r="1.6"/><circle cx="17" cy="4" r="1.6"/></svg></button>
+    <hr>
+    <button id="bClearDraw" title="Remove all drawings"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4h4v2M6 6l1 10h6l1-10"/></svg></button>
+    <button id="bFit" title="Scroll to the latest bar"><svg viewBox="0 0 20 20"><path d="M4 10h11M11 6l4 4-4 4"/></svg></button>
+  </nav>
+  <section class="cw">
+    <div id="chart"></div>
+    <div class="legend" id="legend"></div>
+    <div class="pickhint" id="pickHint" hidden></div>
+    <div class="ovl" id="ovl"><div class="card"><div class="spin"></div><p>Loading…</p></div></div>
+  </section>
+
+  <aside class="pn" id="pn" aria-label="Order ticket">
+    <div class="seg bs" id="oSide" role="group" aria-label="Side"><button data-v="long" aria-pressed="true" data-t>Buy</button><button data-v="short" aria-pressed="false" data-t>Sell</button></div>
+    <div class="seg" id="oType" role="group" aria-label="Order type"><button data-v="market" aria-pressed="true" data-t>Market</button><button data-v="limit" aria-pressed="false" data-t>Limit</button><button data-v="stop" aria-pressed="false" data-t>Stop</button></div>
+    <div class="fld" id="fPrice" hidden><label for="oPrice"><span data-t>Order price</span><small class="mu" id="pxRef"></small></label><div class="inp"><input id="oPrice" inputmode="decimal" autocomplete="off"><button class="pk" data-pick="oPrice" title="Click the chart to set">⌖</button></div></div>
+    <div class="fld"><div class="lb"><span data-t>Size</span><small class="mu" id="unitLbl"></small></div>
+      <div class="seg" id="oSizeMode" role="group" aria-label="Size mode"><button data-v="risk" aria-pressed="true" data-t>Risk %</button><button data-v="usd" aria-pressed="false" data-t>Risk $</button><button data-v="qty" aria-pressed="false" data-t>Units</button></div>
+      <div class="inp"><input id="oSize" inputmode="decimal" value="1" autocomplete="off"><span class="u" id="sizeU">%</span></div></div>
+    <div class="fld"><label for="oSL"><span data-t>Stop loss</span><small class="mu" id="slInfo"></small></label><div class="inp sl"><input id="oSL" inputmode="decimal" autocomplete="off" placeholder="price"><button class="pk" data-pick="oSL" title="Click the chart to set">⌖</button></div></div>
+    <div class="fld"><label for="oTP"><span data-t>Take profit</span><small class="mu" id="tpInfo"></small></label><div class="inp tp"><input id="oTP" inputmode="decimal" autocomplete="off" placeholder="price"><button class="pk" data-pick="oTP" title="Click the chart to set">⌖</button></div>
+      <div class="chips" id="rrChips"><button data-rr="1">1R</button><button data-rr="1.5">1.5R</button><button data-rr="2">2R</button><button data-rr="3">3R</button><button data-rr="0" data-t>No TP</button></div></div>
+    <div class="sum" id="oSum"></div>
+    <div class="grid2" style="gap:8px">
+      <div class="fld"><label for="oSetup" data-t>Setup</label><div class="inp"><select id="oSetup"></select></div></div>
+      <div class="fld"><label for="oNote" data-t>Note</label><div class="inp"><input id="oNote" maxlength="200" autocomplete="off" style="font-family:var(--sans)"></div></div>
+    </div>
+    <p class="err" id="oErr" role="alert"></p>
+    <button class="go" id="oGo">Buy</button>
+    <p class="hint"><kbd>Space</kbd> <span data-t>play / pause</span> · <kbd>→</kbd> <span data-t>next bar</span> · <kbd>Shift</kbd>+<kbd>→</kbd> <span data-t>next candle</span> · <kbd>Esc</kbd> <span data-t>cancel</span></p>
+    <div class="box"><h4><span data-t>This session</span><button class="sb" id="bStats2" data-t>Full report</button></h4><div class="mini" id="mini"></div></div>
+    <div class="box cta"><h4 data-t>Journal it</h4><p data-t>Send these trades to TradeWise Notebook to tag mistakes, track emotions and compare backtest with live results.</p><button class="btn grn" id="bSend" data-t>Send to TradeWise Notebook</button></div>
+  </aside>
+
+  <section class="bt">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="pos" aria-selected="true"><span data-t>Positions</span> <span id="nPos" class="mu"></span></button>
+      <button role="tab" data-tab="ord" aria-selected="false"><span data-t>Orders</span> <span id="nOrd" class="mu"></span></button>
+      <button role="tab" data-tab="his" aria-selected="false"><span data-t>History</span> <span id="nHis" class="mu"></span></button>
+      <div class="sp2"><button class="sb" id="bCloseAll" data-t>Close all</button></div>
+    </div>
+    <div class="tw" id="tbl"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span data-t>Backtest results are hypothetical and do not include every real trading cost. Past performance does not guarantee future results. Not financial advice.</span>
+  <span><a href="#" id="bHow" data-t>How fills work</a> · <span id="srcNote"></span> · <a href="https://www.tradingview.com/" target="_blank" rel="noopener">Charts by TradingView</a></span>
+</footer>
+
+<div class="md" id="md" hidden role="dialog" aria-modal="true"><div class="mc" id="mc"></div></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="/backtest/lib/lightweight-charts.standalone.production.js?v=1"></script>
+<script src="/backtest/engine.js?v=1"></script>
+<script src="/backtest/symbols.js?v=1"></script>
+<script src="/backtest/data.js?v=1"></script>
+<script src="/backtest/bt.js?v=1"></script>
+</body>
+</html>

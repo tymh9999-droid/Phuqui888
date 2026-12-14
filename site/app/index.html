@@ -566,7 +566,8 @@ function adopt(j){
 const load=()=>{try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&Array.isArray(j.trades)){adopt(j);return true}}catch(e){}return false};
 const nextId=()=>S.trades.reduce((m,x)=>Math.max(m,x.id||0),0)+1;
 const acctOf=id=>S.accts.find(a=>a.id===id);
-const TA=()=>selA==='all'?S.trades:S.trades.filter(x=>x.acct===selA);
+const btSet=()=>new Set(S.accts.filter(a=>a.bt).map(a=>a.id));
+const TA=()=>{if(selA!=='all')return S.trades.filter(x=>x.acct===selA);const b=btSet();return b.size?S.trades.filter(x=>!b.has(x.acct)):S.trades};
 
 function sampleAccts(){return[{id:'s1',name:'Topstep 50K',type:'Prop firm',start:50000,target:3000,mll:2000,dll:1000,s:1},{id:'s2',name:'DCA portfolio',type:'DCA',start:0,s:1},{id:'s3',name:'Stocks & FX',type:'Stocks',start:10000,s:1},{id:'s4',name:'Binance futures',type:'Crypto futures',start:5000,s:1}]}
 function sample(){
@@ -631,15 +632,15 @@ function acctInfo(a){
 }
 function spark(pts,up){if(pts.length<2)pts=[pts[0]||0,pts[0]||0];const lo=Math.min(...pts),hi=Math.max(...pts),rg=hi-lo||1;return `<svg class="sp" viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="${pts.map((p,i)=>(i/(pts.length-1)*100).toFixed(2)+','+(25-(p-lo)/rg*22).toFixed(2)).join(' ')}" fill="none" stroke="var(${up?'--up':'--dn'})" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`}
 function renderAccts(){
-  const infos=S.accts.map(a=>[a,acctInfo(a)]);
-  const tot=infos.reduce((s,[a,i])=>s+i.bal,0),base=infos.reduce((s,[,i])=>s+i.base,0),tc=infos.reduce((s,[,i])=>s+i.chg,0),tday=infos.reduce((s,[,i])=>s+i.dayPnl,0);
-  let h=`<div class="ac" role="button" tabindex="0" data-a="all" aria-pressed="${selA==='all'}"><div class="t"><b>All accounts</b><button type="button" class="addA" data-add aria-label="Add account" title="Add account">+</button></div><span class="b num">${fm(tot)}</span><div class="chg ${tc>0?'up':tc<0?'dn':''}">${arrow(tc)}<span class="num">${fm(tc,1)} (${sp(base?tc/base:0)})</span></div><div class="chg ${cls(tday)}" style="font-weight:500">Today <span class="num">${fm(tday,1)}</span><small>${S.accts.length} account${S.accts.length===1?'':'s'}</small></div></div>`;
+  const infos=S.accts.map(a=>[a,acctInfo(a)]),live=infos.filter(([a])=>!a.bt);
+  const tot=live.reduce((s,[a,i])=>s+i.bal,0),base=live.reduce((s,[,i])=>s+i.base,0),tc=live.reduce((s,[,i])=>s+i.chg,0),tday=live.reduce((s,[,i])=>s+i.dayPnl,0);
+  let h=`<div class="ac" role="button" tabindex="0" data-a="all" aria-pressed="${selA==='all'}"><div class="t"><b>All accounts</b><button type="button" class="addA" data-add aria-label="Add account" title="Add account">+</button></div><span class="b num">${fm(tot)}</span><div class="chg ${tc>0?'up':tc<0?'dn':''}">${arrow(tc)}<span class="num">${fm(tc,1)} (${sp(base?tc/base:0)})</span></div><div class="chg ${cls(tday)}" style="font-weight:500">Today <span class="num">${fm(tday,1)}</span><small>${live.length} account${live.length===1?'':'s'}</small></div></div>`;
   for(const [a,i] of infos){
     let extra='';
     if(ty(a).prop&&a.mll>0){const tp=a.target>0?clamp((i.bal-a.start)/a.target):0,rm=clamp(i.room/a.mll);extra=`<div class="pr"><div><span>Target</span><b class="num">${a.target>0?(i.toT>0?fm(i.toT)+' to go':'Reached'):'–'}</b></div><div class="pb"><i style="width:${tp*100}%;background:var(--up)"></i></div><div><span>Drawdown room</span><b class="num">${fm(Math.max(0,i.room))}</b></div><div class="pb"><i style="width:${rm*100}%;background:var(${rm<.35?'--dn':rm<.6?'--warn':'--acc'})"></i></div></div>`}
     else if(isHold(a)){const hp=i.hp;extra=`<div class="pr"><div><span>Invested</span><b class="num">${fm(hp.C)}</b></div><div><span>Holdings value</span><b class="num">${fm(hp.val)}</b></div><div><span>Unrealized</span><b class="num ${cls(hp.unr)}">${fm(hp.unr,1)}</b></div></div>`}
     else extra=spark(i.pts,i.chg>=0);
-    h+=`<div class="ac" role="button" tabindex="0" data-a="${esc(a.id)}" aria-pressed="${selA===a.id}"><div class="t"><b>${esc(a.name)}</b><span>${esc(a.type)}</span></div><span class="b num">${fm(i.bal)}</span><div class="chg ${i.chg>0?'up':i.chg<0?'dn':''}">${arrow(i.chg)}<span class="num">${fm(i.chg,1)} (${sp(i.pct)})</span></div>${extra}</div>`;
+    h+=`<div class="ac" role="button" tabindex="0" data-a="${esc(a.id)}" aria-pressed="${selA===a.id}"><div class="t"><b>${esc(a.name)}</b><span>${a.bt?T('Backtest'):esc(a.type)}</span></div><span class="b num">${fm(i.bal)}</span><div class="chg ${i.chg>0?'up':i.chg<0?'dn':''}">${arrow(i.chg)}<span class="num">${fm(i.chg,1)} (${sp(i.pct)})</span></div>${extra}</div>`;
   }
   $('#hAccs').innerHTML=h;
 }
@@ -1035,7 +1036,7 @@ const sideSeg=(id,a,cur)=>`<div class="seg wide bs" id="${id}">${['Long','Short'
 /* ---- add account: type picker (the + on All accounts) ---- */
 let acctFrom='home';
 function addAccount(from){
-  acctFrom=from||'home';const own=S.accts.filter(a=>!a.s),o=own[0];
+  acctFrom=from||'home';const own=S.accts.filter(a=>!a.s&&!a.bt),o=own[0];
   const blank=own.length===1&&!(o.start>0)&&!S.trades.some(x=>x.acct===o.id)&&!holdPos(o.id).list.length;
   if(!isPro()&&own.length>=1&&!blank)return openPro(null,'The free plan includes one account of your own. Pro unlocks unlimited accounts.');
   openTypePick(!isPro()&&blank?o:null);
@@ -1193,7 +1194,7 @@ function openFileImport(){
 }
 function previewImport(res){
   const groups=new Map();for(const x of res.trades){if(!groups.has(x.mkt))groups.set(x.mkt,[]);groups.get(x.mkt).push(x)}
-  const tradeAccts=S.accts.filter(a=>!isHold(a)),own=S.accts.filter(a=>!a.s),blank=own.length===1&&!(own[0].start>0)&&!S.trades.some(x=>x.acct===own[0].id)?own[0]:null;
+  const tradeAccts=S.accts.filter(a=>!isHold(a)),own=S.accts.filter(a=>!a.s&&!a.bt),blank=own.length===1&&!(own[0].start>0)&&!S.trades.some(x=>x.acct===own[0].id)?own[0]:null;
   const canNew=isPro(),keys=new Set(S.trades.map(x=>x.sym+'|'+Math.round(x.t/1000)+'|'+x.pnl));
   const opt=m=>{const ty0=MK2AT[m]||'Futures',match=tradeAccts.find(a=>a.type===ty0||ty(a).mkt===m);let o=tradeAccts.map(a=>`<option value="${esc(a.id)}"${(match?a===match:a===blank)?' selected':''}>${esc(a.name)}</option>`).join('');if(canNew)o+=`<option value="new:${esc(ty0)}"${!match?' selected':''}>+ New ${esc(ty0)} account ($0)</option>`;return o};
   const rows=[...groups.entries()].map(([m,l])=>{const net=l.reduce((a,x)=>a+x.pnl,0),dup=l.filter(x=>keys.has(x.sym+'|'+Math.round(x.t/1000)+'|'+x.pnl)).length;return `<tr><td><b>${esc(m)}</b><small style="display:block;color:var(--mute)">${[...new Set(l.map(x=>x.sym))].slice(0,4).map(esc).join(', ')}${dup?' · '+dup+' already in journal':''}</small></td><td class="num">${l.length}</td><td class="num ${cls(net)}">${fm(net,1)}</td><td><select data-m="${esc(m)}" aria-label="Account for ${esc(m)}">${opt(m)}</select></td></tr>`}).join('');
@@ -1214,9 +1215,35 @@ function previewImport(res){
     save();closeSheet();render();toast(`Imported ${c} trades`+(dup?` · ${dup} duplicates skipped`:''));
   };
 }
+/* Backtest hand-off: jointradewise.com/backtest opens /app/#bt=<base64url JSON>. Nothing is saved until the user confirms. */
+function readBt(h){const m=String(h).match(/^#bt=([A-Za-z0-9_-]{8,})$/);if(!m||m[1].length>2e6)return null;
+  try{let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    const j=JSON.parse(new TextDecoder().decode(u));return j&&j.v===1&&j.src==='tradewise-backtest'&&Array.isArray(j.trades)?j:null}catch(e){return null}}
+function takeBt(){const j=readBt(location.hash);history.replaceState(null,'','#home');setTimeout(()=>{if(j)openBtImport(j);else toast(T('This backtest link could not be read'))},350)}
+function openBtImport(j){
+  const sym=String(j.sym||'').toUpperCase().replace(/[^A-Z0-9._\/-]/g,'').slice(0,16)||'BACKTEST',mkt=MK.includes(j.mkt)?j.mkt:'Stocks',sid=String(j.sid||'').replace(/[^\w.-]/g,'').slice(0,40)||'bt';
+  const name=String(j.name||'').replace(/[\u0000-\u001f]/g,' ').slice(0,60),bal=+j.bal>0&&+j.bal<1e9?Math.round(+j.bal*100)/100:0;
+  const tr=j.trades.slice(0,2000).map(x=>({t:Math.round(+x.t*1000),side:x.side==='Short'?'Short':'Long',pnl:Math.round(+x.pnl*100)/100,risk:Math.max(0,Math.round(+x.risk*100)/100||0),setup:String(x.setup||'').replace(/[\u0000-\u001f]/g,' ').slice(0,40),note:String(x.note||'').replace(/[\u0000-\u001f]/g,' ').slice(0,500)}))
+    .filter(x=>Number.isFinite(x.t)&&x.t>946684800000&&x.t<Date.now()+864e5&&Number.isFinite(x.pnl)&&Math.abs(x.pnl)<1e9).sort((a,b)=>a.t-b.t);
+  if(!tr.length){toast(T('This backtest link could not be read'));return}
+  const prev=S.accts.find(a=>a.bt===sid),net=tr.reduce((a,x)=>a+x.pnl,0),w=tr.filter(x=>x.pnl>0).length;
+  openSheet(`<h2>${T('Import backtest')}</h2><p class="sub"><b>${esc(name||sym)}</b></p>
+  <div style="overflow-x:auto"><table class="ptab"><tbody><tr><td>${T('Market')}</td><td class="num">${esc(sym)} · ${esc(T(mkt))}</td></tr><tr><td>${T('Trades')}</td><td class="num">${tr.length}</td></tr><tr><td>${T('Win rate')}</td><td class="num">${Math.round(w/tr.length*1000)/10}%</td></tr><tr><td>${T('Net P&L')}</td><td class="num ${cls(net)}">${fm(net,1)}</td></tr><tr><td>${T('Starting balance')}</td><td class="num">${fm(bal)}</td></tr><tr><td>${T('Period')}</td><td class="num">${ymd(new Date(tr[0].t))} → ${ymd(new Date(tr[tr.length-1].t))}</td></tr></tbody></table></div>
+  <p class="sub mt">${T("Trades go into a separate Backtest account. It is not added to your All accounts total and does not count toward the free plan's one-account limit.")}</p>
+  ${prev?`<p class="sample mt">${T('This backtest was imported before. Importing again replaces its trades with the new ones.')}</p>`:''}
+  <div class="acts"><button class="btn ghost" data-close>${T('Cancel')}</button><button class="btn" id="btGo">${T('Import trades')}</button></div>`);
+  $('#btGo').onclick=()=>{
+    let a=S.accts.find(x=>x.bt===sid);
+    if(a){S.trades=S.trades.filter(x=>x.acct!==a.id);a.start=bal}
+    else{a={id:uid(),name:('Backtest · '+sym).slice(0,28),type:MK2AT[mkt]||'Futures',start:bal,bt:sid};S.accts.push(a)}
+    let id=nextId();
+    for(const x of tr)S.trades.push({id:id++,d:ymd(new Date(x.t)),t:x.t,acct:a.id,sym,mkt,side:x.side,setup:x.setup,emo:'',plan:true,mis:[],risk:x.risk,pnl:x.pnl,note:x.note});
+    selA=a.id;save();closeSheet();render();toast(T('Backtest imported'));
+  };
+}
 function renderFiles(){
   const el=$('#jFiles');if(!el)return;const F=S.files||[];
-  el.innerHTML=`<div class="hd"><div><h3>Trading files</h3><p class="sub">Upload your broker's trade history. TradeWise sorts it by market and fills your accounts.</p></div><button class="btn ghost" id="jFile">Upload</button></div>${F.slice(0,6).map(f=>`<div class="fl"><span><b>${esc(f.name)}</b><small>${esc(f.fmt)} · ${f.n} trades · ${new Date(f.at).toLocaleDateString(L())}</small></span><span class="num ${cls(f.net)}">${fm(f.net,1)}</span><button class="ib" data-rmf="${esc(f.id)}" aria-label="Remove this import">×</button></div>`).join('')}`;
+  el.innerHTML=`<div class="hd"><div><h3>Trading files</h3><p class="sub">Upload your broker's trade history. TradeWise sorts it by market and fills your accounts.</p>${NATIVE?'':`<p class="sub"><a href="/backtest" target="_blank" rel="noopener">${T('Try a strategy first? Replay the market bar by bar in the free Backtest on jointradewise.com and send the trades here.')}</a></p>`}</div><button class="btn ghost" id="jFile">Upload</button></div>${F.slice(0,6).map(f=>`<div class="fl"><span><b>${esc(f.name)}</b><small>${esc(f.fmt)} · ${f.n} trades · ${new Date(f.at).toLocaleDateString(L())}</small></span><span class="num ${cls(f.net)}">${fm(f.net,1)}</span><button class="ib" data-rmf="${esc(f.id)}" aria-label="Remove this import">×</button></div>`).join('')}`;
 }
 function removeFile(fid){const f=S.files.find(x=>x.id===fid);if(!f)return;const kT=S.trades.slice(),kA=S.accts.slice(),kF=S.files.slice();
   S.trades=S.trades.filter(x=>x.f!==fid);S.accts=S.accts.filter(a=>!f.made.includes(a.id)||S.trades.some(x=>x.acct===a.id));if(!S.accts.length)S.accts=[defAcct()];if(!acctOf(selA))selA='all';S.files=S.files.filter(x=>x.id!==fid);
@@ -1458,7 +1485,7 @@ function init(){
   $('#toastB').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('#toast').hidden=true};
   const roEq=new ResizeObserver(()=>drawEq());roEq.observe($('#eq'));
   const roMc=new ResizeObserver(()=>drawMC());roMc.observe($('#mc'));
-  window.addEventListener('hashchange',()=>{if(location.hash==='#feedback'){history.replaceState(null,'','#home');show('home');openFeedback();return}show(location.hash.slice(1))});
+  window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#bt=')){takeBt();show('home');return}if(location.hash==='#feedback'){history.replaceState(null,'','#home');show('home');openFeedback();return}show(location.hash.slice(1))});
   setInterval(()=>{if(view!=='home'||!$('#scrim').hidden)return;const z=todayState(),el=$('#cdT');if(z.mode==='cool'&&el)el.textContent=mmss(z.left);else if((z.mode==='cool')!==$('#hStatus').classList.contains('cool'))renderStatus()},1000);
   $('#lgBtn').onclick=openLang;$('#shareBtn').onclick=shareCard;
   window.addEventListener('tw-lang',()=>render());
@@ -1466,6 +1493,7 @@ function init(){
   const offl=()=>{let b=$('#offl');if(navigator.onLine){if(b)b.remove()}else if(!b){b=document.createElement('div');b.id='offl';b.className='offl';b.textContent=T('Offline: your data is safe on this device');document.body.appendChild(b)}};window.addEventListener('online',offl);window.addEventListener('offline',offl);offl();
   setPane(S.ci.pane||'size');
   if(location.hash==='#feedback'){history.replaceState(null,'','#home');setTimeout(openFeedback,400)}
+  if(location.hash.startsWith('#bt='))takeBt();
   show(location.hash.slice(1)||'home');
   if(NATIVE)TW_NATIVE.ready();
 }
