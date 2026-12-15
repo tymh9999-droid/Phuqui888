@@ -10,7 +10,7 @@ Chi tiết từng bước nằm trong `HANDOFF-COWORK-v9.md`.
 | 3 | Đưa `note-trading.json` vào KV `LIC`, key `course:note-trading` | Cao | Đọc lại được giá trị |
 | 4 | Deploy `tradewise-license.js` mới | Cao | `/course` trả về khóa học khi gửi key thật |
 | 5 | Upload `TradeWise-App-subdomain-v9.zip` vào `summer-mouse-79d5` | Cao | App hiện 28 module, paywall $9.99 |
-| 6 | Upload `TradeWise-Site-v45-FULL.zip` vào `tradewise` (toàn bộ website) | Cao | Trang chủ hiện Backtest và bảng giá $9.99 |
+| 6 | Upload `TradeWise-Site-v46-FULL.zip` vào `tradewise` (toàn bộ website) | Cao | Trang chủ hiện Backtest và bảng giá $9.99 |
 | 7 | Search Console: gửi lại sitemap, yêu cầu index `/` và `/backtest/`; chạy Rich Results Test | Trung bình | Không lỗi structured data |
 | 8 | GA4: tạo key event cho lượt bấm `/backtest/` và nút Payhip | Trung bình | Thấy event trong Realtime |
 | 9 | Theo dõi quota Twelve Data của `tradewise-data` | Trung bình | Có cảnh báo khi dùng trên 80% |

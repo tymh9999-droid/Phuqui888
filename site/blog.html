@@ -7,7 +7,7 @@
 <link rel="icon" href="assets/logo.svg">
 
 
-<link rel="stylesheet" href="/assets/tw.css?v=45">
+<link rel="stylesheet" href="/assets/tw.css?v=46">
 <style>
 .mast{text-align:center;padding:46px 0 30px;border-bottom:1px solid var(--ink)}
 .mast .date{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
@@ -93,7 +93,7 @@ document.getElementById('feat').innerHTML=`<a href="/learn/${F.slug}" class="art
  <div><span class="cat">Featured · ${TW_CATS[F.cat]}</span><h2><a href="/learn/${F.slug}">${F.title}</a></h2><p>${F.dek}</p><div class="by" style="margin-top:18px">TradeWise · ${F.mins} min read</div><a href="/learn/${F.slug}" class="btn btn-dark btn-sm" style="margin-top:22px">Read the article →</a></div>`;
 document.getElementById('posts').innerHTML=A.map((a,i)=>`<a href="/learn/${a.slug}" class="post" data-c="${a.cat}"><span class="n">${String(i+1).padStart(2,'0')}</span><div><span class="cat">${TW_CATS[a.cat]}</span><h3>${a.title}</h3><p>${a.dek}</p><div class="by" style="margin-top:8px">${a.mins} min read</div></div></a>`).join('');
 </script>
-<script src="/assets/tw.js?v=45"></script>
+<script src="/assets/tw.js?v=46"></script>
 <script>
 const hl=TW_board(document.getElementById('board'));
 document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.dataset.c;

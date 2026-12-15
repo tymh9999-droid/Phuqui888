@@ -354,3 +354,7 @@ video[data-lazy]{background:var(--cream)}
 .toc{border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:26px 0 30px;background:var(--card2)}.toc b{display:block;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}.toc ol{margin:0;padding-left:20px}.toc li{margin:6px 0;font-size:15px;line-height:1.4}.toc a{color:var(--ink2);text-decoration:none}.toc a:hover{color:var(--ink);text-decoration:underline}.prose h2[id]{scroll-margin-top:110px}.ahead .meta{flex-wrap:wrap;row-gap:4px;column-gap:10px!important}.ahead .meta span{white-space:nowrap}.relx{display:block;border:1px solid var(--line);border-radius:14px;padding:18px 20px}.relx b{display:block;font:500 18px/1.35 var(--serif);margin-bottom:6px}.relx span{font-size:14px;color:var(--mute)}
 
 .nav-tools{font-weight:700!important}.nav-free{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#16a34a;color:#fff;font:700 10px/16px Inter,system-ui,sans-serif;letter-spacing:.02em;vertical-align:2px}
+
+/* TradingView iframes: keep their background transparent in both themes */
+.tradingview-widget-container iframe{color-scheme:normal;background:transparent}
+html[data-theme=dark] .tape{background:var(--card)}

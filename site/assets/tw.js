@@ -92,7 +92,8 @@ window.TW_REVIEWS = [];
     <div class="tape" id="tape"><span class="tape-lbl" id="tapeLbl">Demo</span><div class="tape-in"><div class="tape-run" id="tapeRun"></div></div></div></nav>`}
   const thm=$('#twThm');
   if(thm)thm.onclick=()=>{const d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;d.classList.toggle('dark',t==='dark');try{localStorage.setItem('tw-theme',t)}catch(e){}
-    if(document.querySelector('.tradingview-widget-container iframe,iframe[src*="tradingview"]'))location.reload()};
+    const meta=document.querySelector('meta[name=theme-color]');if(meta)meta.setAttribute('content',t==='dark'?'#000000':'#ffffff');
+    if(window.TW_TVRETHEME&&TW_TVRETHEME())location.reload()};
   const lg=$('.lang');
   if(lg){$('.lang-btn',lg).onclick=e=>{e.stopPropagation();lg.classList.toggle('open')};
     $$('[data-lang]',lg).forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
@@ -141,11 +142,15 @@ window.TW_REVIEWS = [];
     tryTV(el,'market-overview',{colorTheme:(window.TW_TH?TW_TH():"light"),dateRange:'1D',showChart:!side,locale:window.TW_TVLOC,width:'100%',height:h,isTransparent:true,showSymbolLogo:true,showFloatingTooltip:false,plotLineColorGrowing:'#089981',plotLineColorFalling:'#F23645',gridLineColor:'rgba(0,0,0,0.04)',scaleFontColor:'#86868b',belowLineFillColorGrowing:'rgba(8,153,129,0.10)',belowLineFillColorFalling:'rgba(242,54,69,0.10)',belowLineFillColorGrowingBottom:'rgba(8,153,129,0)',belowLineFillColorFallingBottom:'rgba(242,54,69,0)',symbolActiveColor:'rgba(0,0,0,0.04)',tabs:TVG.map(([t,l])=>({title:t,originalTitle:t,symbols:l.map(([s,d])=>({s,d}))}))},()=>{const rw=$('.rows',el);if(rw)rw.remove();$('.bb',el).textContent='Live data by TradingView';$('.bl',el).textContent='Real-time / delayed per exchange'});
     return c=>$$('.row',el).forEach(rw=>{const m=c==='all'||rw.dataset.c.split(' ').includes(c);rw.classList.toggle('dim',!m);rw.classList.toggle('hl',m&&c!=='all')})};
   function tryTV(host,widget,cfg,ok){if(host&&'IntersectionObserver' in window&&host.getBoundingClientRect().top>innerHeight*1.2){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();_tryTV(host,widget,cfg,ok)}},{rootMargin:'400px 0px'});io.observe(host);return null}return _tryTV(host,widget,cfg,ok)}
-  function _tryTV(host,widget,cfg,ok){const box=document.createElement('div');box.className='tradingview-widget-container notranslate';box.setAttribute('translate','no');box.hidden=true;box.innerHTML='<div class="tradingview-widget-container__widget"></div>';
+  const TVREG=[];window.TW_TVREG=TVREG;
+  function _tryTV(host,widget,cfg,ok){const th=window.TW_TH?TW_TH():'light';if('colorTheme' in cfg)cfg.colorTheme=th;if('theme' in cfg)cfg.theme=th;const box=document.createElement('div');TVREG.push({host,widget,cfg,ok,box});box.className='tradingview-widget-container notranslate';box.setAttribute('translate','no');box.hidden=true;box.innerHTML='<div class="tradingview-widget-container__widget"></div>';
     const s=document.createElement('script');s.src=`https://s3.tradingview.com/external-embedding/embed-widget-${widget}.js`;s.async=true;s.innerHTML=JSON.stringify(cfg);
     s.onload=()=>{box.hidden=false;ok&&ok()};s.onerror=()=>box.remove();box.appendChild(s);host.appendChild(box);return box}
   window.TW_TV=tryTV;
-  if(tapeRun){W.forEach(w=>paintAll(w));tryTV($('#tape'),'ticker-tape',{symbols:TVSYM.map(x=>({proName:x.name,title:x.displayName})),showSymbolLogo:true,colorTheme:(window.TW_TH?TW_TH():"light"),isTransparent:true,displayMode:'regular',locale:window.TW_TVLOC},()=>{$('.tape-in').remove();$('#tapeLbl').textContent='Live';$('#tape').classList.add('tv')})}
+  /* Re-draw our TradingView widgets in the new theme, without reloading the page */
+  window.TW_TVRETHEME=()=>{const list=TVREG.splice(0);list.forEach(r=>{if(!r.box.isConnected)return;r.box.remove();_tryTV(r.host,r.widget,r.cfg,r.ok)});
+    const ours=new Set(TVREG.map(r=>r.box));return [...document.querySelectorAll('.tradingview-widget-container')].some(b=>!ours.has(b)&&b.querySelector('iframe'))};
+  if(tapeRun){W.forEach(w=>paintAll(w));tryTV($('#tape'),'ticker-tape',{symbols:TVSYM.map(x=>({proName:x.name,title:x.displayName})),showSymbolLogo:true,colorTheme:(window.TW_TH?TW_TH():"light"),isTransparent:true,displayMode:'regular',locale:window.TW_TVLOC},()=>{const ti=$('.tape-in');if(ti)ti.remove();$('#tapeLbl').textContent='Live';$('#tape').classList.add('tv')})}
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const w=W[Math.floor(r()*W.length)],old=w.p;w.p*=1+(r()-.49)*.0016;w.h.push(w.p);w.h.shift();paintAll(w,w.p-old)},700);
 
   /* ---------- Reviews (real ones only) ---------- */

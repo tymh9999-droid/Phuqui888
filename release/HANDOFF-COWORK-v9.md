@@ -8,7 +8,7 @@ GitHub: `tymh9999-droid/Phuqui888`, branch `javis/serene-albattani-5e0lg4`.
 
 ## Rules (read first)
 - **Never upload a partial zip into the Worker `tradewise`.** A zip replaces the WHOLE site.
-  `TradeWise-Site-v45-FULL.zip` IS the whole site (v44 + changes). Upload it as one piece.
+  `TradeWise-Site-v46-FULL.zip` IS the whole site (v44 + changes, v46 = Dec 15 fixes). Upload it as one piece.
 - `TradeWise-App-subdomain-v9.zip` goes only to the Worker `summer-mouse-79d5` (app.jointradewise.com).
 - The app's `sw.js` is now `tradewise-v9`. Bump it again after any app change.
 - No price on product images. No fake reviews, ratings or profit claims.
@@ -17,7 +17,7 @@ GitHub: `tymh9999-droid/Phuqui888`, branch `javis/serene-albattani-5e0lg4`.
 ## Files
 | File | What it is | Where it goes |
 |---|---|---|
-| `TradeWise-Site-v45-FULL.zip` | Full jointradewise.com site (63 pages + `/backtest/`) | Worker `tradewise` (whole site) |
+| `TradeWise-Site-v46-FULL.zip` | Full jointradewise.com site (63 pages + `/backtest/`) | Worker `tradewise` (whole site) |
 | `TradeWise-App-subdomain-v9.zip` | app.jointradewise.com: landing page + `/app/` | Worker `summer-mouse-79d5` |
 | `TradeWise-License-Course-v9.zip` → `tradewise-license.js` | License Worker with the new `/course` endpoint | Worker `tradewise-license` |
 | `TradeWise-License-Course-v9.zip` → `note-trading.json` | Full course (179 KB, licensed content) | KV namespace bound as `LIC`, key `course:note-trading` |
@@ -52,7 +52,7 @@ GitHub: `tymh9999-droid/Phuqui888`, branch `javis/serene-albattani-5e0lg4`.
    unlocking with a test key loads module 9; the moon/sun button switches black/white.
 
 ### 5. Main site
-1. Upload `TradeWise-Site-v45-FULL.zip` to the Worker `tradewise` (whole site).
+1. Upload `TradeWise-Site-v46-FULL.zip` to the Worker `tradewise` (whole site).
 2. Check:
    - Homepage first screen: "Backtest any market free. Journal every trade for $9.99 a year."
    - `#plans`: Free / Pro $9.99 / Complete Edition $27. "Get Pro" opens payhip.com/b/v9Ark.
@@ -82,3 +82,14 @@ GitHub: `tymh9999-droid/Phuqui888`, branch `javis/serene-albattani-5e0lg4`.
   13-language UI labels for the course screens.
 - Course: 28 fixes to the source text, 3 new sections (contract specs, perpetual futures, risk-per-trade
   drawdown table) and a new Module 24 "Testing Your Edge".
+
+## Update Dec 15 (site v46)
+- TradingView ticker tape and widgets now switch light/dark instantly (no page reload, no white bar
+  behind the tape in dark mode). Pages with static embeds (markets, calendar) still reload once.
+- Backtest header uses the real TradeWise logo (same mark and Playfair wordmark as the site).
+- Backtest "New session": date + hour + minute pickers, time zone choice (your zone, UTC, New York,
+  London, Frankfurt, Tokyo, Singapore, Ho Chi Minh City, Sydney), quick starts (1 week … 2 years ago),
+  "Unknown date" and Blind mode (dates hidden until the session ends). The chart axis, clock, tables
+  and reports all use the chosen time zone. Click the date in the top bar to restart from another date.
+- Check after deploy: /backtest/ → New session → pick New York → the summary line shows the start in
+  New York and UTC.

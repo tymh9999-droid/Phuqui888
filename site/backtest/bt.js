@@ -24,7 +24,8 @@
     'Closed': 'Đóng lúc', 'Reason': 'Lý do', 'Type': 'Loại', 'Price': 'Giá', 'No open positions.': 'Chưa có vị thế mở.', 'No pending orders.': 'Không có lệnh chờ.',
     'No closed trades yet.': 'Chưa có lệnh đóng.', 'Long': 'Mua', 'Short': 'Bán', 'Start backtest': 'Bắt đầu backtest', 'Cancel': 'Hủy', 'Close': 'Đóng',
     'Market to replay': 'Thị trường để replay', 'Search symbol or name': 'Tìm mã hoặc tên', 'Replay timeframe': 'Khung thời gian replay', 'Start date': 'Ngày bắt đầu',
-    'Random date': 'Ngày ngẫu nhiên', 'Starting balance': 'Số dư ban đầu', 'Commission per side': 'Phí mỗi chiều', 'Slippage': 'Trượt giá',
+    'Start time': 'Giờ bắt đầu', 'Time zone': 'Múi giờ', 'Your time zone': 'Múi giờ của bạn', 'Quick start': 'Chọn nhanh', '1 week ago': '1 tuần trước', '1 month ago': '1 tháng trước', '3 months ago': '3 tháng trước', '6 months ago': '6 tháng trước', '1 year ago': '1 năm trước', '2 years ago': '2 năm trước', 'Unknown date': 'Ngày bất kỳ (ẩn)', 'Picks an unknown start date so you cannot remember what happened next.': 'Chọn một ngày bất kỳ để bạn không nhớ được giá sau đó chạy thế nào.', 'Blind mode': 'Chế độ ẩn ngày', 'Hide dates and times until the session ends, so hindsight cannot help you. Best with an unknown date.': 'Ẩn ngày giờ cho đến khi kết thúc phiên, để bạn không dựa vào trí nhớ. Nên dùng cùng “Ngày bất kỳ”.', 'Replay starts': 'Bắt đầu replay lúc', 'Earlier bars load as context.': 'Các nến trước đó được tải để làm bối cảnh.', 'Markets are closed at weekends; the replay begins at the next open bar.': 'Thị trường đóng cửa cuối tuần; replay bắt đầu từ nến mở cửa kế tiếp.', 'Pick an earlier start: there must be bars left to replay after it.': 'Hãy chọn thời điểm sớm hơn: cần còn nến phía sau để replay.', 'Choose a start date.': 'Hãy chọn ngày bắt đầu.', 'Bar': 'Nến', 'Reveal the dates for this session? Blind mode turns off.': 'Hiện ngày giờ của phiên này? Chế độ ẩn ngày sẽ tắt.', 
+    'Starting balance': 'Số dư ban đầu', 'Commission per side': 'Phí mỗi chiều', 'Slippage': 'Trượt giá',
     'Stop loss and take profit in the same bar': 'Cắt lỗ và chốt lời trong cùng một nến', 'Stop loss first (conservative)': 'Ưu tiên cắt lỗ (thận trọng)',
     'Follow the bar path': 'Theo đường đi của nến', 'Session name': 'Tên phiên', 'Upload CSV': 'Tải file CSV', 'All': 'Tất cả', 'Needs data server': 'Cần máy chủ dữ liệu',
     'Loading candles…': 'Đang tải nến…', 'End of available data.': 'Đã hết dữ liệu.', 'Position closed': 'Đã đóng vị thế', 'Order filled': 'Lệnh đã khớp',
@@ -69,8 +70,31 @@
   const pc = (v, d) => fin(v) ? nf(d == null ? 1 : d).format(v * 100) + '%' : '–';
   const fr = v => fin(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + nf(2).format(Math.abs(v)) + 'R' : '–';
   const cls = v => v > 0 ? 'up' : v < 0 ? 'dn' : '';
-  const TZ = -new Date().getTimezoneOffset() * 60;            // chart shows local time
-  const dts = t => { const d = new Date(t * 1000); return d.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-GB', { year: '2-digit', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }); };
+  /* Display time zone: every date on the page (clock, chart axis, tables, reports) uses it. */
+  const TZS = [['local', 'Your time zone'], ['UTC', 'UTC'], ['America/New_York', 'New York'], ['Europe/London', 'London'], ['Europe/Berlin', 'Frankfurt'], ['Asia/Tokyo', 'Tokyo'], ['Asia/Singapore', 'Singapore'], ['Asia/Ho_Chi_Minh', 'Ho Chi Minh City'], ['Australia/Sydney', 'Sydney']];
+  let TZ = (() => { const v = LS.get('twbt1.tz', 'local'); return TZS.some(z => z[0] === v) ? v : 'local'; })();
+  const tzOpt = () => TZ === 'local' ? {} : { timeZone: TZ };
+  /* The chart library draws in UTC, so chart times are shifted by the zone's current offset (OFF seconds).
+     Labels undo the shift and format the real moment in the zone, so they stay exact across daylight saving. */
+  const offOf = tz => { const now = Date.now(), p = zParts(now, tz); return Math.round((Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi) - now) / 60000) * 60; };
+  let OFF = 0;
+  const tzLabel = () => TZ === 'local' ? (Intl.DateTimeFormat().resolvedOptions().timeZone || 'local').replace(/_/g, ' ') : TZS.find(z => z[0] === TZ)[1];
+  const isBlind = () => !!(S.sess && S.sess.blind && !S.ended);
+  const fmtT = (t, o) => new Date(t * 1000).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-GB', Object.assign({ hourCycle: 'h23' }, o, tzOpt()));
+  const dts = t => isBlind() ? '••/••/•• ••:••' : fmtT(t, { year: '2-digit', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+  /* parts of a moment in a zone, and the reverse: wall-clock date + time in a zone -> unix seconds */
+  function zParts(ms, tz) { const o = {}; new Intl.DateTimeFormat('en-US', Object.assign({ hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }, tz === 'local' ? {} : { timeZone: tz })).formatToParts(new Date(ms)).forEach(x => { o[x.type] = x.value; }); return { y: +o.year, m: +o.month, d: +o.day, h: +o.hour % 24, mi: +o.minute }; }
+  function zoneToSec(date, hh, mm, tz) {
+    const [y, m, d] = date.split('-').map(Number); if (!y || !m || !d) return NaN;
+    const want = Date.UTC(y, m - 1, d, hh, mm); let ms = want;
+    for (let i = 0; i < 3; i++) { const p = zParts(ms, tz); ms += want - Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi); }
+    return Math.floor(ms / 1000);
+  }
+  function tickFmt(t, type) {
+    if (isBlind()) return '';
+    const o = type === 0 ? { year: 'numeric' } : type === 1 ? { month: 'short' } : type === 2 ? { day: 'numeric', month: 'short' } : { hour: '2-digit', minute: '2-digit' };
+    return fmtT(t - OFF, o);
+  }
   const dur = s => s < 3600 ? Math.round(s / 60) + 'm' : s < 86400 ? (s / 3600).toFixed(1) + 'h' : (s / 86400).toFixed(1) + 'd';
   const rnd = (v, p) => { const k = Math.pow(10, p); return Math.round(v * k) / k; };
 
@@ -93,7 +117,8 @@
   }
   function initChart() {
     chart = LC.createChart($('#chart'), Object.assign({ autoSize: true, crosshair: { mode: 0 }, timeScale: { timeVisible: true, secondsVisible: false, rightOffset: 12, borderColor: css('--ln2') },
-      localization: { priceFormatter: p => fp(p) } }, chartTheme()));
+      localization: { priceFormatter: p => fp(p), timeFormatter: t => isBlind() ? '' : fmtT(t - OFF, { weekday: 'short', year: '2-digit', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) } }, chartTheme()));
+    chart.timeScale().applyOptions({ tickMarkFormatter: tickFmt, visible: true });
     cs = chart.addSeries(LC.CandlestickSeries, { upColor: '#089981', downColor: '#f23645', borderVisible: false, wickUpColor: '#089981', wickDownColor: '#f23645' });
     mk = LC.createSeriesMarkers(cs, []);
     chart.subscribeClick(onChartClick);
@@ -103,7 +128,7 @@
     PREC = S.sym ? S.sym.prec : 2;
     cs.applyOptions({ priceFormat: { type: 'price', precision: PREC, minMove: Math.pow(10, -PREC) } });
   }
-  const ct = t => t + TZ;                                    // chart time
+  const ct = t => t + OFF;                                    // chart time
   const cbar = b => ({ time: ct(b.t), open: b.o, high: b.h, low: b.l, close: b.c });
 
   /* ---------------- indicators ---------------- */
@@ -318,7 +343,8 @@
     $('#mini').innerHTML = `<div><span>${T('Trades')}</span><b>${s.n}</b></div><div><span>${T('Win rate')}</span><b>${s.n ? pc(s.winRate) : '–'}</b></div>
       <div><span>${T('Profit factor')}</span><b>${s.pf == null ? '–' : s.pf === Infinity ? '∞' : nf(2).format(s.pf)}</b></div><div><span>${T('Avg R')}</span><b class="${cls(s.avgR)}">${s.nR ? fr(s.avgR) : '–'}</b></div>
       <div><span>${T('Net')}</span><b class="${cls(s.net)}">${fm(s.net, 1)}</b></div><div><span>${T('Max drawdown')}</span><b>${s.n ? pc(s.mddPct) : '–'}</b></div>`;
-    const b = e.last; $('#clock').textContent = b ? dts(b.t + tfSec(S.sess.tf)) : '–';
+    const b = e.last;
+    $('#clock').innerHTML = !b ? '–' : isBlind() ? `<span>${T('Blind mode')}</span> <small>${T('Bar')} ${Math.max(1, S.cur + 1 - Math.max(0, S.base.findIndex(x => x.t >= S.sess.start)))}</small>` : `<span>${fmtT(b.t + tfSec(S.sess.tf), { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</span> <small>${esc(tzLabel())}</small>`;
   }
   function afterChange(evt) {
     renderTicket(); renderTables(); renderKpis();
@@ -464,9 +490,15 @@
       </div>
       <div class="grid3">
         <div class="fld"><label for="nTf">${T('Replay timeframe')}</label><div class="inp"><select id="nTf">${BASE_TFS.map(t => `<option${t === cur.tf ? ' selected' : ''}>${t}</option>`).join('')}</select></div></div>
-        <div class="fld"><label for="nStart">${T('Start date')}</label><div class="inp"><input type="datetime-local" id="nStart" style="font-family:var(--sans)"></div></div>
-        <div class="fld"><div class="lb">&nbsp;</div><button class="btn" id="nRand" style="height:36px">🎲 ${T('Random date')}</button></div>
+        <div class="fld"><label for="nDate">${T('Start date')}</label><div class="inp"><input type="date" id="nDate" style="font-family:var(--sans)"></div></div>
+        <div class="fld"><label for="nH">${T('Start time')}</label><div class="inp tm"><select id="nH" aria-label="Hour">${Array.from({ length: 24 }, (_, i) => `<option value="${i}">${String(i).padStart(2, '0')}</option>`).join('')}</select><span class="mu">:</span><select id="nM" aria-label="Minute"></select></div></div>
       </div>
+      <div class="grid3">
+        <div class="fld"><label for="nTz">${T('Time zone')}</label><div class="inp"><select id="nTz">${TZS.map(([v, l]) => `<option value="${v}"${v === TZ ? ' selected' : ''}>${v === 'local' ? T(l) + ' (' + esc((Intl.DateTimeFormat().resolvedOptions().timeZone || '').replace(/_/g, ' ')) + ')' : l}</option>`).join('')}</select></div></div>
+        <div class="fld" style="grid-column:span 2"><div class="lb">${T('Quick start')}</div><div class="chips" id="nPre">${[['7', '1 week ago'], ['30', '1 month ago'], ['91', '3 months ago'], ['182', '6 months ago'], ['365', '1 year ago'], ['730', '2 years ago']].map(([d, l]) => `<button type="button" data-d="${d}">${T(l)}</button>`).join('')}<button type="button" data-d="rnd" title="${T('Picks an unknown start date so you cannot remember what happened next.')}">${T('Unknown date')}</button></div></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="nBlind"> <span><b>${T('Blind mode')}</b> · ${T('Hide dates and times until the session ends, so hindsight cannot help you. Best with an unknown date.')}</span></label>
+      <p class="when" id="nWhen"></p>
       <div class="grid3">
         <div class="fld"><label for="nBal">${T('Starting balance')}</label><div class="inp"><span class="u">$</span><input id="nBal" value="${c0.balance}" inputmode="decimal"></div></div>
         <div class="fld"><label for="nComm">${T('Commission per side')} <small class="mu" id="nCommU"></small></label><div class="inp"><input id="nComm" inputmode="decimal"><select id="nCommT" style="flex:0 0 auto;max-width:120px"><option value="perUnit">$ / unit</option><option value="pct">% notional</option><option value="none">none</option></select></div></div>
@@ -478,10 +510,31 @@
       </div>
       <p class="note" id="nNote"></p><p class="err" id="nErr"></p>
     </div><div class="mf"><button class="btn" data-close>${T('Cancel')}</button><button class="btn pri" id="nGo">${T('Start backtest')}</button></div>`);
-    const setStart = () => { const tf = $('#nTf').value, now = Date.now() / 1000; $('#nStart').value = isoLocal(Math.floor((now - DEF_BACK[tf] * 86400) / 60) * 60); };
-    setStart();
-    $('#nTf').onchange = setStart;
-    $('#nRand').onclick = () => { const tf = $('#nTf').value, now = Date.now() / 1000, span = Math.min(3 * 365, Math.max(30, DEF_BACK[tf] * 8)) * 86400; $('#nStart').value = isoLocal(Math.floor((now - DEF_BACK[tf] * 86400 - Math.random() * span) / 3600) * 3600); };
+    /* Start point: date + hour + minute in the chosen time zone. */
+    const MSTEP = { '1m': 1, '5m': 5, '15m': 15, '30m': 30, '1h': 60, '4h': 60, '1D': 60 };
+    const tzSel = () => $('#nTz').value;
+    const fillMin = keep => { const st = MSTEP[$('#nTf').value] || 5, cur = keep != null ? keep : +$('#nM').value || 0;
+      $('#nM').innerHTML = Array.from({ length: Math.ceil(60 / st) }, (_, i) => i * st).map(m => `<option value="${m}">${String(m).padStart(2, '0')}</option>`).join('');
+      $('#nM').value = String(Math.floor(cur / st) * st); $('#nM').disabled = st >= 60; $('#nH').disabled = $('#nTf').value === '1D'; };
+    const startSec = () => zoneToSec($('#nDate').value, $('#nTf').value === '1D' ? 0 : +$('#nH').value, +$('#nM').value || 0, tzSel());
+    const setFrom = sec => { const p = zParts(sec * 1000, tzSel()), z = n => String(n).padStart(2, '0'); $('#nDate').value = `${p.y}-${z(p.m)}-${z(p.d)}`; $('#nH').value = String(p.h); fillMin(p.mi); showWhen(); };
+    const showWhen = () => { const t = startSec(), el = $('#nWhen'); if (!fin(t)) { el.textContent = ''; return; }
+      const loc = new Date(t * 1000).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-GB', Object.assign({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }, tzSel() === 'local' ? {} : { timeZone: tzSel() }));
+      const utc = new Date(t * 1000).toLocaleString('en-GB', { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short', hourCycle: 'h23' });
+      const late = t > Date.now() / 1000 - tfSec($('#nTf').value) * 20, wk = [0, 6].includes(new Date(t * 1000).getUTCDay()) && (SY.find(pick) || {}).c !== 'Crypto';
+      el.className = 'when' + (late ? ' bad' : '');
+      el.innerHTML = late ? T('Pick an earlier start: there must be bars left to replay after it.') :
+        `${T('Replay starts')} <b>${esc(loc)}</b> (${esc(utc)} UTC).${wk ? ' ' + T('Markets are closed at weekends; the replay begins at the next open bar.') : ''} ${T('Earlier bars load as context.')}`; };
+    const back = days => { const tf = $('#nTf').value, st = tfSec(tf); setFrom(Math.floor((Date.now() / 1000 - days * 86400) / st) * st); };
+    $('#nDate').max = new Date().toISOString().slice(0, 10);
+    if (cur.start) { $('#nBlind').checked = !!cur.blind; setFrom(cur.start); } else back(DEF_BACK[$('#nTf').value]);
+    $('#nTf').onchange = () => { fillMin(); showWhen(); };
+    ['#nDate', '#nH', '#nM'].forEach(id => { $(id).onchange = showWhen; });
+    let tzPrev = tzSel();
+    $('#nTz').onchange = () => { const now = tzSel(), t = zoneToSec($('#nDate').value, $('#nTf').value === '1D' ? 0 : +$('#nH').value, +$('#nM').value || 0, tzPrev); tzPrev = now; if (fin(t)) setFrom(t); else showWhen(); };
+    $('#nPre').onclick = e => { const b = e.target.closest('button[data-d]'); if (!b) return;
+      if (b.dataset.d === 'rnd') { const tf = $('#nTf').value, span = Math.min(3 * 365, Math.max(30, DEF_BACK[tf] * 8)); back(DEF_BACK[tf] + Math.random() * span); $('#nBlind').checked = true; }
+      else back(+b.dataset.d); };
     const fillComm = () => { const s = SY.find(pick); if (!s) return; $('#nCommT').value = s.commType; $('#nComm').value = s.comm; $('#nCommU').textContent = s.unit ? '1 ' + s.unit : ''; };
     const clsBtns = () => { $('#nCls').innerHTML = [...SY.CLASSES, 'CSV'].map(c => `<button data-c="${c}" aria-pressed="${c === cls}">${c === 'CSV' ? T('Upload CSV') : c}</button>`).join(''); };
     const list = () => {
@@ -506,15 +559,17 @@
         csvRes = D.parseCSV(r.result); $('#nErr').textContent = csvRes.err || '';
         if (!csvRes.err) { const b = csvRes.bars; $('#nCsvInfo').textContent = `${f.name}: ${b.length} candles · ${csvRes.tf || dur(csvRes.step)} · ${dts(b[0].t)} → ${dts(b[b.length - 1].t)}${csvRes.skipped ? ' · ' + csvRes.skipped + ' rows skipped' : ''}`;
           $('#nCsvSym').value = f.name.replace(/\.[^.]+$/, '').replace(/[^A-Za-z0-9]/g, '').slice(0, 12).toUpperCase() || 'MYDATA';
-          $('#nStart').value = isoLocal(b[Math.min(b.length - 2, Math.max(1, Math.floor(b.length * 0.3)))].t); csvRes.name = f.name; }
+          setFrom(b[Math.min(b.length - 2, Math.max(1, Math.floor(b.length * 0.3)))].t); csvRes.name = f.name; }
       }; r.readAsText(f);
     };
     $('#nGo').onclick = () => {
-      const tf = $('#nTf').value, startMs = new Date($('#nStart').value).getTime();
-      if (!fin(startMs)) { $('#nErr').textContent = T('Start date'); return; }
+      const tf = $('#nTf').value, startSec0 = startSec(), startMs = startSec0 * 1000;
+      if (!fin(startSec0)) { $('#nErr').textContent = T('Choose a start date.'); return; }
+      if (cls !== 'CSV' && startSec0 > Date.now() / 1000 - tfSec(tf) * 20) { $('#nErr').textContent = T('Pick an earlier start: there must be bars left to replay after it.'); return; }
       const bal = +$('#nBal').value.replace(/[, ]/g, ''); if (!(bal > 0) || bal > 1e9) { $('#nErr').textContent = T('Starting balance'); return; }
       const cfg = { balance: bal, commType: $('#nCommT').value, comm: Math.max(0, +$('#nComm').value || 0), slip: Math.max(0, +$('#nSlip').value || 0), sameBar: $('#nSame').value };
-      const sess = { id: newId(), created: Date.now(), tf, start: Math.floor(startMs / 1000), cfg, draws: [], meta: {} };
+      const sess = { id: newId(), created: Date.now(), tf, start: Math.floor(startMs / 1000), cfg, draws: [], meta: {}, blind: $('#nBlind').checked };
+      if (tzSel() !== TZ) { TZ = tzSel(); LS.set('twbt1.tz', TZ); OFF = offOf(TZ); }
       if (cls === 'CSV') {
         if (!csvRes || csvRes.err) { $('#nErr').textContent = lang === 'vi' ? 'Hãy chọn một file CSV hợp lệ.' : 'Choose a valid CSV file.'; return; }
         const csvTf = csvRes.tf || '1h';
@@ -526,7 +581,7 @@
         if (s.src === 'api' && !CFG.dataApi) { $('#nErr').textContent = T('Needs data server'); return; }
         sess.symS = s.s;
       }
-      sess.name = $('#nName').value.trim().slice(0, 60) || `${sess.symS} ${sess.tf} · ${new Date(sess.start * 1000).toLocaleDateString()}`;
+      sess.name = $('#nName').value.trim().slice(0, 60) || `${sess.symS} ${sess.tf} · ${sess.blind ? T('Blind mode') : new Date(sess.start * 1000).toLocaleDateString(lang === 'vi' ? 'vi-VN' : 'en-GB', tzOpt())}`;
       closeModal(); S.tool = ''; begin(sess);
     };
   }
@@ -581,7 +636,7 @@
   function openStats() {
     if (!S.eng) return;
     pause();
-    const e = S.eng, s = E.stats(e.trades, e.cfg.balance, TZ / 60), tr = s.n ? e.trades.slice().sort((a, b) => a.tOut - b.tOut || a.id - b.id) : [];
+    const e = S.eng, s = E.stats(e.trades, e.cfg.balance, OFF / 60), tr = s.n ? e.trades.slice().sort((a, b) => a.tOut - b.tOut || a.id - b.id) : [];
     if (!s.n) {
       modal(`<div class="mh"><h2>${T('Backtest report')}</h2><button class="ib" data-close>✕</button></div><div class="mb"><div class="empty" style="padding:30px 10px"><p style="font-size:15px;color:var(--tx);margin-bottom:8px">${T('No closed trades yet.')}</p><p>${lang === 'vi' ? 'Bấm ▶ để replay, đặt lệnh Mua hoặc Bán với cắt lỗ và chốt lời. Báo cáo sẽ có tỷ lệ thắng, hệ số lợi nhuận, kỳ vọng theo R, sụt giảm và Monte Carlo ngay khi có lệnh đóng.' : 'Press ▶ to replay, then Buy or Sell with a stop loss and take profit. The report fills in with win rate, profit factor, expectancy in R, drawdown and Monte Carlo as soon as trades close.'}</p>${e.pos.length ? `<p class="note warn" style="margin-top:12px">${e.pos.length} ${lang === 'vi' ? 'vị thế đang mở.' : 'open position(s).'}</p>` : ''}</div></div><div class="mf"><button class="btn pri" data-close>${T('Close')}</button></div>`);
       return;
@@ -689,7 +744,7 @@
     if (S.tool === 'hline') { S.sess.draws.push({ k: 'h', p: px }); drawLines(); saveSoon(); setTool(''); return; }
     if (S.tool === 'trend') {
       if (p.time == null) { toast(lang === 'vi' ? 'Hãy bấm vào một nến' : 'Click on a candle'); return; }
-      const t = p.time - TZ;
+      const t = p.time - OFF;
       if (!S.trend1) { S.trend1 = { t, p: px }; hint(T('Click a second candle to finish the line')); return; }
       if (t !== S.trend1.t) { S.sess.draws.push({ k: 't', t1: S.trend1.t, p1: S.trend1.p, t2: t, p2: px }); drawTrends(); saveSoon(); }
       S.trend1 = null; setTool('');
@@ -748,6 +803,9 @@
     $('#bInd').onclick = e => { e.stopPropagation(); if ($('#dd')) closeDD(); else openInd(e.currentTarget); };
     document.addEventListener('click', e => { if ($('#dd') && !e.target.closest('#dd')) closeDD(); });
     $('#bLang').onclick = () => { lang = lang === 'vi' ? 'en' : 'vi'; LS.set('twbt1.lang', lang); applyLang(); renderTicket(); renderTables(); renderKpis(); legend(null); };
+    $('#clock').onclick = () => { if (!S.sess) return;
+      if (isBlind()) { if (!confirm(T('Reveal the dates for this session? Blind mode turns off.'))) return; S.sess.blind = false; saveNow(); renderKpis(); renderTables(); chart.timeScale().applyOptions({ tickMarkFormatter: tickFmt }); return; }
+      const b = S.eng && S.eng.last; openNew({ symS: S.sess.csv ? 'BTCUSDT' : S.sess.symS, tf: S.sess.tf, cfg: S.sess.cfg, start: b ? b.t + tfSec(S.sess.tf) : S.sess.start }); };
     $('#bTheme').onclick = () => { S.theme = S.theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('tw-theme', S.theme); } catch (e) {} applyTheme(); };
     $('#bCloseAll').onclick = () => { if (!S.eng || !S.eng.pos.length) return; S.eng.closeAll('manual'); afterChange(true); };
     $('#bClearDraw').onclick = () => { if (!S.sess) return; S.sess.draws = []; drawLines(); drawTrends(); saveSoon(); };
@@ -802,7 +860,7 @@
   /* ---------------- boot ---------------- */
   function boot() {
     if (!LC || !E || !SY || !D) { document.body.innerHTML = '<p style="padding:20px">Could not load the backtest scripts. Reload the page.</p>'; return; }
-    applyTheme(); applyLang(); initChart(); bind(); renderTfs(); renderTicket();
+    OFF = offOf(TZ); applyTheme(); applyLang(); initChart(); bind(); renderTfs(); renderTicket();
     const last = LS.get('twbt1.last', null), s = last && LS.get('twbt1.s.' + last, null);
     if (s && !(s.csv && !s.csvBars)) begin(s);
     else begin({ id: newId(), created: Date.now(), symS: 'BTCUSDT', tf: '1h', start: Math.floor((Date.now() / 1000 - 90 * 86400) / 3600) * 3600, cfg: { balance: 10000, commType: 'pct', comm: 0.1, slip: 0, sameBar: 'conservative' }, draws: [], meta: {}, name: 'BTCUSDT 1h · ' + (lang === 'vi' ? 'phiên đầu tiên' : 'first session') });
