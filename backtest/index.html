@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PQ Replay — Backtest & Market Replay</title>
+  <meta name="description" content="Backtest và replay thị trường bằng dữ liệu lịch sử thật: khớp lệnh mô phỏng minh bạch, SL/TP kéo trên chart, công cụ vẽ, thống kê chuyên sâu, nhật ký giao dịch, luật quỹ prop." />
+  <meta name="theme-color" content="#0b0f14" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo-mark">PQ</span><span class="brand-name">Replay</span></div>
+    <button class="sym-btn" id="btnData" title="Chọn dữ liệu">
+      <span id="symLabel">Chọn dữ liệu</span>
+      <span class="sym-src" id="srcLabel">—</span>
+    </button>
+    <div class="tf-group" id="tfGroup"></div>
+    <div class="dropdown" id="indDrop">
+      <button class="tb-btn" id="btnInd">Chỉ báo ▾</button>
+      <div class="dropdown-menu" id="indMenu"></div>
+    </div>
+    <div class="spacer"></div>
+    <div class="acct" id="acct">
+      <div><label>Số dư</label><b id="aBal">—</b></div>
+      <div><label>Equity</label><b id="aEq">—</b></div>
+      <div><label>Đã chốt</label><b id="aReal">—</b></div>
+      <div><label>Đang chạy</label><b id="aUnr">—</b></div>
+      <div><label>Hôm nay</label><b id="aDay">—</b></div>
+      <div class="prop-only"><label>Cách Max Loss</label><b id="aFloor">—</b></div>
+    </div>
+    <button class="tb-btn" id="btnSessions" title="Lưu / mở phiên">Phiên</button>
+    <button class="tb-btn" id="btnSettings" title="Cài đặt">Cài đặt</button>
+    <button class="tb-btn icon" id="btnHelp" title="Hướng dẫn & phím tắt">?</button>
+  </header>
+
+  <main class="layout">
+    <aside class="toolbar" id="toolbar"></aside>
+
+    <section class="chart-col">
+      <div class="chart-wrap" id="chartWrap">
+        <div id="chart"></div>
+        <div class="legend" id="legend"></div>
+        <div class="quick-trade">
+          <button class="qt sell" id="qtSell">SELL <small>MKT</small></button>
+          <input id="qtQty" type="number" min="0" step="1" value="1" title="Khối lượng" />
+          <button class="qt buy" id="qtBuy">BUY <small>MKT</small></button>
+        </div>
+        <div class="banner hidden" id="banner"></div>
+        <div class="pick-hint hidden" id="pickHint"></div>
+        <div class="empty-state" id="emptyState">
+          <h2>Backtest bằng dữ liệu thật</h2>
+          <p>Tải nến lịch sử thật từ <b>Binance</b> (miễn phí, không cần tài khoản), hoặc nhập <b>file CSV</b> futures/forex từ NinjaTrader, TradingView, MT4/MT5, Dukascopy…</p>
+          <button class="btn primary" id="btnEmptyLoad">Chọn dữ liệu để bắt đầu</button>
+          <p class="muted small">Không có dữ liệu giả, không có số liệu "khách hàng" bịa. Mọi lệnh khớp theo quy tắc ghi rõ trong mục Hướng dẫn.</p>
+        </div>
+      </div>
+
+      <div class="replay-bar">
+        <button class="rb" id="rbBack" title="Lùi 1 nến (←)">⏮</button>
+        <button class="rb play" id="rbPlay" title="Chạy / dừng (Space)">▶</button>
+        <button class="rb" id="rbFwd" title="Tiến 1 nến (→)">⏭</button>
+        <select id="rbSpeed" title="Tốc độ (nến cơ sở / giây)"></select>
+        <div class="rb-jump">
+          <input type="datetime-local" id="rbJumpTime" title="Nhảy tới thời điểm" />
+          <button class="rb small" id="rbJump">Nhảy</button>
+          <button class="rb small" id="rbNextDay" title="Nhảy tới đầu phiên ngày kế tiếp">Ngày kế ⤳</button>
+        </div>
+        <input type="range" id="rbProgress" min="0" max="0" value="0" />
+        <div class="rb-time"><b id="rbTime">—</b><span id="rbPct">0%</span></div>
+      </div>
+
+      <div class="bottom-panel" id="bottomPanel">
+        <div class="tabs" id="tabs">
+          <button data-tab="positions" class="active">Vị thế <span class="cnt" id="cPos">0</span></button>
+          <button data-tab="orders">Lệnh chờ <span class="cnt" id="cOrd">0</span></button>
+          <button data-tab="history">Lịch sử <span class="cnt" id="cHist">0</span></button>
+          <button data-tab="stats">Thống kê</button>
+          <button data-tab="journal">Nhật ký</button>
+          <div class="spacer"></div>
+          <button class="link" id="btnExportCSV">Xuất CSV</button>
+          <button class="link" id="btnTogglePanel" title="Thu gọn / mở rộng">▾</button>
+        </div>
+        <div class="tab-body" id="tab-positions"></div>
+        <div class="tab-body hidden" id="tab-orders"></div>
+        <div class="tab-body hidden" id="tab-history"></div>
+        <div class="tab-body hidden" id="tab-stats"></div>
+        <div class="tab-body hidden" id="tab-journal"></div>
+      </div>
+    </section>
+
+    <aside class="ticket" id="ticket">
+      <div class="tk-head">
+        <div><b id="tkSym">—</b><span class="muted" id="tkSpec"></span></div>
+        <div class="tk-price" id="tkPrice">—</div>
+      </div>
+      <div class="seg side">
+        <button data-side="1" class="active buy">BUY / Long</button>
+        <button data-side="-1" class="sell">SELL / Short</button>
+      </div>
+      <div class="seg type">
+        <button data-type="MKT" class="active">Market</button>
+        <button data-type="LMT">Limit</button>
+        <button data-type="STP">Stop</button>
+      </div>
+      <label class="fld">Khối lượng
+        <div class="qty-row">
+          <button id="tkQtyMinus">−</button><input type="number" id="tkQty" value="1" min="0" /><button id="tkQtyPlus">+</button>
+        </div>
+      </label>
+      <label class="fld" id="tkEntryFld">Giá vào
+        <div class="row"><input type="number" id="tkEntry" step="any" disabled placeholder="Market" /><button class="pick" data-pick="entry" title="Chọn trên chart">⌖</button></div>
+      </label>
+      <div class="fld">Đơn vị SL/TP
+        <div class="seg unit" id="tkUnit">
+          <button data-unit="ticks" class="active">Ticks</button>
+          <button data-unit="points">Điểm</button>
+          <button data-unit="price">Giá</button>
+          <button data-unit="usd">$</button>
+        </div>
+      </div>
+      <label class="fld sl">Stop Loss
+        <div class="row"><input type="number" id="tkSL" step="any" placeholder="bỏ trống = không SL" /><button class="pick" data-pick="sl" title="Chọn trên chart">⌖</button></div>
+      </label>
+      <label class="fld tp">Take Profit
+        <div class="row"><input type="number" id="tkTP" step="any" placeholder="bỏ trống = không TP" /><button class="pick" data-pick="tp" title="Chọn trên chart">⌖</button></div>
+      </label>
+      <div class="tk-risk">
+        <div><label>Lỗ nếu chạm SL</label><b class="neg" id="tkLoss">—</b></div>
+        <div><label>Lãi nếu chạm TP</label><b class="pos" id="tkGain">—</b></div>
+        <div><label>R:R</label><b id="tkRR">—</b></div>
+      </div>
+      <details class="tk-sizer">
+        <summary>Tính khối lượng theo rủi ro</summary>
+        <div class="row">
+          <input type="number" id="tkRiskVal" value="0.5" step="any" />
+          <select id="tkRiskUnit"><option value="pct">% equity</option><option value="usd">$</option></select>
+          <button class="btn small" id="tkSize">Tính</button>
+        </div>
+        <p class="muted small" id="tkSizeInfo">Cần nhập Stop Loss trước.</p>
+      </details>
+      <button class="btn place buy" id="tkPlace">BUY 1 @ Market</button>
+      <p class="muted small" id="tkMsg"></p>
+    </aside>
+  </main>
+
+  <!-- DATA MODAL -->
+  <div class="modal hidden" id="mData">
+    <div class="modal-card wide">
+      <div class="modal-head"><h3>Chọn dữ liệu lịch sử</h3><button class="x" data-close>✕</button></div>
+      <div class="seg dtabs" id="dTabs">
+        <button data-dtab="binance" class="active">Binance — crypto, dữ liệu thật</button>
+        <button data-dtab="csv">File CSV — futures / forex / cổ phiếu</button>
+      </div>
+      <div class="dpane" id="dp-binance">
+        <div class="grid3">
+          <label class="fld">Mã<select id="bSym"></select></label>
+          <label class="fld">Khung cơ sở<select id="bIv">
+            <option value="1m" selected>1 phút</option><option value="3m">3 phút</option><option value="5m">5 phút</option>
+            <option value="15m">15 phút</option><option value="30m">30 phút</option><option value="1h">1 giờ</option><option value="4h">4 giờ</option><option value="1d">1 ngày</option>
+          </select></label>
+          <label class="fld">Từ ngày (UTC)<input type="date" id="bFrom" /></label>
+          <label class="fld">Đến ngày (UTC)<input type="date" id="bTo" /></label>
+        </div>
+        <p class="muted small">Nguồn: API dữ liệu công khai của Binance (data-api.binance.vision). Khung 1 phút: tối đa khoảng 80 ngày mỗi lần tải. Khung cơ sở càng nhỏ thì khớp lệnh càng chính xác.</p>
+      </div>
+      <div class="dpane hidden" id="dp-csv">
+        <div class="drop" id="csvDrop">
+          <input type="file" id="csvFile" accept=".csv,.txt" />
+          <p>Kéo thả hoặc bấm để chọn file <b>.csv / .txt</b> (OHLC, có hoặc không có Volume)</p>
+          <p class="muted small">Hỗ trợ: NinjaTrader (yyyyMMdd HHmmss;O;H;L;C;V), TradingView export, MT4/MT5 (2024.01.02,09:30,…), Dukascopy, ISO 8601, Unix timestamp.</p>
+        </div>
+        <div class="grid3">
+          <label class="fld">Công cụ / hợp đồng<select id="cSym"></select></label>
+          <label class="fld">Múi giờ trong file<select id="cTz"></select></label>
+          <label class="fld">Thứ tự ngày<select id="cOrder"><option value="auto">Tự nhận</option><option value="MDY">Tháng/Ngày/Năm</option><option value="DMY">Ngày/Tháng/Năm</option></select></label>
+        </div>
+        <div class="grid3 hidden" id="cCustom">
+          <label class="fld">Tên mã<input id="cuName" value="CUSTOM" /></label>
+          <label class="fld">Tick size<input type="number" id="cuTick" value="0.01" step="any" /></label>
+          <label class="fld">$ / 1 điểm / 1 hợp đồng<input type="number" id="cuPV" value="1" step="any" /></label>
+          <label class="fld">Bước khối lượng<input type="number" id="cuStep" value="1" step="any" /></label>
+          <label class="fld">Số chữ số thập phân<input type="number" id="cuDec" value="2" /></label>
+        </div>
+        <div class="csv-preview" id="csvPreview"></div>
+      </div>
+      <div class="start-row hidden" id="startRow">
+        <label class="fld">Bắt đầu replay từ (giờ hiển thị)<input type="datetime-local" id="startAt" /></label>
+        <p class="muted small" id="dataInfo"></p>
+      </div>
+      <div class="progress hidden" id="dProg"><div id="dProgBar"></div></div>
+      <p class="err" id="dErr"></p>
+      <div class="modal-foot">
+        <button class="btn" data-close>Huỷ</button>
+        <button class="btn primary" id="dLoad">Tải dữ liệu</button>
+        <button class="btn primary hidden" id="dStart">Bắt đầu replay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="modal hidden" id="mSettings">
+    <div class="modal-card">
+      <div class="modal-head"><h3>Cài đặt phiên</h3><button class="x" data-close>✕</button></div>
+      <div class="grid2">
+        <label class="fld">Vốn ban đầu ($)<input type="number" id="sBal" step="any" /></label>
+        <label class="fld">Phí / hợp đồng / chiều ($)<input type="number" id="sComm" step="any" /></label>
+        <label class="fld">Trượt giá lệnh Market/Stop (ticks)<input type="number" id="sSlip" step="1" min="0" /></label>
+        <label class="fld">Giả định trong nến<select id="sIntrabar">
+          <option value="pessimistic">Thận trọng — chạm điểm bất lợi trước</option>
+          <option value="ohlc">Theo nến — tăng: O-L-H-C, giảm: O-H-L-C</option>
+        </select></label>
+        <label class="fld">Múi giờ hiển thị<select id="sTz"></select></label>
+      </div>
+      <h4>Luật quỹ Prop (tuỳ chọn)</h4>
+      <label class="chk"><input type="checkbox" id="pOn" /> Bật kiểm tra luật quỹ</label>
+      <div class="grid2">
+        <label class="fld">Profit Target ($)<input type="number" id="pTarget" step="any" /></label>
+        <label class="fld">Daily Loss Limit ($)<input type="number" id="pDaily" step="any" /></label>
+        <label class="fld">Max Loss ($)<input type="number" id="pMax" step="any" /></label>
+        <label class="fld">Kiểu Max Loss<select id="pMode">
+          <option value="eod">Trailing theo cuối ngày (EOD)</option>
+          <option value="intraday">Trailing trong ngày</option>
+          <option value="static">Cố định</option>
+        </select></label>
+      </div>
+      <div class="row gap">
+        <button class="btn small" data-preset="50">Mẫu 50K</button>
+        <button class="btn small" data-preset="100">Mẫu 100K</button>
+        <button class="btn small" data-preset="150">Mẫu 150K</button>
+      </div>
+      <p class="muted small">Đây chỉ là các mức mẫu. Hãy nhập đúng luật của quỹ BOSS đang thi. Đổi vốn hoặc luật sẽ áp dụng khi bấm Reset phiên.</p>
+      <div class="modal-foot">
+        <button class="btn danger" id="sReset">Reset phiên (giữ dữ liệu)</button>
+        <div class="spacer"></div>
+        <button class="btn" data-close>Đóng</button>
+        <button class="btn primary" id="sSave">Lưu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SESSIONS -->
+  <div class="modal hidden" id="mSessions">
+    <div class="modal-card wide">
+      <div class="modal-head"><h3>Phiên backtest</h3><button class="x" data-close>✕</button></div>
+      <div class="row gap">
+        <input id="sesName" placeholder="Tên phiên, ví dụ: NQ ICT Silver Bullet T1/2024" />
+        <button class="btn primary" id="sesSave">Lưu phiên hiện tại</button>
+        <button class="btn" id="sesExport">Xuất file .json</button>
+        <label class="btn">Nhập file .json<input type="file" id="sesImport" accept=".json" hidden /></label>
+      </div>
+      <div id="sesList" class="ses-list"></div>
+      <p class="muted small">Phiên được lưu trong trình duyệt (IndexedDB) trên máy này. Tự động lưu mỗi 20 giây vào mục "Tự lưu". Muốn mang sang máy khác thì dùng Xuất / Nhập file .json.</p>
+    </div>
+  </div>
+
+  <!-- HELP -->
+  <div class="modal hidden" id="mHelp">
+    <div class="modal-card wide help">
+      <div class="modal-head"><h3>Hướng dẫn & cách mô phỏng khớp lệnh</h3><button class="x" data-close>✕</button></div>
+      <div class="help-grid">
+        <div>
+          <h4>Phím tắt</h4>
+          <table class="kbd">
+            <tr><td><kbd>Space</kbd></td><td>Chạy / dừng replay</td></tr>
+            <tr><td><kbd>→</kbd> / <kbd>←</kbd></td><td>Tiến / lùi 1 nến cơ sở</td></tr>
+            <tr><td><kbd>Shift</kbd>+<kbd>B</kbd> / <kbd>Shift</kbd>+<kbd>S</kbd></td><td>Mua / bán Market theo thông số trên phiếu lệnh</td></tr>
+            <tr><td><kbd>Shift</kbd>+<kbd>C</kbd></td><td>Đóng tất cả vị thế</td></tr>
+            <tr><td><kbd>Shift</kbd>+<kbd>X</kbd></td><td>Huỷ tất cả lệnh chờ</td></tr>
+            <tr><td><kbd>T</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>V</kbd> <kbd>R</kbd> <kbd>F</kbd></td><td>Trendline, Ray, đường ngang, đường dọc, hộp, Fibonacci</td></tr>
+            <tr><td><kbd>L</kbd> / <kbd>K</kbd></td><td>Công cụ vị thế Long / Short</td></tr>
+            <tr><td><kbd>M</kbd> / <kbd>N</kbd></td><td>Đo khoảng cách / ghi chú chữ</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Về con trỏ, huỷ chọn trên chart</td></tr>
+            <tr><td><kbd>Del</kbd></td><td>Xoá hình vẽ đang chọn</td></tr>
+          </table>
+          <h4>Thao tác trên chart</h4>
+          <ul>
+            <li>Kéo đường <b>SL / TP / lệnh chờ</b> trên chart để sửa giá.</li>
+            <li>Nút <b>⌖</b> trên phiếu lệnh: bấm rồi click vào chart để chọn giá.</li>
+            <li>Hình vẽ lưu theo thời gian và giá, nên vẫn đúng vị trí khi đổi khung thời gian.</li>
+            <li>Bật <b>Nam châm</b> để điểm vẽ bám vào Open/High/Low/Close gần nhất.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Quy tắc khớp lệnh (minh bạch)</h4>
+          <ul>
+            <li>Replay chạy theo <b>nến cơ sở</b> (ví dụ 1 phút) dù đang xem khung lớn hơn. Nến khung lớn đang hình thành hiển thị dần như thời gian thực.</li>
+            <li>Trong mỗi nến cơ sở, giá đi theo đường: <i>giá đóng nến trước → Open → đỉnh/đáy → Close</i>. Chế độ <b>Thận trọng</b> cho giá chạm phía bất lợi với vị thế đang mở trước, nên nếu SL và TP cùng nằm trong một nến thì tính là chạm SL.</li>
+            <li><b>Gap:</b> nếu giá mở cửa nhảy qua mức SL / Stop / Limit, lệnh khớp tại giá Open, không phải tại mức đặt.</li>
+            <li><b>Market:</b> khớp tại giá đóng của nến vừa hiện, cộng trượt giá. <b>Stop / SL:</b> khớp tại mức đặt, cộng trượt giá. <b>Limit / TP:</b> khớp tại mức đặt khi giá chạm tới (touch).</li>
+            <li>Phí tính theo hợp đồng mỗi chiều. P&amp;L = chênh giá × giá trị 1 điểm × khối lượng − phí.</li>
+            <li>Mỗi lần vào lệnh là một trade riêng có SL/TP riêng, dễ ghi nhật ký và tính R.</li>
+            <li>Luật quỹ: kiểm tra theo equity xấu nhất trong mỗi nến. Khi vi phạm, vị thế bị đóng tại mức giá chạm ngưỡng.</li>
+          </ul>
+          <h4>Giới hạn cần biết</h4>
+          <ul>
+            <li>Đây là <b>mô phỏng</b>: không có sổ lệnh, không có hàng chờ khớp lệnh Limit, không mô phỏng thanh khoản. Kết quả backtest không đảm bảo kết quả giao dịch thật.</li>
+            <li>Dữ liệu futures cần BOSS tự nhập file CSV (xuất từ NinjaTrader, Sierra Chart, TradingView, hoặc mua từ nhà cung cấp dữ liệu).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script src="vendor/lightweight-charts.standalone.production.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/drawings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
