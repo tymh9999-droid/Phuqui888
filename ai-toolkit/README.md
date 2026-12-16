@@ -7,16 +7,15 @@ Nguồn: [affaan-m/ECC](https://github.com/affaan-m/ECC), commit `bf100d5` (15/1
 
 | Thư mục | Dùng cho |
 |---|---|
-| `.claude/skills/` (68 skill) | **Claude Code**: tự nạp khi mở repo này |
 | `.claude/agents/` (19 agent) | **Claude Code**: subagent chuyên môn |
-| `ai-toolkit/skill-zips/` (68 file .zip) | **Claude.ai / Cowork / app Claude**: tải lên từng skill |
+| `ai-toolkit/skill-zips/` (68 file .zip) | Bản lưu duy nhất của skill. Đã tải lên tài khoản Claude (Cowork + Claude Code dùng chung) |
 | `ai-toolkit/connectors/mcp-servers.template.json` | Mẫu cấu hình connector (MCP), **chưa bật** |
 
 ## Cách cài
 
 **Claude Code, dùng cho mọi dự án:**
 ```bash
-cp -r .claude/skills/* ~/.claude/skills/
+for z in ai-toolkit/skill-zips/*.zip; do unzip -oq "$z" -d ~/.claude/skills/; done
 cp .claude/agents/*.md ~/.claude/agents/
 ```
 
