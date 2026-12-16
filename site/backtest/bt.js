@@ -682,8 +682,38 @@
       <div class="pane"><h3>${T('All trades')} <small>${s.n}</small></h3><div style="overflow:auto;max-height:420px"><table class="t"><thead><tr><th>#</th><th>${T('Side')}</th><th class="r">${T('Qty')}</th><th class="r">${T('Entry')}</th><th class="r">${T('Exit')}</th><th>${T('Reason')}</th><th class="r">${T('P&L')}</th><th class="r">R</th><th class="r">MAE</th><th class="r">MFE</th><th>${T('Opened')}</th><th>${T('Closed')}</th><th>${T('Setup')}</th><th>${T('Note')}</th></tr></thead><tbody>${tr.map((t, i) => `<tr><td class="mu">${i + 1}</td><td><span class="tag ${t.side}">${T(t.side === 'long' ? 'Buy' : 'Sell')}</span></td><td class="r num">${fq(t.qty)}</td><td class="r num">${fp(t.entry)}</td><td class="r num">${fp(t.exit)}</td><td>${t.reason.toUpperCase()}</td><td class="r num ${cls(t.pnl)}">${fm(t.pnl, 1)}</td><td class="r num ${cls(t.R)}">${fr(t.R)}</td><td class="r num">${fp(t.mae)}</td><td class="r num">${fp(t.mfe)}</td><td class="num">${dts(t.tIn)}</td><td class="num">${dts(t.tOut)}</td><td>${esc((S.meta[t.id] || {}).s || '')}</td><td>${esc((S.meta[t.id] || {}).n || '')}</td></tr>`).join('')}</tbody></table></div></div>
       <div class="box cta"><h4>${lang === 'vi' ? 'Bước tiếp theo' : 'Next step'}</h4><p>${lang === 'vi' ? 'Đưa các lệnh backtest vào TradeWise Notebook như một tài khoản Backtest riêng, tách khỏi tài khoản thật. Ở đó bạn gắn lỗi, cảm xúc và so sánh với kết quả giao dịch thật.' : 'Put these trades into TradeWise Notebook as a separate Backtest account, kept apart from your live accounts. Tag mistakes and emotions there and compare with your live results.'}</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn grn" data-act="send" style="width:auto">${T('Send to TradeWise Notebook')}</button><a class="btn" href="${esc(CFG.productUrl)}" style="width:auto">${lang === 'vi' ? 'Tìm hiểu về app' : 'About the app'}</a></div></div>
+      ${capBox()}
       <p class="hint">${T('Backtest results are hypothetical and do not include every real trading cost. Past performance does not guarantee future results. Not financial advice.')}</p>
     </div><div class="mf"><button class="btn" data-act="csv">${T('Export CSV')}</button><button class="btn" data-act="twcsv">${T('TradeWise CSV')}</button><button class="btn" data-act="print">${T('Print / PDF')}</button><button class="btn pri" data-close>${T('Close')}</button></div>`, true);
+    bindCap();
+  }
+
+  /* ---------------- email capture (same MailerLite form as the site: "TradeWise - Free Chapter Signup") ---------------- */
+  const CAP_URL = 'https://assets.mailerlite.com/jsonp/2749047/forms/205437594098468149/subscribe', CAP_KEY = 'tw_cap_v1_done';
+  function capBox() {
+    try { if (localStorage.getItem(CAP_KEY) === '1') return ''; } catch (_) {}
+    const vi = lang === 'vi';
+    return `<form class="box cap" id="bCap" novalidate><h4>${vi ? 'Giữ thói quen đọc số liệu' : 'Save your stats habit'}</h4>
+      <p>${vi ? 'Nhận miễn phí Toolkit LITE + 3 bài học qua email: rủi ro tính theo R, các con số cho thấy lợi thế của bạn, checklist trước phiên.' : 'Get the free Toolkit LITE + 3 lessons by email: risk in R, the numbers that show your edge, a pre-session checklist.'}</p>
+      <div class="caprow"><label class="sr" for="bCapE">Email</label><input id="bCapE" type="email" name="email" autocomplete="email" inputmode="email" placeholder="${vi ? 'Email của bạn' : 'Your email'}" required>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button class="btn pri" type="submit">${vi ? 'Gửi cho tôi' : 'Send it'}</button></div>
+      <small class="mu" role="status" aria-live="polite">${vi ? 'Không tín hiệu, không quảng cáo thổi phồng. Hủy đăng ký bằng 1 cú bấm.' : 'No signals, no hype. Unsubscribe in one click.'}</small></form>`;
+  }
+  function bindCap() {
+    const f = $('#bCap'); if (!f) return;
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const i = f.querySelector('input[type=email]'), m = f.querySelector('[role=status]'), b = f.querySelector('button'), v = (i.value || '').trim(), vi = lang === 'vi';
+      if (f.querySelector('.hp').value) return;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { m.textContent = vi ? 'Email chưa đúng định dạng.' : 'Please enter a valid email address.'; m.className = 'dn'; i.focus(); return; }
+      b.disabled = true; b.textContent = vi ? 'Đang gửi…' : 'Sending…';
+      const body = new URLSearchParams(); body.append('fields[email]', v); body.append('ml-submit', '1'); body.append('anticsrf', 'true');
+      fetch(CAP_URL, { method: 'POST', mode: 'no-cors', body }).then(() => {
+        try { localStorage.setItem(CAP_KEY, '1'); } catch (_) {}
+        try { if (window.gtag) gtag('event', 'generate_lead', { method: 'backtest-report' }); } catch (_) {}
+        f.innerHTML = `<h4>${vi ? 'Sắp xong' : 'Almost done'}</h4><p>${vi ? 'Mở hộp thư và bấm link xác nhận. Toolkit LITE sẽ đến ngay sau đó (xem cả mục Quảng cáo hoặc Spam).' : 'Check your inbox and click the confirmation link. The Toolkit LITE arrives right after (look in Promotions or Spam too).'}</p>`;
+      }).catch(() => { b.disabled = false; b.textContent = vi ? 'Thử lại' : 'Try again'; m.textContent = vi ? 'Lỗi kết nối. Thử lại sau giây lát.' : 'Connection problem. Please try again in a moment.'; m.className = 'dn'; });
+    });
   }
 
   /* ---------------- export and app hand-off ---------------- */

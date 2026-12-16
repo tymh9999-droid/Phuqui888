@@ -94,8 +94,7 @@
     { name: "Instagram", url: "https://www.instagram.com/educationtradewise/" },
     { name: "Pinterest", url: "https://www.pinterest.com/jointradewise/" },
     { name: "YouTube",   url: "https://www.youtube.com/@Tradewiseoffice" },
-    { name: "TikTok",    url: "https://www.tiktok.com/@educationtradewise" },
-    { name: "TikTok VN", url: "https://www.tiktok.com/@tradewisecapital" }
+    { name: "TikTok",    url: "https://www.tiktok.com/@tradewisecapital" }
   ];
 
   function addStrip() {

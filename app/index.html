@@ -1071,7 +1071,7 @@ function md(src){
 }
 function renderCourse(){
   const c=courseFull()||CF(),mods=cMods(CF()),done=S.cmod.filter(id=>mods.some(m=>m.id===id)).length,pro=isPro();
-  $('#cProg').textContent=`${done} of ${mods.length} modules read · ${pro?'Pro: full course unlocked':'3 free modules · '+(mods.length-3)+' more in Pro'}`;
+  $('#cProg').textContent=`${done} of ${mods.length} chapters read · ${pro?'Pro: full course unlocked':'3 free chapters · '+(mods.length-3)+' more in Pro'}`;
   $('#cBar').style.width=(mods.length?done/mods.length*100:0)+'%';
   if(CQ){const q=CQ.toLowerCase(),full=courseFull(),hits=[];
     for(const m of cMods(full||CF()))for(const x of m.sections){const t=(x.title+' '+(x.content||'')).toLowerCase();if(t.includes(q))hits.push({m,x})}
@@ -1456,7 +1456,7 @@ const L=()=>window.TW_I18N?window.TW_I18N.locale:'en-US';
 const T=k=>window.TW_I18N?window.TW_I18N.t(k):k;
 function buyBtns(){const b=[];if(BUY.payhip)b.push(`<a class="btn acc" href="${BUY.payhip}" target="_blank" rel="noopener">Buy on Payhip</a>`);if(BUY.gumroad)b.push(`<a class="btn ${b.length?'ghost':'acc'}" href="${BUY.gumroad}" target="_blank" rel="noopener">Buy on Gumroad</a>`);if(!b.length)b.push(`<a class="btn acc" href="${SITE}" target="_blank" rel="noopener">Unlock Pro</a>`);return b.join('')}
 function paywall(head){
-  const rows=[['NOTE TRADING course','3 modules','All 28'],['Journal','✓','✓'],['Calculators','✓','✓'],['Quick lessons','11','19'],['Backtest import','✓','✓'],['Accounts','1','∞'],['Edge Lab','–','✓'],['Tilt guard','–','✓'],['Discipline streak','–','✓'],['Share card','–','✓'],['Cost of mistakes','–','✓'],['By session (New York time)','–','✓'],['Prop firm','–','✓']];
+  const rows=[['NOTE TRADING course','3 chapters','24 modules + 3 appendices'],['Journal','✓','✓'],['Calculators','✓','✓'],['Quick lessons','11','19'],['Backtest import','✓','✓'],['Accounts','1','∞'],['Edge Lab','–','✓'],['Tilt guard','–','✓'],['Discipline streak','–','✓'],['Share card','–','✓'],['Cost of mistakes','–','✓'],['By session (New York time)','–','✓'],['Prop firm','–','✓']];
   const table=`<div class="pw"><div class="pwp"><span class="pwbig" id="pwPrice">${PRICE}</span><span>per year</span></div><p class="sub" style="margin:4px 0 12px">${NATIVE?'Auto-renewing yearly subscription':'One payment · 1 year of Pro · no auto-renew'}</p><table class="pwt"><tr><th></th><th>Free plan</th><th>Pro</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')}</table></div>`;
   const docs=`<p class="legal"><a href="#" data-doc="terms.html">Terms of Use</a> · <a href="#" data-doc="privacy.html">Privacy Policy</a></p>`;
   if(NATIVE)return `${head}${table}<div class="acts"><button class="btn acc" id="nBuy">Subscribe</button></div><p class="legal" id="nLegal">${legalText()}</p><div class="acts"><button class="btn ghost" id="nRestore">Restore purchases</button><button class="btn ghost" data-close>Not now</button></div>${docs}`;
