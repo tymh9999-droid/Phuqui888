@@ -483,7 +483,7 @@ svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:v
 </style>
 <section id="v-learn" hidden>
   <h1>Notebook</h1>
-  <p class="sub">The full NOTE TRADING course: 24 modules and 3 appendices, from psychology to prop firms and backtesting, plus short lessons on risk and discipline.</p>
+  <p class="sub">The full NOTE TRADING course: 24 course modules and 3 appendices, from psychology to prop firms and backtesting, plus short lessons on risk and discipline.</p>
   <div class="seg wide" id="lTabs" role="tablist"><button data-lt="course" aria-pressed="true">NOTE TRADING course</button><button data-lt="lessons" aria-pressed="false">Quick lessons</button></div>
   <div id="lCourse">
     <div class="card cover"><svg aria-hidden="true"><use href="#brain"/></svg><div><h2>NOTE TRADING · Full Context Trading</h2><p id="cProg"></p><div class="mb"><i id="cBar" style="width:0"></i></div></div></div>
@@ -1456,7 +1456,7 @@ const L=()=>window.TW_I18N?window.TW_I18N.locale:'en-US';
 const T=k=>window.TW_I18N?window.TW_I18N.t(k):k;
 function buyBtns(){const b=[];if(BUY.payhip)b.push(`<a class="btn acc" href="${BUY.payhip}" target="_blank" rel="noopener">Buy on Payhip</a>`);if(BUY.gumroad)b.push(`<a class="btn ${b.length?'ghost':'acc'}" href="${BUY.gumroad}" target="_blank" rel="noopener">Buy on Gumroad</a>`);if(!b.length)b.push(`<a class="btn acc" href="${SITE}" target="_blank" rel="noopener">Unlock Pro</a>`);return b.join('')}
 function paywall(head){
-  const rows=[['NOTE TRADING course','3 chapters','24 modules + 3 appendices'],['Journal','✓','✓'],['Calculators','✓','✓'],['Quick lessons','11','19'],['Backtest import','✓','✓'],['Accounts','1','∞'],['Edge Lab','–','✓'],['Tilt guard','–','✓'],['Discipline streak','–','✓'],['Share card','–','✓'],['Cost of mistakes','–','✓'],['By session (New York time)','–','✓'],['Prop firm','–','✓']];
+  const rows=[['NOTE TRADING course','3 chapters','24 course modules + 3 appendices'],['Journal','✓','✓'],['Calculators','✓','✓'],['Quick lessons','11','19'],['Backtest import','✓','✓'],['Accounts','1','∞'],['Edge Lab','–','✓'],['Tilt guard','–','✓'],['Discipline streak','–','✓'],['Share card','–','✓'],['Cost of mistakes','–','✓'],['By session (New York time)','–','✓'],['Prop firm','–','✓']];
   const table=`<div class="pw"><div class="pwp"><span class="pwbig" id="pwPrice">${PRICE}</span><span>per year</span></div><p class="sub" style="margin:4px 0 12px">${NATIVE?'Auto-renewing yearly subscription':'One payment · 1 year of Pro · no auto-renew'}</p><table class="pwt"><tr><th></th><th>Free plan</th><th>Pro</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')}</table></div>`;
   const docs=`<p class="legal"><a href="#" data-doc="terms.html">Terms of Use</a> · <a href="#" data-doc="privacy.html">Privacy Policy</a></p>`;
   if(NATIVE)return `${head}${table}<div class="acts"><button class="btn acc" id="nBuy">Subscribe</button></div><p class="legal" id="nLegal">${legalText()}</p><div class="acts"><button class="btn ghost" id="nRestore">Restore purchases</button><button class="btn ghost" data-close>Not now</button></div>${docs}`;

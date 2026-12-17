@@ -2,8 +2,8 @@
    or a CSV file. Bars are {t (unix seconds, UTC open time), o, h, l, c, v}. */
 (function (root) {
   'use strict';
-  const TF = { '1m': 60, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '4h': 14400, '1D': 86400, '1W': 604800 };
-  const BINANCE_IV = { '1m': '1m', '5m': '5m', '15m': '15m', '30m': '30m', '1h': '1h', '4h': '4h', '1D': '1d', '1W': '1w' };
+  const TF = { '1m': 60, '3m': 180, '5m': 300, '15m': 900, '30m': 1800, '45m': 2700, '1h': 3600, '2h': 7200, '3h': 10800, '4h': 14400, '6h': 21600, '8h': 28800, '12h': 43200, '1D': 86400, '3D': 259200, '1W': 604800 };
+  const BINANCE_IV = { '1m': '1m', '3m': '3m', '5m': '5m', '15m': '15m', '30m': '30m', '1h': '1h', '2h': '2h', '4h': '4h', '6h': '6h', '8h': '8h', '12h': '12h', '1D': '1d', '3D': '3d', '1W': '1w' };
   const BINANCE_HOSTS = ['https://data-api.binance.vision', 'https://api.binance.com'];
   const fin = x => typeof x === 'number' && Number.isFinite(x);
 

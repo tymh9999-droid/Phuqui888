@@ -93,7 +93,7 @@ document.getElementById('feat').innerHTML=`<a href="/learn/${F.slug}" class="art
  <div><span class="cat">Featured · ${TW_CATS[F.cat]}</span><h2><a href="/learn/${F.slug}">${F.title}</a></h2><p>${F.dek}</p><div class="by" style="margin-top:18px">TradeWise · ${F.mins} min read</div><a href="/learn/${F.slug}" class="btn btn-dark btn-sm" style="margin-top:22px">Read the article →</a></div>`;
 document.getElementById('posts').innerHTML=A.map((a,i)=>`<a href="/learn/${a.slug}" class="post" data-c="${a.cat}"><span class="n">${String(i+1).padStart(2,'0')}</span><div><span class="cat">${TW_CATS[a.cat]}</span><h3>${a.title}</h3><p>${a.dek}</p><div class="by" style="margin-top:8px">${a.mins} min read</div></div></a>`).join('');
 </script>
-<script src="/assets/tw.js?v=47"></script>
+<script src="/assets/tw.js?v=46"></script>
 <script>
 const hl=TW_board(document.getElementById('board'));
 document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.dataset.c;
@@ -101,7 +101,8 @@ document.getElementById('chips').addEventListener('click',e=>{const b=e.target.c
   document.querySelectorAll('.post').forEach(p=>p.classList.toggle('hide',c!=='all'&&p.dataset.c!==c));hl(c)});
 TWChart(document.getElementById('featChart'),{seed:21,count:56,start:2650,step:4});
 </script>
-<script src="/assets/engage.js?v=31" defer></script>
-<script src="/assets/capture.js?v=29" defer></script>
+<script src="/assets/engage.js?v=30" defer></script>
+<script src="/assets/capture.js?v=30" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "072d26436703463683e6d17c8c14b881"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Free Backtesting Simulator: replay crypto, forex, gold, futures and stocks | TradeWise</title>
+<title>Free Backtesting Simulator: Crypto, Forex &amp; Futures | TradeWise</title>
 <meta name="description" content="Free bar-by-bar backtesting in your browser for crypto, forex, gold, futures and stocks. Trade the replay and get win rate, expectancy and drawdown.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://jointradewise.com/backtest/">
@@ -20,7 +20,7 @@ window.TWBT_CFG = { dataApi: 'https://tradewise-data.educationtradewise.workers.
 </script>
 <style>
 :root{--bg:#000000;--p1:#0b0b0b;--p2:#141414;--p3:#1c1c1c;--ln:#222222;--ln2:#303030;--tx:#ededed;--tx2:#b4b4b4;--mu:#8a8a8a;--up:#089981;--up2:#3ddc97;--dn:#f23645;--dn2:#ff8a95;--ac:#f2f2f2;--ac2:#d4d4d4;--acink:#000;--wa:#f0a020;
-  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+  --sans:-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,"Segoe UI","Helvetica Neue",Arial,sans-serif;--mono:var(--sans);color-scheme:dark}
 body.light{--bg:#ffffff;--p1:#ffffff;--p2:#f5f5f5;--p3:#ebebeb;--ln:#e5e5e5;--ln2:#d4d4d4;--tx:#111111;--tx2:#3a3a3a;--mu:#6b6b6b;--up2:#0a8f63;--dn2:#d92635;--ac:#111111;--ac2:#3a3a3a;--acink:#fff;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -29,7 +29,7 @@ body{background:var(--bg);color:var(--tx);font:13px/1.45 var(--sans);-webkit-fon
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
 a{color:var(--ac2);text-decoration:none}
-.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .up{color:var(--up2)}.dn{color:var(--dn2)}.mu{color:var(--mu)}
 :focus-visible{outline:2px solid var(--ac);outline-offset:1px}
 /* top bar */
@@ -63,15 +63,66 @@ select.sp{height:32px;border:1px solid var(--ln2);border-radius:8px;background:v
 .btn.pri{background:var(--ac);border-color:var(--ac);color:var(--acink)}
 .btn.grn{background:var(--up);border-color:var(--up);color:#fff}
 /* workspace */
-.ws{flex:1;display:grid;grid-template-columns:44px minmax(0,1fr) 312px;grid-template-rows:minmax(320px,1fr) auto;min-height:0}
-.dt{grid-row:1;grid-column:1;background:var(--p1);border-right:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0}
-.dt button{width:32px;height:32px;border-radius:7px;display:grid;place-items:center;color:var(--mu)}
-.dt button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7}
-.dt button[aria-pressed=true],.dt button:hover{background:var(--p3);color:var(--tx)}
-.dt hr{width:24px;border:0;border-top:1px solid var(--ln);margin:4px 0}
+.ws{flex:1;display:grid;grid-template-columns:48px minmax(0,1fr) 312px;grid-template-rows:minmax(320px,1fr) auto;min-height:0}
+.dt{grid-row:1;grid-column:1;background:var(--p1);border-right:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;overflow-y:auto;scrollbar-width:none}
+.dt::-webkit-scrollbar{display:none}
+.dt .dtb{width:36px;height:34px;border-radius:6px;display:grid;place-items:center;color:var(--tx2)}
+.dt .dtb svg,.dfly svg,.dfb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.dt .dtb:hover{background:var(--p3);color:var(--tx)}
+.dt .dtb[aria-pressed=true]{background:var(--p3);color:var(--up2);box-shadow:inset 2px 0 0 var(--up)}
+.dt hr{width:28px;border:0;border-top:1px solid var(--ln);margin:4px 0}
+.dg{position:relative;display:flex}
+.dmore{position:absolute;right:-5px;bottom:2px;width:12px;height:12px;display:grid;place-items:center;opacity:0;color:var(--mu);border-radius:3px}
+.dmore svg{width:5px;height:5px;fill:currentColor}
+.dg:hover .dmore,.dmore:focus-visible{opacity:1}.dmore:hover{background:var(--p3);color:var(--tx)}
+@media (hover:none){.dmore{opacity:.8}}
+.dfly{position:fixed;z-index:60;background:var(--p1);border:1px solid var(--ln2);border-radius:8px;padding:4px;box-shadow:0 14px 40px rgba(0,0,0,.45);min-width:260px;max-height:calc(100vh - 16px);overflow-y:auto}
+.dfly .dfh{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;padding:6px 10px 4px}
+.dfly button{display:flex;align-items:center;gap:10px;width:100%;padding:7px 10px;border-radius:6px;text-align:left;font-size:13px;color:var(--tx)}
+.dfly button:hover{background:var(--p3)}
+.dfly kbd{margin-left:auto;font-size:11px;color:var(--mu);font-family:var(--sans)}
+.dfb{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:2px;background:var(--p1);border:1px solid var(--ln2);border-radius:8px;padding:3px;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap}
+.dfb .dfn{font-size:12px;color:var(--mu);padding:0 8px}
+.dfb button{height:30px;min-width:30px;padding:0 6px;border-radius:6px;display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--tx)}
+.dfb button:hover,.dfb button[aria-pressed=true]{background:var(--p3)}
+.dfb select{height:30px;border:0;background:var(--p2);border-radius:6px;font-size:12px;padding:0 4px}
+.dfb .sw{display:block;width:16px;height:16px;border-radius:4px;border:1px solid var(--ln2)}
+.dpal{position:absolute;top:38px;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(5,24px);gap:6px;padding:8px;background:var(--p1);border:1px solid var(--ln2);border-radius:8px}
+.dpal button{width:24px;height:24px;min-width:0;padding:0;border:1px solid var(--ln2);border-radius:5px}
+.dtx{position:absolute;z-index:7;width:230px;min-height:48px;background:var(--p1);color:var(--tx);border:1px solid var(--up);border-radius:6px;padding:6px 8px;font:13px/1.35 var(--sans);resize:both}
+.wm{position:absolute;inset:0 70px 30px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;z-index:1;color:var(--tx);opacity:.06;text-align:center;line-height:1.1}
+.wm b{font-size:56px;font-weight:700}.wm span{font-size:20px;margin-top:6px}
+.gofit{position:absolute;right:76px;bottom:38px;z-index:5;width:28px;height:28px;border-radius:6px;background:var(--p2);border:1px solid var(--ln2);display:grid;place-items:center;color:var(--tx2);opacity:.85}
+.gofit:hover{opacity:1;color:var(--tx)}.gofit svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+.hgrp{display:flex;align-items:center;gap:4px}
+.ib svg.ico,.ddi svg.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
+.ib:disabled{opacity:.35;cursor:default}
+.btn.fx{font-style:normal}.btn.fx i{font-style:italic;font-family:Georgia,serif;font-weight:700}
+.pills .tfm{padding:5px 7px;font-size:11px}
+.dd .ddh{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;padding:8px 8px 4px}
+.tfdd{min-width:200px;max-height:70vh;overflow:auto}
+.tfr{display:flex;align-items:center;border-radius:6px}.tfr:hover{background:var(--p3)}.tfr.on>button:first-child{color:var(--up2);font-weight:700}
+.tfr button{padding:6px 8px;text-align:left;flex:1;font-size:13px}.tfr button:disabled{opacity:.35}
+.tfr .star{flex:0 0 auto;color:var(--mu);font-size:14px}.tfr .star.on{color:#f0a020}
+.dd .ddn{font-size:11px;color:var(--mu);padding:8px;max-width:220px}
+.ddi{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border-radius:6px;text-align:left;font-size:13px}.ddi:hover{background:var(--p3)}.ddi.on{color:var(--up2)}
+.setw{display:grid;grid-template-columns:150px 1fr;gap:16px;min-height:300px}
+.stabs{display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--ln);padding-right:10px}
+.stabs button{text-align:left;padding:8px 10px;border-radius:6px;font-size:13px;color:var(--tx2)}.stabs button[aria-pressed=true]{background:var(--p3);color:var(--tx);font-weight:600}
+.spane{display:flex;flex-direction:column;gap:10px}.spane input[type=color]{width:48px;height:28px;border:0;background:none;padding:0}
+.legend.noohlc .l1>span{display:none}.legend.noind .ind{display:none}
 .cw{grid-row:1;grid-column:2;position:relative;min-height:320px;background:var(--bg)}
 #chart{position:absolute;inset:0}
-.legend{position:absolute;left:10px;top:8px;z-index:3;pointer-events:none;font-size:12px;display:flex;flex-direction:column;gap:2px}
+.lt{position:absolute;left:10px;top:8px;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none;max-width:calc(100% - 90px)}
+.legend{pointer-events:none;font-size:12px;display:flex;flex-direction:column;gap:2px}
+.qt{pointer-events:auto;display:flex;align-items:stretch;border-radius:6px;overflow:hidden;background:var(--p1);border:1px solid var(--ln2);box-shadow:0 2px 10px rgba(0,0,0,.28)}
+.qt button{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:4px 10px;min-width:92px;color:#fff;line-height:1.15;transition:filter .12s}
+.qt .qs{background:var(--dn)}.qt .qb{background:var(--up);align-items:flex-end}
+.qt button:hover{filter:brightness(1.15)}.qt button:active{filter:brightness(.92)}.qt button:disabled{opacity:.45;cursor:default;filter:none}
+.qt small{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;opacity:.92}.qt b{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.qm{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 4px;min-width:70px;border-left:1px solid var(--ln2);border-right:1px solid var(--ln2)}
+.qm input{width:66px;text-align:center;border:0;background:none;outline:0;font:600 13px var(--mono);color:var(--tx)}.qm small{font-size:9.5px;color:var(--mu);white-space:nowrap}
+.qtag{font-size:10px;color:var(--mu);letter-spacing:.04em;background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:4px;padding:1px 5px}
 .legend .l1{display:flex;gap:10px;flex-wrap:wrap}
 .legend b{font-weight:700}
 .legend .ind{display:flex;gap:10px;flex-wrap:wrap;font-size:11px}
@@ -83,6 +134,23 @@ select.sp{height:32px;border:1px solid var(--ln2);border-radius:8px;background:v
 .spin{width:28px;height:28px;border:3px solid var(--ln2);border-top-color:var(--ac);border-radius:50%;animation:sp 0.8s linear infinite;margin:0 auto 12px}
 @keyframes sp{to{transform:rotate(360deg)}}
 /* order panel */
+.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--ln)}
+.ph b{font-size:15px;display:block}.ph small{font-size:11px;display:block;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptag{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--wa);border:1px solid color-mix(in srgb,var(--wa) 45%,transparent);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.bs2{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:0;position:relative}
+.bs2 button{display:flex;flex-direction:column;padding:8px 10px;border:1px solid var(--ln2);background:var(--p2);color:var(--tx2);line-height:1.2;text-align:left}
+.bs2 button[data-v=short]{border-radius:8px 0 0 8px;align-items:flex-start}.bs2 button[data-v=long]{border-radius:0 8px 8px 0;align-items:flex-end;text-align:right}
+.bs2 button small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}.bs2 button b{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.bs2 button[data-v=short]{color:var(--dn2)}.bs2 button[data-v=long]{color:var(--up2)}
+.bs2 button[data-v=short][aria-pressed=true]{background:var(--dn);border-color:var(--dn);color:#fff}.bs2 button[data-v=long][aria-pressed=true]{background:var(--up);border-color:var(--up);color:#fff}
+.bs2 .spr{align-self:center;font-size:10px;color:var(--mu);padding:0 6px;border-top:1px solid var(--ln2);border-bottom:1px solid var(--ln2);height:100%;display:grid;place-items:center;background:var(--p1);min-width:34px;text-align:center}
+.otabs{display:flex;border-bottom:1px solid var(--ln)}.otabs button{flex:1;padding:8px 4px;font-weight:600;font-size:12.5px;color:var(--mu);border-bottom:2px solid transparent;margin-bottom:-1px}.otabs button[aria-pressed=true]{color:var(--tx);border-bottom-color:var(--tx)}
+.stp{width:30px;align-self:stretch;color:var(--tx2);font-size:16px;font-weight:600}.stp:hover{background:var(--p3);color:var(--tx)}
+.bk{border:1px solid var(--ln);border-radius:9px;padding:8px;display:flex;flex-direction:column;gap:6px;background:var(--p2)}
+.bk.off .xr{opacity:.45}.tg{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;cursor:pointer;justify-content:space-between}.tg span{display:flex;align-items:center;gap:8px}.tg input{accent-color:var(--up);width:15px;height:15px}.bk.slb .tg input{accent-color:var(--dn)}
+.xr{display:grid;grid-template-columns:1.55fr 1fr 1fr .8fr;gap:5px}.xf{display:flex;flex-direction:column;gap:2px;min-width:0}.xf>small{font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.xr .inp input{padding:6px 6px;font-size:12px}.xr .inp .pk{padding:0 6px}.xi{width:100%;min-width:0;border:1px solid var(--ln2);border-radius:7px;background:var(--p1);padding:6px 5px;font:12px var(--mono);outline:0}.xi:focus{border-color:var(--ac)}.xi[readonly]{opacity:.6}
+.acct{display:flex;gap:18px;padding:6px 12px;border-bottom:1px solid var(--ln);font-size:11.5px;color:var(--mu);flex-wrap:wrap}.acct b{color:var(--tx);margin-left:5px;font-weight:600}
 .pn{grid-row:1/3;grid-column:3;background:var(--p1);border-left:1px solid var(--ln);overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--p2);border:1px solid var(--ln);border-radius:9px;padding:3px;gap:3px}
 .seg button{padding:7px 4px;border-radius:6px;font-weight:600;color:var(--mu);font-size:12px}
@@ -178,7 +246,7 @@ table.t input{width:92px;border:1px solid var(--ln2);background:var(--p2);border
 .pane table.t th{background:var(--p2)}
 .kv{display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-size:12px}
 .kv span{color:var(--mu)}.kv b{font-family:var(--mono);text-align:right}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--p3);border:1px solid var(--ln2);color:var(--tx);padding:9px 14px;border-radius:10px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.4);font-weight:600;max-width:90vw}
+.toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:var(--p3);border:1px solid var(--ln2);color:var(--tx);padding:9px 14px;border-radius:10px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.4);font-weight:600;max-width:90vw}
 .toast[hidden]{display:none}
 .dd{position:absolute;z-index:40;background:var(--p1);border:1px solid var(--ln2);border-radius:10px;padding:8px;box-shadow:0 14px 40px rgba(0,0,0,.45);min-width:220px}
 .dd label{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer}
@@ -190,7 +258,7 @@ table.t input{width:92px;border:1px solid var(--ln2);background:var(--p2);border
 @media (max-width:1100px){.kg{grid-template-columns:repeat(3,1fr)}.rg{grid-template-columns:1fr}.kp{gap:10px}.kp div:nth-child(3){display:none}}
 @media (max-width:860px){
   .ws{flex:none;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 56vh auto auto}
-  .pn{overflow:visible}.pn .hint{display:none}.legend{right:70px}.dt{min-height:44px;flex-shrink:0}.dt button{flex:none}
+  .pn{overflow:visible}.pn .hint{display:none}.lt{max-width:calc(100% - 80px)}.qt button{min-width:78px;padding:3px 8px}.dt{min-height:44px;flex-shrink:0}.dt button{flex:none}
   .dt{grid-row:1;grid-column:1;flex-direction:row;justify-content:flex-start;padding:4px 8px;border-right:0;border-bottom:1px solid var(--ln);overflow-x:auto}
   .dt hr{width:1px;height:20px;border:0;border-left:1px solid var(--ln);margin:0 4px}
   .cw{grid-row:2;grid-column:1;min-height:0}
@@ -200,6 +268,18 @@ table.t input{width:92px;border:1px solid var(--ln2);background:var(--p2);border
   .tb{width:100%;overflow-x:auto}.grid3{grid-template-columns:1fr 1fr}.kg{grid-template-columns:1fr 1fr}
   .slist button{grid-template-columns:90px 1fr}.slist button em{display:none}
 }
+@media (max-width:860px){
+  .top{gap:6px;row-gap:6px;padding:6px 8px}.brand b{display:none}
+  .pills{order:1;flex:1 1 0;min-width:0;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.pills button{flex:none}
+  .rp{order:2;width:100%;flex-wrap:nowrap;min-width:0}.rp>*{flex:none}.clock{flex:1 1 0;min-width:0;overflow:hidden;justify-content:center}.clock span{overflow:hidden;text-overflow:ellipsis}.clock small{display:none}
+  .hgrp{order:3;flex:none}
+  .tb{order:4;width:auto;flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.tb>*{flex:none}
+  .dt{scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+  .toast{top:calc(env(safe-area-inset-top) + 8px)}
+  .tb #bNew{order:-1}
+}
+.cta-up{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-color:var(--ac)!important}.cta-up b{display:block;font-size:14px;margin-bottom:3px}.cta-up small{color:var(--mu);font-size:12px}.cta-b{display:flex;gap:8px}.cta-b a{text-decoration:none;display:inline-flex;align-items:center}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media print{
   body{background:#fff;color:#000}.top,.ws,.foot,.mh button,.mf,.toast{display:none!important}
   .md{position:static;background:none;padding:0;display:block}.mc{box-shadow:none;border:0;max-height:none;width:100%}
@@ -208,10 +288,17 @@ table.t input{width:92px;border:1px solid var(--ln2);background:var(--p2);border
 </style>
 </head>
 <body>
+<h1 class="sr-only">Free backtesting simulator: replay crypto, forex, gold, futures and stocks bar by bar</h1>
 <header class="top">
   <a class="brand" href="/" title="TradeWise home" translate="no"><svg class="mark" viewBox="0 0 155 200" aria-hidden="true"><g fill="currentColor"><rect x="7" y="118.6" width="37" height="0.7"/><rect x="7" y="122.5" width="37" height="0.8"/><rect x="7" y="126.4" width="37" height="0.9"/><rect x="7" y="130.3" width="37" height="1.0"/><rect x="7" y="134.2" width="37" height="1.1"/><rect x="7" y="138.1" width="37" height="1.3"/><rect x="7" y="142.0" width="37" height="1.4"/><rect x="7" y="145.9" width="37" height="1.5"/><rect x="7" y="149.8" width="37" height="1.6"/><rect x="7" y="153.7" width="37" height="1.7"/><rect x="7" y="157.6" width="37" height="1.8"/><rect x="7" y="161.5" width="37" height="1.9"/><rect x="7" y="165.4" width="37" height="2.0"/><rect x="7" y="169.3" width="37" height="2.1"/><rect x="7" y="173.2" width="37" height="2.2"/><rect x="7" y="177.0" width="37" height="2.4"/><rect x="7" y="180.9" width="37" height="2.5"/><rect x="7" y="184.8" width="37" height="2.6"/><rect x="7" y="188.7" width="37" height="2.7"/><rect x="7" y="192.6" width="37" height="2.8"/><rect x="59" y="46" width="37" height="108"/><rect x="111" y="8.6" width="37" height="0.7"/><rect x="111" y="12.4" width="37" height="0.8"/><rect x="111" y="16.3" width="37" height="0.9"/><rect x="111" y="20.1" width="37" height="1.0"/><rect x="111" y="24.0" width="37" height="1.1"/><rect x="111" y="27.8" width="37" height="1.3"/><rect x="111" y="31.7" width="37" height="1.4"/><rect x="111" y="35.5" width="37" height="1.5"/><rect x="111" y="39.4" width="37" height="1.6"/><rect x="111" y="43.2" width="37" height="1.7"/><rect x="111" y="47.0" width="37" height="1.8"/><rect x="111" y="50.9" width="37" height="1.9"/><rect x="111" y="54.7" width="37" height="2.0"/><rect x="111" y="58.6" width="37" height="2.1"/><rect x="111" y="62.4" width="37" height="2.2"/><rect x="111" y="66.3" width="37" height="2.4"/><rect x="111" y="70.1" width="37" height="2.5"/><rect x="111" y="74.0" width="37" height="2.6"/><rect x="111" y="77.8" width="37" height="2.7"/><rect x="111" y="81.6" width="37" height="2.8"/></g></svg><b>TradeWise</b><span>Backtest</span></a>
   <button class="sym" id="symBtn" title="Change market"><b id="symS">BTCUSDT</b><small id="symN">Choose a market</small></button>
   <div class="pills" id="tfs" role="group" aria-label="Chart timeframe"></div>
+  <div class="hgrp">
+    <button class="ib" id="bType" title="Chart type" aria-label="Chart type"></button>
+    <button class="btn fx" id="bInd" title="Indicators"><i>fx</i><span data-t>Indicators</span></button>
+    <button class="ib" id="bUndo" title="Undo" aria-label="Undo" disabled><svg viewBox="0 0 20 20" class="ico"><path d="M7 5L3 9l4 4M3 9h9a5 5 0 0 1 0 10h-2"/></svg></button>
+    <button class="ib" id="bRedo" title="Redo" aria-label="Redo" disabled><svg viewBox="0 0 20 20" class="ico"><path d="M13 5l4 4-4 4M17 9H8a5 5 0 0 0 0 10h2"/></svg></button>
+  </div>
   <div class="rp">
     <button class="ib play" id="bPlay" title="Play / pause (Space)" aria-label="Play"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button>
     <button class="ib" id="bStep" title="Next bar (→)" aria-label="Next bar"><svg viewBox="0 0 16 16"><path d="M3 2.5v11l7.5-5.5zM11.5 2.5h2v11h-2z"/></svg></button>
@@ -228,39 +315,40 @@ table.t input{width:92px;border:1px solid var(--ln2);background:var(--p2);border
     <button class="btn" id="bStats" data-t>Statistics</button>
     <button class="btn" id="bSess" data-t>Sessions</button>
     <button class="btn pri" id="bNew" data-t>New session</button>
+    <button class="ib" id="bSet" title="Chart settings" aria-label="Chart settings"><svg viewBox="0 0 20 20" class="ico"><circle cx="10" cy="10" r="2.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button>
+    <button class="ib" id="bShot" title="Save chart image" aria-label="Save chart image"><svg viewBox="0 0 20 20" class="ico"><path d="M2.5 6.5h3l1.5-2h6l1.5 2h3v10h-15z"/><circle cx="10" cy="11" r="3"/></svg></button>
+    <button class="ib" id="bFull" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 20 20" class="ico"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg></button>
     <button class="ib" id="bLang" title="Language" style="font-size:11px;font-weight:700">VI</button>
     <button class="ib" id="bTheme" title="Light / dark" aria-label="Light or dark theme"><svg viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 0 0 13zM8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0z"/></svg></button>
   </div>
 </header>
 
 <main class="ws">
-  <nav class="dt" aria-label="Drawing tools">
-    <button id="bInd" title="Indicators"><svg viewBox="0 0 20 20"><path d="M2 15c3-1 4-9 7-9s3 6 5 6 3-4 4-5"/></svg></button>
-    <hr>
-    <button data-tool="" aria-pressed="true" title="Cursor (Esc)"><svg viewBox="0 0 20 20"><path d="M5 3l10 6-4.5 1.2L8.5 15z"/></svg></button>
-    <button data-tool="hline" title="Horizontal line"><svg viewBox="0 0 20 20"><path d="M2 10h16"/><circle cx="10" cy="10" r="2"/></svg></button>
-    <button data-tool="trend" title="Trend line (click two candles)"><svg viewBox="0 0 20 20"><path d="M3 16L17 4"/><circle cx="3" cy="16" r="1.6"/><circle cx="17" cy="4" r="1.6"/></svg></button>
-    <hr>
-    <button id="bClearDraw" title="Remove all drawings"><svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4h4v2M6 6l1 10h6l1-10"/></svg></button>
-    <button id="bFit" title="Scroll to the latest bar"><svg viewBox="0 0 20 20"><path d="M4 10h11M11 6l4 4-4 4"/></svg></button>
-  </nav>
+  <nav class="dt" id="dtNav" aria-label="Drawing tools"></nav>
   <section class="cw">
+    <div class="wm" id="wm" aria-hidden="true"></div>
     <div id="chart"></div>
-    <div class="legend" id="legend"></div>
+    <button class="gofit" id="bFit" title="Scroll to the latest bar" aria-label="Scroll to the latest bar"><svg viewBox="0 0 20 20"><path d="M4 5l5 5-5 5M11 5l5 5-5 5"/></svg></button>
+    <div class="lt"><div class="legend" id="legend"></div>
+      <div class="qt" id="qt" role="group" aria-label="One-click trading"><button class="qs" id="qSell" title="Sell at market now (practice)"><small data-t>Sell</small><b id="qBid">–</b></button><div class="qm"><input id="qQty" inputmode="decimal" autocomplete="off" aria-label="Quantity" title="Quantity"><small id="qSpr"></small></div><button class="qb" id="qBuy" title="Buy at market now (practice)"><small data-t>Buy</small><b id="qAsk">–</b></button></div>
+      <span class="qtag" data-t>Practice · one-click market orders</span></div>
     <div class="pickhint" id="pickHint" hidden></div>
     <div class="ovl" id="ovl"><div class="card"><div class="spin"></div><p>Loading…</p></div></div>
   </section>
 
   <aside class="pn" id="pn" aria-label="Order ticket">
-    <div class="seg bs" id="oSide" role="group" aria-label="Side"><button data-v="long" aria-pressed="true" data-t>Buy</button><button data-v="short" aria-pressed="false" data-t>Sell</button></div>
-    <div class="seg" id="oType" role="group" aria-label="Order type"><button data-v="market" aria-pressed="true" data-t>Market</button><button data-v="limit" aria-pressed="false" data-t>Limit</button><button data-v="stop" aria-pressed="false" data-t>Stop</button></div>
+    <div class="ph"><div><b id="pSym">–</b><small class="mu" id="pName"></small></div><span class="ptag" data-t>Practice account</span></div>
+    <div class="bs2" id="oSide" role="group" aria-label="Side"><button data-v="short" aria-pressed="false"><small data-t>Sell</small><b id="pBid">–</b></button><span class="spr num" id="pSpr"></span><button data-v="long" aria-pressed="true"><small data-t>Buy</small><b id="pAsk">–</b></button></div>
+    <div class="otabs" id="oType" role="group" aria-label="Order type"><button data-v="market" aria-pressed="true" data-t>Market</button><button data-v="limit" aria-pressed="false" data-t>Limit</button><button data-v="stop" aria-pressed="false" data-t>Stop</button></div>
     <div class="fld" id="fPrice" hidden><label for="oPrice"><span data-t>Order price</span><small class="mu" id="pxRef"></small></label><div class="inp"><input id="oPrice" inputmode="decimal" autocomplete="off"><button class="pk" data-pick="oPrice" title="Click the chart to set">⌖</button></div></div>
-    <div class="fld"><div class="lb"><span data-t>Size</span><small class="mu" id="unitLbl"></small></div>
-      <div class="seg" id="oSizeMode" role="group" aria-label="Size mode"><button data-v="risk" aria-pressed="true" data-t>Risk %</button><button data-v="usd" aria-pressed="false" data-t>Risk $</button><button data-v="qty" aria-pressed="false" data-t>Units</button></div>
-      <div class="inp"><input id="oSize" inputmode="decimal" value="1" autocomplete="off"><span class="u" id="sizeU">%</span></div></div>
-    <div class="fld"><label for="oSL"><span data-t>Stop loss</span><small class="mu" id="slInfo"></small></label><div class="inp sl"><input id="oSL" inputmode="decimal" autocomplete="off" placeholder="price"><button class="pk" data-pick="oSL" title="Click the chart to set">⌖</button></div></div>
-    <div class="fld"><label for="oTP"><span data-t>Take profit</span><small class="mu" id="tpInfo"></small></label><div class="inp tp"><input id="oTP" inputmode="decimal" autocomplete="off" placeholder="price"><button class="pk" data-pick="oTP" title="Click the chart to set">⌖</button></div>
+    <div class="fld"><div class="lb"><span data-t>Quantity</span><small class="mu" id="unitLbl"></small></div>
+      <div class="seg" id="oSizeMode" role="group" aria-label="Size mode"><button data-v="qty" aria-pressed="false" data-t>Units</button><button data-v="risk" aria-pressed="true" data-t>Risk %</button><button data-v="usd" aria-pressed="false" data-t>Risk $</button></div>
+      <div class="inp"><button class="stp" data-step="-1" aria-label="Less">−</button><input id="oSize" inputmode="decimal" value="1" autocomplete="off" style="text-align:center"><span class="u" id="sizeU">%</span><button class="stp" data-step="1" aria-label="More">+</button></div></div>
+    <div class="bk tpb" id="bkTP"><label class="tg"><span><input type="checkbox" id="cTP"><span data-t>Take profit</span></span><small class="mu" id="tpInfo"></small></label>
+      <div class="xr"><div class="xf"><small data-t>Price</small><div class="inp tp"><input id="oTP" inputmode="decimal" autocomplete="off" placeholder="–"><button class="pk" data-pick="oTP" title="Click the chart to set">⌖</button></div></div><div class="xf"><small class="tkl">Ticks</small><input class="xi" id="tpTk" data-k="tk" data-f="oTP" inputmode="decimal"></div><div class="xf"><small>$</small><input class="xi" id="tpUsd" data-k="usd" data-f="oTP" inputmode="decimal"></div><div class="xf"><small>%</small><input class="xi" id="tpPct" data-k="pct" data-f="oTP" inputmode="decimal"></div></div>
       <div class="chips" id="rrChips"><button data-rr="1">1R</button><button data-rr="1.5">1.5R</button><button data-rr="2">2R</button><button data-rr="3">3R</button><button data-rr="0" data-t>No TP</button></div></div>
+    <div class="bk slb" id="bkSL"><label class="tg"><span><input type="checkbox" id="cSL"><span data-t>Stop loss</span></span><small class="mu" id="slInfo"></small></label>
+      <div class="xr"><div class="xf"><small data-t>Price</small><div class="inp sl"><input id="oSL" inputmode="decimal" autocomplete="off" placeholder="–"><button class="pk" data-pick="oSL" title="Click the chart to set">⌖</button></div></div><div class="xf"><small class="tkl">Ticks</small><input class="xi" id="slTk" data-k="tk" data-f="oSL" inputmode="decimal"></div><div class="xf"><small>$</small><input class="xi" id="slUsd" data-k="usd" data-f="oSL" inputmode="decimal"></div><div class="xf"><small>%</small><input class="xi" id="slPct" data-k="pct" data-f="oSL" inputmode="decimal"></div></div></div>
     <div class="sum" id="oSum"></div>
     <div class="grid2" style="gap:8px">
       <div class="fld"><label for="oSetup" data-t>Setup</label><div class="inp"><select id="oSetup"></select></div></div>
@@ -274,6 +362,7 @@ table.t input{width:92px;border:1px solid var(--ln2);background:var(--p2);border
   </aside>
 
   <section class="bt">
+    <div class="acct num" id="acct"></div>
     <div class="tabs" role="tablist">
       <button role="tab" data-tab="pos" aria-selected="true"><span data-t>Positions</span> <span id="nPos" class="mu"></span></button>
       <button role="tab" data-tab="ord" aria-selected="false"><span data-t>Orders</span> <span id="nOrd" class="mu"></span></button>
@@ -286,7 +375,7 @@ table.t input{width:92px;border:1px solid var(--ln2);background:var(--p2);border
 
 <footer class="foot">
   <span data-t>Backtest results are hypothetical and do not include every real trading cost. Past performance does not guarantee future results. Not financial advice.</span>
-  <span><a href="#" id="bHow" data-t>How fills work</a> · <span id="srcNote"></span> · <a href="https://www.tradingview.com/" target="_blank" rel="noopener">Charts by TradingView</a></span>
+  <span><a href="#" id="bHow" data-t>How fills work</a> · <a href="https://app.jointradewise.com/?utm_source=backtest&amp;utm_medium=footer" target="_blank" rel="noopener" data-t>Journal your real trades</a> · <span id="srcNote"></span> · <a href="https://www.tradingview.com/" target="_blank" rel="noopener">Charts by TradingView</a></span>
 </footer>
 
 <div class="md" id="md" hidden role="dialog" aria-modal="true"><div class="mc" id="mc"></div></div>
@@ -295,7 +384,12 @@ table.t input{width:92px;border:1px solid var(--ln2);background:var(--p2);border
 <script src="/backtest/lib/lightweight-charts.standalone.production.js?v=1"></script>
 <script src="/backtest/engine.js?v=1"></script>
 <script src="/backtest/symbols.js?v=1"></script>
-<script src="/backtest/data.js?v=1"></script>
-<script src="/backtest/bt.js?v=2"></script>
+<script src="/backtest/data.js?v=2"></script>
+<script src="/backtest/draw-x.js?v=1"></script>
+<script src="/backtest/draw.js?v=3"></script>
+<script src="/backtest/bt.js?v=3"></script>
+<script src="/backtest/cap.js?v=1" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "072d26436703463683e6d17c8c14b881"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
+

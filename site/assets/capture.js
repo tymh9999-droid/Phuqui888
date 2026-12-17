@@ -1,5 +1,6 @@
 /* TradeWise email capture v1: inline boxes, free-chapter modal, exit/scroll popup.
-   Posts to the MailerLite embedded form "TradeWise - Free Chapter Signup" (double opt-in). */
+   Posts to the MailerLite embedded form "TradeWise - Free Chapter Signup" (single opt-in, group "Tradewise - Free Preview Leads").
+   v30: sends signup_source (utm_source, else referrer host, else "direct"). */
 (function () {
   var ACC = '2749047', FORM = '205437594098468149';
   var URL = 'https://assets.mailerlite.com/jsonp/' + ACC + '/forms/' + FORM + '/subscribe';
@@ -10,6 +11,16 @@
   };
   var subscribed = function () { return store.get(KEY + '_done') === '1'; };
   var ga = function (place) { try { if (window.gtag) gtag('event', 'generate_lead', { method: place }); } catch (e) {} try { if (window.fbq) fbq('track', 'Lead', { content_name: 'Free chapter', content_category: place }); } catch (e) {} };
+  var SRC = (function () {
+    var k = 'tw_src', v = null;
+    try { v = sessionStorage.getItem(k); } catch (e) {}
+    try {
+      var u = new URLSearchParams(location.search).get('utm_source'), n = null;
+      if (u) n = u; else if (document.referrer) { var h = new URL(document.referrer).hostname; if (h && h !== location.hostname) n = h; }
+      if (n) { v = String(n).replace(/[^\w.\-]/g, '').slice(0, 60) || null; try { sessionStorage.setItem(k, v); } catch (e) {} }
+    } catch (e) {}
+    return v || 'direct';
+  })();
   var okEmail = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
 
   function formHTML(place, btn) {
@@ -30,10 +41,10 @@
       if (f.querySelector('.cap-hp').value) return;
       if (!okEmail(v)) { m.textContent = 'Please enter a valid email address.'; m.className = 'cap-msg bad'; i.focus(); return; }
       b.disabled = true; b.textContent = 'Sending…'; m.textContent = ''; m.className = 'cap-msg';
-      var body = new URLSearchParams(); body.append('fields[email]', v); body.append('ml-submit', '1'); body.append('anticsrf', 'true');
+      var body = new URLSearchParams(); body.append('fields[email]', v); body.append('ml-submit', '1'); body.append('anticsrf', 'true'); body.append('fields[signup_source]', SRC);
       fetch(URL, { method: 'POST', mode: 'no-cors', body: body }).then(function () {
         store.set(KEY + '_done', '1'); ga(f.dataset.place);
-        f.innerHTML = '<p class="cap-ok"><b>Almost done.</b> Check your inbox and click the confirmation link. Your preview arrives right after. (Look in Promotions or Spam if you don\'t see it.)</p>';
+        f.innerHTML = '<p class="cap-ok"><b>You\'re in.</b> Your preview is on its way to your inbox. (Check Promotions or Spam if you don\'t see it in a few minutes.)</p>';
       }).catch(function () {
         b.disabled = false; b.textContent = 'Try again';
         m.textContent = 'Connection problem. Please try again in a moment.'; m.className = 'cap-msg bad';

@@ -38,10 +38,10 @@ body{-webkit-font-smoothing:antialiased}
 </head>
 <body class="bg-white text-zinc-900 dark:bg-[#0a0a0b] dark:text-zinc-100 font-sans"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Trading Journal Pro dashboard demo</h1>
 <div id="app"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
-<script src="/assets/tw.js?v=47"></script>
+<script src="/assets/vendor/react-18.2.0.min.js"></script>
+<script src="/assets/vendor/react-dom-18.2.0.min.js"></script>
+<script src="/assets/vendor/htm-3.1.1.umd.js"></script>
+<script src="/assets/tw.js?v=46"></script>
 <script>
 const {useState,useMemo,useEffect,useRef}=React; const html=htm.bind(React.createElement);
 
@@ -133,7 +133,7 @@ function App(){
     <aside class=${'fixed lg:sticky top-0 z-40 h-screen w-60 shrink-0 border-r border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-[#0c0c0e] backdrop-blur flex flex-col transition-transform '+(nav?'translate-x-0':'-translate-x-full lg:translate-x-0')}>
       <div class="h-14 flex items-center gap-2.5 px-4 border-b border-zinc-200 dark:border-zinc-800">
         <a href="/" class="flex items-center gap-2.5"><span class="w-4 h-5 text-zinc-900 dark:text-zinc-100" dangerouslySetInnerHTML=${{__html:TW_MARK}}></span><span class="font-serif text-[17px]">TradeWise</span></a>
-        <button class="ml-auto lg:hidden text-zinc-500" onClick=${()=>setNav(false)}><${I} d=${IC.x}/></button></div>
+        <button class="ml-auto lg:hidden text-zinc-500" aria-label="Close menu" onClick=${()=>setNav(false)}><${I} d=${IC.x}/></button></div>
       <nav class="p-2 text-[13.5px]">${NAV.map(([ic,l,on])=>html`<a key=${l} href="#" onClick=${e=>e.preventDefault()} class=${'flex items-center gap-2.5 px-2.5 h-8 rounded-md '+(on?'bg-white dark:bg-zinc-800/80 text-zinc-900 dark:text-zinc-100 shadow-sm border border-zinc-200 dark:border-zinc-700':'text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 hover:text-zinc-900 dark:hover:text-zinc-100')}><${I} d=${IC[ic]}/>${l}</a>`)}</nav>
       <div class="px-4 mt-4 text-[11px] uppercase tracking-wider text-zinc-400">Website</div>
       <div class="p-2 text-[13.5px]">${[['index.html','Home'],['product.html','Shop'],['blog.html','Learn']].map(([h,l])=>html`<a key=${h} href=${h} class="flex items-center gap-2.5 px-2.5 h-8 rounded-md text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 hover:text-zinc-900 dark:hover:text-zinc-100">↗ ${l}</a>`)}</div>
@@ -147,7 +147,7 @@ function App(){
     <main class="flex-1 min-w-0">
       <!-- Topbar -->
       <header class="sticky top-0 z-20 h-14 flex items-center gap-3 px-4 lg:px-6 border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-[#0a0a0b]/80 backdrop-blur">
-        <button class="lg:hidden text-zinc-500" onClick=${()=>setNav(true)}><${I} d=${IC.menu} s=${18}/></button>
+        <button class="lg:hidden text-zinc-500" aria-label="Open menu" onClick=${()=>setNav(true)}><${I} d=${IC.menu} s=${18}/></button>
         <div class="text-[13.5px] text-zinc-500">Journal <span class="mx-1">/</span> <span class="text-zinc-900 dark:text-zinc-100 font-medium">Overview</span></div>
         <span class="hidden sm:inline-flex ml-2 text-[10.5px] font-semibold uppercase tracking-wider text-zinc-500 border border-dashed border-zinc-300 dark:border-zinc-700 rounded px-1.5 py-0.5">Demo data</span>
         <div class="ml-auto flex items-center gap-2">
@@ -210,6 +210,7 @@ function App(){
   </div>`}
 ReactDOM.createRoot(document.getElementById('app')).render(html`<${App}/>`);
 </script>
-<script src="/assets/engage.js?v=31" defer></script>
+<script src="/assets/engage.js?v=30" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "072d26436703463683e6d17c8c14b881"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -170,7 +170,9 @@
         mi.dispatchEvent(new Event('input', { bubbles: true })); mi.dispatchEvent(new Event('change', { bubbles: true }));
         mb.click(); msg.style.color = '#0f7b3f';
         msg.textContent = 'Sent. Check your inbox (and spam folder) for the free chapter.';
-        setTimeout(function () { var ok = box.querySelector('.ml-form-successBody'); if (!ok || ok.offsetParent === null) { msg.style.color = '#555'; msg.textContent = 'Almost done: please finish the short form below.'; box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 3000);
+        setTimeout(function () { var ok = box.querySelector('.cap-ok,.ml-form-successBody'); if (!ok || ok.offsetParent === null) { msg.style.color = '#555'; msg.textContent = 'Almost done: please finish the short form below.'; box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 3000);
+      } else if (box && !box.querySelector('form')) {
+        msg.style.color = '#0f7b3f'; msg.textContent = 'You are already on the list. Check your inbox (and spam folder) for the free preview.';
       } else {
         msg.style.color = '#555'; msg.textContent = 'Opening the sign-up form...';
         if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' }); else location.href = '/#free-chapter';

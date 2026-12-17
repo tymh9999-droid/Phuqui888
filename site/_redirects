@@ -1,3 +1,5 @@
 /article /blog 301
 /article.html /blog 301
+/learn /blog 301
+/learn/ /blog 301
 /tools.html /tools 301
