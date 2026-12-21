@@ -1,0 +1,7 @@
+/* TradeWise purple tint for the Replay Lab app (/backtest/ after sign-in). Colour variables only; chart and order logic untouched. */
+@import url('/tw/chat-skin.css?v=1');
+html body:not(.light){--bg:#07060b;--p1:#0d0a16;--p2:#151022;--p3:#211933;--ln:#1d1730;--ln2:#2e2547;--tx:#f4f2fb;--tx2:#d6d0e8;--mu:#a49dbd;--ac:#a78bfa;--ac2:#c4b5fd;--acink:#14092b}
+html body.light{--bg:#fbfaff;--p1:#ffffff;--p2:#f5f2fd;--p3:#ebe4fb;--ln:#ece7f8;--ln2:#dcd3f1;--tx:#16121f;--tx2:#3a3450;--mu:#625c78;--ac:#7c3aed;--ac2:#6d28d9;--acink:#ffffff}
+html body:not(.light) .top,html body:not(.light) header{background-image:linear-gradient(90deg,rgba(124,58,237,.10),transparent 40%,rgba(124,58,237,.06))}
+html body button{transition:background-color .2s,border-color .2s,color .2s,box-shadow .25s,transform .15s}
+html body button:active{transform:scale(.97)}
