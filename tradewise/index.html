@@ -678,6 +678,18 @@ footer.site .btn{width:auto!important}
 /* filled purple boxes -> black / white neon */
 .pc.hot .btn,.pc.hot .badge,.tagx{background:#fff!important;color:#0b0b0b!important;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 22px rgba(255,255,255,.35)!important}
 [data-theme="light"] .pc.hot .btn,[data-theme="light"] .pc.hot .badge,[data-theme="light"] .tagx{background:#0b0b0b!important;color:#fff!important;box-shadow:0 8px 22px -6px rgba(11,11,11,.45)!important}
+
+/* neon purple primary CTA */
+.btn-vi,.btn-or{background:#b15cff!important;color:#fff!important;border:0!important;box-shadow:0 0 0 1px rgba(214,170,255,.55),0 0 18px rgba(177,92,255,.65),0 10px 34px -6px rgba(177,92,255,.8)!important;font-weight:700!important;text-shadow:0 0 10px rgba(255,255,255,.35)}
+.btn-vi *,.btn-or *{color:#fff!important}
+.btn-vi:hover,.btn-or:hover{background:#bd73ff!important;box-shadow:0 0 0 1px rgba(230,200,255,.8),0 0 26px rgba(177,92,255,.9),0 14px 40px -6px rgba(177,92,255,.95)!important;transform:translateY(-1px)}
+html[data-theme="light"] .btn-vi,html[data-theme="light"] .btn-or{background:#8f3df0!important;box-shadow:0 0 0 1px rgba(143,61,240,.35),0 10px 28px -8px rgba(143,61,240,.7)!important}
+
+.curx{display:inline-flex;margin-left:12px;padding:3px;border-radius:99px;border:1px solid rgba(var(--ink),.16);background:rgba(var(--ink),.04);vertical-align:middle}
+.curx button{border:0;background:transparent;color:var(--mu);font:600 12px/1 inherit;font-family:inherit;padding:6px 10px;border-radius:99px;cursor:pointer}
+.curx button.on{background:#b15cff;color:#fff;box-shadow:0 0 14px rgba(177,92,255,.55)}
+html[data-theme="light"] .curx button.on{background:#8f3df0}
+@media(max-width:560px){.curx{margin:10px 0 0;display:flex;width:max-content}}
 </style>
 <link rel="stylesheet" href="/tw/chat-skin.css?v=1">
 <script>window.__vis={};document.addEventListener('DOMContentLoaded',()=>{const m={hero:'.hero',ring:'#stage3d',pf:'#pfSvg'};for(const k in m){const el=document.querySelector(m[k]);if(!el)continue;new IntersectionObserver(es=>{window.__vis[k]=es[0].isIntersecting},{rootMargin:'120px'}).observe(el)}});</script><link rel="icon" href="/assets/logo.svg"></head>
@@ -751,7 +763,7 @@ footer.site .btn{width:auto!important}
   <div class="tb rv"><b data-count="18" data-suf="+">0</b><span>Thị trường hỗ trợ</span></div>
   <div class="tb rv"><b data-count="10">0</b><span>Yếu tố hợp lưu Bayes</span></div>
   <div class="tb rv"><b data-count="2" data-suf="%">0</b><span>Rủi ro tối đa / lệnh (¼ Kelly)</span></div>
-  <div class="tb rv"><b data-count="0" data-suf="₫">0</b><span>Tiền của bạn TradeWise giữ</span></div>
+  <div class="tb rv"><b data-money0>0₫</b><span>Tiền của bạn TradeWise giữ</span></div>
   <div class="tb rv sec"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.4 9.3-8 10-4.6-.7-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Không hứa lợi nhuận<br>Không nhận uỷ thác</span></div>
 </div></section>
 
@@ -879,7 +891,7 @@ footer.site .btn{width:auto!important}
 
 <section class="pricing" id="pricing"><div class="wrap">
   <div class="sec-head rv"><span class="pill"><i></i>Bảng giá</span><h2 class="h2">Chọn gói phù hợp<br>với phong cách của bạn</h2>
-    <div class="tog">Tháng <button class="sw" id="sw" aria-label="Đổi chu kỳ thanh toán"></button> Năm <span class="tagx">−20%</span></div></div>
+    <div class="tog">Tháng <button class="sw" id="sw" aria-label="Đổi chu kỳ thanh toán"></button> Năm <span class="tagx">−20%</span><span class="curx" id="curx" role="group" aria-label="Currency"><button data-c="VND">₫ VND</button><button data-c="USD">$ USD</button></span></div></div>
   <div class="pstage"><div class="giantw" id="giantw">Bảng giá</div><div class="pgrid rv" id="pgrid"></div></div>
 </div></section>
 </main>
@@ -1143,12 +1155,20 @@ $('chips').innerHTML=['Nasdaq 100','S&P 500','Dow Jones','Vàng XAU','Bạc XAG'
 const RV=[['Không hứa lợi nhuận','Chỉ đưa ra xác suất và kỳ vọng. Quyết định vào lệnh luôn là của bạn.','#479ffa'],['Không giữ tiền','Không nhận tiền, không uỷ thác, không cần mật khẩu tài khoản sàn.','#16c784'],['Rủi ro có trần','Khối lượng gợi ý theo ¼ Kelly, tối đa 2% vốn mỗi lệnh.','#b15cff'],['Công thức minh bạch','Bayes, EV và Monte Carlo hiện rõ cách tính, tự kiểm tra được.','#b6d6ff'],['Ghi rõ dữ liệu mô phỏng','Số nào là mô phỏng đều được ghi chú, không trộn với kết quả thật.','#ff6b9a'],['Kỷ luật trước lợi nhuận','Khoá lệnh khi thua 2 lần liên tiếp, nhắc đứng ngoài trước tin đỏ.','#d6fe51']];
 const tc=r=>`<div class="glass tc spot" style="--acc:${r[2]}"><div class="who"><span>✓</span><div><b>${r[0]}</b><i>CAM KẾT</i></div></div><p>${r[1]}</p><small>Cam kết TradeWise</small></div>`;
 $('m1').innerHTML=[...RV,...RV].map(tc).join('');const RV2=[...RV.slice(3),...RV.slice(0,3)];$('m2').innerHTML=[...RV2,...RV2].map(tc).join('');
+const USD={490000:19,1290000:49,2990000:119};
+let CUR=(()=>{try{const o=localStorage.getItem('tw-cur');if(o==='VND'||o==='USD')return o}catch(e){}const cc=String(window.TW_CC||'').toUpperCase();if(cc&&cc!=='XX')return cc==='VN'?'VND':'USD';const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');return /Ho_Chi_Minh|Saigon/.test(tz)?'VND':'USD'})();
 const PL=[['Starter','S',490000,'Bắt đầu giao dịch có kỷ luật.',['Máy tính xác suất','Nhật ký 50 lệnh/tháng','2 playbook cơ bản']],['Pro','P',1290000,'Cho trader nghiêm túc mỗi ngày.',['Mọi thứ của Starter','Order flow realtime','Monte Carlo không giới hạn','Cảnh báo tin đỏ'],1],['Elite','E',2990000,'Kèm mentor 1:1 và review lệnh.',['Mọi thứ của Pro','Mentor 1:1 hằng tuần','Review nhật ký','Cộng đồng VIP']]];
 let yearly=false;
 $('pgrid').innerHTML=PL.map((p,k)=>`<div class="glass pc spot ${p[5]?'hot':''}" style="--acc:${['#479ffa','#b15cff','#d6fe51'][k]};--acc2:${['#b6d6ff','#ff6b9a','#16c784'][k]}">${p[5]?'<span class="badge">Phổ biến nhất</span>':''}<div class="hd"><span class="ic">${p[1]}</span>${p[0]}</div><div class="price" data-v="${p[2]}">0₫</div><p>${p[3]}</p><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn ${p[5]?'btn-or':'btn-gh'}" data-open>Chọn gói ${p[0]}</button></div>`).join('');
-function rollPrices(){document.querySelectorAll('.pc .price').forEach(el=>{const v=+el.dataset.v*(yearly?.8:1),from=+(el.dataset.cur||0),t0=performance.now();
-  (function f(t){const q=Math.min(1,(t-t0)/900),e=1-Math.pow(1-q,3),x=Math.round((from+(v-from)*e)/1000)*1000;el.innerHTML=x.toLocaleString('vi-VN')+'₫ <small>/ tháng</small>';if(q<1)requestAnimationFrame(f);else el.dataset.cur=v})(t0)})}
+function rollPrices(){const usd=CUR==='USD';document.querySelectorAll('.pc .price').forEach(el=>{const base=usd?USD[el.dataset.v]:+el.dataset.v,v=base*(yearly?.8:1),from=el.dataset.cc===CUR?+(el.dataset.cur||0):0,t0=performance.now();el.dataset.cc=CUR;
+  (function f(t){const q=Math.min(1,(t-t0)/900),e=1-Math.pow(1-q,3),en=document.documentElement.lang==='en',per='<small>'+(en?'/ month':'/ tháng')+'</small>';let x=from+(v-from)*e;
+    el.innerHTML=usd?'$'+Math.round(x)+' '+per:(Math.round(x/1000)*1000).toLocaleString('vi-VN')+'₫ '+per;if(q<1)requestAnimationFrame(f);else el.dataset.cur=v})(t0)})}
+function setCur(c,save){CUR=c;if(save)try{localStorage.setItem('tw-cur',c)}catch(e){}document.querySelectorAll('#curx button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
+  document.querySelectorAll('[data-money0]').forEach(b=>{b.textContent=c==='USD'?'$0':'0₫'});rollPrices()}
+document.querySelectorAll('#curx button').forEach(b=>b.onclick=()=>setCur(b.dataset.c,1));
+new MutationObserver(()=>rollPrices()).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 $('sw').onclick=()=>{yearly=!yearly;$('sw').classList.toggle('on',yearly);rollPrices()};
+setCur(CUR);
 
 /* ===== DRAWER ===== */
 const D={long:true,risk:1,rr:2,cap:10000};
