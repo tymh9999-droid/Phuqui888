@@ -35,7 +35,7 @@ html .twsa-b{width:56px!important;height:56px!important;padding:0!important;just
  background:#479ffa!important;color:#0b0b0b!important;box-shadow:0 12px 32px -8px rgba(71,159,250,.75),0 0 0 3px rgba(11,11,11,.9)!important}
 html .twsa-b svg{width:24px!important;height:24px!important;stroke:#0b0b0b!important;color:#0b0b0b!important}
 html .twsa-b::before{inset:-6px!important;border-radius:50%!important;border:2px solid rgba(71,159,250,.6)!important}
-html .twsa-b::after{content:"";position:absolute;top:3px;right:3px;width:12px;height:12px;border-radius:50%;background:#16c784;border:2px solid #0b0b0b}
+html .twsa-b::after{background:#a78bfa!important;box-shadow:0 0 8px #a78bfa!important;content:"";position:absolute;top:3px;right:3px;width:12px;height:12px;border-radius:50%;background:#16c784;border:2px solid #0b0b0b}
 html .twsa-b:hover{transform:scale(1.07)!important}
 html .twsa-h{background:#131a24!important}
 @media(max-width:600px){html .twsa-b{width:50px!important;height:50px!important;right:12px!important;bottom:12px!important}}

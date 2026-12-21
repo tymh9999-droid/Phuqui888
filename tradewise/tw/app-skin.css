@@ -107,3 +107,7 @@ h1 em,h2 em{font-family:'Playfair Display',Georgia,serif!important;font-style:it
 .faq details[open]{border-color:rgba(71,159,250,.45)!important}
 .faq summary::after{color:#479ffa!important}
 html[data-theme=light] .plan.hot{background:#fff!important}
+/* purple small details */
+.pill,.tag{background:rgba(167,139,250,.14)!important;color:#c4b5fd!important;border-color:rgba(167,139,250,.45)!important}
+.steps .n,.st .n{background:#a78bfa!important}
+.faq summary::after{color:#a78bfa!important}.faq details[open]{border-color:rgba(167,139,250,.5)!important}
