@@ -1,5 +1,5 @@
 /* TradeWise skin for /backtest/ (Replay Lab sign-in). Loaded after login.css; markup and login.js untouched. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+@import url('/tw/gf?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap');
 @import url('/tw/chat-skin.css?v=1');
 :root{--bg:#07060b;--tx:#f4f2fb;--mu:#a9a3bd;--mu2:#6f6a85;--ink:255,255,255;--card:rgba(255,255,255,.035);--bd:rgba(255,255,255,.08);--bd2:rgba(255,255,255,.14);--vi:#8b5cf6;--vi2:#a78bfa;--vi3:#c4b5fd;--h:'Sora',Inter,system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--up:#34d399;--dn:#f472b6}
 [data-theme="light"]{--bg:#f5f3fb;--tx:#16121f;--mu:#625c78;--mu2:#9590a8;--ink:30,16,60;--card:rgba(30,16,60,.035);--bd:rgba(30,16,60,.09);--bd2:rgba(30,16,60,.15);--vi2:#7c3aed;--vi3:#6d28d9;--up:#059669;--dn:#db2777}
