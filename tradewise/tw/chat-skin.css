@@ -1,31 +1,31 @@
 /* TradeWise purple skin for the "Ask TradeWise" support chat (support.js). */
-html .twsa-b{background:linear-gradient(135deg,#7c3aed,#a78bfa)!important;color:#fff!important;box-shadow:0 14px 34px -10px rgba(124,58,237,.8)!important;transition:transform .25s,box-shadow .25s,bottom .3s!important}
-html .twsa-b:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px rgba(124,58,237,.95)!important}
-html .twsa-b::before{content:"";position:absolute;inset:-4px;border-radius:inherit;border:2px solid rgba(167,139,250,.55);animation:twsaring 2.4s ease-out infinite;pointer-events:none}
+html .twsa-b{background:linear-gradient(135deg,#2a2a2a,#cccccc)!important;color:#fff!important;box-shadow:0 14px 34px -10px rgba(255,255,255,0.28)!important;transition:transform .25s,box-shadow .25s,bottom .3s!important}
+html .twsa-b:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px rgba(255,255,255,0.332)!important}
+html .twsa-b::before{content:"";position:absolute;inset:-4px;border-radius:inherit;border:2px solid rgba(255,255,255,0.193);animation:twsaring 2.4s ease-out infinite;pointer-events:none}
 @keyframes twsaring{0%{opacity:.9;transform:scale(.96)}100%{opacity:0;transform:scale(1.18)}}
-html .twsa-p{background:#0d0a16!important;color:#f4f2fb!important;border:1px solid rgba(167,139,250,.28)!important;border-radius:20px!important;box-shadow:0 40px 100px -30px rgba(124,58,237,.75)!important}
+html .twsa-p{background:#0b0b0b!important;color:#f5f5f3!important;border:1px solid rgba(255,255,255,0.098)!important;border-radius:20px!important;box-shadow:0 40px 100px -30px rgba(255,255,255,0.262)!important}
 html .twsa-p.open{animation:twsain .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes twsain{from{opacity:0;transform:translateY(18px) scale(.97)}}
-html .twsa-h{background:linear-gradient(135deg,#3b1d77,#6d28d9)!important;color:#fff!important}
-html .twsa-h small{color:#d8ccff!important}
-html .twsa-dot{background:#34d399!important;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:twsadot 2s infinite}
-@keyframes twsadot{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}}
-html .twsa-m{background:#08060e!important}
-html .twsa-a{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.08)!important;color:#ece8f8!important;animation:twsamsg .35s ease}
-html .twsa-q{background:linear-gradient(135deg,#7c3aed,#a78bfa)!important;color:#fff!important;border:0!important;animation:twsamsg .35s ease}
+html .twsa-h{background:linear-gradient(135deg,#191919,#1f1f1f)!important;color:#fff!important}
+html .twsa-h small{color:#dddddb!important}
+html .twsa-dot{background:#16c784!important;box-shadow:0 0 0 0 rgba(22,199,132,.6);animation:twsadot 2s infinite}
+@keyframes twsadot{70%{box-shadow:0 0 0 8px rgba(22,199,132,0)}}
+html .twsa-m{background:#0b0b0b!important}
+html .twsa-a{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.08)!important;color:#ececea!important;animation:twsamsg .35s ease}
+html .twsa-q{background:linear-gradient(135deg,#2a2a2a,#cccccc)!important;color:#fff!important;border:0!important;animation:twsamsg .35s ease}
 @keyframes twsamsg{from{opacity:0;transform:translateY(8px)}}
-html .twsa-a a{color:#c4b5fd!important}
-html .twsa-s button{background:rgba(139,92,246,.1)!important;color:#e9e3ff!important;border:1px solid rgba(167,139,250,.35)!important;transition:background .2s}
-html .twsa-s button:hover{background:rgba(139,92,246,.25)!important}
-html .twsa-f,html .twsa-n{background:#0d0a16!important;border-color:rgba(255,255,255,.08)!important;color:#8d87a3!important}
-html .twsa-f textarea{background:rgba(255,255,255,.04)!important;color:#f4f2fb!important;border:1px solid rgba(255,255,255,.12)!important}
-html .twsa-f textarea:focus{outline:0;border-color:#a78bfa!important;box-shadow:0 0 0 3px rgba(139,92,246,.25)}
-html .twsa-f button{background:linear-gradient(135deg,#7c3aed,#a78bfa)!important;color:#fff!important}
-html[data-theme="light"] .twsa-p{background:#fff!important;color:#16121f!important;border-color:rgba(124,58,237,.25)!important}
-html[data-theme="light"] .twsa-m{background:#f7f4fd!important}
-html[data-theme="light"] .twsa-a{background:#fff!important;border-color:rgba(30,16,60,.1)!important;color:#16121f!important}
-html[data-theme="light"] .twsa-a a{color:#6d28d9!important}
-html[data-theme="light"] .twsa-s button{background:#f1ebff!important;color:#3b1d77!important;border-color:rgba(124,58,237,.3)!important}
-html[data-theme="light"] .twsa-f,html[data-theme="light"] .twsa-n{background:#fff!important;color:#6f6a85!important;border-color:rgba(30,16,60,.08)!important}
-html[data-theme="light"] .twsa-f textarea{background:#faf8ff!important;color:#16121f!important;border-color:rgba(30,16,60,.15)!important}
+html .twsa-a a{color:#e6e6e6!important}
+html .twsa-s button{background:rgba(255,255,255,0.035)!important;color:#e6e6e6!important;border:1px solid rgba(255,255,255,0.122)!important;transition:background .2s}
+html .twsa-s button:hover{background:rgba(255,255,255,0.087)!important}
+html .twsa-f,html .twsa-n{background:#0b0b0b!important;border-color:rgba(255,255,255,.08)!important;color:#868f97!important}
+html .twsa-f textarea{background:rgba(255,255,255,.04)!important;color:#f5f5f3!important;border:1px solid rgba(255,255,255,.12)!important}
+html .twsa-f textarea:focus{outline:0;border-color:#cccccc!important;box-shadow:0 0 0 3px rgba(255,255,255,0.087)}
+html .twsa-f button{background:linear-gradient(135deg,#2a2a2a,#cccccc)!important;color:#fff!important}
+html[data-theme="light"] .twsa-p{background:#fff!important;color:#0b0b0b!important;border-color:rgba(255,255,255,0.087)!important}
+html[data-theme="light"] .twsa-m{background:#f7f7f5!important}
+html[data-theme="light"] .twsa-a{background:#fff!important;border-color:rgba(11,11,11,.1)!important;color:#0b0b0b!important}
+html[data-theme="light"] .twsa-a a{color:#1f1f1f!important}
+html[data-theme="light"] .twsa-s button{background:#efefed!important;color:#191919!important;border-color:rgba(255,255,255,0.105)!important}
+html[data-theme="light"] .twsa-f,html[data-theme="light"] .twsa-n{background:#fff!important;color:#5f666d!important;border-color:rgba(11,11,11,.08)!important}
+html[data-theme="light"] .twsa-f textarea{background:#fafaf9!important;color:#0b0b0b!important;border-color:rgba(11,11,11,.15)!important}
 @media(prefers-reduced-motion:reduce){html .twsa-b::before,html .twsa-dot{animation:none!important}}

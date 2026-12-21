@@ -1,8 +1,8 @@
 /* TradeWise purple tint for the Notebook app (app.jointradewise.com/app/). Colour variables only; app logic untouched. */
-:root{--bg:light-dark(#f5f3fb,#07060b)!important;--card:light-dark(#ffffff,#100c1a)!important;--soft:light-dark(#efeaf9,#181326)!important;--line:light-dark(#e4def2,#251e38)!important;
---ink:light-dark(#16121f,#f4f2fb)!important;--mute:light-dark(#625c78,#9d97b3)!important;--acc:light-dark(#7c3aed,#8b5cf6)!important;--accink:#ffffff!important;
---accbg:light-dark(#efe7ff,#1e1530)!important;--panel:light-dark(#1c1233,#150f24)!important;--up:light-dark(#059669,#34d399)!important;--dn:light-dark(#db2777,#f472b6)!important;
---upbg:light-dark(#e3f6ee,#0e2a20)!important;--dnbg:light-dark(#fde8f2,#2c1222)!important}
-body{background-image:radial-gradient(900px 480px at 85% -10%,rgba(139,92,246,.16),transparent 60%)!important;background-attachment:fixed!important}
+:root{--bg:light-dark(#f5f5f3,#0b0b0b)!important;--card:light-dark(#ffffff,#0f0f0f)!important;--soft:light-dark(#efefed,#131313)!important;--line:light-dark(#e4e4e2,#1f1f1f)!important;
+--ink:light-dark(#0b0b0b,#f5f5f3)!important;--mute:light-dark(#5f666d,#868f97)!important;--acc:light-dark(#2a2a2a,#cccccc)!important;--accink:#ffffff!important;
+--accbg:light-dark(#efefed,#191919)!important;--panel:light-dark(#191919,#131313)!important;--up:light-dark(#0f9d63,#16c784)!important;--dn:light-dark(#d92d38,#ea3943)!important;
+--upbg:light-dark(#e3f6ee,#0e2a20)!important;--dnbg:light-dark(#fdeaea,#2a1214)!important}
+body{background-image:radial-gradient(900px 480px at 85% -10%,rgba(255,255,255,0.056),transparent 60%)!important;background-attachment:fixed!important}
 button,.btn,a{transition:transform .2s,box-shadow .25s,background-color .25s,border-color .25s,color .2s}
 button:active{transform:scale(.97)}

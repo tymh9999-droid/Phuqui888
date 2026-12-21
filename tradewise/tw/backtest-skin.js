@@ -4,7 +4,7 @@
 const $=s=>document.querySelector(s),root=document.documentElement;
 /* ---------- logo + header buttons ---------- */
 const brand=$('header>a');
-if(brand&&!brand.querySelector('.twmk')){const mk=document.createElement('span');mk.className='twmk';mk.innerHTML='<b></b><b></b><b></b>';brand.prepend(mk)}
+if(brand&&!brand.querySelector('.twmk')){const mk=document.createElement('span');mk.className='twmk';mk.innerHTML='<svg class="twlogo" viewBox="0 0 155 200" aria-hidden="true"><g fill="currentColor"><rect x="7" y="118.6" width="37" height="0.7"/><rect x="7" y="122.5" width="37" height="0.8"/><rect x="7" y="126.4" width="37" height="0.9"/><rect x="7" y="130.3" width="37" height="1.0"/><rect x="7" y="134.2" width="37" height="1.1"/><rect x="7" y="138.1" width="37" height="1.3"/><rect x="7" y="142.0" width="37" height="1.4"/><rect x="7" y="145.9" width="37" height="1.5"/><rect x="7" y="149.8" width="37" height="1.6"/><rect x="7" y="153.7" width="37" height="1.7"/><rect x="7" y="157.6" width="37" height="1.8"/><rect x="7" y="161.5" width="37" height="1.9"/><rect x="7" y="165.4" width="37" height="2.0"/><rect x="7" y="169.3" width="37" height="2.1"/><rect x="7" y="173.2" width="37" height="2.2"/><rect x="7" y="177.0" width="37" height="2.4"/><rect x="7" y="180.9" width="37" height="2.5"/><rect x="7" y="184.8" width="37" height="2.6"/><rect x="7" y="188.7" width="37" height="2.7"/><rect x="7" y="192.6" width="37" height="2.8"/><rect x="59" y="46" width="37" height="108"/><rect x="111" y="8.6" width="37" height="0.7"/><rect x="111" y="12.4" width="37" height="0.8"/><rect x="111" y="16.3" width="37" height="0.9"/><rect x="111" y="20.1" width="37" height="1.0"/><rect x="111" y="24.0" width="37" height="1.1"/><rect x="111" y="27.8" width="37" height="1.3"/><rect x="111" y="31.7" width="37" height="1.4"/><rect x="111" y="35.5" width="37" height="1.5"/><rect x="111" y="39.4" width="37" height="1.6"/><rect x="111" y="43.2" width="37" height="1.7"/><rect x="111" y="47.0" width="37" height="1.8"/><rect x="111" y="50.9" width="37" height="1.9"/><rect x="111" y="54.7" width="37" height="2.0"/><rect x="111" y="58.6" width="37" height="2.1"/><rect x="111" y="62.4" width="37" height="2.2"/><rect x="111" y="66.3" width="37" height="2.4"/><rect x="111" y="70.1" width="37" height="2.5"/><rect x="111" y="74.0" width="37" height="2.6"/><rect x="111" y="77.8" width="37" height="2.7"/><rect x="111" y="81.6" width="37" height="2.8"/></g></svg>';brand.prepend(mk)}
 const hdr=$('header');
 if(hdr&&!$('.twr')){const r=document.createElement('div');r.className='twr';
   r.innerHTML='<button class="twb" id="twThm" aria-label="Toggle light/dark mode"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="twb lg" id="twLng" data-notr><span>VI</span></button>';
@@ -26,15 +26,15 @@ if(cv){const g=cv.getContext('2d');let W,H,C=[],last=performance.now(),acc=0,ent
     if(acc>900){acc=0;C.push(next());C.shift();if(Math.random()<.05)entry=C[C.length-1].c}
     const k=Math.min(1,acc/900),cur=C[C.length-1];
     let lo=Infinity,hi=-Infinity;C.forEach(c=>{lo=Math.min(lo,c.l);hi=Math.max(hi,c.h)});lo=Math.min(lo,entry);hi=Math.max(hi,entry);const pad=(hi-lo)*.15;lo-=pad;hi+=pad;
-    const Y=v=>H-(v-lo)/(hi-lo)*H,step=W/(N+6),bw=step*.56,up=css('--up')||'#34d399',dn=css('--dn')||'#f472b6';
+    const Y=v=>H-(v-lo)/(hi-lo)*H,step=W/(N+6),bw=step*.56,up=css('--up')||'#16c784',dn=css('--dn')||'#ea3943';
     g.clearRect(0,0,W,H);
-    g.strokeStyle='rgba(139,92,246,.10)';g.lineWidth=1;for(let i=1;i<5;i++){g.beginPath();g.moveTo(0,H*i/5);g.lineTo(W,H*i/5);g.stroke()}
+    g.strokeStyle='rgba(255,255,255,0.035)';g.lineWidth=1;for(let i=1;i<5;i++){g.beginPath();g.moveTo(0,H*i/5);g.lineTo(W,H*i/5);g.stroke()}
     C.forEach((c,i)=>{const x=(i+1)*step-(k*step*0),isUp=c.c>=c.o,col=isUp?up:dn;g.globalAlpha=i===C.length-1?.65+.35*Math.sin(t/200)**2:.9;
       g.fillStyle=col;g.fillRect(x+bw/2-devicePixelRatio/2,Y(c.h),devicePixelRatio,Y(c.l)-Y(c.h));
       g.fillRect(x,Y(Math.max(c.o,c.c)),bw,Math.max(devicePixelRatio,Math.abs(Y(c.o)-Y(c.c))))});
     g.globalAlpha=1;
-    const ey=Y(entry);g.setLineDash([6*devicePixelRatio,5*devicePixelRatio]);g.strokeStyle='rgba(167,139,250,.75)';g.beginPath();g.moveTo(0,ey);g.lineTo(W,ey);g.stroke();g.setLineDash([]);
-    const grd=g.createLinearGradient(0,0,W,0);grd.addColorStop(0,'rgba(139,92,246,0)');grd.addColorStop(1,'rgba(139,92,246,.10)');g.fillStyle=grd;g.fillRect(0,Math.min(ey,Y(cur.c)),W,Math.abs(ey-Y(cur.c)));
+    const ey=Y(entry);g.setLineDash([6*devicePixelRatio,5*devicePixelRatio]);g.strokeStyle='rgba(255,255,255,0.262)';g.beginPath();g.moveTo(0,ey);g.lineTo(W,ey);g.stroke();g.setLineDash([]);
+    const grd=g.createLinearGradient(0,0,W,0);grd.addColorStop(0,'rgba(255,255,255,0.0)');grd.addColorStop(1,'rgba(255,255,255,0.035)');g.fillStyle=grd;g.fillRect(0,Math.min(ey,Y(cur.c)),W,Math.abs(ey-Y(cur.c)));
     if(tag){const pnl=(cur.c-entry)*2.5;tag.style.top=(Math.min(H-30,Math.max(10,Y(cur.c)/devicePixelRatio*1-12)))+'px';
       tag.classList.toggle('up',pnl>=0);tag.classList.toggle('dn',pnl<0);
       const txt='BUY 1 \u00a0│\u00a0 '+(pnl>=0?'+':'−')+Math.abs(pnl).toFixed(2)+' USD \u00a0×';if(tag.textContent!==txt)tag.textContent=txt}
