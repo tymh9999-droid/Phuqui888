@@ -415,7 +415,7 @@ footer li{list-style:none;padding:5px 0}
 /* ===== LIGHT THEME ===== */
 html{transition:background .5s}
 body,.nav,.glass,.ticker,.pf,.mc,.dash,.fstep,.pc,.drawer{transition:background-color .5s,color .5s,border-color .5s}
-[data-theme="light"]{--lead:#4b4560;--vi3:#6d28d9;--vi2:#7c3aed;--bg:#f5f3fb;--tx:#16121f;--mu:#625c78;--mu2:#9590a8;--ink:30,16,60;--card:rgba(30,16,60,.035);--card2:rgba(30,16,60,.06);--bd:rgba(30,16,60,.09);--bd2:rgba(30,16,60,.15)}
+[data-theme="light"]{--bgr:245,243,251;--lead:#4b4560;--vi3:#6d28d9;--vi2:#7c3aed;--bg:#f5f3fb;--tx:#16121f;--mu:#625c78;--mu2:#9590a8;--ink:30,16,60;--card:rgba(30,16,60,.035);--card2:rgba(30,16,60,.06);--bd:rgba(30,16,60,.09);--bd2:rgba(30,16,60,.15)}
 [data-theme="light"] body{background:#f5f3fb}
 [data-theme="light"] .orbs i{opacity:.18}
 [data-theme="light"] .nav.sc{background:rgba(245,243,251,.8)}
@@ -444,7 +444,46 @@ body,.nav,.glass,.ticker,.pf,.mc,.dash,.fstep,.pc,.drawer{transition:background-
 [data-theme="light"] .thm .sun{transform:none;opacity:1}
 [data-theme="light"] .thm .moon{transform:translateY(-30px) rotate(-90deg);opacity:0}
 .navr{display:flex;gap:10px;align-items:center}
+
+/* ===== nav extras: language, backtest, burger + mega menu ===== */
+.lng{width:auto;padding:0 12px;font:600 12px/1 var(--m,monospace);letter-spacing:.06em}
+.btbtn{display:inline-flex;align-items:center;gap:7px;padding:10px 15px}.btbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.burger{display:grid;place-content:center;gap:4px;position:relative;z-index:102}
+.burger i{display:block;width:16px;height:1.6px;border-radius:2px;background:var(--tx);transition:transform .45s cubic-bezier(.7,0,.2,1),opacity .3s,width .3s}
+.burger i:nth-child(2){width:11px;justify-self:end}
+.burger:hover i:nth-child(2){width:16px}
+body.mopen .burger i:nth-child(1){transform:translateY(5.6px) rotate(45deg)}
+body.mopen .burger i:nth-child(2){opacity:0;width:0}
+body.mopen .burger i:nth-child(3){transform:translateY(-5.6px) rotate(-45deg)}
+body.mopen .navr .btn,body.mopen .navr .lng{position:relative;z-index:102}
+body.mopen .nav{z-index:101}
+.mega{position:fixed;inset:0;z-index:100;pointer-events:none;visibility:hidden;transition:visibility 0s .7s}
+.mega-bg{position:absolute;inset:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(139,92,246,.35),transparent 60%),rgba(var(--bgr,7,6,11),.94);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);clip-path:circle(0 at calc(100% - 56px) 36px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+body.mopen .mega{pointer-events:auto;visibility:visible;transition:none}
+body.mopen .mega-bg{clip-path:circle(150% at calc(100% - 56px) 36px)}
+body.mopen{overflow:hidden}
+.mega-in{position:relative;height:100%;overflow:auto;display:grid;grid-template-columns:1fr 1.25fr 1.25fr 1fr;gap:34px;padding-top:120px;padding-bottom:50px;align-content:start}
+.mcol{display:flex;flex-direction:column;gap:4px}
+.mcol h6{margin:0 0 12px;font:600 11px/1 var(--m,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--vi2,#a78bfa)}
+.mcol>a{display:block;padding:10px 12px;margin:0 -12px;border-radius:12px;color:var(--tx);text-decoration:none;transition:background .25s,transform .25s}
+.mcol>a:hover{background:rgba(var(--ink),.06);transform:translateX(4px)}
+.mcol>a b{display:block;font:600 15px/1.3 var(--h);letter-spacing:-.01em}
+.mcol>a small{display:block;margin-top:3px;color:var(--mu);font-size:12.5px}
+.mcol>a.hl{background:linear-gradient(135deg,rgba(124,58,237,.28),rgba(167,139,250,.08));border:1px solid rgba(167,139,250,.35)}
+.mcol:first-child>a{font:600 clamp(22px,2.4vw,32px)/1.25 var(--h);letter-spacing:-.03em;padding:6px 12px}
+.mcol:first-child>a em{font:500 11px var(--m,monospace);font-style:normal;color:var(--mu2);margin-right:12px;vertical-align:middle}
+.mlinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mlinks a{font-size:12px;padding:6px 10px;border-radius:99px;border:1px solid rgba(var(--ink),.12);color:var(--mu);text-decoration:none;transition:color .2s,border-color .2s,background .2s}
+.mlinks a:hover{color:var(--tx);border-color:rgba(167,139,250,.6);background:rgba(139,92,246,.12)}
+.mcol>*{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),filter .5s}
+body.mopen .mcol>*{opacity:1;transform:none;filter:none;transition-delay:calc(.25s + var(--d,0) * 45ms)}
+@media(max-width:1100px){.btbtn{display:none}.mega-in{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.mega-in{grid-template-columns:1fr;padding-top:96px;gap:26px}.navr [data-open]{display:none}}
+@media(prefers-reduced-motion:reduce){.mega-bg,.mcol>*{transition:none!important}}
+body.lswap :is(h1,h2,h3,p,b,small,a,button,label){animation:lsw .45s ease}
+@keyframes lsw{0%{opacity:.25;filter:blur(4px)}100%{opacity:1;filter:none}}
 </style>
+<link rel="stylesheet" href="/tw/chat-skin.css?v=1">
 </head>
 <body>
 <div class="orbs"><i class="o1"></i><i class="o2"></i></div>
@@ -459,8 +498,29 @@ body,.nav,.glass,.ticker,.pf,.mc,.dash,.fstep,.pc,.drawer{transition:background-
     <li><a href="#process">3 bước</a></li>
     <li><a href="#pricing">Bảng giá</a></li>
   </ul>
-  <div class="navr"><button class="thm" id="thm" aria-label="Chuyển chế độ sáng/tối"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="btn btn-vi" data-open style="padding:10px 18px">Bắt đầu</button></div>
+  <div class="navr"><button class="thm" id="thm" aria-label="Chuyển chế độ sáng/tối"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="thm lng" id="lng" aria-label="Đổi ngôn ngữ"><span>EN</span></button><a class="btn btn-gh btbtn" href="/backtest/"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg>Backtest</a><button class="btn btn-vi" data-open style="padding:10px 18px">Bắt đầu</button><button class="thm burger" id="burger" aria-label="Mở menu" aria-expanded="false"><i></i><i></i><i></i></button></div>
 </div></nav>
+<div class="mega" id="mega" aria-hidden="true"><div class="mega-bg"></div><div class="mega-in wrap">
+  <div class="mcol"><h6>Trên trang này</h6>
+    <a href="#live"><em>01</em>Thị trường</a><a href="#game"><em>02</em>Đoán nến</a><a href="#platform"><em>03</em>Nền tảng</a><a href="#builder"><em>04</em>Xác suất</a><a href="#process"><em>05</em>3 bước</a><a href="#pricing"><em>06</em>Bảng giá</a></div>
+  <div class="mcol"><h6>Công cụ</h6>
+    <a href="/backtest/" class="hl"><b>Backtest · Replay Lab</b><small>Chạy lại biểu đồ từng nến, luyện vào lệnh</small></a>
+    <a href="/tools"><b>Công cụ miễn phí</b><small>Khối lượng lệnh, rủi ro, chuỗi thua</small></a>
+    <a href="/markets"><b>Thị trường hôm nay</b><small>Heatmap, giá và tin chính</small></a>
+    <a href="/calendar"><b>Lịch kinh tế</b><small>Tin đỏ trong tuần</small></a>
+    <a href="/dashboard"><b>Dashboard</b><small>Tổng quan thị trường</small></a>
+    <a href="https://app.jointradewise.com/tradewise-app/"><b>App TradeWise ↗</b><small>Nhật ký và máy tính rủi ro trên điện thoại</small></a></div>
+  <div class="mcol"><h6>Kiến thức</h6>
+    <a href="/academy"><b>Academy</b><small>Khoá học giao dịch miễn phí từng bước</small></a>
+    <a href="/blog"><b>Bài học</b><small>Bài viết cho trader futures</small></a>
+    <a href="/glossary"><b>Thuật ngữ</b><small>Từ điển trading</small></a>
+    <div class="mlinks"><a href="/learn/trading-expectancy-formula">Công thức kỳ vọng</a><a href="/learn/losing-streak-probability">Xác suất chuỗi thua</a><a href="/learn/risk-management-for-traders">Quản lý rủi ro</a><a href="/learn/how-to-build-a-trading-plan">Xây kế hoạch giao dịch</a><a href="/learn/ict-silver-bullet-strategy">ICT Silver Bullet</a><a href="/learn/mnq-vs-nq">MNQ và NQ</a></div></div>
+  <div class="mcol"><h6>TradeWise</h6>
+    <a href="/product"><b>Sản phẩm</b><small>Bộ NOTE TRADING đầy đủ</small></a>
+    <a href="/about"><b>Giới thiệu</b><small>Câu chuyện TradeWise</small></a>
+    <a href="/contact"><b>Hỗ trợ</b><small>Liên hệ đội ngũ</small></a>
+    <div class="mlinks"><a href="/terms">Điều khoản</a><a href="/privacy">Bảo mật</a><a href="/risk-disclosure">Công bố rủi ro</a></div></div>
+</div></div>
 
 <main>
 <section class="hero" id="top">
@@ -469,7 +529,7 @@ body,.nav,.glass,.ticker,.pf,.mc,.dash,.fstep,.pc,.drawer{transition:background-
     <div>
       <span class="pill rv"><i></i>Thị trường đang mở · dữ liệu mô phỏng</span>
       <h1 class="rv">Giao dịch bằng<br><span class="swapw" id="swapw">xác suất</span>,<br>không bằng cảm xúc.</h1>
-      <p class="lead rv">TradeWise đo winrate, R:R và kỳ vọng của từng setup, rồi cho BOSS biết khi nào nên bóp cò và khi nào nên đứng ngoài.</p>
+      <p class="lead rv">TradeWise đo winrate, R:R và kỳ vọng của từng setup, rồi cho bạn biết khi nào nên bóp cò và khi nào nên đứng ngoài.</p>
       <div class="cta rv"><a href="#game" class="btn btn-vi">Chơi thử: đoán nến →</a><a href="#builder" class="btn btn-gh">Tính xác suất</a></div>
       <div class="trust rv"><div class="av"><span style="background:#7c3aed">N</span><span style="background:#ca8a04">X</span><span style="background:#059669">B</span><span style="background:#2563eb">F</span></div><span>Xây cho trader <b>NQ, vàng, crypto &amp; forex</b></span></div>
     </div>
@@ -529,7 +589,7 @@ body,.nav,.glass,.ticker,.pf,.mc,.dash,.fstep,.pc,.drawer{transition:background-
     <div class="glass dash">
       <div class="side">
         <div class="logo" style="font-size:15px"><span class="mk"><b></b><b></b><b></b></span><span class="wm">TradeWise</span></div>
-        <div class="hi">Chào mừng trở lại, BOSS</div><small>Đăng nhập lần cuối: hôm nay</small>
+        <div class="hi">Chào mừng trở lại</div><small>Đăng nhập lần cuối: hôm nay</small>
         <div class="grp">Tổng quan</div><div id="sideItems"></div>
       </div>
       <div class="dmain">
@@ -553,18 +613,18 @@ body,.nav,.glass,.ticker,.pf,.mc,.dash,.fstep,.pc,.drawer{transition:background-
 </section>
 
 <section class="bento"><div class="wrap">
-  <div class="sec-head rv"><span class="pill"><i></i>Công cụ</span><h2 class="h2">Mọi thứ BOSS cần<br>để giao dịch có lợi thế</h2></div>
+  <div class="sec-head rv"><span class="pill"><i></i>Công cụ</span><h2 class="h2">Mọi thứ bạn cần<br>để giao dịch có lợi thế</h2></div>
   <div class="bgrid">
     <div class="glass bx og spot b1 rv"><h3>Quản lý danh mục</h3><p>Theo dõi từng vị thế, phân bổ rủi ro và lãi lỗ theo thời gian thực.</p><div class="minis" id="minis"></div></div>
     <div class="glass bx og spot b2 rv"><h3>Biểu đồ nâng cao</h3><p>Nến, volume profile, vùng thanh khoản và FVG tự động đánh dấu.</p><svg class="candles" id="bigc" viewBox="0 0 400 170" preserveAspectRatio="none"></svg></div>
     <div class="glass bx og spot b3 rv"><h3>Mô phỏng tức thì</h3><p>Monte Carlo chuỗi lệnh chạy ngay trên trình duyệt.</p><div class="bignum" data-count="50" data-suf=" lệnh">0</div></div>
-    <div class="glass bx og spot b4 rv"><h3>Điểm kỷ luật</h3><p>Chấm điểm mỗi lệnh theo checklist của BOSS.</p><svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" stroke="rgba(255,255,255,.08)" stroke-width="10" fill="none"/><circle id="ring" cx="60" cy="60" r="50" stroke="url(#rg)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1)"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><text x="60" y="68" text-anchor="middle" fill="currentColor" font-family="Sora" font-size="24" font-weight="700">87</text></svg></div>
-    <div class="glass bx og spot b5 rv"><h3>Cảnh báo thông minh</h3><p>Báo trước tin đỏ, khoá lệnh khi BOSS vừa thua 2 lần liên tiếp.</p><div class="bignum" data-count="2" data-suf=" lần thua → khoá">0</div></div>
+    <div class="glass bx og spot b4 rv"><h3>Điểm kỷ luật</h3><p>Chấm điểm mỗi lệnh theo checklist của bạn.</p><svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" stroke="rgba(255,255,255,.08)" stroke-width="10" fill="none"/><circle id="ring" cx="60" cy="60" r="50" stroke="url(#rg)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1)"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><text x="60" y="68" text-anchor="middle" fill="currentColor" font-family="Sora" font-size="24" font-weight="700">87</text></svg></div>
+    <div class="glass bx og spot b5 rv"><h3>Cảnh báo thông minh</h3><p>Báo trước tin đỏ, khoá lệnh khi bạn vừa thua 2 lần liên tiếp.</p><div class="bignum" data-count="2" data-suf=" lần thua → khoá">0</div></div>
   </div>
 </div></section>
 
 <section class="builder" id="builder"><div class="wrap">
-  <div class="sec-head rv"><span class="pill"><i></i>Máy tính xác suất</span><h2 class="h2">BOSS chọn điều kiện,<br>TradeWise tính xác suất.</h2><p>Định lý Bayes: odds sau = odds nền × tích các hệ số hợp lưu (LR). Kỳ vọng EV = p·R − (1 − p).</p></div>
+  <div class="sec-head rv"><span class="pill"><i></i>Máy tính xác suất</span><h2 class="h2">Bạn chọn điều kiện,<br>TradeWise tính xác suất.</h2><p>Định lý Bayes: odds sau = odds nền × tích các hệ số hợp lưu (LR). Kỳ vọng EV = p·R − (1 − p).</p></div>
   <div class="bld">
     <div class="glass fgrid rv" id="facs"></div>
     <div class="glass res rv">
@@ -579,7 +639,7 @@ body,.nav,.glass,.ticker,.pf,.mc,.dash,.fstep,.pc,.drawer{transition:background-
       <div class="rrow"><span>Rủi ro đề xuất (¼ Kelly, tối đa 2%)</span><b id="oK">0%</b></div>
       <svg class="eqsvg" id="eq" viewBox="0 0 400 120" preserveAspectRatio="none"></svg>
       <div style="display:flex;gap:10px;margin-top:12px"><button class="btn btn-vi" data-open>Vào lệnh với setup này →</button><button class="btn btn-gh" id="reset">Làm lại</button></div>
-      <p class="note">Các hệ số LR chỉ là ước lượng minh hoạ, kết quả giới hạn tối đa 85%. Hãy thay bằng thống kê thật từ nhật ký của BOSS.</p>
+      <p class="note">Các hệ số LR chỉ là ước lượng minh hoạ, kết quả giới hạn tối đa 85%. Hãy thay bằng thống kê thật từ nhật ký của bạn.</p>
     </div>
   </div>
 </div></section>
@@ -593,7 +653,7 @@ body,.nav,.glass,.ticker,.pf,.mc,.dash,.fstep,.pc,.drawer{transition:background-
       <circle id="cPulse" r="5" fill="#fff" filter="url(#cglow)"/>
       <g id="cNodes"></g></svg>
     <div class="fstep glass s1 rv" id="st1"><div class="dotsw"><i></i><i></i><i></i><span></span></div>
-      <div class="fin"><div class="fk">BƯỚC 1</div><h3>Bài test phong cách</h3><div class="hr"></div><p>BOSS giao dịch thị trường nào nhiều nhất?</p>
+      <div class="fin"><div class="fk">BƯỚC 1</div><h3>Bài test phong cách</h3><div class="hr"></div><p>Bạn giao dịch thị trường nào nhiều nhất?</p>
       <div class="mchips" id="q1"><button class="on">NQ / ES</button><button>Vàng</button><button>Forex</button><button>Crypto</button></div></div>
       <svg class="swoosh" viewBox="0 0 120 160"><defs><linearGradient id="sw1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2040"/><stop offset=".5" stop-color="#6d4bb0"/><stop offset="1" stop-color="#120d1e"/></linearGradient></defs><path d="M100 10 C 60 40, 20 90, 30 150 C 50 110, 90 60, 110 30 Z" fill="url(#sw1)"/></svg></div>
     <div class="fstep glass s2 rv" id="st2">
@@ -620,7 +680,7 @@ body,.nav,.glass,.ticker,.pf,.mc,.dash,.fstep,.pc,.drawer{transition:background-
 </section>
 
 <section class="pricing" id="pricing"><div class="wrap">
-  <div class="sec-head rv"><span class="pill"><i></i>Bảng giá</span><h2 class="h2">Chọn gói phù hợp<br>với phong cách của BOSS</h2>
+  <div class="sec-head rv"><span class="pill"><i></i>Bảng giá</span><h2 class="h2">Chọn gói phù hợp<br>với phong cách của bạn</h2>
     <div class="tog">Tháng <button class="sw" id="sw" aria-label="Đổi chu kỳ thanh toán"></button> Năm <span class="tagx">−20%</span></div></div>
   <div class="pstage"><div class="giantw" id="giantw">Bảng giá</div><div class="pgrid rv" id="pgrid"></div></div>
 </div></section>
@@ -659,7 +719,7 @@ body,.nav,.glass,.ticker,.pf,.mc,.dash,.fstep,.pc,.drawer{transition:background-
   </div>
   <footer><button class="btn btn-vi" id="submit">Xác nhận lệnh mô phỏng →</button></footer>
 </aside>
-<div class="toast" id="toast"><div class="ck">✓</div><h4>Lệnh đã được ghi nhận</h4><p>Chúc BOSS giao dịch kỷ luật. Lệnh đã vào nhật ký để cập nhật xác suất.</p></div>
+<div class="toast" id="toast"><div class="ck">✓</div><h4>Lệnh đã được ghi nhận</h4><p>Chúc bạn giao dịch kỷ luật. Lệnh đã vào nhật ký để cập nhật xác suất.</p></div>
 
 <script>
 (()=>{
@@ -807,7 +867,7 @@ gNew();
 const S=[
  {g:'Danh mục<br><em>trong một chạm.</em>',d:'Tổng tài sản, lãi lỗ và phân bổ rủi ro theo thời gian thực, gọn trong một màn hình.',c:'139,92,246',side:'Danh mục'},
  {g:'Xác suất<br><em>trước khi bấm.</em>',d:'Mô phỏng Monte Carlo 1.000 lần để thấy trước phân phối lãi lỗ của 100 lệnh tiếp theo.',c:'212,165,201',side:'Phân tích'},
- {g:'Đọc dòng tiền<br><em>như đọc chữ.</em>',d:'Footprint, delta và lực hấp thụ cho BOSS biết phe nào đang thật sự kiểm soát.',c:'52,211,153',side:'Order Flow'},
+ {g:'Đọc dòng tiền<br><em>như đọc chữ.</em>',d:'Footprint, delta và lực hấp thụ cho bạn biết phe nào đang thật sự kiểm soát.',c:'52,211,153',side:'Order Flow'},
  {g:'Kỷ luật<br><em>được ghi lại.</em>',d:'Mỗi lệnh là một dòng dữ liệu: dữ liệu hôm nay là prior của ngày mai.',c:'129,140,248',side:'Nhật ký'},
 ];
 const ico=['<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>','<path d="M3 20h18M6 16v-5M11 16V7M16 16v-8M21 16V4"/>','<path d="M4 7h16M4 12h10M4 17h6"/>','<path d="M5 3h14v18H5zM9 7h6M9 11h6M9 15h4"/>'];
@@ -862,7 +922,7 @@ const Q={m:0,r:1};const MK=['NQ / ES','Vàng','Forex','Crypto'];
 const PB=[['ICT Silver Bullet','NQ · 21:00–22:00 VN',62,2.5],['Gold Liquidity Reversal','XAU · London + NY',57,3],['London Breakout','EUR/USD · GBP/USD',54,2.2],['Crypto FVG H4','BTC · ETH · SOL',55,2.4]];
 const RK=[['Thận trọng',.5,.60],['Cân bằng',1,.55],['Tấn công',2,.50]];
 function q3(){const c=$('q3card');c.classList.add('swap');setTimeout(()=>{const pb=PB[Q.m],rk=RK[Q.r],p=pb[2]/100,ev=p*pb[3]-(1-p);
-  $('q3txt').textContent=`Thị trường ${MK[Q.m]}, khẩu vị ${rk[0].toLowerCase()}: TradeWise chọn playbook có kỳ vọng tốt nhất cho BOSS.`;
+  $('q3txt').textContent=`Thị trường ${MK[Q.m]}, khẩu vị ${rk[0].toLowerCase()}: TradeWise chọn playbook có kỳ vọng tốt nhất cho bạn.`;
   c.innerHTML=`<small>Playbook đề xuất</small><div class="t">${pb[0]}</div><small>${pb[1]}</small><div style="margin-top:10px"><div class="row"><span>Winrate lịch sử</span><b>${pb[2]}%</b></div><div class="row"><span>R:R mục tiêu</span><b>1 : ${pb[3]}</b></div><div class="row"><span>Kỳ vọng / lệnh</span><b class="up">+${ev.toFixed(2)}R</b></div><div class="row"><span>Rủi ro / lệnh</span><b>${rk[1]}%</b></div><div class="row"><span>Ngưỡng vào lệnh</span><b>p ≥ ${Math.round(rk[2]*100)}%</b></div></div>${spark(1000+Q.m*7+Q.r,true,240,60,'#a78bfa')}`;c.classList.remove('swap')},250)}
 $('q1').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('q1').children].forEach((x,i)=>{x.classList.toggle('on',x===b);if(x===b)Q.m=i});q3()};
 $('q2').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('q2').children].forEach(x=>x.classList.toggle('on',x===b));Q.r=+b.dataset.v;q3()};
@@ -880,7 +940,7 @@ function buildCircuit(){const fb=$('fbox'),R0=fb.getBoundingClientRect();
   onScroll()}
 /* ===== chips / testimonials / pricing ===== */
 $('chips').innerHTML=['Nasdaq 100','S&P 500','Dow Jones','Vàng XAU','Bạc XAG','Dầu WTI','EUR/USD','GBP/USD','USD/JPY','Bitcoin','Ethereum','Solana','DAX 40','Nikkei 225','VN30','Hang Seng','AUD/USD','Khí gas'].map((c,i)=>`<span class="chip"><span class="coin" style="background:hsl(${i*37%360} 70% 45%)">${c[0]}</span>${c}</span>`).join('');
-const RV=[['Không hứa lợi nhuận','Chỉ đưa ra xác suất và kỳ vọng. Quyết định vào lệnh luôn là của BOSS.','#7c3aed'],['Không giữ tiền','Không nhận tiền, không uỷ thác, không cần mật khẩu tài khoản sàn.','#059669'],['Rủi ro có trần','Khối lượng gợi ý theo ¼ Kelly, tối đa 2% vốn mỗi lệnh.','#2563eb'],['Công thức minh bạch','Bayes, EV và Monte Carlo hiện rõ cách tính, tự kiểm tra được.','#a855f7'],['Ghi rõ dữ liệu mô phỏng','Số nào là mô phỏng đều được ghi chú, không trộn với kết quả thật.','#db2777'],['Kỷ luật trước lợi nhuận','Khoá lệnh khi thua 2 lần liên tiếp, nhắc đứng ngoài trước tin đỏ.','#ca8a04']];
+const RV=[['Không hứa lợi nhuận','Chỉ đưa ra xác suất và kỳ vọng. Quyết định vào lệnh luôn là của bạn.','#7c3aed'],['Không giữ tiền','Không nhận tiền, không uỷ thác, không cần mật khẩu tài khoản sàn.','#059669'],['Rủi ro có trần','Khối lượng gợi ý theo ¼ Kelly, tối đa 2% vốn mỗi lệnh.','#2563eb'],['Công thức minh bạch','Bayes, EV và Monte Carlo hiện rõ cách tính, tự kiểm tra được.','#a855f7'],['Ghi rõ dữ liệu mô phỏng','Số nào là mô phỏng đều được ghi chú, không trộn với kết quả thật.','#db2777'],['Kỷ luật trước lợi nhuận','Khoá lệnh khi thua 2 lần liên tiếp, nhắc đứng ngoài trước tin đỏ.','#ca8a04']];
 const tc=r=>`<div class="glass tc spot"><div class="who"><span style="background:${r[2]}">✓</span><div><b>${r[0]}</b><i>CAM KẾT</i></div></div><p>${r[1]}</p><small>Cam kết TradeWise</small></div>`;
 $('m1').innerHTML=[...RV,...RV].map(tc).join('');const RV2=[...RV.slice(3),...RV.slice(0,3)];$('m2').innerHTML=[...RV2,...RV2].map(tc).join('');
 const PL=[['Starter','S',490000,'Bắt đầu giao dịch có kỷ luật.',['Máy tính xác suất','Nhật ký 50 lệnh/tháng','2 playbook cơ bản']],['Pro','P',1290000,'Cho trader nghiêm túc mỗi ngày.',['Mọi thứ của Starter','Order flow realtime','Monte Carlo không giới hạn','Cảnh báo tin đỏ'],1],['Elite','E',2990000,'Kèm mentor 1:1 và review lệnh.',['Mọi thứ của Pro','Mentor 1:1 hằng tuần','Review nhật ký','Cộng đồng VIP']]];
@@ -930,6 +990,161 @@ function onScroll(){nav.classList.toggle('sc',scrollY>30);
 addEventListener('scroll',onScroll,{passive:true});buildCircuit();addEventListener('resize',buildCircuit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(buildCircuit);setTimeout(buildCircuit,1200);
 if(innerWidth<=960){let k=0;setInterval(()=>{k=(k+1)%S.length;setScene(k)},3500)}
 })();
+
+/* ===== mega menu ===== */
+(()=>{const $=id=>document.getElementById(id),b=$('burger'),m=$('mega');
+document.querySelectorAll('.mcol').forEach(c=>[...c.children].forEach((e,i)=>e.style.setProperty('--d',i)));
+const set=o=>{document.body.classList.toggle('mopen',o);b.setAttribute('aria-expanded',o);m.setAttribute('aria-hidden',!o)};
+b.onclick=()=>set(!document.body.classList.contains('mopen'));
+m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();
+/* ===== i18n: VI (source) <-> EN ===== */
+(()=>{
+const SRC='vi',KEY='tw-lang';
+const D={
+'TradeWise — Giao dịch bằng xác suất':'TradeWise — Trade with probability',
+'TradeWise — nền tảng giao dịch bằng xác suất: dashboard danh mục, máy tính xác suất, order flow, nhật ký kỷ luật và mini-game đoán nến.':'TradeWise — a probability-first trading platform: portfolio dashboard, probability calculator, order flow, discipline journal and a candle-guessing mini-game.',
+'Thị trường':'Markets','Đoán nến':'Guess the candle','Nền tảng':'Platform','Xác suất':'Probability','3 bước':'3 steps','Bảng giá':'Pricing','Bắt đầu':'Get started',
+'Trên trang này':'On this page','Công cụ':'Tools','Backtest · Replay Lab':'Backtest · Replay Lab',
+'Chạy lại biểu đồ từng nến, luyện vào lệnh':'Replay charts candle by candle and practise entries',
+'Công cụ miễn phí':'Free tools','Khối lượng lệnh, rủi ro, chuỗi thua':'Position size, risk, losing streaks',
+'Thị trường hôm nay':'Markets today','Heatmap, giá và tin chính':'Heatmaps, prices and headlines',
+'Lịch kinh tế':'Economic calendar','Tin đỏ trong tuần':'High-impact news this week',
+'Tổng quan thị trường':'Market overview','App TradeWise ↗':'TradeWise App ↗',
+'Nhật ký và máy tính rủi ro trên điện thoại':'Journal and risk calculators on your phone',
+'Kiến thức':'Learn','Khoá học giao dịch miễn phí từng bước':'Free step-by-step trading course',
+'Bài học':'Lessons','Bài viết cho trader futures':'Articles for futures traders','Thuật ngữ':'Glossary','Từ điển trading':'Trading dictionary',
+'Công thức kỳ vọng':'Expectancy formula','Xác suất chuỗi thua':'Losing-streak probability','Quản lý rủi ro':'Risk management',
+'Xây kế hoạch giao dịch':'Build a trading plan','MNQ và NQ':'MNQ vs NQ',
+'Sản phẩm':'Product','Bộ NOTE TRADING đầy đủ':'NOTE TRADING Complete Edition','Giới thiệu':'About','Câu chuyện TradeWise':'The TradeWise story',
+'Hỗ trợ':'Support','Liên hệ đội ngũ':'Contact the team','Điều khoản':'Terms','Bảo mật':'Privacy','Công bố rủi ro':'Risk disclosure',
+'Thị trường đang mở · dữ liệu mô phỏng':'Market open · simulated data',
+'Giao dịch bằng':'Trade with','xác suất':'probability','kỷ luật':'discipline','dữ liệu':'data','lợi thế':'an edge','không bằng cảm xúc.':'not emotion.',
+'TradeWise đo winrate, R:R và kỳ vọng của từng setup, rồi cho bạn biết khi nào nên bóp cò và khi nào nên đứng ngoài.':'TradeWise measures the win rate, R:R and expectancy of every setup, then tells you when to pull the trigger and when to stay out.',
+'Chơi thử: đoán nến →':'Try it: guess the candle →','Tính xác suất':'Calculate probability',
+'Xây cho trader':'Built for traders in','NQ, vàng, crypto & forex':'NQ, gold, crypto & forex',
+'Tổng tài sản':'Total balance','· ví dụ':'· example','Tất cả ▾':'All ▾','Đã đầu tư':'Invested','Kỳ vọng / lệnh':'Expectancy / trade',
+'⌖ Di chuột trên biểu đồ nền để xem crosshair':'⌖ Hover the background chart to see the crosshair',
+'Thị trường hỗ trợ':'Markets supported','Yếu tố hợp lưu Bayes':'Bayesian confluence factors','Rủi ro tối đa / lệnh (¼ Kelly)':'Max risk / trade (¼ Kelly)',
+'Tiền của bạn TradeWise giữ':'Of your money held by TradeWise','Không hứa lợi nhuận':'No profit promises','Không nhận uỷ thác':'No managed accounts',
+'Kéo để xoay thị trường.':'Drag to spin the markets.','Bấm mã phía trước để vào lệnh.':'Tap the front ticker to place a trade.',
+'Giá':'Price','Xác suất setup':'Setup probability','Vàng':'Gold','Bảng Anh':'British pound','· xác suất setup':'· setup probability',
+'Đoán nến tiếp theo.':'Guess the next candle.','Bạn có thắng được 50%?':'Can you beat 50%?',
+'Nhìn chart, chọn LONG hoặc SHORT. 6 nến kế tiếp sẽ lộ diện. Chơi 10 lượt và xem winrate thật của bạn khi không có hợp lưu.':'Read the chart, pick LONG or SHORT, and the next 6 candles are revealed. Play 10 rounds and see your real win rate without confluence.',
+'Đúng / Lượt':'Correct / Rounds','Chuỗi thắng':'Win streak','Lượt mới ↻':'New round ↻',
+'💡 Đoán mù trên giá ngẫu nhiên chỉ quanh 50%. Lợi thế thật đến từ hợp lưu: thanh khoản, killzone, bias HTF. Xem máy tính xác suất bên dưới.':'💡 Blind guesses on random prices hover around 50%. A real edge comes from confluence: liquidity, killzones, HTF bias. See the probability calculator below.',
+'KẾT QUẢ':'RESULT','Đang chạy nến…':'Running candles…','Chính xác!':'Correct!','Trật rồi.':'Missed.','Bấm "Lượt mới" để chơi lại.':'Press "New round" to play again.',
+'Danh mục':'Your portfolio','trong một chạm.':'in one tap.',
+'Tổng tài sản, lãi lỗ và phân bổ rủi ro theo thời gian thực, gọn trong một màn hình.':'Balance, P&L and risk allocation in real time, on a single screen.',
+'trước khi bấm.':'before you click.','Mô phỏng Monte Carlo 1.000 lần để thấy trước phân phối lãi lỗ của 100 lệnh tiếp theo.':'1,000 Monte Carlo runs show the P&L distribution of your next 100 trades in advance.',
+'Đọc dòng tiền':'Read order flow','như đọc chữ.':'like plain text.',
+'Footprint, delta và lực hấp thụ cho bạn biết phe nào đang thật sự kiểm soát.':'Footprint, delta and absorption show which side is really in control.',
+'Kỷ luật':'Discipline','được ghi lại.':'on record.','Mỗi lệnh là một dòng dữ liệu: dữ liệu hôm nay là prior của ngày mai.':'Every trade is a data point: today\'s data is tomorrow\'s prior.',
+'Phân tích':'Analytics','Nhật ký':'Journal','Chào mừng trở lại':'Welcome back','Đăng nhập lần cuối: hôm nay':'Last login: today',
+'Tổng quan':'Overview','Hoạt động':'Activity','Giao dịch':'Trades','Cài đặt':'Settings','Tổng quan /':'Overview /','Tìm kiếm…':'Search…',
+'Cập nhật: 2 phút trước':'Updated 2 minutes ago','Danh mục nắm giữ':'Holdings',
+'Monte Carlo · 1.000 lần · p = 40%, R = 2':'Monte Carlo · 1,000 runs · p = 40%, R = 2','Phân phối kết quả 100 lệnh':'Outcome distribution of 100 trades',
+'Trung vị':'Median','P(lợi nhuận)':'P(profit)','Tệ nhất':'Worst','Tốt nhất':'Best',
+'Hấp thụ phía bán ·':'Sell-side absorption ·','Nghiêng mua':'Buy-leaning','Tuần này · 7 lệnh':'This week · 7 trades','Nhật ký kỷ luật':'Discipline journal',
+'T2':'Mon','T3':'Tue','T4':'Wed','T5':'Thu','T6':'Fri',
+'NQ · Silver Bullet · đủ checklist':'NQ · Silver Bullet · full checklist','XAU · đảo chiều H1':'XAU · H1 reversal',
+'ES · tin CPI, đứng ngoài':'ES · CPI news, stayed out','NQ · vào lệnh cảm xúc ⚠':'NQ · emotional entry ⚠','Tổng tuần':'Week total',
+'Mọi thứ bạn cần':'Everything you need','để giao dịch có lợi thế':'to trade with an edge',
+'Quản lý danh mục':'Portfolio management','Theo dõi từng vị thế, phân bổ rủi ro và lãi lỗ theo thời gian thực.':'Track every position, risk allocation and P&L in real time.',
+'Biểu đồ nâng cao':'Advanced charts','Nến, volume profile, vùng thanh khoản và FVG tự động đánh dấu.':'Candles, volume profile, liquidity zones and auto-marked FVGs.',
+'Mô phỏng tức thì':'Instant simulation','Monte Carlo chuỗi lệnh chạy ngay trên trình duyệt.':'Monte Carlo trade sequences run right in your browser.',
+'Điểm kỷ luật':'Discipline score','Chấm điểm mỗi lệnh theo checklist của bạn.':'Score every trade against your checklist.',
+'Cảnh báo thông minh':'Smart alerts','Báo trước tin đỏ, khoá lệnh khi bạn vừa thua 2 lần liên tiếp.':'Warns before high-impact news and locks trading after 2 losses in a row.',
+'2 lần thua → khoá':'2 losses → lock',
+'Máy tính xác suất':'Probability calculator','Bạn chọn điều kiện,':'You pick the conditions,','TradeWise tính xác suất.':'TradeWise does the math.',
+'Định lý Bayes: odds sau = odds nền × tích các hệ số hợp lưu (LR). Kỳ vọng EV = p·R − (1 − p).':'Bayes\' theorem: posterior odds = prior odds × product of confluence factors (LR). Expectancy EV = p·R − (1 − p).',
+'Quét thanh khoản':'Liquidity sweep','Sweep đỉnh/đáy · LR ×1.45':'High/low sweep · LR ×1.45','Khoảng trống giá · LR ×1.3':'Price gap · LR ×1.3',
+'Đúng Killzone':'In a killzone','Cùng bias HTF':'Aligned with HTF bias','Delta xác nhận':'Delta confirms','Order flow · LR ×1.3':'Order flow · LR ×1.3',
+'Trước tin đỏ':'Before high-impact news','Vừa thua 2 lệnh':'Just lost 2 trades','Trạng thái cảm xúc · LR ×0.7':'Emotional state · LR ×0.7',
+'Xác suất thắng ước tính':'Estimated win probability',
+'Setup A+ · được phép vào lệnh':'A+ setup · cleared to trade','Setup ổn · vào size chuẩn':'Solid setup · standard size',
+'Lợi thế mỏng · giảm size':'Thin edge · reduce size','Không có lợi thế · đứng ngoài':'No edge · stay out',
+'Xác suất nền (prior)':'Base rate (prior)','Hệ số hợp lưu (∏ LR)':'Confluence factor (∏ LR)','Kỳ vọng mỗi lệnh':'Expectancy per trade',
+'Rủi ro đề xuất (¼ Kelly, tối đa 2%)':'Suggested risk (¼ Kelly, max 2%)','Vào lệnh với setup này →':'Trade this setup →','Làm lại':'Reset',
+'Các hệ số LR chỉ là ước lượng minh hoạ, kết quả giới hạn tối đa 85%. Hãy thay bằng thống kê thật từ nhật ký của bạn.':'LR factors are illustrative estimates and results are capped at 85%. Replace them with real statistics from your own journal.',
+'Bắt đầu trong 3 bước':'Get started in 3 steps','Từ trader cảm tính':'From gut-feel trader','đến trader có hệ thống':'to systematic trader',
+'BƯỚC 1':'STEP 1','BƯỚC 2':'STEP 2','BƯỚC 3':'STEP 3','Bài test phong cách':'Style quiz','Bạn giao dịch thị trường nào nhiều nhất?':'Which market do you trade most?',
+'Chọn khẩu vị rủi ro':'Choose your risk appetite','Quyết định size lệnh và ngưỡng xác suất tối thiểu.':'Sets your position size and minimum probability threshold.',
+'Thận trọng':'Conservative','Cân bằng':'Balanced','Tấn công':'Aggressive','cá nhân hoá':'personalised',
+'Bắt đầu với playbook này →':'Start with this playbook →','Playbook đề xuất':'Recommended playbook',
+'Winrate lịch sử':'Historical win rate','R:R mục tiêu':'Target R:R','Rủi ro / lệnh':'Risk / trade','Ngưỡng vào lệnh':'Entry threshold',
+'Dầu WTI':'WTI crude','Vàng XAU':'Gold XAU','Bạc XAG':'Silver XAG','Khí gas':'Natural gas',
+'Cam kết':'Commitments','Điều TradeWise':'What TradeWise','cam kết với trader':'commits to traders','CAM KẾT':'COMMITMENT','Cam kết TradeWise':'TradeWise commitment',
+'Chỉ đưa ra xác suất và kỳ vọng. Quyết định vào lệnh luôn là của bạn.':'We only provide probability and expectancy. The decision to trade is always yours.',
+'Không giữ tiền':'We never hold funds','Không nhận tiền, không uỷ thác, không cần mật khẩu tài khoản sàn.':'No deposits, no managed accounts, no broker passwords needed.',
+'Rủi ro có trần':'Capped risk','Khối lượng gợi ý theo ¼ Kelly, tối đa 2% vốn mỗi lệnh.':'Suggested size follows ¼ Kelly, at most 2% of capital per trade.',
+'Công thức minh bạch':'Transparent formulas','Bayes, EV và Monte Carlo hiện rõ cách tính, tự kiểm tra được.':'Bayes, EV and Monte Carlo show their math so you can check it yourself.',
+'Ghi rõ dữ liệu mô phỏng':'Simulated data is labelled','Số nào là mô phỏng đều được ghi chú, không trộn với kết quả thật.':'Every simulated number is labelled and never mixed with real results.',
+'Kỷ luật trước lợi nhuận':'Discipline before profit','Khoá lệnh khi thua 2 lần liên tiếp, nhắc đứng ngoài trước tin đỏ.':'Locks trading after 2 straight losses and reminds you to stay out before major news.',
+'Chọn gói phù hợp':'Choose the plan that fits','với phong cách của bạn':'your trading style','Tháng':'Monthly','Năm':'Yearly','/ tháng':'/ month',
+'Bắt đầu giao dịch có kỷ luật.':'Start trading with discipline.','Máy tính xác suất ':'Probability calculator ','Nhật ký 50 lệnh/tháng':'Journal 50 trades/month','2 playbook cơ bản':'2 core playbooks',
+'Phổ biến nhất':'Most popular','Cho trader nghiêm túc mỗi ngày.':'For serious daily traders.','Mọi thứ của Starter':'Everything in Starter',
+'Monte Carlo không giới hạn':'Unlimited Monte Carlo','Cảnh báo tin đỏ':'High-impact news alerts','Kèm mentor 1:1 và review lệnh.':'With 1:1 mentoring and trade reviews.',
+'Mọi thứ của Pro':'Everything in Pro','Mentor 1:1 hằng tuần':'Weekly 1:1 mentoring','Review nhật ký':'Journal reviews','Cộng đồng VIP':'VIP community',
+'Không phải đoán đúng, mà là đặt cược đúng xác suất.':'It is not about guessing right, it is about betting the right odds.',
+'Học':'Learn','Playbook ICT':'ICT playbooks','Quản lý vốn':'Money management','Tâm lý giao dịch':'Trading psychology','Liên hệ':'Contact',
+'Cảnh báo rủi ro: Giao dịch tài chính có rủi ro mất vốn cao. Mọi giá, biểu đồ, đánh giá và xác suất trên trang là dữ liệu mô phỏng để minh hoạ, không phải giá thị trường thật và không phải lời khuyên đầu tư. © 2026 TradeWise.':'Risk warning: trading financial markets carries a high risk of losing capital. All prices, charts, ratings and probabilities on this page are simulated for illustration. They are not real market prices and not investment advice. © 2026 TradeWise.',
+'Phiếu lệnh mô phỏng':'Simulated order ticket','Hướng lệnh':'Direction','Mua / Long':'Buy / Long','Bán / Short':'Sell / Short',
+'Rủi ro mỗi lệnh:':'Risk per trade:','Tỷ lệ R:R':'R:R ratio','Vốn tài khoản':'Account capital','Xác suất thắng (setup)':'Win probability (setup)',
+'Rủi ro ($)':'Risk ($)','Mục tiêu ($)':'Target ($)','Xác nhận lệnh mô phỏng →':'Confirm simulated order →','Lệnh đã được ghi nhận':'Order recorded',
+'Chúc bạn giao dịch kỷ luật. Lệnh đã vào nhật ký để cập nhật xác suất.':'Trade with discipline. The order is in your journal to update your probabilities.',
+'Chuyển chế độ sáng/tối':'Toggle light/dark mode','Đổi ngôn ngữ':'Switch language','Mở menu':'Open menu','Trước':'Previous','Sau':'Next',
+'Đổi chu kỳ thanh toán':'Switch billing period','Phiếu lệnh':'Order ticket','Đóng':'Close','Rủi ro mỗi lệnh':'Risk per trade',
+'Giảm R:R':'Decrease R:R','Tăng R:R':'Increase R:R','Giảm vốn':'Decrease capital','Tăng vốn':'Increase capital',
+'Hỗ trợ 8:00–23:00':'Support 8:00–23:00 (GMT+7)','Euro':'Euro'
+};
+const MK={'NQ / ES':'NQ / ES','Vàng':'Gold','Forex':'Forex','Crypto':'Crypto'},RK={'thận trọng':'conservative','cân bằng':'balanced','tấn công':'aggressive'};
+const RX=[
+[/^Giá vào: (.+)$/,'Entry: $1'],
+[/^Lượt (\d+)\/10 · Chọn hướng: giá sẽ lên hay xuống sau 6 nến\?$/,'Round $1/10 · Pick a side: will price be higher or lower after 6 candles?'],
+[/^Giá (tăng|giảm) ([\d.]+) điểm\.(.*)$/,(m,d,n,r)=>`Price ${d==='tăng'?'rose':'fell'} ${n} points.`+r.replace(/ ?Không có hợp lưu thì chỉ là tung đồng xu\./,' Without confluence it is just a coin flip.').replace(/🔥 Chuỗi (\d+) lượt!/,'🔥 $1-round streak!')],
+[/^Tổng kết: (.+)$/,'Final score: $1'],
+[/^Mô phỏng 50 lệnh: (.+)$/,'50-trade simulation: $1'],
+[/^Thị trường (.+), khẩu vị (.+): TradeWise chọn playbook có kỳ vọng tốt nhất cho bạn\.$/,(m,a,b)=>`${MK[a]||a} market, ${RK[b]||b} risk: TradeWise picks the playbook with the best expectancy for you.`],
+[/^(.+) · (\d+) cổ phiếu$/,'$1 · $2 shares'],
+[/^(\d+) lệnh$/,'$1 trades'],
+[/^Hỗ trợ (\d+) thị trường$/,'Supporting $1 markets'],
+[/^· Winrate (\S+) · Điểm kỷ luật (\d+)$/,'· Win rate $1 · Discipline score $2'],
+[/^Chọn gói (.+)$/,'Choose $1'],
+[/^(.+) · LR ×(.+)$/,(m,a,b)=>(D[a]||a)+' · LR ×'+b]
+];
+Object.assign(D,{'Sweep đỉnh/đáy':'High/low sweep','Khoảng trống giá':'Price gap','Trạng thái cảm xúc':'Emotional state'});
+const C={'Ask TradeWise':'Hỏi TradeWise','TradeWise Support':'Hỗ trợ TradeWise','AI assistant · replies in seconds':'Trợ lý AI · trả lời trong vài giây',
+"Hi! I'm the TradeWise assistant. Ask me about plans, prices, Replay Lab, the app, your order or refunds.":'Xin chào! Mình là trợ lý TradeWise. Hỏi mình về gói, giá, Replay Lab, app, đơn hàng hoặc hoàn tiền nhé.',
+'What do I get for free?':'Bản miễn phí có gì?','Pro vs Complete Edition?':'Pro khác gì Bản đầy đủ?',"I didn't get my files":'Tôi chưa nhận được file','How do refunds work?':'Hoàn tiền thế nào?',
+'Send':'Gửi','Thinking…':'Đang suy nghĩ…','Email us':'Email cho chúng tôi','Built with Llama':'Xây dựng với Llama',"Sorry, I can't answer right now.":'Xin lỗi, mình chưa trả lời được lúc này.',
+'AI answers can be wrong. Education only, not financial advice. Never share card details or passwords. Need a person?':'AI có thể trả lời sai. Chỉ để học tập, không phải lời khuyên tài chính. Đừng chia sẻ thông tin thẻ hay mật khẩu. Cần người thật?',
+'Type your question…':'Nhập câu hỏi của bạn…','Your question':'Câu hỏi của bạn','Close chat':'Đóng chat','Open TradeWise support chat':'Mở chat hỗ trợ TradeWise','TradeWise support chat':'Chat hỗ trợ TradeWise'};
+const isChat=n=>{const e=n.nodeType===1?n:n.parentElement;return !!(e&&e.closest('.twsa-p,.twsa-b'))};
+const trC=t=>{const m=t.match(/^(\s*)([\s\S]*?)(\s*)$/),k=m[2].replace(/\s+/g,' ');const v=C[k];return v===undefined?t:m[1]+v+m[3]};
+const AT=['placeholder','aria-label','title','alt','content'];
+let lang;try{lang=localStorage.getItem(KEY)}catch(e){}
+if(lang!=='vi'&&lang!=='en')lang=(navigator.language||'').toLowerCase().startsWith('vi')?'vi':'en';
+const tr=t=>{const m=t.match(/^(\s*)([\s\S]*?)(\s*)$/),k=m[2];if(!k)return t;let v=D[k];if(v===undefined)for(const [r,f] of RX){if(r.test(k)){v=k.replace(r,f);break}}return v===undefined?t:m[1]+v+m[3]};
+const orig=new Map(),last=new WeakMap(),attrs=new WeakMap();
+const skip=n=>{const p=n.parentElement;return !p||p.closest('script,style,[data-notr]')};
+function doText(n){if(skip(n))return;const ch=isChat(n),S=ch?'en':SRC,T=ch?trC:tr;const cur=n.nodeValue,known=orig.has(n)&&last.get(n)===cur,src=known?orig.get(n):cur;
+  if(lang===S){orig.delete(n);if(known&&cur!==src)n.nodeValue=src;return}
+  const out=T(src);if(out===src){orig.delete(n);return}orig.set(n,src);last.set(n,out);if(cur!==out)n.nodeValue=out}
+function doEl(e){if(e.closest('[data-notr]'))return;for(const a of AT){if(!e.hasAttribute(a))continue;if(a==='content'&&e.getAttribute('name')!=='description')continue;
+  const ch=isChat(e),cur=e.getAttribute(a),st=attrs.get(e)||{},known=st[a]&&st[a].o===cur,src=known?st[a].s:cur,out=lang===(ch?'en':SRC)?src:(ch?trC:tr)(src);
+  if(out!==src){st[a]={s:src,o:out};attrs.set(e,st)}else delete st[a];if(out!==cur)e.setAttribute(a,out)}}
+function walk(root){if(root.nodeType===3){doText(root);return}if(root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())doText(n);doEl(root);root.querySelectorAll('*').forEach(doEl)}
+let titleSrc=document.title;
+function apply(){document.documentElement.lang=lang;document.title=lang===SRC?titleSrc:tr(titleSrc);walk(document.body);const md=document.querySelector('meta[name=description]');if(md)doEl(md);
+  const b=document.getElementById('lng');if(b){b.querySelector('span').textContent=lang==='vi'?'EN':'VI';b.title=lang==='vi'?'Switch to English':'Chuyển sang tiếng Việt'}}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')doText(m.target);else if(m.type==='attributes')doEl(m.target);else m.addedNodes.forEach(walk)}})
+  .observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:AT});
+const lb=document.getElementById('lng');if(lb){lb.setAttribute('data-notr','');lb.onclick=()=>{lang=lang==='vi'?'en':'vi';try{localStorage.setItem(KEY,lang)}catch(e){}
+  document.body.classList.add('lswap');apply();setTimeout(()=>document.body.classList.remove('lswap'),450)}}
+apply();
+})();
 </script>
+<script src="/assets/support.js?v=85" defer></script>
 </body>
 </html>

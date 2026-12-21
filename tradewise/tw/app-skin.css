@@ -1,0 +1,76 @@
+/* TradeWise skin for app.jointradewise.com/tradewise-app/ (landing). Markup untouched. */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+@import url('/tw/chat-skin.css?v=1');
+:root{--bg:#07060b;--paper:#0b0913;--ink:#f4f2fb;--ink2:#c3bdd6;--mute:#8d87a3;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--up:#34d399;--down:#f472b6;--upbg:rgba(52,211,153,.12);--acc:#8b5cf6;--glass:rgba(255,255,255,.035);--rgb:255,255,255;--serif:'Sora',Inter,system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace}
+[data-theme="light"]{--bg:#f5f3fb;--paper:#efeaf9;--ink:#16121f;--ink2:#4b4560;--mute:#6f6a85;--line:rgba(30,16,60,.09);--line2:rgba(30,16,60,.15);--up:#059669;--down:#db2777;--upbg:rgba(5,150,105,.1);--glass:rgba(255,255,255,.7);--rgb:30,16,60}
+html{background:var(--bg)}
+body{background:transparent!important;color:var(--ink);transition:color .3s}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(1000px 560px at 80% -10%,rgba(139,92,246,.30),transparent 62%),radial-gradient(760px 520px at -10% 40%,rgba(124,58,237,.14),transparent 60%),var(--bg)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(var(--rgb),.035) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--rgb),.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0,#000 15%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000 15%,transparent 70%)}
+h1,h2{font-family:var(--serif);font-weight:800;letter-spacing:-.035em}
+h1{background:linear-gradient(180deg,var(--ink) 35%,rgba(var(--rgb),.55));-webkit-background-clip:text;background-clip:text;color:transparent}
+h3{font-family:var(--serif);letter-spacing:-.01em}
+/* nav */
+.nav{background:rgba(7,6,11,.6)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(16px)}
+[data-theme="light"] .nav{background:rgba(245,243,251,.75)!important}
+.nav .brand{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
+.nav .brand img{display:none}
+.twmk{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding:8px 7px;background:linear-gradient(135deg,#6d28d9,#a78bfa);box-shadow:0 6px 20px rgba(124,58,237,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.twmk b{width:4px;border-radius:3px;background:#fff;transform-origin:bottom;animation:tweq 1.6s ease-in-out infinite}
+.twmk b:nth-child(1){height:45%}.twmk b:nth-child(2){height:72%;animation-delay:.2s}.twmk b:nth-child(3){height:100%;animation-delay:.4s}
+@keyframes tweq{50%{transform:scaleY(.62)}}
+.nav .links{padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--glass);gap:2px!important}
+.nav .links a{padding:7px 12px;border-radius:999px;color:var(--mute)!important;font-weight:500!important;transition:color .2s,background .2s}
+.nav .links a:hover,.nav .links a[href="/tradewise-app/"]{color:var(--ink)!important;background:rgba(var(--rgb),.07)}
+.twr{display:flex;gap:8px;align-items:center}
+.twb{width:40px;height:40px;border-radius:12px;border:1px solid var(--line2);background:var(--glass);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;font:600 12px var(--m);transition:border-color .25s,transform .25s}
+.twb:hover{border-color:rgba(167,139,250,.6);transform:translateY(-1px)}
+.twb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.twb .sun{display:none}[data-theme="light"] .twb .sun{display:block}[data-theme="light"] .twb .moon{display:none}
+.twb.lg{width:auto;padding:0 12px;letter-spacing:.06em}
+/* buttons */
+.btn{position:relative;overflow:hidden;border:0!important;background:linear-gradient(135deg,#7c3aed,#a78bfa)!important;color:#fff!important;box-shadow:0 10px 30px -10px rgba(124,58,237,.8);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(124,58,237,.9)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);transform:translateX(-120%);animation:twshine 3.6s ease-in-out infinite}
+@keyframes twshine{60%,100%{transform:translateX(120%)}}
+.btn.ghost{background:var(--glass)!important;color:var(--ink)!important;border:1px solid var(--line2)!important;box-shadow:none}
+.btn.ghost::after{display:none}
+/* hero */
+.tag{background:var(--upbg)!important;color:var(--up)!important;border:1px solid rgba(52,211,153,.25);font-family:var(--m);font-weight:500!important;letter-spacing:.04em}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--up);animation:twpulse 2s infinite}
+@keyframes twpulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.lead,.head p,.card p,.st p,.faq p{color:var(--ink2)!important}
+.stage{isolation:isolate}
+.stage::before{content:"";position:absolute;inset:8% 6%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(139,92,246,.55),transparent);filter:blur(40px);animation:twglow 6s ease-in-out infinite}
+@keyframes twglow{50%{transform:scale(1.08);opacity:.75}}
+.facts b{font-family:var(--serif)!important;font-size:28px!important;background:linear-gradient(135deg,var(--ink),#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+/* bands + cards */
+.band{border-top:1px solid var(--line)!important}
+.band.paper{background:linear-gradient(180deg,rgba(139,92,246,.06),transparent)!important}
+.card,.plan{position:relative;background:var(--glass)!important;border:1px solid var(--line)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s;overflow:hidden}
+.card::before,.plan::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(360px circle at var(--mx,50%) var(--my,-20%),rgba(139,92,246,.22),transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover,.plan:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.45)!important;box-shadow:0 24px 60px -30px rgba(124,58,237,.7)}
+.card:hover::before,.plan:hover::before{opacity:1}
+.ic{background:linear-gradient(135deg,#6d28d9,#a78bfa)!important;box-shadow:0 8px 22px -6px rgba(124,58,237,.7)}
+.st{border-top-color:var(--line)!important}
+.st b.n{background:linear-gradient(135deg,#6d28d9,#a78bfa)!important;font-family:var(--serif);box-shadow:0 8px 22px -6px rgba(124,58,237,.7)}
+.shots img{border-color:#1a1428!important;box-shadow:0 30px 60px -25px rgba(124,58,237,.6)!important}
+.plan.hot{overflow:visible;border:1px solid rgba(167,139,250,.55)!important;box-shadow:0 30px 80px -35px rgba(124,58,237,.9)}
+.plan.hot::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ang,0deg),transparent 0 70%,#a78bfa 82%,#7c3aed 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:twspin 6s linear infinite;pointer-events:none}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes twspin{to{--ang:360deg}}
+.plan .pill{background:linear-gradient(135deg,#7c3aed,#a78bfa)!important;z-index:2}
+.price{font-family:var(--serif)!important}
+.plan li{border-top-color:var(--line)!important}
+.faq details{border-top-color:var(--line)!important}
+.faq summary{transition:color .2s}.faq summary:hover{color:#a78bfa}
+.faq details[open] p{animation:twin .45s ease}
+@keyframes twin{from{opacity:0;transform:translateY(-6px)}}
+footer{border-top-color:var(--line)!important;color:var(--mute)!important}
+/* reveal */
+.twrv{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1),filter .8s;transition-delay:var(--d,0s)}
+.twrv.in{opacity:1;transform:none;filter:none}
+body.lswap :is(h1,h2,h3,p,a,b,span,li,summary){animation:twlsw .45s ease}
+@keyframes twlsw{0%{opacity:.25;filter:blur(4px)}100%{opacity:1;filter:none}}
+@media(max-width:820px){.twr .twb{width:36px;height:36px}.twb.lg{width:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.twrv{opacity:1;transform:none;filter:none}}
