@@ -1,8 +1,8 @@
 /* TradeWise page effects for the classic pages: animated covers (blog, articles), academy level art */
 (function(){
 if(window.__twFx)return;window.__twFx=1;
-const CAT={history:['#b15cff','#ff6b9a'],gold:['#f5c451','#b15cff'],dollar:['#16c784','#d6fe51'],oil:['#ff6b9a','#b15cff'],inflation:['#ff6b9a','#b46cff'],rates:['#479ffa','#b6d6ff'],crises:['#ea3943','#b15cff'],finance:['#d6fe51','#16c784'],crypto:['#f7931a','#b15cff'],risk:['#16c784','#479ffa'],futures:['#479ffa','#16c784'],stocks:['#b6d6ff','#479ffa'],psychology:['#b46cff','#ff6b9a'],macro:['#479ffa','#b15cff']};
-const colOf=c=>{const x=(CAT[c]||['#479ffa'])[0];return [x,x]};
+const CAT={history:['#b15cff','#ff6b9a'],gold:['#f5c451','#b15cff'],dollar:['#16c784','#d6fe51'],oil:['#ff6b9a','#b15cff'],inflation:['#ff6b9a','#b46cff'],rates:['#f5f5f5','#ffffff'],crises:['#ea3943','#b15cff'],finance:['#d6fe51','#16c784'],crypto:['#f7931a','#b15cff'],risk:['#16c784','#f5f5f5'],futures:['#f5f5f5','#16c784'],stocks:['#ffffff','#f5f5f5'],psychology:['#b46cff','#ff6b9a'],macro:['#f5f5f5','#b15cff']};
+const colOf=c=>{const x=(CAT[c]||['#f5f5f5'])[0];return [x,x]};
 const hash=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0};
 const rng=seed=>()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -50,7 +50,7 @@ const CSS=`#feat .cv{position:relative;height:auto!important;aspect-ratio:2/1;pa
 .twcov{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 44px rgba(0,0,0,.8);margin:0 0 24px}
 .post.twp-has{grid-template-columns:auto 1fr 168px!important;align-items:center}
 .post .twthumb{width:168px;height:105px;border-radius:12px;border:1px solid rgba(255,255,255,.08);transition:transform .35s,box-shadow .35s}
-.post:hover .twthumb{transform:scale(1.04);box-shadow:0 12px 30px -12px rgba(71,159,250,.6)}
+.post:hover .twthumb{transform:scale(1.04);box-shadow:0 12px 30px -12px rgba(245,245,245,.6)}
 @media(max-width:640px){.post.twp-has{grid-template-columns:auto 1fr!important}.post .twthumb{grid-column:1/-1;width:100%;height:auto;order:-1}}
 .twlv{display:grid!important;grid-template-columns:300px 1fr;gap:26px;align-items:center;border:1px solid rgba(255,255,255,.08)!important;border-left:1px solid rgba(255,255,255,.08)!important;border-radius:18px;padding:20px!important;background:#131313;position:relative;overflow:hidden;margin-top:18px!important}
 html[data-theme=light] .twlv{background:#fff;border-color:rgba(0,0,0,.08)!important}
@@ -62,7 +62,7 @@ html[data-theme=light] .twlv{background:#fff;border-color:rgba(0,0,0,.08)!import
 @media(max-width:760px){.twlv{grid-template-columns:1fr;gap:14px;padding:16px!important}}`;
 function style(){const s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s)}
 /* academy art per level */
-function levelArt(i){const C=['#16c784','#479ffa','#b15cff','#b6d6ff','#ff6b9a'][i],id='lv'+i;
+function levelArt(i){const C=['#16c784','#f5f5f5','#b15cff','#ffffff','#ff6b9a'][i],id='lv'+i;
   const base=`<svg class="twart" viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="${id}" cx=".8" cy=".1" r="1"><stop offset="0" stop-color="${C}" stop-opacity=".45"/><stop offset=".6" stop-color="${C}" stop-opacity="0"/></radialGradient><pattern id="${id}p" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern></defs><rect width="300" height="180" rx="12" fill="#0e0f12"/><rect width="300" height="180" fill="url(#${id}p)"/><rect width="300" height="180" fill="url(#${id})"/>`;
   const T=(x,y,t,c,sz)=>`<text x="${x}" y="${y}" font-family="Inter,sans-serif" font-size="${sz||10}" font-weight="700" fill="${c||'#cfd6df'}">${t}</text>`;
   let g='';
@@ -77,7 +77,7 @@ function levelArt(i){const C=['#16c784','#479ffa','#b15cff','#b6d6ff','#ff6b9a']
     g=chart(77,16,30,268,120,26,C,C,true)+`<rect x="150" y="70" width="134" height="22" fill="${C}" fill-opacity=".16" stroke="${C}" stroke-dasharray="4 3"/>${T(156,84,'FVG · entry zone',C,8)}<line x1="150" x2="284" y1="112" y2="112" stroke="#ea3943" stroke-dasharray="3 3"/>${T(250,122,'SL','#ea3943',8)}<line x1="150" x2="284" y1="40" y2="40" stroke="#16c784" stroke-dasharray="3 3"/>${T(250,36,'TP 2R','#16c784',8)}`;}
   if(i===3){ /* macro: rates step line vs index */
     const steps='M20 140 L60 140 L60 120 L100 120 L100 96 L140 96 L140 70 L190 70 L190 86 L230 86 L230 110 L280 110';
-    g=`<path d="${steps}" fill="none" stroke="${C}" stroke-width="2.4" stroke-dasharray="500" stroke-dashoffset="500"><animate attributeName="stroke-dashoffset" to="0" dur="2s" fill="freeze"/></path>`+chart(31,20,40,260,110,30,'#479ffa','#479ffa',true).replace(/<path /,'<path opacity=".55" ')+`<rect x="16" y="14" width="96" height="22" rx="11" fill="#131720" stroke="${C}" stroke-opacity=".5"/>${T(28,29,'FED FUNDS RATE',C,8)}<rect x="120" y="14" width="70" height="22" rx="11" fill="#131720"/>${T(130,29,'CPI 3.1%','#b15cff',8)}`;}
+    g=`<path d="${steps}" fill="none" stroke="${C}" stroke-width="2.4" stroke-dasharray="500" stroke-dashoffset="500"><animate attributeName="stroke-dashoffset" to="0" dur="2s" fill="freeze"/></path>`+chart(31,20,40,260,110,30,'#f5f5f5','#f5f5f5',true).replace(/<path /,'<path opacity=".55" ')+`<rect x="16" y="14" width="96" height="22" rx="11" fill="#131720" stroke="${C}" stroke-opacity=".5"/>${T(28,29,'FED FUNDS RATE',C,8)}<rect x="120" y="14" width="70" height="22" rx="11" fill="#131720"/>${T(130,29,'CPI 3.1%','#b15cff',8)}`;}
   if(i===4){ /* history: long-term chart with crash */
     let v=150,o='M20 150';const r=rng(5);const pts=[];for(let x=20;x<=280;x+=6){if(x>110&&x<140)v+=9;else v-=(r()-.3)*5;v=Math.max(20,Math.min(165,v));pts.push([x,v]);o+=' L'+x+' '+v.toFixed(1)}
     g=`<path d="${o} L280 170 L20 170Z" fill="${C}" fill-opacity=".12"/><path d="${o}" fill="none" stroke="${C}" stroke-width="2.2" stroke-dasharray="700" stroke-dashoffset="700"><animate attributeName="stroke-dashoffset" to="0" dur="2.4s" fill="freeze"/></path><rect x="110" y="20" width="30" height="150" fill="#ea3943" fill-opacity=".1"/>${T(98,16,'1929 · -89%','#ff7a82',9)}${T(214,16,'2008','#868f97',9)}${T(252,16,'BTC','#f7931a',9)}`;}
@@ -105,7 +105,7 @@ function run(){
   posts.forEach(p=>{const a=bySlug[(p.getAttribute('href')||'').split('/').pop()];if(!a||p.querySelector('.twthumb'))return;p.classList.add('twp-has');p.insertAdjacentHTML('beforeend',thumb(a.title,a.cat))});
   /* academy */
   if(/^\/academy\/?$/.test(location.pathname)){document.querySelectorAll('.twp .lvl').forEach((el,i)=>{if(i>4||el.classList.contains('twlv'))return;
-    const C=['#16c784','#479ffa','#b15cff','#b6d6ff','#ff6b9a'][i];el.style.setProperty('--c',C);el.classList.add('twlv');
+    const C=['#16c784','#f5f5f5','#b15cff','#ffffff','#ff6b9a'][i];el.style.setProperty('--c',C);el.classList.add('twlv');
     const h=el.querySelector('h2');if(h){const m=h.textContent.split('·');if(m.length>1){h.textContent=m.slice(1).join('·').trim();h.insertAdjacentHTML('beforebegin','<span class="lvn">'+m[0].trim()+'</span>')}}
     const box=document.createElement('div');while(el.firstChild)box.appendChild(el.firstChild);el.insertAdjacentHTML('beforeend',levelArt(i));el.appendChild(box)})}
 }

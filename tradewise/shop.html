@@ -7,46 +7,47 @@
 
 <link rel="icon" href="assets/logo.svg">
 <link rel="stylesheet" href="/assets/tw.css?v=84">
-<link rel="stylesheet" href="/tw/gf?family=Be+Vietnam+Pro:wght@600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap"><style>.shop{--bl:#479ffa;--em:#b15cff;--gr:#16c784;--rd:#ea3943;--vo:#d6fe51;--fr:#b6d6ff;--ro:#ff6b9a;--s0:#0b0b0b;--s1:#131313;--s2:#191919;--tx:#fff;--mu:#868f97;--bd:rgba(255,255,255,.08);--h:'Be Vietnam Pro','Inter',sans-serif;color:var(--tx);padding-bottom:40px}
+<link rel="stylesheet" href="/tw/gf?family=Be+Vietnam+Pro:wght@600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap"><style>:root{--neo:#f5f5f5;--neo2:#ffffff;--neo-rgb:245,245,245;--neo-ink:#0b0b0b}html[data-theme=light],html[data-theme="light"]{--neo:#0b0b0b;--neo2:#2a2a2a;--neo-rgb:11,11,11;--neo-ink:#ffffff}
+.shop{--bl:var(--neo);--em:#b15cff;--gr:#16c784;--rd:#ea3943;--vo:#d6fe51;--fr:var(--neo2);--ro:#ff6b9a;--s0:#0b0b0b;--s1:#131313;--s2:#191919;--tx:#fff;--mu:#868f97;--bd:rgba(255,255,255,.08);--h:'Be Vietnam Pro','Inter',sans-serif;color:var(--tx);padding-bottom:40px}
 html[data-theme=light] .shop{--s0:#f6f6f8;--s1:#fff;--s2:#f0f1f4;--tx:#0b0b0b;--mu:#5b6470;--bd:rgba(0,0,0,.09);--gr:#0f9d63}
 .shop .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 .shop .grad{color:#b15cff}
-.shop .grad.g2{color:#479ffa}.shop .grad.g3{color:#16c784}
+.shop .grad.g2{color:var(--neo)}.shop .grad.g3{color:#16c784}
 .shop .crumb{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--mu);padding:16px 0 12px}.shop .crumb b{color:var(--tx);font-weight:500}.shop .crumb a:hover{color:var(--tx)}
 .shop h1,.shop h2{font-family:var(--h);letter-spacing:-.035em;margin:0}
 /* hero bento */
 .hero-bento{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
-.stage{position:relative;min-height:540px;border-radius:20px;background:radial-gradient(120% 90% at 30% 20%,#14202f 0%,#0d0d10 55%,#0b0b0b 100%);border:1px solid rgba(71,159,250,.25);overflow:hidden;isolation:isolate;box-shadow:0 0 44px rgba(0,0,0,.8)}
+.stage{position:relative;min-height:540px;border-radius:20px;background:radial-gradient(120% 90% at 30% 20%,#14202f 0%,#0d0d10 55%,#0b0b0b 100%);border:1px solid rgba(var(--neo-rgb),.25);overflow:hidden;isolation:isolate;box-shadow:0 0 44px rgba(0,0,0,.8)}
 html[data-theme=light] .stage{background:radial-gradient(120% 90% at 30% 20%,#1a2738 0%,#0f1116 60%,#0b0b0b 100%)}
-.stage::before{content:"";position:absolute;inset:-1px;border-radius:20px;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 72%,#479ffa 86%,transparent 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinb 6s linear infinite;z-index:3;pointer-events:none}
+.stage::before{content:"";position:absolute;inset:-1px;border-radius:20px;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 72%,var(--neo) 86%,transparent 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinb 6s linear infinite;z-index:3;pointer-events:none}
 @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
 @keyframes spinb{to{--a:360deg}}
-.stage .gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(71,159,250,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(71,159,250,.08) 1px,transparent 1px);background-size:36px 36px;-webkit-mask:radial-gradient(70% 70% at 50% 60%,#000,transparent);mask:radial-gradient(70% 70% at 50% 60%,#000,transparent);transform:perspective(600px) rotateX(55deg) translateY(30%) scale(1.6);animation:gridmv 8s linear infinite;z-index:-1}
+.stage .gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(var(--neo-rgb),.08) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--neo-rgb),.08) 1px,transparent 1px);background-size:36px 36px;-webkit-mask:radial-gradient(70% 70% at 50% 60%,#000,transparent);mask:radial-gradient(70% 70% at 50% 60%,#000,transparent);transform:perspective(600px) rotateX(55deg) translateY(30%) scale(1.6);animation:gridmv 8s linear infinite;z-index:-1}
 @keyframes gridmv{to{background-position:0 36px,0 0}}
 .stage .glow{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:-1}
-.stage .g1{width:340px;height:340px;background:#479ffa;left:-80px;top:20%;opacity:.35}.stage .g2{width:300px;height:300px;background:#479ffa;right:-60px;bottom:-40px;opacity:.18}
+.stage .g1{width:340px;height:340px;background:var(--neo);left:-80px;top:20%;opacity:.35}.stage .g2{width:300px;height:300px;background:var(--neo);right:-60px;bottom:-40px;opacity:.18}
 .stage .chips{position:absolute;top:16px;left:16px;display:flex;gap:6px;flex-wrap:wrap;z-index:4}
 .stage .chips span{font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:99px;background:rgba(11,11,11,.7);border:1px solid rgba(255,255,255,.12);color:#fff;display:flex;gap:6px;align-items:center}
 .stage .chips .c-g i{width:6px;height:6px;border-radius:50%;background:#16c784;box-shadow:0 0 8px #16c784;animation:pulse 1.6s infinite}
-.stage .chips .c-b{border-color:rgba(71,159,250,.5);color:#b6d6ff}.stage .chips .c-e{border-color:rgba(177,92,255,.45);color:#e0c2ff}
+.stage .chips .c-b{border-color:rgba(var(--neo-rgb),.5);color:var(--neo2)}.stage .chips .c-e{border-color:rgba(177,92,255,.45);color:#e0c2ff}
 @keyframes pulse{50%{opacity:.35}}
 .scene{position:absolute;inset:60px 20px 64px;display:grid;place-items:center;perspective:1400px}
 .scene>*{position:absolute;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s}
 /* laptop */
 .lap{width:min(430px,70%);transform:translate(-12%,-4%) rotateY(-14deg) rotateX(6deg)}
-.lap .scr{background:#0e1117;border:8px solid #1d1f24;border-bottom-width:12px;border-radius:12px 12px 4px 4px;aspect-ratio:16/10.4;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 30px 60px -20px rgba(71,159,250,.5);position:relative}
+.lap .scr{background:#0e1117;border:8px solid #1d1f24;border-bottom-width:12px;border-radius:12px 12px 4px 4px;aspect-ratio:16/10.4;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 30px 60px -20px rgba(var(--neo-rgb),.5);position:relative}
 .lap .scr::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.09) 45%,transparent 55%);transform:translateX(-100%);animation:sweep 5s ease-in-out infinite}
 @keyframes sweep{0%,40%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}
 .lap .base{height:12px;margin:0 -8%;background:linear-gradient(#2a2c31,#141518);border-radius:0 0 14px 14px;box-shadow:0 18px 30px -10px #000}
 .scr-top{display:flex;align-items:center;gap:4px;padding:6px 8px;border-bottom:1px solid #1f232b;font-size:8.5px;color:#868f97}.scr-top i{width:5px;height:5px;border-radius:50%;background:#2b2f37}.scr-top span{margin-left:6px;color:#cfd6df;font-weight:600}
 .scr-body{padding:8px;display:grid;gap:6px}
 
-.shop .up{color:#16c784!important}.shop .blue{color:#479ffa!important}
+.shop .up{color:#16c784!important}.shop .blue{color:var(--neo)!important}
 
 
 /* book */
 .book{width:190px;height:258px;transform:translate(58%,14%) rotateY(-28deg) rotateX(4deg);transform-style:preserve-3d}
-.book .front{position:absolute;inset:0;border-radius:3px 10px 10px 3px;background:linear-gradient(150deg,#1c1d22,#0c0c0e 60%);border:1px solid rgba(255,255,255,.1);padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 6px 0 10px rgba(0,0,0,.6),0 30px 50px -15px rgba(0,0,0,.9),0 0 40px -10px rgba(71,159,250,.4);overflow:hidden}
+.book .front{position:absolute;inset:0;border-radius:3px 10px 10px 3px;background:linear-gradient(150deg,#1c1d22,#0c0c0e 60%);border:1px solid rgba(255,255,255,.1);padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 6px 0 10px rgba(0,0,0,.6),0 30px 50px -15px rgba(0,0,0,.9),0 0 40px -10px rgba(var(--neo-rgb),.4);overflow:hidden}
 .book .front::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.12) 48%,transparent 60%);transform:translateX(-120%);animation:sweep 5s 1.2s ease-in-out infinite}
 .book .spine{position:absolute;left:-14px;top:2px;bottom:2px;width:14px;background:linear-gradient(90deg,#08080a,#1a1b1f);transform:rotateY(-90deg);transform-origin:right}
 .book .pages{position:absolute;right:-8px;top:5px;bottom:5px;width:8px;background:repeating-linear-gradient(#e9e9e9 0 1px,#bdbdbd 1px 2px);transform:rotateY(90deg);transform-origin:left;border-radius:0 2px 2px 0}
@@ -109,7 +110,7 @@ html[data-theme=light] .stage{background:radial-gradient(120% 90% at 30% 20%,#1a
 .a-bundle .b1{width:84px;height:114px;transform:translate(-46px,4px) rotate(-6deg)}.a-bundle .b2{width:110px;height:72px;border-radius:7px;transform:translate(28px,18px);display:grid;grid-template-columns:repeat(2,1fr);gap:4px;padding:8px}.a-bundle .b2 i{border-radius:3px;background:linear-gradient(#16c784,rgba(22,199,132,.2))}.a-bundle .b2 i:nth-child(2n){background:linear-gradient(#ea3943,rgba(234,57,67,.2))}
 .a-bundle .b3{width:60px;height:60px;border-radius:14px;transform:translate(48px,-40px) rotate(8deg)}.a-bundle .b3 b{font:800 22px/1 var(--h);color:var(--c)}.a-bundle .b3 small{font-size:9px;color:#868f97;margin-top:-14px}
 .pc:hover .a-bundle .b1{transform:translate(-52px,0) rotate(-10deg)}.pc:hover .a-bundle .b3{transform:translate(54px,-46px) rotate(14deg)}
-.a-guide .b1{width:92px;height:124px;z-index:2}.a-guide .pgs{position:absolute;display:flex;gap:6px;transform:translateX(56px)}.a-guide .pgs i{width:46px;height:62px;border-radius:4px;background:#16181d;border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 10px 0 -6px rgba(71,159,250,.4)}
+.a-guide .b1{width:92px;height:124px;z-index:2}.a-guide .pgs{position:absolute;display:flex;gap:6px;transform:translateX(56px)}.a-guide .pgs i{width:46px;height:62px;border-radius:4px;background:#16181d;border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 10px 0 -6px rgba(var(--neo-rgb),.4)}
 .pc:hover .a-guide .b1{transform:rotate(-6deg) scale(1.06)}
 .mini-sheet{width:150px;height:104px;border-radius:8px;background:#0e1117;border:1px solid rgba(22,199,132,.4);box-shadow:0 14px 30px -10px #000,0 0 24px -6px var(--c);padding:8px;display:grid;grid-template-rows:auto 1fr;gap:6px;transition:transform .5s}
 .ms-h{height:26px;border-radius:4px;background:linear-gradient(90deg,rgba(22,199,132,.25),transparent),repeating-linear-gradient(90deg,#1b212b 0 22%,transparent 22% 25%)}
@@ -128,7 +129,7 @@ html[data-theme=light] .stage{background:radial-gradient(120% 90% at 30% 20%,#1a
 .cmp th{font-size:12px;font-weight:700}.cmp .hc{background:rgba(177,92,255,.08);color:#b15cff;font-weight:700}
 .cmp tr:last-child td{border-bottom:0}.cmp .pr-row td{font:800 16px/1 var(--h);color:var(--tx)}.cmp .pr-row .hc{color:#b15cff}
 .faq details{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:0 16px;margin-bottom:8px;transition:border-color .3s}
-.faq details[open]{border-color:rgba(71,159,250,.45)}
+.faq details[open]{border-color:rgba(var(--neo-rgb),.45)}
 .faq summary{list-style:none;cursor:pointer;padding:14px 0;font-weight:600;font-size:14px;display:flex;justify-content:space-between}.faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";color:var(--bl);font-size:18px;transition:transform .3s}.faq details[open] summary::after{transform:rotate(45deg)}
 .faq p{margin:0 0 14px;font-size:13px;line-height:1.6;color:var(--mu)}.faq a{color:var(--bl)}
@@ -156,7 +157,7 @@ html[data-theme=light] .stage{background:radial-gradient(120% 90% at 30% 20%,#1a
 .cv{width:100%;height:100%;display:block}
 .pos{position:absolute;left:8px;bottom:8px;display:flex;gap:8px;align-items:center;font-size:8.5px;color:#9aa3ad;padding:5px 8px;border-radius:6px;background:rgba(11,13,18,.88);border:1px solid rgba(167,139,250,.35)}
 .pos .side{font-weight:800;color:#a78bfa;letter-spacing:.04em}.pos b{font:800 10px/1 ui-monospace,monospace}
-.lap .refl{position:absolute;left:4%;right:4%;top:100%;height:60px;margin-top:14px;background:radial-gradient(50% 60% at 50% 0,rgba(71,159,250,.28),transparent 70%);filter:blur(6px);transform:rotateX(70deg);pointer-events:none}
+.lap .refl{position:absolute;left:4%;right:4%;top:100%;height:60px;margin-top:14px;background:radial-gradient(50% 60% at 50% 0,rgba(var(--neo-rgb),.28),transparent 70%);filter:blur(6px);transform:rotateX(70deg);pointer-events:none}
 .phone{width:112px;height:226px;border-radius:22px;background:#0d0e12;border:3px solid #24262c;box-shadow:0 30px 50px -14px #000,0 0 0 1px rgba(255,255,255,.06),0 0 36px -10px rgba(167,139,250,.55);transform:translate(150%,-28%) rotateY(-24deg) rotateZ(4deg) translateZ(80px);overflow:hidden}
 .ph-in{padding:16px 10px 10px;display:grid;gap:6px;color:#fff}.ph-notch{position:absolute;top:5px;left:50%;width:38px;height:9px;margin-left:-19px;border-radius:6px;background:#000}
 .ph-in small{font-size:7px;color:#a78bfa;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.ph-in>b{font:800 14px/1 'Be Vietnam Pro',Inter,sans-serif}
@@ -291,6 +292,7 @@ html[data-theme=light] .var .vn em,html[data-theme=light] .pc .tag{background:#0
 .a2s{left:14px!important;right:auto!important;top:12px!important;flex-direction:row!important}
 .jr td:first-child{white-space:nowrap}
 .v-toolkit .calc{align-self:start}
+.stage .g1{opacity:.12!important}.stage .g2{opacity:.08!important}
 </style>
 <meta name="description" content="NOTE TRADING Complete Edition: a full trading method, risk rules, Trading Journal Pro and an 8-tool Excel Toolkit for every market. Instant download.">
 <link rel="canonical" href="https://jointradewise.com/product">
@@ -339,14 +341,14 @@ html[data-theme=light] .var .vn em,html[data-theme=light] .pc .tag{background:#0
       <div class="price"><div id="pSale"></div><b id="pPrice"></b><span id="pNote">one payment · no subscription</span></div>
       <div class="var" id="variants">
         <label style="--c:#b15cff"><input type="radio" name="v" value="bundle" checked><span class="dot"></span><span class="vn"><b>Complete Edition <em>Best value</em></b><small>Guide + Journal + Toolkit + Notebook Pro</small></span><span class="vp" data-price="bundle"></span></label>
-        <label style="--c:#479ffa"><input type="radio" name="v" value="guide"><span class="dot"></span><span class="vn"><b>Full Context Guide</b><small>152 pages · 23 modules + 3 appendices (PDF)</small></span><span class="vp" data-price="guide"></span></label>
+        <label style="--c:var(--neo)"><input type="radio" name="v" value="guide"><span class="dot"></span><span class="vn"><b>Full Context Guide</b><small>152 pages · 23 modules + 3 appendices (PDF)</small></span><span class="vp" data-price="guide"></span></label>
         <label style="--c:#16c784"><input type="radio" name="v" value="journal"><span class="dot"></span><span class="vn"><b>Trading Journal Pro</b><small>Excel · 12 tabs · auto-calculated stats</small></span><span class="vp" data-price="journal"></span></label>
       </div>
       <a id="atc" data-buy="bundle" class="atc">Add to cart · <span id="atcP"></span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a data-buy="free" class="free-link">Not sure yet? Read the free sample chapter →</a>
       <div class="trust">
         <div style="--c:#16c784"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>14-day fix-or-refund</div>
-        <div style="--c:#479ffa"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Instant download</div>
+        <div style="--c:var(--neo)"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Instant download</div>
         <div style="--c:#b15cff"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure checkout</div>
         <div style="--c:#d6fe51"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>No subscription</div>
       </div>
@@ -355,7 +357,7 @@ html[data-theme=light] .var .vn em,html[data-theme=light] .pc .tag{background:#0
   </section>
 
   <section class="inside">
-    <div class="ic" style="--c:#479ffa"><span class="n">152</span><b>illustrated pages</b><small>23 modules · 46 diagrams · 3 appendices</small></div>
+    <div class="ic" style="--c:var(--neo)"><span class="n">152</span><b>illustrated pages</b><small>23 modules · 46 diagrams · 3 appendices</small></div>
     <div class="ic" style="--c:#16c784"><span class="n">12</span><b>journal tabs</b><small>P&amp;L, win rate, R-multiple, heatmaps, auto-calculated</small></div>
     <div class="ic" style="--c:#b15cff"><span class="n">8</span><b>Excel tools</b><small>Excel, Google Sheets &amp; Numbers, works offline</small></div>
     <div class="ic" style="--c:#ff6b9a"><span class="n">∞</span><b>Notebook Pro</b><small>Lifetime app license + 24 course modules</small></div>
@@ -367,13 +369,13 @@ html[data-theme=light] .var .vn em,html[data-theme=light] .pc .tag{background:#0
       <a data-buy="bundle" class="pc hot" style="--c:#b15cff;--c2:#ff6b9a"><span class="tag">Best value</span>
         <div class="art a-bundle"><div class="art2" data-art="bundle"></div></div>
         <div class="pb"><b>Complete Edition</b><small>Guide + Journal + Toolkit + Notebook Pro</small><div class="pr"><span data-price="bundle"></span><s data-price="separate"></s></div></div></a>
-      <a data-buy="guide" class="pc" style="--c:#479ffa;--c2:#b6d6ff">
+      <a data-buy="guide" class="pc" style="--c:var(--neo);--c2:var(--neo2)">
         <div class="art a-guide"><div class="art2" data-art="guide"></div></div>
         <div class="pb"><b>Full Context Guide</b><small>152-page PDF · 23 modules</small><div class="pr"><span data-price="guide"></span></div></div></a>
       <a data-buy="journal" class="pc" style="--c:#16c784;--c2:#d6fe51">
         <div class="art a-journal"><div class="art2" data-art="journal"></div></div>
         <div class="pb"><b>Trading Journal Pro</b><small>Excel · 12 tabs · auto stats</small><div class="pr"><span data-price="journal"></span></div></div></a>
-      <a data-buy="free" class="pc" style="--c:#b6d6ff;--c2:#479ffa">
+      <a data-buy="free" class="pc" style="--c:var(--neo2);--c2:var(--neo)">
         <div class="art a-free"><div class="art2" data-art="free"></div></div>
         <div class="pb"><b>Free sample chapter</b><small>Read before you buy</small><div class="pr"><span>$0</span></div></div></a>
     </div>
@@ -383,12 +385,12 @@ html[data-theme=light] .var .vn em,html[data-theme=light] .pc .tag{background:#0
     <div class="tk">
       <div class="bh"><h2>The 8-tool <span class="grad g2">Toolkit</span></h2></div>
       <div class="tools">
-        <div style="--c:#479ffa"><i>01</i><b>Position size</b><small>Contracts or lots from your risk %</small></div>
+        <div style="--c:var(--neo)"><i>01</i><b>Position size</b><small>Contracts or lots from your risk %</small></div>
         <div style="--c:#16c784"><i>02</i><b>Risk : reward</b><small>Targets and break-even win rate</small></div>
         <div style="--c:#b15cff"><i>03</i><b>Expectancy &amp; Kelly</b><small>Edge per trade, safe risk</small></div>
         <div style="--c:#ff6b9a"><i>04</i><b>Losing-streak odds</b><small>How bad can a run get</small></div>
         <div style="--c:#d6fe51"><i>05</i><b>Drawdown recovery</b><small>Gain needed to get back</small></div>
-        <div style="--c:#b6d6ff"><i>06</i><b>Prop firm planner</b><small>Pass the challenge on paper</small></div>
+        <div style="--c:var(--neo2)"><i>06</i><b>Prop firm planner</b><small>Pass the challenge on paper</small></div>
         <div style="--c:#b15cff"><i>07</i><b>Crypto profit &amp; DCA</b><small>Average price and P&amp;L</small></div>
         <div style="--c:#16c784"><i>08</i><b>Pre-trade checklist</b><small>No setup, no trade</small></div>
       </div>
