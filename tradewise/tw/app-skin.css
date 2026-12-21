@@ -112,3 +112,6 @@ html[data-theme=light] .plan.hot{background:#fff!important}
 .steps .n,.st .n{background:#a78bfa!important}
 .faq summary::after{color:#a78bfa!important}.faq details[open]{border-color:rgba(167,139,250,.5)!important}
 h1 em,h2 em{text-shadow:0 0 18px rgba(177,92,255,.5)}
+/* filled buttons: black / white neon */
+.plan.hot .btn:not(.ghost),.cta .btn:not(.ghost),.hero .btn:not(.ghost){background:#fff!important;color:#0b0b0b!important;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 22px rgba(255,255,255,.35)!important}
+html[data-theme=light] .plan.hot .btn:not(.ghost),html[data-theme=light] .cta .btn:not(.ghost),html[data-theme=light] .hero .btn:not(.ghost){background:#0b0b0b!important;color:#fff!important;box-shadow:0 8px 22px -6px rgba(11,11,11,.45)!important}

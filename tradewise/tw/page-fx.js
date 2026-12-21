@@ -44,7 +44,10 @@ ${tt}
 /* small thumb 320x200 */
 function thumb(title,cat){const [c1,c2]=colOf(cat),s=hash(title),id='t'+(++uid);
   return `<svg class="twthumb" viewBox="0 0 320 200" aria-hidden="true"><defs><radialGradient id="${id}" cx=".8" cy=".1" r="1"><stop offset="0" stop-color="${c1}" stop-opacity=".5"/><stop offset=".6" stop-color="${c1}" stop-opacity="0"/></radialGradient><pattern id="${id}p" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern></defs><rect width="320" height="200" fill="#0e0f12"/><rect width="320" height="200" fill="url(#${id}p)"/><rect width="320" height="200" fill="url(#${id})"/>${chart(s,16,34,288,140,22,c1,c2,false)}</svg>`}
-const CSS=`.twcov{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 44px rgba(0,0,0,.8);margin:0 0 24px}
+const CSS=`#feat .cv{position:relative;height:auto!important;aspect-ratio:2/1;padding:0!important}
+.twfeat{display:block;width:100%;height:100%}.twfeat .gl{stroke:rgba(127,127,127,.18);stroke-width:1}.twfeat .ax{font:10px ui-monospace,monospace;fill:#868f97}
+.twfeat-px{position:absolute;right:0;transform:translateY(-50%);font:700 10.5px ui-monospace,monospace;color:#fff;background:#ea3943;padding:3px 6px;border-radius:4px}.twfeat-px.up{background:#16c784}
+.twcov{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 44px rgba(0,0,0,.8);margin:0 0 24px}
 .post.twp-has{grid-template-columns:auto 1fr 168px!important;align-items:center}
 .post .twthumb{width:168px;height:105px;border-radius:12px;border:1px solid rgba(255,255,255,.08);transition:transform .35s,box-shadow .35s}
 .post:hover .twthumb{transform:scale(1.04);box-shadow:0 12px 30px -12px rgba(71,159,250,.6)}
@@ -86,6 +89,17 @@ function run(){
   const ac=document.querySelector('img.acover');
   if(ac){const slug=location.pathname.split('/').pop(),a=bySlug[slug]||{};const t=(document.querySelector('h1')||{}).textContent||ac.alt;
     const d=document.createElement('div');d.innerHTML=cover(t.trim(),a.cat||'',cats[a.cat]||'TradeWise Learn',true);ac.replaceWith(d.firstChild)}
+  /* blog featured chart: full-size live XAUUSD chart */
+  const fcv=document.querySelector('#feat .cv');
+  if(fcv){fcv.innerHTML='<svg class="twfeat" viewBox="0 0 600 300" preserveAspectRatio="none"></svg><div class="twfeat-px"></div>';const sv=fcv.querySelector('svg'),tag=fcv.querySelector('.twfeat-px');
+    const r=rng(2650);let v=2648;const B=[];for(let i=0;i<64;i++){const o=v;v+=(r()-.45)*5;B.push({o,c:v,h:Math.max(o,v)+r()*3,l:Math.min(o,v)-r()*3,vo:.3+r()*.7})}
+    const draw=()=>{const lo=Math.min(...B.map(b=>b.l))-2,hi=Math.max(...B.map(b=>b.h))+2,Y=q=>14+(hi-q)/(hi-lo)*206,w=540/B.length;let o='';
+      for(let g=0;g<5;g++){const yy=14+g*51.5,val=hi-(g*51.5/206)*(hi-lo);o+=`<line x1="0" x2="540" y1="${yy}" y2="${yy}" class="gl"/><text x="548" y="${yy+3}" class="ax">${val.toFixed(2)}</text>`}
+      B.forEach((b,i)=>{const x=i*w+w/2,up=b.c>=b.o,c=up?'#16c784':'#ea3943';o+=`<line x1="${x}" x2="${x}" y1="${Y(b.h)}" y2="${Y(b.l)}" stroke="${c}" stroke-width="1.1"/><rect x="${x-w*.34}" y="${Y(Math.max(b.o,b.c))}" width="${w*.68}" height="${Math.max(1.2,Math.abs(Y(b.o)-Y(b.c)))}" fill="${c}" rx=".6"/><rect x="${x-w*.34}" y="${296-b.vo*58}" width="${w*.68}" height="${b.vo*58}" fill="${c}" opacity=".28"/>`});
+      const L=B[B.length-1].c;o+=`<line x1="0" x2="540" y1="${Y(L)}" y2="${Y(L)}" stroke="#ea3943" stroke-dasharray="3 3" stroke-width=".8"/>`;
+      sv.innerHTML=o;tag.textContent=L.toFixed(2);tag.style.top=(Y(L)/300*100)+'%';tag.classList.toggle('up',L>=B[B.length-2].c)};
+    draw();let vis=true;new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(fcv);let k=0;
+    setInterval(()=>{if(!vis||document.hidden)return;const b=B[B.length-1];b.c+=(r()-.47)*1.6;b.h=Math.max(b.h,b.c);b.l=Math.min(b.l,b.c);if(++k%8===0){B.shift();B.push({o:b.c,c:b.c,h:b.c,l:b.c,vo:.3+r()*.7})}draw()},500)}
   /* blog list thumbs */
   const posts=document.querySelectorAll('#posts .post');
   posts.forEach(p=>{const a=bySlug[(p.getAttribute('href')||'').split('/').pop()];if(!a||p.querySelector('.twthumb'))return;p.classList.add('twp-has');p.insertAdjacentHTML('beforeend',thumb(a.title,a.cat))});
