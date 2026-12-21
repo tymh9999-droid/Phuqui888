@@ -49,13 +49,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav{position:fixed;top:0;left:0;right:0;z-index:60;transition:.4s}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
 .nav.sc{background:rgba(7,6,11,.7);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--h);font-weight:700;font-size:18px}
-.logo .mk{display:flex;gap:3px;align-items:flex-end;height:22px}
-.logo .mk b{width:6px;border-radius:3px;background:linear-gradient(var(--vi3),var(--vi));animation:eq 1.6s ease-in-out infinite}
-.logo .mk b:nth-child(2){animation-delay:-.4s}.logo .mk b:nth-child(3){animation-delay:-.8s}
-@keyframes eq{50%{transform:scaleY(.6)}}
-.logo .mk b{transform-origin:bottom}
-.logo small{display:block;font-family:var(--b);font-weight:400;font-size:10px;color:var(--mu);letter-spacing:.04em}
+.logo{display:inline-flex;align-items:center;gap:.6em;font-family:var(--h);font-weight:700;font-size:18px;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.logo .mk{flex:none;width:1.9em;height:1.9em;border-radius:.55em;display:flex;align-items:flex-end;justify-content:center;gap:.13em;padding:.45em .42em;background:linear-gradient(135deg,#6d28d9,#a78bfa);box-shadow:0 6px 18px -6px rgba(139,92,246,.8),inset 0 1px 0 rgba(255,255,255,.3)}
+.logo .mk b{width:.26em;border-radius:.13em;background:#fff;transform-origin:bottom;animation:eq 1.6s ease-in-out infinite}
+.logo .mk b:nth-child(1){height:45%}.logo .mk b:nth-child(2){height:72%;animation-delay:-.4s}.logo .mk b:nth-child(3){height:100%;animation-delay:-.8s}
+@keyframes eq{50%{transform:scaleY(.65)}}
+.logo .wm{color:var(--tx);display:flex;flex-direction:column;justify-content:center;gap:.28em}
+.logo .wm small{display:block;font-family:var(--b);font-weight:400;font-size:.55em;line-height:1;color:var(--mu);letter-spacing:.06em}
 .nav ul{display:flex;gap:4px;list-style:none;padding:5px;border:1px solid var(--bd);border-radius:999px;background:rgba(var(--ink),.02)}
 .nav ul a{display:block;padding:8px 15px;border-radius:999px;font-size:13px;color:var(--mu);transition:.3s}
 .nav ul a:hover,.nav ul a.on{color:var(--tx);background:var(--card2)}
@@ -450,7 +450,7 @@ body,.nav,.glass,.ticker,.pf,.mc,.dash,.fstep,.pc,.drawer{transition:background-
 <div class="orbs"><i class="o1"></i><i class="o2"></i></div>
 
 <nav class="nav" id="nav"><div class="wrap">
-  <a href="#top" class="logo"><span class="mk"><b style="height:9px"></b><b style="height:15px"></b><b style="height:22px"></b></span><span>TradeWise<small>Invest · Grow · Build</small></span></a>
+  <a href="#top" class="logo"><span class="mk"><b></b><b></b><b></b></span><span class="wm">TradeWise<small>Invest · Grow · Build</small></span></a>
   <ul id="navl">
     <li><a href="#live">Thị trường</a></li>
     <li><a href="#game">Đoán nến</a></li>
@@ -528,7 +528,7 @@ body,.nav,.glass,.ticker,.pf,.mc,.dash,.fstep,.pc,.drawer{transition:background-
     </div>
     <div class="glass dash">
       <div class="side">
-        <div class="logo" style="font-size:15px"><span class="mk"><b style="height:7px"></b><b style="height:12px"></b><b style="height:17px"></b></span>TradeWise</div>
+        <div class="logo" style="font-size:15px"><span class="mk"><b></b><b></b><b></b></span><span class="wm">TradeWise</span></div>
         <div class="hi">Chào mừng trở lại, BOSS</div><small>Đăng nhập lần cuối: hôm nay</small>
         <div class="grp">Tổng quan</div><div id="sideItems"></div>
       </div>
@@ -628,7 +628,7 @@ body,.nav,.glass,.ticker,.pf,.mc,.dash,.fstep,.pc,.drawer{transition:background-
 
 <footer class="site"><div class="wrap">
   <div class="fg">
-    <div><a class="logo" href="#top"><span class="mk"><b style="height:9px"></b><b style="height:15px"></b><b style="height:22px"></b></span>TradeWise</a><p style="margin-top:14px;max-width:280px;line-height:1.6">Không phải đoán đúng, mà là đặt cược đúng xác suất.</p></div>
+    <div><a class="logo" href="#top"><span class="mk"><b></b><b></b><b></b></span><span class="wm">TradeWise</span></a><p style="margin-top:14px;max-width:280px;line-height:1.6">Không phải đoán đúng, mà là đặt cược đúng xác suất.</p></div>
     <div><h5>Sản phẩm</h5><ul><li>Dashboard</li><li>Máy tính xác suất</li><li>Order Flow</li><li>Nhật ký</li></ul></div>
     <div><h5>Học</h5><ul><li>Playbook ICT</li><li>Quản lý vốn</li><li>Tâm lý giao dịch</li></ul></div>
     <div><h5>Liên hệ</h5><ul><li>Telegram · Zalo</li><li>TikTok · YouTube</li><li>Hỗ trợ 8:00–23:00</li></ul></div>
