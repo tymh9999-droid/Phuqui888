@@ -74,7 +74,7 @@ main,footer{position:relative;z-index:1}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;width:100%;pointer-events:none}
 .hero .wrap>*{pointer-events:auto}
 .hero h1{font-family:var(--h);font-weight:800;font-size:clamp(40px,5.6vw,74px);line-height:1.02;letter-spacing:-.035em;margin:22px 0}
-.swapw{display:inline-block;background:linear-gradient(#ffa16c,#ffa16c);-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .45s,filter .45s,transform .45s}
+.swapw{display:inline-block;background:linear-gradient(#b15cff,#b15cff);-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .45s,filter .45s,transform .45s}
 .swapw.out{opacity:0;filter:blur(12px);transform:translateY(18px)}
 .hero p.lead{color:var(--lead,#a9a3bd);font-size:17px;line-height:1.65;max-width:480px}
 .hero .cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
@@ -487,7 +487,7 @@ body.lswap :is(h1,h2,h3,p,b,small,a,button,label){animation:lsw .45s ease}
 :root{--bg:#0b0b0b;--tx:#ffffff;--mu:#868f97;--mu2:#525252;--ink:255,255,255;--surf:19,19,19;
  --card:#131313;--card2:#191919;--bd:rgba(255,255,255,.08);--bd2:rgba(255,255,255,.14);
  --vi:#2a2a2a;--vi2:#868f97;--vi3:#cccccc;--or:rgba(255,255,255,.55);--or2:#ffffff;--glow:255,255,255;
- --gr:#16c784;--rd:#ea3943;--em:#ffa16c;--sig:#479ffa;
+ --gr:#16c784;--rd:#ea3943;--em:#b15cff;--sig:#479ffa;
  --halo:rgba(0,0,0,.8) 0 0 44px 0;--bhalo:rgba(0,0,0,.85) 0 1px 0 0,rgba(255,255,255,.25) 0 0 14px 0}
 [data-theme="light"]{--bg:#f5f5f3;--tx:#0b0b0b;--mu:#5f666d;--mu2:#8a9097;--ink:11,11,11;--card:#ffffff;--card2:#efefed;
  --bd:rgba(11,11,11,.08);--bd2:rgba(11,11,11,.15);--vi:#e6e6e6;--vi2:#5f666d;--vi3:#3d4248;--or:rgba(11,11,11,.45);--or2:#0b0b0b;
@@ -497,8 +497,8 @@ body{font-feature-settings:"ss01" on,"tnum" on;font-family:'Inter',system-ui,san
 .hero h1,.giant,.h2,.giantw{font-weight:700!important;letter-spacing:-.055em!important}
 .hero h1,.giant{line-height:1.02!important}
 .h2{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:var(--tx)!important;letter-spacing:-.045em!important}
-.swapw{background:linear-gradient(#ffa16c,#ffa16c)!important;-webkit-background-clip:text!important;background-clip:text!important}
-[data-theme="light"] .swapw{background:linear-gradient(#d9732f,#d9732f)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.swapw{background:linear-gradient(#b15cff,#b15cff)!important;-webkit-background-clip:text!important;background-clip:text!important}
+[data-theme="light"] .swapw{background:linear-gradient(#8f3df0,#8f3df0)!important;-webkit-background-clip:text!important;background-clip:text!important}
 .giant em{color:var(--em)!important}
 .tb b,.bignum,.tstep .time{background:none!important;color:var(--tx)!important;-webkit-text-fill-color:currentColor}
 /* buttons: ghost pills with light halo, no chromatic fill */
@@ -569,11 +569,11 @@ body.lswap :is(h1,h2,h3,p,b,small,a,button,label){animation:none!important}
 .nav ul a{white-space:nowrap}.nav ul{flex-wrap:nowrap}.navr .btn{white-space:nowrap}@media(max-width:1500px){.nav ul a{padding:8px 11px}.nav ul a .nfree{display:none}}
 
 /* ================= V2: COLOUR, TYPE, NAV, MEGA, PRICING, FOOTER ================= */
-:root{--blue:#479ffa;--ember:#ffa16c;--grn:#16c784;--volt:#d6fe51;--frost:#b6d6ff;--rose:#ff6b9a;
+:root{--blue:#479ffa;--ember:#b15cff;--grn:#16c784;--volt:#d6fe51;--frost:#b6d6ff;--rose:#ff6b9a;
  --h:'Be Vietnam Pro','Inter',system-ui,sans-serif;--serif:'Playfair Display',Georgia,serif;
- --g-ember:linear-gradient(#ffa16c,#ffa16c);--g-frost:linear-gradient(#479ffa,#479ffa);--g-volt:linear-gradient(#d6fe51,#d6fe51);
+ --g-ember:linear-gradient(#b15cff,#b15cff);--g-frost:linear-gradient(#479ffa,#479ffa);--g-volt:linear-gradient(#d6fe51,#d6fe51);
  --g-brand:linear-gradient(#479ffa,#479ffa)}
-[data-theme="light"]{--blue:#1f7ae0;--ember:#e0662b;--grn:#0f9d63;--volt:#6a8f00;--frost:#2f6fb8;--rose:#d63b6d}
+[data-theme="light"]{--blue:#1f7ae0;--ember:#8f3df0;--grn:#0f9d63;--volt:#6a8f00;--frost:#2f6fb8;--rose:#d63b6d}
 /* headline type: Be Vietnam Pro + Playfair italic accent */
 .hero h1,.giant,.h2,.giantw,.bx h3,.pc .hd,.pc .price,.pf .val,.bignum,.tb b,.mf b,.mcol .ml b{font-family:var(--h)!important}
 .hero h1{font-weight:800!important;letter-spacing:-.045em!important}
@@ -638,7 +638,7 @@ body.lswap :is(h1,h2,h3,p,b,small,a,button,label){animation:none!important}
 .pc .price small{-webkit-text-fill-color:var(--mu)}
 .pc li::before{color:var(--acc)!important}
 .pc li{color:var(--tx)!important;opacity:.85}
-.pc.hot{transform:scale(1.04);border:1px solid transparent!important;background:linear-gradient(var(--card2),var(--card2)) padding-box,linear-gradient(#ffa16c,#ffa16c) border-box!important;box-shadow:0 30px 80px -30px rgba(255,107,154,.55)!important}
+.pc.hot{transform:scale(1.04);border:1px solid transparent!important;background:linear-gradient(var(--card2),var(--card2)) padding-box,linear-gradient(#b15cff,#b15cff) border-box!important;box-shadow:0 30px 80px -30px rgba(255,107,154,.55)!important}
 .pc.hot .badge{background:var(--g-ember)!important;color:#0b0b0b!important;font-weight:700;border-radius:0 15px 0 12px}
 .pc.hot .btn{background:var(--g-ember)!important;box-shadow:0 10px 30px -10px rgba(255,107,154,.8)!important}
 .pc .btn-gh{border-color:color-mix(in srgb,var(--acc) 50%,transparent)!important;color:var(--tx)!important}
@@ -670,6 +670,10 @@ footer.site .btn{width:auto!important}
 .nav ul a:hover{color:#c4b5fd!important}
 .mega .mbar .mlinks a:hover{border-color:#a78bfa!important;color:#c4b5fd!important}
 .ft a:hover,footer a:hover{color:#c4b5fd!important}
+
+/* neon purple accent words */
+.swapw,.giantw{filter:drop-shadow(0 0 14px rgba(177,92,255,.55))}
+[data-theme="light"] .swapw{filter:none}
 </style>
 <link rel="stylesheet" href="/tw/chat-skin.css?v=1">
 <script>window.__vis={};document.addEventListener('DOMContentLoaded',()=>{const m={hero:'.hero',ring:'#stage3d',pf:'#pfSvg'};for(const k in m){const el=document.querySelector(m[k]);if(!el)continue;new IntersectionObserver(es=>{window.__vis[k]=es[0].isIntersecting},{rootMargin:'120px'}).observe(el)}});</script><link rel="icon" href="/assets/logo.svg"></head>
@@ -692,7 +696,7 @@ footer.site .btn{width:auto!important}
 <div class="mega" id="mega" aria-hidden="true"><div class="mega-bg"></div><div class="mega-in wrap">
   <div class="mcol mfeat">
     <a href="/backtest/" class="mf" style="--c:#479ffa"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg></span><b>Backtest · Replay Lab</b><small>Chạy lại biểu đồ từng nến và luyện vào lệnh, miễn phí.</small><em>Mở Backtest →</em></a>
-    <a href="https://app.jointradewise.com/tradewise-app/" class="mf" style="--c:#ffa16c"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2"/></svg></span><b>App TradeWise</b><small>Nhật ký giao dịch và máy tính rủi ro trên điện thoại.</small><em>Xem App →</em></a>
+    <a href="https://app.jointradewise.com/tradewise-app/" class="mf" style="--c:#b15cff"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2"/></svg></span><b>App TradeWise</b><small>Nhật ký giao dịch và máy tính rủi ro trên điện thoại.</small><em>Xem App →</em></a>
   </div>
   <div class="mcol"><h6 style="--c:#16c784">Giao dịch</h6>
     <a href="/markets" class="ml" style="--c:#16c784"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 14l4-4 3 3 6-6"/></svg></span><span><b>Thị trường hôm nay</b><small>Heatmap, giá và tin chính</small></span></a>
@@ -845,7 +849,7 @@ footer.site .btn{width:auto!important}
     <div class="fstep glass s1 rv" id="st1"><div class="dotsw"><i></i><i></i><i></i><span></span></div>
       <div class="fin"><div class="fk">BƯỚC 1</div><h3>Bài test phong cách</h3><div class="hr"></div><p>Bạn giao dịch thị trường nào nhiều nhất?</p>
       <div class="mchips" id="q1"><button class="on">NQ / ES</button><button>Vàng</button><button>Forex</button><button>Crypto</button></div></div>
-      <svg class="swoosh" viewBox="0 0 120 160"><defs><linearGradient id="sw1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset=".5" stop-color="#ffa16c"/><stop offset="1" stop-color="#55291b"/></linearGradient></defs><path d="M100 10 C 60 40, 20 90, 30 150 C 50 110, 90 60, 110 30 Z" fill="url(#sw1)"/></svg></div>
+      <svg class="swoosh" viewBox="0 0 120 160"><defs><linearGradient id="sw1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset=".5" stop-color="#b15cff"/><stop offset="1" stop-color="#55291b"/></linearGradient></defs><path d="M100 10 C 60 40, 20 90, 30 150 C 50 110, 90 60, 110 30 Z" fill="url(#sw1)"/></svg></div>
     <div class="fstep glass s2 rv" id="st2">
       <div><div class="fk">BƯỚC 2</div><h3>Chọn khẩu vị rủi ro</h3><p class="sub">Quyết định size lệnh và ngưỡng xác suất tối thiểu.</p></div>
       <div class="radios" id="q2">
@@ -883,7 +887,7 @@ footer.site .btn{width:auto!important}
       <p class="fmail"><a href="mailto:educationtradewise@gmail.com">educationtradewise@gmail.com</a></p></div>
     <div><h5 style="--c:#479ffa">Sản phẩm</h5><ul><li><a href="/backtest/">Backtest miễn phí</a></li><li><a href="https://app.jointradewise.com/app/">App Notebook</a></li><li><a href="https://app.jointradewise.com/tradewise-app/">App Pro · $9.99/năm</a></li><li><a href="/product">NOTE TRADING Complete Edition</a></li><li><a href="/dashboard">Dashboard demo</a></li></ul></div>
     <div><h5 style="--c:#16c784">Công cụ</h5><ul><li><a href="/tools">9 công cụ miễn phí</a></li><li><a href="/markets">Thị trường &amp; heatmap</a></li><li><a href="/calendar">Lịch kinh tế</a></li><li><a href="#builder">Máy tính xác suất</a></li><li><a href="#game">Mini-game đoán nến</a></li></ul></div>
-    <div><h5 style="--c:#ffa16c">Học</h5><ul><li><a href="/academy">Học viện miễn phí</a></li><li><a href="/blog">Tất cả bài học</a></li><li><a href="/glossary">Thuật ngữ trading</a></li><li><a href="/learn/risk-management-for-traders">Quản lý rủi ro</a></li><li><a href="/learn/trading-expectancy-formula">Công thức kỳ vọng</a></li></ul></div>
+    <div><h5 style="--c:#b15cff">Học</h5><ul><li><a href="/academy">Học viện miễn phí</a></li><li><a href="/blog">Tất cả bài học</a></li><li><a href="/glossary">Thuật ngữ trading</a></li><li><a href="/learn/risk-management-for-traders">Quản lý rủi ro</a></li><li><a href="/learn/trading-expectancy-formula">Công thức kỳ vọng</a></li></ul></div>
     <div><h5 style="--c:#d6fe51">Công ty</h5><ul><li><a href="/about">Giới thiệu</a></li><li><a href="/contact">Liên hệ</a></li><li><a href="/terms">Điều khoản sử dụng</a></li><li><a href="/privacy">Chính sách bảo mật</a></li><li><a href="/risk-disclosure">Công bố rủi ro</a></li></ul></div>
   </div>
   <p class="disc">Cảnh báo rủi ro: Giao dịch tài chính có rủi ro mất vốn cao. Mọi giá, biểu đồ, đánh giá và xác suất trên trang là dữ liệu mô phỏng để minh hoạ, không phải giá thị trường thật và không phải lời khuyên đầu tư. © 2026 TradeWise.</p>
@@ -1132,12 +1136,12 @@ function buildCircuit(){const fb=$('fbox'),R0=fb.getBoundingClientRect();
   onScroll()}
 /* ===== chips / testimonials / pricing ===== */
 $('chips').innerHTML=['Nasdaq 100','S&P 500','Dow Jones','Vàng XAU','Bạc XAG','Dầu WTI','EUR/USD','GBP/USD','USD/JPY','Bitcoin','Ethereum','Solana','DAX 40','Nikkei 225','VN30','Hang Seng','AUD/USD','Khí gas'].map((c,i)=>`<span class="chip"><span class="coin">${TVL(['indices/nasdaq-100','indices/s-and-p-500','indices/dow-30','metal/gold','metal/silver','crude-oil','country/EU','country/GB','country/US','crypto/XTVCBTC','crypto/XTVCETH','crypto/XTVCSOL','indices/dax','indices/nikkei-225','country/VN','indices/hang-seng','country/AU','natural-gas'][i],c[0])}</span>${c}</span>`).join('');
-const RV=[['Không hứa lợi nhuận','Chỉ đưa ra xác suất và kỳ vọng. Quyết định vào lệnh luôn là của bạn.','#479ffa'],['Không giữ tiền','Không nhận tiền, không uỷ thác, không cần mật khẩu tài khoản sàn.','#16c784'],['Rủi ro có trần','Khối lượng gợi ý theo ¼ Kelly, tối đa 2% vốn mỗi lệnh.','#ffa16c'],['Công thức minh bạch','Bayes, EV và Monte Carlo hiện rõ cách tính, tự kiểm tra được.','#b6d6ff'],['Ghi rõ dữ liệu mô phỏng','Số nào là mô phỏng đều được ghi chú, không trộn với kết quả thật.','#ff6b9a'],['Kỷ luật trước lợi nhuận','Khoá lệnh khi thua 2 lần liên tiếp, nhắc đứng ngoài trước tin đỏ.','#d6fe51']];
+const RV=[['Không hứa lợi nhuận','Chỉ đưa ra xác suất và kỳ vọng. Quyết định vào lệnh luôn là của bạn.','#479ffa'],['Không giữ tiền','Không nhận tiền, không uỷ thác, không cần mật khẩu tài khoản sàn.','#16c784'],['Rủi ro có trần','Khối lượng gợi ý theo ¼ Kelly, tối đa 2% vốn mỗi lệnh.','#b15cff'],['Công thức minh bạch','Bayes, EV và Monte Carlo hiện rõ cách tính, tự kiểm tra được.','#b6d6ff'],['Ghi rõ dữ liệu mô phỏng','Số nào là mô phỏng đều được ghi chú, không trộn với kết quả thật.','#ff6b9a'],['Kỷ luật trước lợi nhuận','Khoá lệnh khi thua 2 lần liên tiếp, nhắc đứng ngoài trước tin đỏ.','#d6fe51']];
 const tc=r=>`<div class="glass tc spot" style="--acc:${r[2]}"><div class="who"><span>✓</span><div><b>${r[0]}</b><i>CAM KẾT</i></div></div><p>${r[1]}</p><small>Cam kết TradeWise</small></div>`;
 $('m1').innerHTML=[...RV,...RV].map(tc).join('');const RV2=[...RV.slice(3),...RV.slice(0,3)];$('m2').innerHTML=[...RV2,...RV2].map(tc).join('');
 const PL=[['Starter','S',490000,'Bắt đầu giao dịch có kỷ luật.',['Máy tính xác suất','Nhật ký 50 lệnh/tháng','2 playbook cơ bản']],['Pro','P',1290000,'Cho trader nghiêm túc mỗi ngày.',['Mọi thứ của Starter','Order flow realtime','Monte Carlo không giới hạn','Cảnh báo tin đỏ'],1],['Elite','E',2990000,'Kèm mentor 1:1 và review lệnh.',['Mọi thứ của Pro','Mentor 1:1 hằng tuần','Review nhật ký','Cộng đồng VIP']]];
 let yearly=false;
-$('pgrid').innerHTML=PL.map((p,k)=>`<div class="glass pc spot ${p[5]?'hot':''}" style="--acc:${['#479ffa','#ffa16c','#d6fe51'][k]};--acc2:${['#b6d6ff','#ff6b9a','#16c784'][k]}">${p[5]?'<span class="badge">Phổ biến nhất</span>':''}<div class="hd"><span class="ic">${p[1]}</span>${p[0]}</div><div class="price" data-v="${p[2]}">0₫</div><p>${p[3]}</p><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn ${p[5]?'btn-or':'btn-gh'}" data-open>Chọn gói ${p[0]}</button></div>`).join('');
+$('pgrid').innerHTML=PL.map((p,k)=>`<div class="glass pc spot ${p[5]?'hot':''}" style="--acc:${['#479ffa','#b15cff','#d6fe51'][k]};--acc2:${['#b6d6ff','#ff6b9a','#16c784'][k]}">${p[5]?'<span class="badge">Phổ biến nhất</span>':''}<div class="hd"><span class="ic">${p[1]}</span>${p[0]}</div><div class="price" data-v="${p[2]}">0₫</div><p>${p[3]}</p><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn ${p[5]?'btn-or':'btn-gh'}" data-open>Chọn gói ${p[0]}</button></div>`).join('');
 function rollPrices(){document.querySelectorAll('.pc .price').forEach(el=>{const v=+el.dataset.v*(yearly?.8:1),from=+(el.dataset.cur||0),t0=performance.now();
   (function f(t){const q=Math.min(1,(t-t0)/900),e=1-Math.pow(1-q,3),x=Math.round((from+(v-from)*e)/1000)*1000;el.innerHTML=x.toLocaleString('vi-VN')+'₫ <small>/ tháng</small>';if(q<1)requestAnimationFrame(f);else el.dataset.cur=v})(t0)})}
 $('sw').onclick=()=>{yearly=!yearly;$('sw').classList.toggle('on',yearly);rollPrices()};

@@ -20,7 +20,7 @@ const it=(h,k,t,s)=>'<a class="twm-l" href="'+h+'">'+ic(k)+'<span><b>'+t+'</b><s
 const html='<div class="twm" id="twm" aria-hidden="true"><div class="twm-in">'+
  '<div class="twm-c twm-feat">'+
   '<a href="/backtest/" class="twm-f" style="--c:#479ffa">'+ic('chart')+'<b>Backtest · Replay Lab</b><small>Replay charts candle by candle and practise entries, free.</small><em>Open Backtest →</em></a>'+
-  '<a href="https://app.jointradewise.com/tradewise-app/" class="twm-f" style="--c:#ffa16c">'+ic('phone')+'<b>TradeWise App</b><small>Trading journal and risk calculator on your phone.</small><em>See the App →</em></a>'+
+  '<a href="https://app.jointradewise.com/tradewise-app/" class="twm-f" style="--c:#b15cff">'+ic('phone')+'<b>TradeWise App</b><small>Trading journal and risk calculator on your phone.</small><em>See the App →</em></a>'+
  '</div>'+
  '<div class="twm-c" style="--c:#16c784"><h6>Trading</h6>'+it('/markets','pulse','Markets today','Heatmaps, prices and headlines')+it('/tools','calc','Free tools','9 calculators: size, risk, streaks')+it('/calendar','cal','Economic calendar','CPI, NFP, FOMC in your time zone')+it('/dashboard','grid','Dashboard demo','Sample journal and stats')+'</div>'+
  '<div class="twm-c" style="--c:#479ffa"><h6>Learn</h6>'+it('/academy','cap','Academy','Free course in 5 levels')+it('/blog','doc','Lessons','50+ articles for traders')+it('/glossary','book','Glossary','Trading terms, explained simply')+'</div>'+
