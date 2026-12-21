@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TradeWise — Trading Atelier</title>
+<meta name="description" content="TradeWise — chọn một setup, xác suất sẽ bước ra. Playbook giao dịch, máy tính xác suất và quy trình kỷ luật." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --ink:#1b1511; --ink2:#241c16; --cream:#f6efe4; --cream2:#efe5d6;
+  --gold:#c9a46a; --gold2:#e2c48f; --muted:#9a8b7a; --line:rgba(201,164,106,.35);
+  --up:#6fbf8e; --down:#d0715f;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--ink);color:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.serif{font-family:var(--serif)}
+.btn-line{display:inline-flex;align-items:center;gap:8px;border:1px solid currentColor;border-radius:999px;padding:9px 20px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;transition:.3s}
+.btn-line:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn-gold{background:linear-gradient(135deg,#d8b67c,#b88d4f);color:#1b1511;border-radius:999px;padding:12px 26px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 32px;transition:.4s;color:var(--nav,var(--cream))}
+.nav.scrolled{backdrop-filter:blur(12px);background:color-mix(in srgb,var(--navbg,#1b1511) 70%,transparent)}
+.logo{font-family:var(--serif);font-size:22px;line-height:1}
+.logo small{display:block;font-family:var(--sans);font-size:8px;letter-spacing:.35em;text-transform:uppercase;opacity:.7;margin-top:4px}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+.nav ul a{opacity:.75;transition:.3s}.nav ul a:hover{opacity:1;color:var(--gold)}
+
+/* HERO */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:radial-gradient(ellipse at 30% 40%,#3a2a1d 0%,#1b1511 60%)}
+.rail{position:absolute;top:84px;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold) 10%,var(--gold2) 50%,var(--gold) 90%,transparent);box-shadow:0 0 12px rgba(226,196,143,.5)}
+.dust{position:absolute;inset:0;pointer-events:none}
+.dust i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--gold2);opacity:.5;animation:float 9s linear infinite}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-120px);opacity:0}}
+.track{position:absolute;top:84px;left:0;display:flex;gap:46px;padding-left:44vw;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+.charm{position:relative;width:190px;flex:none;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:filter .8s,opacity .8s,transform 1s cubic-bezier(.7,0,.2,1);filter:blur(1.5px) brightness(.55);transform-origin:top center;animation:sway 6s ease-in-out infinite}
+.charm:nth-child(2n){animation-delay:-2s}.charm:nth-child(3n){animation-delay:-4s}
+@keyframes sway{0%,100%{rotate:-1.2deg}50%{rotate:1.2deg}}
+.charm .string{width:1px;height:60px;background:linear-gradient(var(--gold2),rgba(226,196,143,.2))}
+.charm .hook{width:10px;height:10px;border:1.5px solid var(--gold2);border-radius:50%;margin-top:-4px}
+.charm .body{width:190px;height:240px;border-radius:95px 95px 18px 18px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(6px)}
+.charm .body svg{width:150px;height:110px}
+.charm .body .nm{font-family:var(--serif);font-size:19px;margin-top:10px;text-align:center}
+.charm .body .tg{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+.charm.active{filter:none;transform:scale(1.32)}
+.hero-copy{position:absolute;left:4vw;bottom:15vh;max-width:420px;z-index:3}
+.hero-copy h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.6vw,64px);line-height:1.05;margin:14px 0 18px}
+.hero-copy h1 em{color:var(--gold2)}
+.hero-copy p{font-size:13px;line-height:1.7;color:#cbbba8;max-width:360px}
+.hero-copy .hint{margin-top:22px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.info{position:absolute;right:4vw;bottom:14vh;width:300px;z-index:3;border:1px solid var(--line);border-radius:18px;padding:24px;background:rgba(27,21,17,.55);backdrop-filter:blur(14px);transition:opacity .4s}
+.info.fade{opacity:0}
+.info h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margin:8px 0 6px}
+.info .desc{font-size:12px;color:#b9a994;line-height:1.6}
+.info .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+.info .stats b{display:block;font-family:var(--serif);font-size:22px;font-weight:500;color:var(--gold2)}
+.info .stats span{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.info .price{font-family:var(--serif);font-size:22px;margin-bottom:14px}
+.info .price small{font-family:var(--sans);font-size:10px;color:var(--muted);letter-spacing:.1em}
+.dots{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
+.dots button{width:8px;height:3px;border-radius:2px;background:rgba(226,196,143,.3);transition:.4s}
+.dots button.on{width:28px;background:var(--gold2)}
+.arrows{position:absolute;right:4vw;bottom:6vh;display:flex;gap:10px;z-index:3}
+.arrows button{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;color:var(--gold2)}
+.arrows button:hover{background:var(--gold);color:var(--ink)}
+
+/* DRAWER */
+.veil{position:fixed;inset:0;background:rgba(10,8,6,.55);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:.4s;z-index:80}
+.veil.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--cream);color:var(--ink);z-index:90;transform:translateX(100%);transition:transform .6s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid #e2d5c1;font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+.drawer header button{width:28px;height:28px;border:1px solid #cdbda5;border-radius:50%}
+.drawer .scroll{flex:1;overflow:auto;padding:20px 24px}
+.d-item{display:flex;gap:14px;align-items:center;padding-bottom:18px;border-bottom:1px solid #e2d5c1}
+.d-item .thumb{width:58px;height:58px;border-radius:29px 29px 8px 8px;background:var(--ink);display:grid;place-items:center}
+.d-item .thumb svg{width:44px;height:34px}
+.d-item h4{font-family:var(--serif);font-size:24px;font-weight:500}
+.d-item p{font-size:11px;color:#8a7a66}
+.grp{margin-top:20px}
+.grp>label{display:block;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#a0875f;margin-bottom:10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{border:1px solid #d8c9b2;border-radius:10px;padding:10px 6px;text-align:center;transition:.25s}
+.seg button b{display:block;font-family:var(--serif);font-size:18px;font-weight:500}
+.seg button span{font-size:10px;color:#8a7a66}
+.seg button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.seg button.on span{color:var(--gold2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid #d8c9b2;border-radius:999px;padding:7px 14px;font-size:11px;transition:.25s}
+.chips button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.drawer textarea{width:100%;border:1px solid #d8c9b2;border-radius:10px;background:#fbf7f0;padding:10px;font:inherit;font-size:12px;resize:none;height:70px}
+.drawer footer{border-top:1px solid #e2d5c1;padding:18px 24px;display:flex;justify-content:space-between;align-items:center}
+.drawer footer small{display:block;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#a0875f}
+.drawer footer b{font-family:var(--serif);font-size:30px;font-weight:500}
+.note-card{position:fixed;left:50%;top:50%;z-index:100;width:340px;padding:34px 28px;background:#fbf6ec;color:var(--ink);border-radius:6px;box-shadow:0 40px 80px rgba(0,0,0,.5);text-align:center;transform:translate(-50%,-40%) rotate(-6deg) scale(.8);opacity:0;pointer-events:none;transition:.7s cubic-bezier(.2,.8,.2,1)}
+.note-card.show{opacity:1;transform:translate(-50%,-50%) rotate(-4deg);pointer-events:auto}
+.note-card .mono{font-family:var(--serif);color:var(--gold);font-size:18px;letter-spacing:.2em}
+.note-card p{font-family:var(--serif);font-style:italic;font-size:26px;margin:14px 0;line-height:1.2}
+.note-card small{font-size:10px;color:#8a7a66;letter-spacing:.1em}
+
+/* SESSIONS (sticky scroll) */
+.sessions{position:relative;height:500vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;transition:background .9s,color .9s;background:var(--bg);color:var(--fg)}
+.stage .big{position:absolute;top:9vh;left:0;right:0;text-align:center;font-family:var(--serif);font-weight:400;font-size:clamp(70px,11vw,170px);line-height:1;color:var(--accent);transition:opacity .5s,transform .7s,color .9s}
+.stage .big.swap{opacity:0;transform:translateY(30px);filter:blur(6px)}
+.stage .visual{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:min(380px,60vw);transition:opacity .5s,transform .7s}
+.stage .visual.swap{opacity:0;transform:translate(-50%,-40%) scale(.9)}
+.stage .visual .frame{aspect-ratio:3/4;border-radius:190px 190px 20px 20px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--fg) 5%,transparent);display:flex;align-items:center;justify-content:center;padding:28px;box-shadow:0 40px 80px rgba(0,0,0,.18)}
+.stage .visual svg{width:100%}
+.stage .left{position:absolute;left:4vw;bottom:12vh;max-width:340px}
+.stage .left h3{font-family:var(--serif);font-weight:400;font-size:34px;margin:10px 0 6px}
+.stage .left p{font-size:12px;opacity:.7;line-height:1.6}
+.stage .left .pr{font-family:var(--serif);font-size:20px;margin:14px 0}
+.stage .side{position:absolute;right:4vw;top:50%;transform:translateY(-50%);list-style:none;text-align:right}
+.stage .side li{font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:7px 0;opacity:.45;transition:.4s;display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.stage .side li::after{content:"";width:14px;height:1px;background:currentColor;transition:.4s}
+.stage .side li.on{opacity:1;font-weight:600}.stage .side li.on::after{width:34px}
+.stage .thumbs{position:absolute;right:4vw;bottom:8vh;display:flex;gap:10px}
+.stage .thumbs div{width:68px;text-align:center;font-size:9px;opacity:.75}
+.stage .thumbs .t{height:88px;border-radius:34px 34px 8px 8px;background:color-mix(in srgb,var(--fg) 8%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);display:grid;place-items:center;margin-bottom:6px}
+.stage .thumbs .t svg{width:50px;height:40px}
+.stage .head{position:absolute;right:4vw;bottom:calc(8vh + 120px);font-size:9px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+
+/* BUILDER */
+.builder{background:var(--cream);color:var(--ink);padding:130px 4vw 110px;position:relative}
+.sec-title{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.4vw,60px);line-height:1.05;margin-top:12px}
+.sec-title em{color:#b28a4f}
+.bgrid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:40px;margin-top:40px;align-items:start}
+.factors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.factor{display:flex;gap:10px;align-items:center;background:#fbf7f0;border:1px solid #e6d9c5;border-radius:12px;padding:10px 12px;text-align:left;transition:.25s;position:relative}
+.factor .ic{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;background:#efe3cf}
+.factor b{display:block;font-size:12px;font-weight:500}
+.factor span{font-size:10px;color:#8a7a66}
+.factor.on{border-color:#b28a4f;background:#fff;box-shadow:0 8px 20px rgba(178,138,79,.15)}
+.factor.on .ic{background:var(--ink);color:var(--gold2)}
+.factor.neg .ic{background:#f3d9d2}
+.factor.neg.on .ic{background:#8a3a2b;color:#fff}
+.bchart{background:#fbf7f0;border:1px solid #e6d9c5;border-radius:160px 160px 18px 18px;padding:40px 18px 18px;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end}
+.bchart svg{width:100%}
+.gauge{font-family:var(--serif);font-size:64px;line-height:1;margin:8px 0}
+.result .row{display:flex;justify-content:space-between;font-size:12px;padding:9px 0;border-bottom:1px solid #e6d9c5}
+.result .row b{font-weight:600}
+.pos{color:#3f8a5c}.neg-t{color:#a5442f}
+.rr{display:flex;gap:8px;margin:10px 0 4px}
+.rr button{flex:1;border:1px solid #d8c9b2;border-radius:999px;padding:7px 0;font-size:11px}
+.rr button.on{background:var(--ink);color:var(--cream)}
+.bar{height:6px;border-radius:3px;background:#e6d9c5;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#b88d4f,#e2c48f);transition:width .6s}
+.verdict{margin-top:14px;font-family:var(--serif);font-style:italic;font-size:20px}
+.formula{font-size:10px;color:#8a7a66;margin-top:12px;line-height:1.6}
+
+/* CALENDAR */
+.calendar{background:var(--cream2);color:var(--ink);padding:120px 0 120px 4vw;overflow:hidden}
+.cal-row{display:flex;gap:28px;margin-top:40px;overflow-x:auto;padding:10px 4vw 20px 0;scroll-snap-type:x mandatory;scrollbar-width:none}
+.cal-row::-webkit-scrollbar{display:none}
+.arch{flex:none;width:260px;scroll-snap-align:start}
+.arch .a{height:330px;border-radius:130px 130px 14px 14px;background:linear-gradient(180deg,#fbf6ec,#efe2cd);border:1px solid #e0cfb4;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:transform .5s}
+.arch:hover .a{transform:translateY(-8px)}
+.arch .a svg{width:78%}
+.arch .tag{z-index:2;position:absolute;top:30px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--gold2);font-size:8px;letter-spacing:.2em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.arch small{display:block;margin-top:14px;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#a0875f}
+.arch h4{font-family:var(--serif);font-weight:400;font-size:28px;margin:4px 0}
+.arch p{font-size:11px;color:#8a7a66;line-height:1.5}
+
+/* PROCESS */
+.process{background:var(--ink);padding:130px 4vw 100px;position:relative;overflow:hidden}
+.process .top{text-align:center}
+.process .top .sec-title em{color:var(--gold2)}
+.steps{position:relative;max-width:980px;margin:70px auto 0}
+.steps svg.thread{position:absolute;left:50%;top:0;height:100%;width:120px;transform:translateX(-50%);overflow:visible}
+.step{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center;margin-bottom:90px;opacity:0;transform:translateY(40px);transition:1s}
+.step.in{opacity:1;transform:none}
+.step:nth-child(odd) .pic{order:2}
+.step .pic{height:300px;border-radius:150px 150px 16px 16px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 30%,#3a2a1d,#1f1813);display:flex;align-items:center;justify-content:center;padding:30px}
+.step .pic svg{width:100%}
+.step .time{font-family:var(--serif);font-size:64px;color:var(--gold2);line-height:1}
+.step h4{font-family:var(--serif);font-weight:400;font-size:30px;margin:8px 0}
+.step p{font-size:12px;line-height:1.7;color:#b9a994;max-width:340px}
+
+footer.site{background:#140f0c;padding:70px 4vw 40px;color:#b9a994;border-top:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer.site h5{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+footer.site li{list-style:none;font-size:12px;padding:5px 0}
+footer.site .quote{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--cream);line-height:1.25;margin-top:14px}
+.disc{margin-top:50px;padding-top:20px;border-top:1px solid rgba(201,164,106,.15);font-size:10px;line-height:1.6;color:#7c6e60}
+
+@media (max-width:900px){
+  .nav ul{display:none}
+  .bgrid{grid-template-columns:1fr}
+  .info{left:4vw;right:4vw;width:auto;bottom:4vh}
+  .hero-copy{display:none}
+  .charm.active{transform:scale(1.12)}
+  .track{padding-left:30vw}
+  .dots,.arrows{display:none}
+  .stage .side,.stage .thumbs,.stage .head{display:none}
+  .stage .visual{top:48%;width:56vw}
+  .step{grid-template-columns:1fr;gap:24px}.step:nth-child(odd) .pic{order:0}
+  .steps svg.thread{display:none}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#top" class="logo">TradeWise<small>Trading Atelier</small></a>
+  <ul>
+    <li><a href="#top">Bộ sưu tập</a></li>
+    <li><a href="#sessions">Theo phiên</a></li>
+    <li><a href="#builder">Tự build setup</a></li>
+    <li><a href="#calendar">Lịch thị trường</a></li>
+    <li><a href="#process">Xưởng phân tích</a></li>
+  </ul>
+  <button class="btn-line" data-open>Tham gia</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="dust" id="dust"></div>
+  <div class="rail"></div>
+  <div class="track" id="track"></div>
+  <div class="hero-copy">
+    <div class="eyebrow">Bộ sưu tập · Playbook treo</div>
+    <h1>Chọn một setup,<br><em>xác suất sẽ bước ra.</em></h1>
+    <p>Mỗi playbook là một chiến lược đã được kiểm chứng bằng dữ liệu: tỷ lệ thắng, R:R và kỳ vọng được đo trên hàng trăm lệnh thật.</p>
+    <div class="hint">← Kéo hoặc bấm để chọn · Bấm "Đăng ký" để vào xưởng →</div>
+  </div>
+  <div class="info" id="info"></div>
+  <div class="dots" id="dots"></div>
+  <div class="arrows"><button id="prev" aria-label="Trước">←</button><button id="next" aria-label="Sau">→</button></div>
+</section>
+
+<!-- SESSIONS -->
+<section class="sessions" id="sessions">
+  <div class="stage" id="stage">
+    <div class="big" id="sBig">Châu Á</div>
+    <div class="visual" id="sVis"><div class="frame" id="sFrame"></div></div>
+    <div class="left">
+      <div class="eyebrow" style="color:var(--accent)">Chọn theo phiên</div>
+      <h3 id="sTitle"></h3>
+      <p id="sDesc"></p>
+      <div class="pr" id="sStat"></div>
+      <button class="btn-line" data-open>Đặt playbook này</button>
+    </div>
+    <ul class="side" id="sSide"></ul>
+    <div class="head" id="sHead"></div>
+    <div class="thumbs" id="sThumbs"></div>
+  </div>
+</section>
+
+<!-- BUILDER -->
+<section class="builder" id="builder">
+  <div class="eyebrow" style="color:#a0875f">Tự build setup</div>
+  <h2 class="sec-title">Bạn chọn điều kiện,<br><em>ta tính xác suất.</em></h2>
+  <div class="bgrid">
+    <div class="factors" id="factors"></div>
+    <div class="bchart"><svg id="bSvg" viewBox="0 0 300 240"></svg></div>
+    <div class="result">
+      <div class="eyebrow" style="color:#a0875f">Xác suất thắng ước tính</div>
+      <div class="gauge" id="pOut">45%</div>
+      <div class="bar"><i id="pBar" style="width:45%"></i></div>
+      <div class="eyebrow" style="color:#a0875f;margin-top:22px">Tỷ lệ R:R</div>
+      <div class="rr" id="rr"></div>
+      <div class="row"><span>Xác suất nền (prior)</span><b id="rPrior">45%</b></div>
+      <div class="row"><span>Hệ số hợp lưu (LR tổng)</span><b id="rLR">×1.00</b></div>
+      <div class="row"><span>Kỳ vọng mỗi lệnh</span><b id="rEV">+0.35R</b></div>
+      <div class="row"><span>Kelly ¼ (rủi ro đề xuất)</span><b id="rKelly">0.5%</b></div>
+      <div class="verdict" id="verdict"></div>
+      <div style="display:flex;gap:10px;margin-top:18px">
+        <button class="btn-gold" data-open>Lưu setup</button>
+        <button class="btn-line" id="reset">Làm lại</button>
+      </div>
+      <p class="formula">Công thức: odds sau = odds nền × ∏ LR · EV = p·R − (1−p). Hệ số LR là ước lượng minh hoạ — hãy thay bằng thống kê từ nhật ký của chính BOSS.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<section class="calendar" id="calendar">
+  <div class="eyebrow" style="color:#a0875f">Lịch thị trường</div>
+  <h2 class="sec-title">Phiên nào,<br><em>setup nấy.</em></h2>
+  <div class="cal-row" id="calRow"></div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="top">
+    <div class="eyebrow">Xưởng phân tích</div>
+    <h2 class="sec-title">Một lệnh giao dịch<br><em>ra đời thế nào.</em></h2>
+  </div>
+  <div class="steps" id="steps">
+    <svg class="thread" preserveAspectRatio="none" viewBox="0 0 120 1000"><path d="M60 0 C 110 150, 10 300, 60 450 S 110 750, 60 1000" stroke="url(#gl)" stroke-width="1.5" fill="none"/><defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c48f" stop-opacity="0"/><stop offset=".15" stop-color="#e2c48f"/><stop offset=".85" stop-color="#e2c48f"/><stop offset="1" stop-color="#e2c48f" stop-opacity="0"/></linearGradient></defs></svg>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="fgrid">
+    <div>
+      <div class="logo" style="color:var(--cream)">TradeWise<small>Trading Atelier</small></div>
+      <div class="quote">"Không phải đoán đúng —<br>mà là đặt cược đúng xác suất."</div>
+    </div>
+    <div><h5>Bộ sưu tập</h5><ul><li>ICT Silver Bullet</li><li>Order Flow NQ</li><li>London Breakout</li><li>Gold Reversal</li></ul></div>
+    <div><h5>Công cụ</h5><ul><li>Máy tính xác suất</li><li>Nhật ký giao dịch</li><li>Lịch tin tức</li><li>Quản lý vốn</li></ul></div>
+    <div><h5>Liên hệ</h5><ul><li>Zalo · Telegram</li><li>TikTok · YouTube</li><li>Hỗ trợ 8:00–23:00</li></ul></div>
+  </div>
+  <p class="disc">Cảnh báo rủi ro: Giao dịch tài chính có rủi ro mất vốn cao. Các số liệu xác suất trên trang mang tính minh hoạ/giáo dục, kết quả quá khứ không đảm bảo kết quả tương lai. TradeWise không phải lời khuyên đầu tư. © 2026 TradeWise.</p>
+</footer>
+
+<!-- DRAWER -->
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Đăng ký">
+  <header><span>Đăng ký · TradeWise</span><button id="dClose" aria-label="Đóng">✕</button></header>
+  <div class="scroll">
+    <div class="d-item"><div class="thumb" id="dThumb"></div><div><h4 id="dName"></h4><p id="dSub"></p></div></div>
+    <div class="grp"><label>Gói</label><div class="seg" id="gPlan"></div></div>
+    <div class="grp"><label>Thị trường</label><div class="chips" id="gMkt"></div></div>
+    <div class="grp"><label>Thời hạn</label><div class="seg" id="gTerm"></div></div>
+    <div class="grp"><label>Kênh nhận tín hiệu</label><div class="chips" id="gCh"></div></div>
+    <div class="grp"><label>Lời nhắn cho mentor</label><textarea id="dMsg" placeholder="Mục tiêu của BOSS là gì? VD: đạt 60% winrate NQ trong 3 tháng."></textarea></div>
+  </div>
+  <footer><div><small>Tạm tính</small><b id="dTotal">0₫</b></div><button class="btn-gold" id="submit">Gửi đăng ký →</button></footer>
+</aside>
+<div class="note-card" id="note"><div class="mono">T · W</div><p>Chúc BOSS giao dịch kỷ luật, lợi nhuận bền vững!</p><small>— Đội ngũ TradeWise</small></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const {prev,next,dTotal,dThumb,dName,dSub,gPlan,gTerm,gMkt,gCh,drawer,veil,note,submit,dClose,sSide,sBig,sVis,sTitle,sDesc,sStat,sFrame,sHead,sThumbs,factors,rr,reset,pOut,pBar,rPrior,rLR,rEV,rKelly,verdict,bSvg,calRow,steps}=Object.fromEntries(["prev", "next", "dTotal", "dThumb", "dName", "dSub", "gPlan", "gTerm", "gMkt", "gCh", "drawer", "veil", "note", "submit", "dClose", "sSide", "sBig", "sVis", "sTitle", "sDesc", "sStat", "sFrame", "sHead", "sThumbs", "factors", "rr", "reset", "pOut", "pBar", "rPrior", "rLR", "rEV", "rKelly", "verdict", "bSvg", "calRow", "steps"].map(k=>[k,$(k)]));
+const fmt=n=>n.toLocaleString('vi-VN')+'₫';
+// seeded rng
+function rng(s){return()=>(s=(s*9301+49297)%233280)/233280}
+// candlestick svg
+function candles(seed,trend=1,w=150,h=110,n=16,col={up:'#6fbf8e',down:'#d0715f',wick:'rgba(226,196,143,.7)'}){
+  const r=rng(seed);let p=h*.6,out='';const cw=w/n;
+  for(let i=0;i<n;i++){
+    const o=p,c=o-(trend*(h/n)*.45)+(r()-.5)*h*.22,hi=Math.min(o,c)-r()*h*.08,lo=Math.max(o,c)+r()*h*.08;
+    const up=c<o,x=i*cw+cw/2;
+    out+=`<line x1="${x}" x2="${x}" y1="${Math.max(4,hi)}" y2="${Math.min(h-4,lo)}" stroke="${col.wick}" stroke-width="1"/>`;
+    out+=`<rect x="${x-cw*.3}" y="${Math.max(4,Math.min(o,c))}" width="${cw*.6}" height="${Math.max(2,Math.abs(o-c))}" rx="1" fill="${up?col.up:col.down}"/>`;
+    p=Math.max(h*.15,Math.min(h*.85,c));
+  }
+  return `<svg viewBox="0 0 ${w} ${h}">${out}</svg>`;
+}
+
+// ===== HERO =====
+const books=[
+ {n:'ICT Silver Bullet',t:'NQ · 10:00–11:00 NY',d:'Quét thanh khoản → FVG trong khung 1 giờ vàng. Setup cốt lõi cho NQ.',wr:62,rr:2.5,ev:'+1.17R',price:1890000,seed:11,tr:1},
+ {n:'Order Flow NQ',t:'Footprint · Delta',d:'Đọc delta, absorption và imbalance để vào lệnh sát điểm đảo chiều.',wr:58,rr:2.0,ev:'+0.74R',price:2290000,seed:23,tr:-1},
+ {n:'London Breakout',t:'FX · 14:00–16:00 VN',d:'Phá vỡ biên phiên Á với xác nhận volume, dừng lỗ dưới biên.',wr:54,rr:2.2,ev:'+0.73R',price:1490000,seed:37,tr:1},
+ {n:'Gold Reversal',t:'XAUUSD · H1/M5',d:'Đảo chiều tại vùng thanh khoản ngày, kết hợp phân kỳ và SMT.',wr:57,rr:3.0,ev:'+1.28R',price:2490000,seed:51,tr:-1},
+ {n:'Asia Range Fade',t:'Phiên Á · biên độ hẹp',d:'Bán đỉnh/mua đáy biên Á khi biến động thấp, chốt lời giữa biên.',wr:66,rr:1.2,ev:'+0.45R',price:990000,seed:64,tr:1},
+ {n:'NY PM Continuation',t:'NQ · 13:30–15:00 NY',d:'Tiếp diễn xu hướng phiên chiều sau pullback về OTE 62–79%.',wr:55,rr:2.4,ev:'+0.87R',price:1690000,seed:78,tr:1},
+];
+const track=document.getElementById('track'),dots=document.getElementById('dots'),info=document.getElementById('info');
+books.forEach((b,i)=>{
+  track.insertAdjacentHTML('beforeend',`<div class="charm" data-i="${i}"><div class="string"></div><div class="hook"></div><div class="body">${candles(b.seed,b.tr)}<div class="nm">${b.n}</div><div class="tg">Winrate ${b.wr}%</div></div></div>`);
+  dots.insertAdjacentHTML('beforeend',`<button data-i="${i}" aria-label="${b.n}"></button>`);
+});
+let cur=0,timer;
+function show(i){
+  cur=(i+books.length)%books.length;const b=books[cur];
+  const step=190+46;track.style.transform=`translateX(${-cur*step}px)`;
+  track.querySelectorAll('.charm').forEach((c,k)=>c.classList.toggle('active',k===cur));
+  dots.querySelectorAll('button').forEach((d,k)=>d.classList.toggle('on',k===cur));
+  info.classList.add('fade');
+  setTimeout(()=>{info.innerHTML=`<div class="eyebrow">${String(cur+1).padStart(2,'0')} / ${String(books.length).padStart(2,'0')} · ${b.t}</div><h3>${b.n}</h3><p class="desc">${b.d}</p><div class="stats"><div><b>${b.wr}%</b><span>Winrate</span></div><div><b>1:${b.rr}</b><span>R:R</span></div><div><b>${b.ev}</b><span>Kỳ vọng</span></div></div><div class="price">${fmt(b.price)} <small>/ THÁNG</small></div><button class="btn-line" data-open>Đăng ký gói này</button>`;info.classList.remove('fade')},250);
+  clearInterval(timer);timer=setInterval(()=>show(cur+1),6000);
+}
+track.addEventListener('click',e=>{const c=e.target.closest('.charm');if(c)show(+c.dataset.i)});
+dots.addEventListener('click',e=>{if(e.target.dataset.i)show(+e.target.dataset.i)});
+prev.onclick=()=>show(cur-1);next.onclick=()=>show(cur+1);
+let sx=null;document.querySelector('.hero').addEventListener('pointerdown',e=>sx=e.clientX);
+document.querySelector('.hero').addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)show(cur+(e.clientX<sx?1:-1));sx=null});
+show(0);
+const dust=document.getElementById('dust');
+for(let i=0;i<40;i++)dust.insertAdjacentHTML('beforeend',`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${-Math.random()*9}s;animation-duration:${6+Math.random()*8}s"></i>`);
+
+// ===== DRAWER =====
+const plans=[{n:'Cơ bản',s:'1 playbook',m:1},{n:'Pro',s:'3 playbook',m:1.8},{n:'Elite',s:'Tất cả + 1:1',m:3}];
+const terms=[{n:'1 tháng',s:'Giá gốc',m:1,k:1},{n:'3 tháng',s:'−10%',m:3,k:.9},{n:'12 tháng',s:'−25%',m:12,k:.75}];
+const mkts=['NQ','ES','XAUUSD','EURUSD','BTC'],chs=['Telegram','Zalo','Email'];
+const st={plan:1,term:0,mkt:new Set(['NQ']),ch:new Set(['Telegram'])};
+function seg(el,arr,key){el.innerHTML=arr.map((a,i)=>`<button data-i="${i}" class="${st[key]===i?'on':''}"><b>${a.n}</b><span>${a.s}</span></button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[key]=+b.dataset.i;seg(el,arr,key);total()}}
+function chips(el,arr,key){el.innerHTML=arr.map(a=>`<button class="${st[key].has(a)?'on':''}">${a}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.textContent;st[key].has(v)?st[key].size>1&&st[key].delete(v):st[key].add(v);chips(el,arr,key);total()}}
+function total(){const b=books[cur];const extra=Math.max(0,st.mkt.size-1)*290000;const t=Math.round((b.price*plans[st.plan].m+extra)*terms[st.term].m*terms[st.term].k/1000)*1000;dTotal.textContent=fmt(t)}
+function openD(){const b=books[cur];dThumb.innerHTML=candles(b.seed,b.tr,150,110,10);dName.textContent=b.n;dSub.textContent=`${b.t} · Winrate ${b.wr}%`;seg(gPlan,plans,'plan');seg(gTerm,terms,'term');chips(gMkt,mkts,'mkt');chips(gCh,chs,'ch');total();drawer.classList.add('open');veil.classList.add('open')}
+function closeD(){drawer.classList.remove('open');veil.classList.remove('open');note.classList.remove('show')}
+document.addEventListener('click',e=>{if(e.target.closest('[data-open]'))openD()});
+dClose.onclick=closeD;veil.onclick=closeD;
+submit.onclick=()=>{drawer.classList.remove('open');note.classList.add('show');setTimeout(closeD,3200)};
+
+// ===== SESSIONS =====
+const ses=[
+ {k:'Châu Á',bg:'#14181f',fg:'#e8e4dc',ac:'#c9b48a',nav:'#e8e4dc',t:'Biên độ hẹp, tâm thế rộng.',d:'06:00–14:00 VN · Thanh khoản thấp, thích hợp fade biên và đánh dấu đỉnh/đáy cho phiên sau.',s:'Winrate TB 66% · R:R 1:1.2',seed:101,tr:.2},
+ {k:'London',bg:'#f3ede2',fg:'#1b1511',ac:'#a98552',nav:'#1b1511',t:'Mở cửa là phá vỡ.',d:'14:00–17:00 VN · Phá biên phiên Á, Judas swing và xu hướng của ngày bắt đầu hình thành.',s:'Winrate TB 54% · R:R 1:2.2',seed:202,tr:1},
+ {k:'New York',bg:'#2a1414',fg:'#f3e6dc',ac:'#d8b67c',nav:'#f3e6dc',t:'Ba mươi phút, một quyết định.',d:'20:30–23:00 VN · Killzone mạnh nhất cho NQ/ES. Silver Bullet 10:00–11:00 NY.',s:'Winrate TB 62% · R:R 1:2.5',seed:303,tr:-1},
+ {k:'Tin tức',bg:'#e7ebee',fg:'#1d2329',ac:'#9aa6b0',nav:'#1d2329',t:'Đứng ngoài cũng là một vị thế.',d:'CPI · NFP · FOMC · Biến động cực đoan, trượt giá cao. Chỉ giao dịch sau khi nến tin đóng.',s:'Rủi ro ×2.4 · Giảm size 50%',seed:404,tr:0},
+ {k:'Cuối tuần',bg:'#f4ead6',fg:'#2a2015',ac:'#b8924f',nav:'#2a2015',t:'Nghỉ ngơi, rà soát, phát lộc.',d:'Thứ 7 & CN · Backtest, viết nhật ký, đo lại xác suất từng setup trước tuần mới.',s:'+12% kỷ luật · −30% lệnh cảm xúc',seed:505,tr:.6},
+];
+const stage=document.getElementById('stage'),nav=document.getElementById('nav');
+sSide.innerHTML=ses.map(s=>`<li>${s.k}</li>`).join('');
+let si=-1;
+function setS(i){
+  if(i===si)return;si=i;const s=ses[i];
+  stage.style.setProperty('--bg',s.bg);stage.style.setProperty('--fg',s.fg);stage.style.setProperty('--accent',s.ac);
+  sBig.classList.add('swap');sVis.classList.add('swap');
+  setTimeout(()=>{
+    sBig.textContent=s.k;sTitle.textContent=s.t;sDesc.textContent=s.d;sStat.textContent=s.s;
+    sFrame.innerHTML=candles(s.seed,s.tr,200,220,14,{up:s.ac,down:s.fg+'99',wick:s.fg+'66'});
+    sHead.textContent=`4 setup cho phiên ${s.k}`;
+    sThumbs.innerHTML=[0,1,2,3].map(k=>`<div><div class="t">${candles(s.seed+k*7,k%2?1:-1,60,48,7,{up:s.ac,down:s.fg+'88',wick:s.fg+'55'})}</div>${books[(i+k)%books.length].n.split(' ')[0]}</div>`).join('');
+    sBig.classList.remove('swap');sVis.classList.remove('swap');
+  },350);
+  sSide.querySelectorAll('li').forEach((l,k)=>l.classList.toggle('on',k===i));
+}
+setS(0);
+
+// ===== BUILDER =====
+const fac=[
+ {n:'Quét thanh khoản',s:'Sweep đỉnh/đáy',lr:1.45,ic:'◎'},
+ {n:'FVG / Imbalance',s:'Khoảng trống giá',lr:1.3,ic:'▭'},
+ {n:'Đúng Killzone',s:'London / NY AM',lr:1.35,ic:'◷'},
+ {n:'Cùng bias HTF',s:'H4 / Daily',lr:1.5,ic:'↗'},
+ {n:'SMT Divergence',s:'NQ vs ES',lr:1.25,ic:'⇅'},
+ {n:'Delta xác nhận',s:'Order flow',lr:1.3,ic:'Δ'},
+ {n:'OTE 62–79%',s:'Fibonacci',lr:1.15,ic:'φ'},
+ {n:'Volume Profile',s:'POC / VAH / VAL',lr:1.2,ic:'▥'},
+ {n:'Trước tin đỏ',s:'CPI · FOMC · NFP',lr:.55,ic:'!',neg:1},
+ {n:'Đã thua 2 lệnh',s:'Trạng thái cảm xúc',lr:.7,ic:'✕',neg:1},
+];
+const sel=new Set([0,2]);let RR=2;const PRIOR=.45;
+factors.innerHTML=fac.map((f,i)=>`<button class="factor ${f.neg?'neg':''}" data-i="${i}"><span class="ic">${f.ic}</span><span><b>${f.n}</b><span>${f.s} · LR ×${f.lr}</span></span></button>`).join('');
+rr.innerHTML=[1,1.5,2,3,4].map(v=>`<button data-v="${v}">1:${v}</button>`).join('');
+factors.onclick=e=>{const b=e.target.closest('.factor');if(!b)return;const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);calc()};
+rr.onclick=e=>{if(e.target.dataset.v){RR=+e.target.dataset.v;calc()}};
+reset.onclick=()=>{sel.clear();RR=2;calc()};
+function calc(){
+  factors.querySelectorAll('.factor').forEach((b,i)=>b.classList.toggle('on',sel.has(i)));
+  rr.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===RR));
+  let lr=1;sel.forEach(i=>lr*=fac[i].lr);
+  const odds=PRIOR/(1-PRIOR)*lr;let p=odds/(1+odds);p=Math.min(p,.85);
+  const ev=p*RR-(1-p),kelly=Math.max(0,(p*RR-(1-p))/RR)/4;
+  pOut.textContent=Math.round(p*100)+'%';pBar.style.width=(p*100)+'%';
+  rPrior.textContent=Math.round(PRIOR*100)+'%';rLR.textContent='×'+lr.toFixed(2);
+  rEV.textContent=(ev>=0?'+':'')+ev.toFixed(2)+'R';rEV.className=ev>=0?'pos':'neg-t';
+  rKelly.textContent=(Math.min(kelly*100,2)).toFixed(2)+'%';
+  verdict.textContent=ev>0.8?'Setup A+ — được phép vào lệnh.':ev>0.2?'Setup ổn — vào size chuẩn.':ev>0?'Biên lợi thế mỏng — giảm size.':'Không có lợi thế — đứng ngoài.';
+  drawBuild(p);
+}
+function drawBuild(p){
+  // equity curve simulation 40 trades at prob p
+  const r=rng(Math.round(p*1000)+RR*7);let eq=0,pts=[[0,0]],mn=0,mx=0;
+  for(let i=1;i<=40;i++){eq+=r()<p?RR:-1;pts.push([i,eq]);mn=Math.min(mn,eq);mx=Math.max(mx,eq)}
+  const W=300,H=200,sx=i=>10+i*(W-20)/40,sy=v=>H-10-(v-mn)/((mx-mn)||1)*(H-40);
+  const d=pts.map((q,i)=>(i?'L':'M')+sx(q[0]).toFixed(1)+' '+sy(q[1]).toFixed(1)).join(' ');
+  const z=sy(0);
+  bSvg.innerHTML=`<text x="150" y="16" text-anchor="middle" font-family="Inter" font-size="9" letter-spacing="2" fill="#a0875f">MÔ PHỎNG 40 LỆNH · ${eq>=0?'+':''}${eq.toFixed(1)}R</text>
+  <line x1="10" x2="290" y1="${z}" y2="${z}" stroke="#d8c9b2" stroke-dasharray="3 4"/>
+  <path d="${d} L${sx(40)} ${H} L${sx(0)} ${H}Z" fill="url(#ga)" opacity=".5"/>
+  <path d="${d}" fill="none" stroke="#b28a4f" stroke-width="2" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.2s" fill="freeze"/></path>
+  <circle cx="${sx(40)}" cy="${sy(eq)}" r="4" fill="#1b1511"/>
+  <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c48f"/><stop offset="1" stop-color="#e2c48f" stop-opacity="0"/></linearGradient></defs>`;
+}
+calc();
+
+// ===== CALENDAR =====
+const cal=[
+ {m:'Hằng ngày · 06:00',n:'Biên phiên Á',p:'Đánh dấu Asia High/Low — mục tiêu thanh khoản cho London.',seed:7,tr:.1},
+ {m:'Hằng ngày · 14:00',n:'London Open',p:'Judas swing, phá biên giả rồi chạy theo bias ngày.',seed:8,tr:1,tag:'Đang hot'},
+ {m:'Hằng ngày · 21:00',n:'NY Silver Bullet',p:'Một giờ vàng cho NQ — FVG sau sweep.',seed:9,tr:-1},
+ {m:'Thứ 6 đầu tháng',n:'Non-Farm Payroll',p:'Đứng ngoài 15 phút đầu, giao dịch nhịp hồi.',seed:10,tr:-.5},
+ {m:'8 kỳ / năm',n:'FOMC',p:'Biến động hai chiều — chờ họp báo kết thúc.',seed:12,tr:.8},
+ {m:'Giữa tháng',n:'CPI',p:'Lạm phát quyết định hướng đi của chỉ số Mỹ.',seed:13,tr:1},
+ {m:'Cuối quý',n:'Rebalance quỹ',p:'Dòng tiền tái cân bằng, xu hướng dễ đảo chiều.',seed:14,tr:-1},
+];
+calRow.innerHTML=cal.map(c=>`<div class="arch"><div class="a">${c.tag?`<span class="tag">${c.tag}</span>`:''}${candles(c.seed,c.tr,200,240,12,{up:'#6a9b7a',down:'#c27b68',wick:'#8a7a66'})}</div><small>${c.m}</small><h4>${c.n}</h4><p>${c.p}</p></div>`).join('');
+
+// ===== PROCESS =====
+const proc=[
+ {t:'06:30',h:'Đọc bối cảnh lúc bình minh',p:'Lịch tin, bias Daily/H4, đánh dấu PDH/PDL và biên phiên Á trước khi uống cà phê.',seed:21,tr:.3},
+ {t:'14:00',h:'Chờ London lộ diện',p:'Quan sát sweep đầu phiên, xác định hướng đi thật của ngày — chưa vào lệnh vội.',seed:22,tr:1},
+ {t:'21:00',h:'Bắn một viên đạn bạc',p:'Đủ 3/5 điều kiện hợp lưu, xác suất ≥ 55%, R:R ≥ 1:2 mới bấm nút. Rủi ro 0.5–1%.',seed:23,tr:-1},
+ {t:'23:30',h:'Viết nhật ký, cập nhật xác suất',p:'Chụp chart, ghi cảm xúc, cập nhật winrate từng setup — dữ liệu hôm nay là prior của ngày mai.',seed:24,tr:.6},
+];
+steps.insertAdjacentHTML('beforeend',proc.map(s=>`<div class="step"><div class="pic">${candles(s.seed,s.tr,220,200,14)}</div><div><div class="time">${s.t}</div><h4>${s.h}</h4><p>${s.p}</p></div></div>`).join(''));
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.25});
+document.querySelectorAll('.step').forEach(s=>io.observe(s));
+
+// ===== SCROLL =====
+function onScroll(){
+  const y=scrollY;nav.classList.toggle('scrolled',y>40);
+  const sec=document.getElementById('sessions'),r=sec.getBoundingClientRect();
+  const prog=Math.min(.999,Math.max(0,-r.top/(sec.offsetHeight-innerHeight)));
+  if(r.top<=0&&r.bottom>0)setS(Math.floor(prog*ses.length));
+  // nav color by section under it
+  let c='#f6efe4',bg='#1b1511';
+  if(r.top<=60&&r.bottom>60){c=ses[si].nav;bg=ses[si].bg}
+  else for(const id of['builder','calendar']){const b=document.getElementById(id).getBoundingClientRect();if(b.top<=60&&b.bottom>60){c='#1b1511';bg='#f6efe4'}}
+  nav.style.setProperty('--nav',c);nav.style.setProperty('--navbg',bg);
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+</body>
+</html>
