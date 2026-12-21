@@ -828,7 +828,7 @@ function hsize(){DPR=Math.min(2,devicePixelRatio||1);HW=hero.clientWidth;HH=hero
 hsize();addEventListener('resize',hsize);
 hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mouse=[e.clientX-r.left,e.clientY-r.top]});
 hero.addEventListener('pointerleave',()=>mouse=null);
-function hdraw(t){if(!lastT)lastT=t;const dt=Math.min(64,t-lastT);lastT=t;shift+=dt*.012;if(shift>=CW){shift-=CW;cand.shift();cand.push(newCandle())}
+function hdraw(t){if(innerWidth<760&&(window.__hf=!window.__hf)){requestAnimationFrame(hdraw);return}if(!lastT)lastT=t;const dt=Math.min(64,t-lastT);lastT=t;shift+=dt*.012;if(shift>=CW){shift-=CW;cand.shift();cand.push(newCandle())}
   const vis=cand;let mn=Infinity,mx=-Infinity;for(const c of vis){mn=Math.min(mn,c.l);mx=Math.max(mx,c.h)}const pad=(mx-mn)*.15;mn-=pad;mx+=pad;
   const sy=v=>HH*.18+(1-(v-mn)/(mx-mn))*HH*.64;
   hx.clearRect(0,0,HW,HH);
