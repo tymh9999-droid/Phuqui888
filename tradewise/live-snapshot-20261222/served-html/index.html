@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<script>try{var t=localStorage.getItem("tw-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<head><script>window.TW_CC="US"</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TradeWise — Backtest miễn phí và nhật ký giao dịch</title>
+<meta name="description" content="TradeWise là phần mềm học tập: luyện backtest, ghi nhật ký giao dịch và tính rủi ro. Không phải sàn giao dịch, không nhận tiền gửi, không quản lý vốn." />
+<link rel="canonical" href="https://jointradewise.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="TradeWise" />
+<meta property="og:title" content="TradeWise — Free backtesting simulator and trading journal" />
+<meta property="og:description" content="TradeWise is educational software: practise backtesting, journal your trades and calculate risk. Not a broker or exchange, no deposits, no managed funds." />
+<meta property="og:url" content="https://jointradewise.com/" />
+<meta property="og:image" content="https://jointradewise.com/og-cover.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600;1,700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>:root{--neo:#f5f5f5;--neo2:#ffffff;--neo-rgb:245,245,245;--neo-ink:#0b0b0b}html[data-theme=light],html[data-theme="light"]{--neo:#0b0b0b;--neo2:#2a2a2a;--neo-rgb:11,11,11;--neo-ink:#ffffff}
+
+:root{
+  --bg:#0b0b0b;--card:rgba(var(--ink),.035);--card2:rgba(var(--ink),.06);
+  --bd:rgba(var(--ink),.08);--bd2:rgba(var(--ink),.14);
+  --tx:#ffffff;--ink:255,255,255;--surf:19,19,19;--sh:0,0,0;--mu:#868f97;--mu2:#525252;
+  --vi:#cccccc;--vi2:#cccccc;--vi3:#e6e6e6;--or:#cccccc;--or2:#ffffff;
+  --gr:#16c784;--rd:#ea3943;--glow:255,255,255;
+  --h:'Inter',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--b);background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.up{color:var(--gr)}.dn{color:var(--rd)}
+.mono{font-family:var(--m)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--bd2);border-radius:999px;font-size:11px;color:var(--mu);background:var(--card)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.h2{font-family:var(--h);font-weight:700;font-size:clamp(30px,4vw,50px);line-height:1.1;letter-spacing:-.02em;background:linear-gradient(90deg,var(--tx) 40%,#868f97);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:50px}
+.sec-head p{color:var(--mu);max-width:560px;font-size:15px;line-height:1.6}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:14px;transition:.3s}
+.btn-vi{background:linear-gradient(135deg,#262626,#2e2e2e);box-shadow:0 10px 30px -8px rgba(255,255,255,.7),inset 0 1px 0 rgba(var(--ink),.25)}
+.btn-vi:hover{transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(255,255,255,.9)}
+.btn-gh{border:1px solid var(--bd2);background:var(--card)}
+.btn-gh:hover{background:var(--card2)}
+.btn-or{background:linear-gradient(135deg,#262626,#ffffff);box-shadow:0 10px 30px -8px rgba(255,255,255,.7)}
+.glass{background:linear-gradient(180deg,rgba(var(--ink),.05),rgba(var(--ink),.015));border:1px solid var(--bd);border-radius:20px;backdrop-filter:blur(16px);position:relative;overflow:hidden}
+.glass.spot::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(var(--glow),.14),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.glass.spot:hover::before{opacity:1}
+.rv{opacity:0;transform:translateY(40px);filter:blur(8px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1),filter 1s}
+.rv.in{opacity:1;transform:none;filter:none}
+.coin{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;color:var(--tx);flex:none}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;transition:.4s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.nav.sc{background:rgba(11,11,11,.7);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.logo{display:inline-flex;align-items:center;gap:.6em;font-family:var(--h);font-weight:700;font-size:18px;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.logo .mk{flex:none;width:1.9em;height:1.9em;border-radius:.55em;display:flex;align-items:flex-end;justify-content:center;gap:.13em;padding:.45em .42em;background:linear-gradient(135deg,#1f1f1f,#cccccc);box-shadow:0 6px 18px -6px rgba(255,255,255,.8),inset 0 1px 0 rgba(255,255,255,.3)}
+.logo .mk b{width:.26em;border-radius:.13em;background:#fff;transform-origin:bottom;animation:eq 1.6s ease-in-out infinite}
+.logo .mk b:nth-child(1){height:45%}.logo .mk b:nth-child(2){height:72%;animation-delay:-.4s}.logo .mk b:nth-child(3){height:100%;animation-delay:-.8s}
+@keyframes eq{50%{transform:scaleY(.65)}}
+.logo .wm{color:var(--tx);display:flex;flex-direction:column;justify-content:center;gap:.28em}
+.logo .wm small{display:block;font-family:var(--b);font-weight:400;font-size:.55em;line-height:1;color:var(--mu);letter-spacing:.06em}
+.nav ul{display:flex;gap:4px;list-style:none;padding:5px;border:1px solid var(--bd);border-radius:999px;background:rgba(var(--ink),.02)}
+.nav ul a{display:block;padding:8px 15px;border-radius:999px;font-size:13px;color:var(--mu);transition:.3s}
+.nav ul a:hover,.nav ul a.on{color:var(--tx);background:var(--card2)}
+
+/* BG */
+.orbs{position:fixed;inset:0;pointer-events:none;z-index:0}
+.orbs i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.33;transition:background 1.2s}
+.orbs .o1{width:620px;height:620px;left:-160px;top:-200px;background:#262626;animation:drift 18s ease-in-out infinite}
+.orbs .o2{width:520px;height:520px;right:-160px;top:35%;background:#1a1a1a;animation:drift 22s ease-in-out infinite reverse}
+@keyframes drift{50%{transform:translate(80px,60px)}}
+main,footer{position:relative;z-index:1}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;padding:120px 0 50px;display:flex;align-items:center;overflow:hidden}
+#heroChart{position:absolute;inset:0;width:100%;height:100%;opacity:.55;-webkit-mask-image:linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(180deg,transparent,#000 25%,#000 75%,transparent)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;width:100%;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.hero h1{font-family:var(--h);font-weight:800;font-size:clamp(40px,5.6vw,74px);line-height:1.02;letter-spacing:-.035em;margin:22px 0}
+.swapw{display:inline-block;background:linear-gradient(#b15cff,#b15cff);-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .45s,filter .45s,transform .45s}
+.swapw.out{opacity:0;filter:blur(12px);transform:translateY(18px)}
+.hero p.lead{color:var(--lead,#a9a3bd);font-size:17px;line-height:1.65;max-width:480px}
+.hero .cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.trust{display:flex;align-items:center;gap:14px;margin-top:36px;font-size:13px;color:var(--mu)}
+.trust .av{display:flex}.trust .av span{width:32px;height:32px;border-radius:50%;border:2px solid var(--bg);margin-left:-8px;display:grid;place-items:center;font-size:11px;font-weight:700}
+.trust b{color:var(--tx)}
+.xhint{position:absolute;left:24px;bottom:24px;font-family:var(--m);font-size:11px;color:var(--mu2);z-index:2}
+.pf{padding:26px;border-radius:28px;box-shadow:0 40px 100px -20px rgba(91,33,182,.55);animation:bob 7s ease-in-out infinite;background:rgba(19,19,19,.72)}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.pf .top{display:flex;justify-content:space-between;align-items:flex-start}
+.pf .lbl{font-size:13px;color:var(--vi3);display:flex;align-items:center;gap:8px}
+.pf .val{font-family:var(--h);font-size:42px;font-weight:700;letter-spacing:-.02em;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.pf .chg{font-weight:600;font-variant-numeric:tabular-nums}
+.pf .sel{border:1px solid var(--bd2);border-radius:12px;padding:8px 12px;font-size:12px}
+.pf svg.main{width:100%;height:190px;margin-top:10px;overflow:visible}
+.pftip{position:absolute;z-index:3;top:0;left:0;padding:8px 12px;border-radius:12px;background:#fff;color:#120d1e;font-size:11px;pointer-events:none;transform:translate(-50%,-120%);transition:left .25s cubic-bezier(.2,.8,.2,1),top .25s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:nowrap}
+.pftip small{display:block;color:#868f97}.pftip b{font-size:13px;font-variant-numeric:tabular-nums}
+.pftip::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:#fff;transform:translateX(-50%) rotate(45deg)}
+.tabs{display:flex;justify-content:space-between;margin-top:10px;position:relative}
+.tabs button{position:relative;z-index:1;flex:1;padding:8px 0;font-size:12px;font-weight:600;color:var(--mu);transition:color .3s}
+.tabs button.on{color:var(--tx)}
+.tabs .ind{position:absolute;top:0;bottom:0;border-radius:10px;background:linear-gradient(135deg,#1f1f1f,#cccccc);box-shadow:0 6px 20px -4px rgba(255,255,255,.8);transition:left .5s cubic-bezier(.7,0,.2,1),width .5s}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.kpi{padding:12px;border-radius:14px;background:rgba(var(--ink),.03);border:1px solid var(--bd)}
+.kpi span{font-size:10px;color:var(--mu)}.kpi b{display:block;font-family:var(--h);font-size:16px;margin-top:4px;font-variant-numeric:tabular-nums}
+
+/* TICKER */
+.ticker{border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);background:rgba(var(--ink),.015);overflow:hidden;white-space:nowrap;position:relative;z-index:1}
+.ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2}
+.ticker::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.ticker::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.ticker .row{display:inline-flex;animation:mq 40s linear infinite}
+.ticker .it{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-right:1px solid var(--bd);font-size:13px;font-variant-numeric:tabular-nums}
+.ticker .it b{font-weight:600}.ticker .it span{color:var(--mu)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.flash-up{animation:fu .8s}.flash-dn{animation:fd .8s}
+@keyframes fu{0%{color:var(--gr);text-shadow:0 0 12px var(--gr)}}
+@keyframes fd{0%{color:var(--rd);text-shadow:0 0 12px var(--rd)}}
+
+/* TRUST */
+.trustbar{padding:46px 0;border-bottom:1px solid var(--bd);position:relative;z-index:1}
+.tgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;align-items:center}
+.tb b{display:block;font-family:var(--h);font-size:34px;font-weight:700;letter-spacing:-.02em;background:linear-gradient(var(--tx),var(--tx));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.tb span{font-size:12px;color:var(--mu)}
+.tb.sec{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--bd2);border-radius:16px;background:var(--card)}
+.tb.sec svg{width:34px;height:34px;flex:none;stroke:var(--gr);fill:none;stroke-width:1.6;filter:drop-shadow(0 0 8px rgba(22,199,132,.6))}
+/* 3D MARKET RING */
+.ringsec{padding:120px 0 80px;overflow:hidden}
+.stage3d{position:relative;height:440px;perspective:1300px;cursor:grab;touch-action:pan-y;user-select:none}
+.stage3d:active{cursor:grabbing}
+.floor{position:absolute;left:50%;bottom:10px;width:760px;height:140px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.35),transparent 65%);filter:blur(10px)}
+.carousel{position:absolute;left:50%;top:40px;width:250px;height:330px;margin-left:-125px;transform-style:preserve-3d}
+.mc{position:absolute;inset:0;padding:20px;border-radius:22px;backface-visibility:hidden;background:linear-gradient(180deg,rgba(30,24,46,.92),rgba(12,10,20,.95));border:1px solid var(--bd2);box-shadow:0 30px 70px -20px rgba(0,0,0,.8);transition:box-shadow .5s,border-color .5s}
+.mc.front{border-color:rgba(var(--c),.6);box-shadow:0 30px 90px -20px rgba(var(--c),.7)}
+.mc .hd{display:flex;align-items:center;gap:12px}
+.mc .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:800;border:1px solid var(--bd2)}
+.mc .hd small{display:block;color:var(--mu);font-size:11px}.mc .hd b{font-size:15px}
+.mc .pr{margin-top:16px;font-size:11px;color:var(--mu);border-left:2px solid rgb(var(--c));padding-left:10px}
+.mc .pr b{display:block;font-family:var(--h);font-size:26px;color:var(--tx);margin-top:4px;font-variant-numeric:tabular-nums}
+.mc .ch{display:inline-flex;margin-top:10px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.mc .ch.up{background:rgba(22,199,132,.12)}.mc .ch.dn{background:rgba(234,57,67,.12)}
+.mc svg{width:100%;height:80px;margin-top:8px;overflow:visible}
+.mc .prob{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);margin-top:8px;padding-top:10px;border-top:1px solid var(--bd)}
+.mc .prob b{color:var(--tx)}
+.ringnav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:6px}
+.rbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--bd2);background:var(--card);transition:.3s}
+.rbtn:hover{background:var(--vi);border-color:var(--vi)}
+.ringinfo{font-family:var(--m);font-size:12px;color:var(--mu);min-width:220px;text-align:center}
+.ringinfo b{color:var(--tx)}
+
+/* GAME */
+.game{padding:110px 0}
+.gbox{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+.gchart{padding:20px}
+.gchart .bar{display:flex;justify-content:space-between;align-items:center;font-family:var(--m);font-size:12px;color:var(--mu)}
+.gchart svg{width:100%;height:330px;margin-top:10px;display:block}
+.gside{padding:24px;display:flex;flex-direction:column;gap:14px}
+.gbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gbtn{padding:18px 0;border-radius:14px;font-family:var(--h);font-size:18px;font-weight:700;transition:.25s;border:1px solid}
+.gbtn.l{color:var(--gr);border-color:rgba(22,199,132,.5);background:rgba(22,199,132,.08)}
+.gbtn.s{color:var(--rd);border-color:rgba(234,57,67,.5);background:rgba(234,57,67,.08)}
+.gbtn.l:hover{background:var(--gr);color:#04140d;box-shadow:0 0 30px -4px var(--gr)}
+.gbtn.s:hover{background:var(--rd);color:#1a0505;box-shadow:0 0 30px -4px var(--rd)}
+.gbtn:disabled{opacity:.35;pointer-events:none}
+.gstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gstats div{padding:12px;border-radius:12px;border:1px solid var(--bd);background:rgba(var(--ink),.02);text-align:center}
+.gstats b{display:block;font-family:var(--h);font-size:22px;font-variant-numeric:tabular-nums}
+.gstats span{font-size:10px;color:var(--mu)}
+.gmsg{min-height:62px;padding:14px;border-radius:12px;font-size:14px;line-height:1.5;background:rgba(var(--ink),.03);border:1px solid var(--bd);transition:.4s}
+.gmsg.win{background:rgba(22,199,132,.1);border-color:rgba(22,199,132,.4)}
+.gmsg.lose{background:rgba(234,57,67,.1);border-color:rgba(234,57,67,.4)}
+.ginsight{font-size:12px;color:var(--mu);line-height:1.6}
+.conf{position:fixed;width:8px;height:12px;z-index:200;pointer-events:none;border-radius:2px;animation:conf 1.4s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes conf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+
+/* SCENES */
+.scenes{position:relative;height:460vh}
+.stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.stage .glowbg{position:absolute;left:60%;top:55%;width:900px;height:600px;transform:translate(-50%,-50%);border-radius:50%;filter:blur(120px);opacity:.25;background:rgb(var(--sc,255,255,255));transition:background 1s}
+.stage .wrap{position:relative;width:100%;display:grid;grid-template-columns:.8fr 1.4fr;gap:40px;align-items:center}
+.giant{font-family:var(--h);font-weight:800;font-size:clamp(40px,5.4vw,78px);line-height:.98;letter-spacing:-.04em;transition:opacity .45s,filter .45s,transform .6s}
+.giant.out{opacity:0;filter:blur(14px);transform:translateY(30px)}
+.giant em{font-style:normal;color:rgb(var(--sc,255,255,255));transition:color 1s}
+.stage .desc{color:var(--mu);margin:18px 0 26px;line-height:1.6;max-width:360px;transition:opacity .45s}
+.stage .desc.out{opacity:0}
+.prog{height:3px;border-radius:3px;background:var(--bd);overflow:hidden;max-width:300px;margin-bottom:20px}
+.prog i{display:block;height:100%;width:0;background:rgb(var(--sc));box-shadow:0 0 10px rgb(var(--sc))}
+.snav{list-style:none;display:flex;flex-direction:column;gap:4px}
+.snav li{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mu2);transition:.4s;padding:4px 0}
+.snav li::before{content:"";width:16px;height:2px;border-radius:2px;background:currentColor;transition:.4s}
+.snav li.on{color:var(--tx)}.snav li.on::before{width:40px;background:rgb(var(--sc));box-shadow:0 0 10px rgb(var(--sc))}
+.dash{display:grid;grid-template-columns:190px 1fr;min-height:480px;border-radius:24px;box-shadow:0 50px 120px -30px rgba(0,0,0,.9);background:rgba(12,10,18,.8)}
+.side{border-right:1px solid var(--bd);padding:20px 14px;background:rgba(0,0,0,.25)}
+.side .hi{font-family:var(--h);font-size:17px;font-weight:600;margin:18px 4px 4px;line-height:1.2}
+.side small{color:var(--mu2);font-size:10px;margin-left:4px}
+.side .grp{font-size:10px;color:var(--mu2);margin:16px 4px 6px}
+.side .itm{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:12px;color:var(--mu);position:relative;transition:.4s;border:1px solid transparent}
+.side .itm.on{color:var(--tx);background:var(--card2);border-color:var(--bd2)}
+.side .itm.on::after{content:"";position:absolute;right:10px;width:2px;height:12px;background:#fff;border-radius:2px}
+.side .itm svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6}
+.dmain{padding:20px;position:relative}
+.dmain .crumb{font-size:12px;color:var(--mu);display:flex;justify-content:space-between;align-items:center}
+.dmain .crumb b{color:var(--tx);font-weight:500}
+.dmain .srch{border:1px solid var(--bd);border-radius:10px;padding:7px 12px;font-size:11px;color:var(--mu2);width:150px}
+.panel{position:absolute;inset:64px 20px 20px;opacity:0;transform:translateY(20px) scale(.98);filter:blur(6px);transition:.6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.panel.on{opacity:1;transform:none;filter:none;pointer-events:auto}
+.mini-t{font-size:11px;color:var(--mu);display:flex;align-items:center;gap:6px}
+.mini-t::before{content:"";width:6px;height:6px;border-radius:50%;background:rgb(var(--sc));box-shadow:0 0 8px rgb(var(--sc));animation:pulse 1.6s infinite}
+.ptitle{font-family:var(--h);font-size:24px;font-weight:700;margin:6px 0 14px;letter-spacing:-.02em}
+.hold{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:14px;background:rgba(var(--ink),.025);border:1px solid var(--bd);margin-bottom:7px;font-size:12px}
+.hold .ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:rgba(255,255,255,.18);color:var(--vi3)}
+.hold .nmx{flex:1}.hold .nmx b{display:block}.hold .nmx small{color:var(--mu2)}
+.hold svg{width:110px;height:30px}
+.hold .v{text-align:right;font-variant-numeric:tabular-nums}.hold .v b{display:block}
+.bars{display:flex;align-items:flex-end;gap:5px;height:150px;margin-top:6px}
+.bars i{flex:1;border-radius:4px 4px 0 0;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.ofgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.ofbox{border:1px solid var(--bd);border-radius:14px;padding:12px;background:rgba(var(--ink),.02)}
+.ladder div{display:grid;grid-template-columns:1fr 60px 1fr;font-size:11px;padding:3px 0;font-family:var(--m);position:relative}
+.ladder div span:nth-child(2){text-align:center;color:var(--mu)}
+.ladder .bb{position:absolute;top:2px;bottom:2px;border-radius:3px;opacity:.25;transition:width .6s}
+.jr{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd);font-size:12px}
+.jr .d{width:46px;color:var(--mu2)}.jr .s{flex:1}.jr .r{font-weight:700;width:60px;text-align:right}
+
+/* BENTO */
+.bento{padding:120px 0}
+.bgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.bx{padding:26px;border-radius:22px;--glow:255,255,255}
+.bx.og{border-color:rgba(255,255,255,.3);box-shadow:0 20px 60px -20px rgba(255,255,255,.35),inset 0 1px 0 rgba(var(--ink),.06)}
+.bx h3{font-family:var(--h);font-size:20px;font-weight:600}
+.bx p{color:var(--mu);font-size:13px;line-height:1.6;margin-top:8px}
+.b1{grid-column:span 3}.b2{grid-column:span 3}.b3,.b4,.b5{grid-column:span 2}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.minis div{border:1px solid var(--bd);border-radius:12px;padding:10px;background:rgba(0,0,0,.3);font-size:11px}
+.minis b{display:block;font-family:var(--h);font-size:16px;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.candles{width:100%;height:170px;margin-top:16px}
+.bignum{font-family:var(--h);font-size:52px;font-weight:800;letter-spacing:-.03em;margin-top:14px;background:linear-gradient(var(--tx),var(--tx));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.ring{color:var(--tx);width:120px;height:120px;margin:16px auto 0;display:block}
+
+/* BUILDER */
+.builder{padding:110px 0}
+.bld{display:grid;grid-template-columns:1.15fr 1fr;gap:20px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:22px;align-content:start}
+.fac{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--bd);border-radius:14px;text-align:left;transition:.3s;background:rgba(var(--ink),.015)}
+.fac .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--card2);flex:none;transition:.3s}
+.fac b{font-size:13px;font-weight:600;display:block}.fac span{font-size:11px;color:var(--mu)}
+.fac.on{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.1);box-shadow:0 10px 30px -10px rgba(255,255,255,.6)}
+.fac.on .ic{background:var(--vi);color:var(--tx)}
+.fac.neg.on{border-color:rgba(234,57,67,.6);background:rgba(234,57,67,.08);box-shadow:none}
+.fac.neg.on .ic{background:var(--rd)}
+.res{padding:24px}
+.gwrap{display:flex;align-items:center;gap:20px}
+.gauge{width:150px;height:150px;flex:none}
+.gauge .t{font-family:var(--h);font-size:30px;font-weight:700;fill:var(--tx)}
+.rrsel{display:flex;gap:6px;margin:16px 0}
+.rrsel button{flex:1;padding:8px 0;border:1px solid var(--bd2);border-radius:10px;font-size:12px;transition:.3s}
+.rrsel button.on{background:var(--vi);border-color:var(--vi)}
+.rrow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd);font-size:13px;color:var(--mu)}
+.rrow b{color:var(--tx);font-variant-numeric:tabular-nums}
+.rrow b.up{color:var(--gr)}.rrow b.dn{color:var(--rd)}
+.verdict{margin-top:10px;padding:10px 14px;border-radius:12px;font-weight:600;font-size:14px;transition:.4s}
+.eqsvg{width:100%;height:120px;margin-top:14px}
+.note{font-size:11px;color:var(--mu2);margin-top:12px;line-height:1.5}
+
+/* TIMELINE */
+.tl{padding:110px 0}
+.tlbox{position:relative;max-width:900px;margin:0 auto}
+.tlbox svg.thr{position:absolute;left:50%;top:0;width:4px;height:100%;transform:translateX(-50%);overflow:visible}
+.tstep{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-bottom:80px;align-items:center;position:relative}
+.tstep .dot{position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);background:var(--bg);border:2px solid var(--mu2);transition:.5s}
+.tstep.lit .dot{border-color:var(--vi3);background:var(--vi);box-shadow:0 0 0 6px rgba(255,255,255,.2),0 0 20px var(--vi)}
+.tstep:nth-child(even) .tcard{order:2}
+.tstep .time{font-family:var(--m);font-size:46px;font-weight:600;background:linear-gradient(var(--tx),var(--tx));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tstep h4{font-family:var(--h);font-size:22px;margin:6px 0}
+.tstep p{color:var(--mu);font-size:14px;line-height:1.6}
+.tcard{padding:18px}
+.tcard svg{width:100%;height:150px}
+
+/* FLOW */
+.flow{padding:110px 0}
+.fbox{position:relative;max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:90px}
+.circuit{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.fstep{position:relative;z-index:1;border-radius:22px;background:linear-gradient(180deg,rgba(25,25,25,.92),rgba(12,10,18,.96));border-color:var(--bd2);box-shadow:0 40px 80px -30px rgba(0,0,0,.9);transition:border-color .6s,box-shadow .6s,opacity 1s,transform 1s,filter 1s}
+.fstep.lit{border-color:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(255,255,255,.15),0 30px 80px -30px rgba(255,255,255,.5)}
+.s1{width:56%;overflow:hidden}.s2{width:56%;align-self:flex-end;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:30px}.s3{width:62%;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:30px}
+.dotsw{display:flex;gap:7px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--bd)}
+.dotsw i{width:11px;height:11px;border-radius:50%}.dotsw i:nth-child(1){background:#ff5f57}.dotsw i:nth-child(2){background:#febc2e}.dotsw i:nth-child(3){background:#28c840}
+.dotsw span{flex:1;height:22px;margin-left:12px;border-radius:8px;background:rgba(var(--ink),.05)}
+.fin{padding:28px 30px 30px;position:relative;z-index:1;max-width:72%}
+.fk{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--or2)}
+.fstep h3{font-family:var(--h);font-size:30px;font-weight:600;letter-spacing:-.02em;margin:10px 0 14px;line-height:1.1}
+.fstep .hr{height:1px;background:var(--bd2);width:70%;margin-bottom:14px}
+.fstep p{color:#d4d0e0;font-size:15px}.fstep p.sub{color:var(--mu);font-size:13px;line-height:1.6;margin-bottom:18px}
+.swoosh{position:absolute;right:20px;top:60px;width:130px;height:180px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6));animation:bob 6s ease-in-out infinite}
+.mchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.mchips button{padding:8px 14px;border-radius:999px;border:1px solid var(--bd2);font-size:12px;transition:.3s}
+.mchips button.on{border-color:var(--or);background:rgba(255,255,255,.15);color:var(--or2);box-shadow:0 0 16px -4px var(--or)}
+.radios{display:flex;flex-direction:column;gap:10px}
+.radios button{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid var(--bd2);text-align:left;font-size:14px;transition:.3s}
+.radios button i{width:18px;height:18px;border-radius:50%;border:2px solid var(--mu2);position:relative;transition:.3s;flex:none}
+.radios button span{margin-left:auto;font-size:11px;color:var(--mu);font-family:var(--m)}
+.radios button.on{border-color:var(--or);background:rgba(255,255,255,.1);box-shadow:0 0 20px -6px var(--or)}
+.radios button.on i{border-color:var(--or2)}.radios button.on i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--or2)}
+.pbk{border-radius:18px;padding:20px;background:radial-gradient(circle at 70% 0,rgba(255,255,255,.25),transparent 60%),rgba(0,0,0,.35);border:1px solid var(--bd2);transition:opacity .4s,transform .4s}
+.pbk.swap{opacity:0;transform:translateY(10px)}
+.pbk .t{font-family:var(--h);font-size:20px;font-weight:600}.pbk small{color:var(--mu);font-size:11px}
+.pbk .row{display:flex;justify-content:space-between;font-size:12px;padding:8px 0;border-bottom:1px solid var(--bd);color:var(--mu)}.pbk .row b{color:var(--tx);font-variant-numeric:tabular-nums}.pbk .row b.up{color:var(--gr)}
+.pbk svg{width:100%;height:60px;margin-top:10px}
+/* chips + testimonials */
+.mk{padding:90px 0 30px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:820px;margin:0 auto}
+.chip{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid var(--bd2);background:var(--card);font-size:13px;transition:.3s}
+.chip:hover{border-color:var(--or);box-shadow:0 0 20px -4px var(--or);transform:translateY(-2px)}
+.testi{padding:80px 0 100px;overflow:hidden}
+.mrow{display:flex;gap:18px;width:max-content;animation:mq 50s linear infinite;margin-bottom:18px}
+.mrow.rev{animation-direction:reverse;animation-duration:60s}
+.testi:hover .mrow{animation-play-state:paused}
+.tc{width:340px;padding:20px;--glow:255,255,255}
+.tc .who{display:flex;gap:10px;align-items:center}
+.tc .who span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px}
+.tc .who b{font-size:13px;display:block}.tc .who i{font-style:normal;color:var(--or2);font-size:11px;letter-spacing:2px}
+.tc p{color:var(--mu);font-size:13px;line-height:1.6;margin:12px 0}
+.tc small{color:var(--mu2);font-size:11px}
+.fade-x{-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+
+/* PRICING */
+.pricing{padding:50px 0 130px}
+.tog{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mu)}
+.sw{width:46px;height:26px;border-radius:999px;background:var(--card2);border:1px solid var(--bd2);position:relative}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--or2);box-shadow:0 0 10px var(--or);transition:.4s cubic-bezier(.7,0,.2,1)}
+.sw.on::after{left:23px}
+.tagx{display:inline-block;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:600;background:rgba(22,199,132,.12);color:var(--gr)}
+.pstage{position:relative;padding-top:120px}
+.giantw{position:absolute;left:50%;top:0;transform:translate(-50%,var(--gy,60px));font-family:var(--h);font-weight:800;font-size:clamp(80px,14vw,210px);letter-spacing:-.05em;line-height:1;white-space:nowrap;background:linear-gradient(180deg,var(--tx) 30%,rgba(var(--ink),.15));-webkit-background-clip:text;background-clip:text;color:transparent;z-index:0;pointer-events:none}
+.pgrid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pc{background:linear-gradient(180deg,rgba(25,25,25,.35),rgba(12,9,7,.6));backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);padding:28px;border-radius:24px;--glow:255,255,255;transition:transform .4s;min-height:420px}
+.pc:hover{transform:translateY(-6px)}
+.pc .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--or);box-shadow:0 0 20px -2px var(--or);font-weight:800}
+.pc .hd{display:flex;gap:12px;align-items:center;font-family:var(--h);font-size:20px;font-weight:600}
+.pc .price{font-family:var(--h);font-size:38px;font-weight:700;margin:22px 0 6px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pc .price small{font-family:var(--b);font-size:13px;color:var(--mu);font-weight:400}
+.pc p{color:var(--mu);font-size:13px;line-height:1.6}
+.pc ul{list-style:none;margin:20px 0 24px;padding-top:20px;border-top:1px solid var(--bd)}
+.pc li{font-size:13px;padding:6px 0;display:flex;gap:10px;color:#d4d0e0}
+.pc li::before{content:"✓";color:var(--or2);font-weight:700}
+.pc .btn{width:100%;justify-content:center}
+.pc.hot{border-color:rgba(255,255,255,.4);box-shadow:0 30px 80px -30px rgba(255,255,255,.6)}
+.pc .badge{position:absolute;top:0;right:0;padding:8px 14px;border-bottom-left-radius:14px;background:rgba(var(--ink),.08);font-size:11px}
+
+/* DRAWER */
+.veil{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:.4s}
+.veil.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:12px;right:12px;bottom:12px;width:min(410px,calc(100% - 24px));z-index:90;border-radius:24px;background:rgba(19,19,19,.94);border:1px solid var(--bd2);backdrop-filter:blur(20px);transform:translateX(calc(100% + 30px));transition:transform .6s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--bd);font-size:13px;color:var(--mu)}
+.drawer header button{width:32px;height:32px;border-radius:10px;border:1px solid var(--bd2)}
+.dbody{flex:1;overflow:auto;padding:20px 22px}
+.dhd{display:flex;align-items:center;gap:12px}
+.dhd .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:800}
+.dhd small{display:block;color:var(--mu);font-size:11px}
+.dprice{font-family:var(--h);font-size:26px;margin-top:12px;font-variant-numeric:tabular-nums}
+.dlabel{font-size:11px;color:var(--mu);margin:18px 0 8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{padding:12px;border-radius:12px;border:1px solid var(--bd2);font-weight:600;transition:.3s}
+.seg .buy.on{background:rgba(22,199,132,.15);border-color:var(--gr);color:var(--gr)}
+.seg .sell.on{background:rgba(234,57,67,.15);border-color:var(--rd);color:var(--rd)}
+.inp{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--bd2);border-radius:12px;padding:6px 6px 6px 14px;font-variant-numeric:tabular-nums}
+.inp button{width:34px;height:34px;border-radius:9px;background:var(--card2)}
+.inp b{font-size:16px}
+.range{width:100%;accent-color:var(--vi)}
+.sumbox{margin-top:18px;padding:14px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25)}
+.sumbox div{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;color:var(--mu)}
+.sumbox b{color:var(--tx);font-variant-numeric:tabular-nums}
+.sumbox b.up{color:var(--gr)}.sumbox b.dn{color:var(--rd)}
+.drawer footer{padding:18px 22px;border-top:1px solid var(--bd)}
+.drawer footer .btn{width:100%;justify-content:center}
+.toast{position:fixed;left:50%;top:50%;z-index:100;width:330px;padding:28px;text-align:center;border-radius:22px;background:linear-gradient(160deg,#191919,#0b0b0b);border:1px solid rgba(255,255,255,.4);box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 60px -10px rgba(255,255,255,.6);transform:translate(-50%,-30%) scale(.7);opacity:0;pointer-events:none;transition:.6s cubic-bezier(.2,1.3,.3,1)}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.toast .ck{width:56px;height:56px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:rgba(22,199,132,.15);color:var(--gr);font-size:26px;box-shadow:0 0 30px -4px var(--gr)}
+.toast h4{font-family:var(--h);font-size:20px}
+.toast p{color:var(--mu);font-size:13px;margin-top:6px;line-height:1.5}
+
+footer.site{border-top:1px solid var(--bd);padding:60px 0 30px;color:var(--mu);font-size:13px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
+footer h5{color:var(--tx);font-size:13px;margin-bottom:12px}
+footer li{list-style:none;padding:5px 0}
+.disc{margin-top:40px;padding-top:20px;border-top:1px solid var(--bd);font-size:11px;color:var(--mu2);line-height:1.6}
+
+@media(max-width:960px){
+  .nav ul{display:none}
+  .hero .wrap,.stage .wrap,.bld,.gbox{grid-template-columns:1fr}
+  .xhint{display:none}
+  .scenes{height:auto}.stage{position:relative;height:auto;padding:80px 0}
+  .stage .wrap>div:first-child .snav,.prog{display:none}
+  .dash{grid-template-columns:1fr;min-height:0}.side{display:none}
+  .panel{position:relative;inset:auto;display:none;margin-top:14px}.panel.on{display:block}
+  .bgrid{grid-template-columns:1fr}.b1,.b2,.b3,.b4,.b5{grid-column:auto}
+  .pgrid{grid-template-columns:1fr}
+  .tstep{grid-template-columns:1fr;gap:16px}.tstep:nth-child(even) .tcard{order:0}
+  .tlbox svg.thr,.tstep .dot{display:none}
+  .fg{grid-template-columns:1fr 1fr}
+  .ofgrid{grid-template-columns:1fr}
+  .kpi b{font-size:13px}
+  .pf .val{font-size:32px}
+  .fgrid{grid-template-columns:1fr}
+  .tgrid{grid-template-columns:1fr 1fr}.tb.sec{grid-column:span 2}.tb b{font-size:26px}
+  .s1,.s2,.s3{width:100%}.s2,.s3{grid-template-columns:1fr}.fbox{gap:24px}.fin{max-width:100%}.swoosh{display:none}
+  .pstage{padding-top:70px}
+  .hold svg{display:none}
+  .gchart svg{height:240px}
+  .floor{width:90vw}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.verdict.v0{background:rgba(22,199,132,.12);color:#16c784}.verdict.v1{background:rgba(255,255,255,.14);color:#e6e6e6}.verdict.v2{background:rgba(255,255,255,.12);color:#ffffff}.verdict.v3{background:rgba(234,57,67,.12);color:#ea3943}
+[data-theme="light"] .verdict.v0{color:#047857}[data-theme="light"] .verdict.v1{color:#262626}[data-theme="light"] .verdict.v2{color:#7e22ce}[data-theme="light"] .verdict.v3{color:#b91c1c}
+[data-theme="light"] .up{color:#059669}[data-theme="light"] .dn{color:#dc2626}
+/* ===== LIGHT THEME ===== */
+html{transition:background .5s}
+body,.nav,.glass,.ticker,.pf,.mc,.dash,.fstep,.pc,.drawer{transition:background-color .5s,color .5s,border-color .5s}
+[data-theme="light"]{--bgr:245,245,243;--lead:#3d4248;--vi3:#3d4248;--vi2:#5f666d;--bg:#f5f5f3;--tx:#0b0b0b;--mu:#5f666d;--mu2:#8a9097;--ink:11,11,11;--card:rgba(11,11,11,.035);--card2:rgba(11,11,11,.06);--bd:rgba(11,11,11,.09);--bd2:rgba(11,11,11,.15)}
+[data-theme="light"] body{background:#f5f5f3}
+[data-theme="light"] .orbs i{opacity:.18}
+[data-theme="light"] .nav.sc{background:rgba(245,245,243,.8)}
+[data-theme="light"] .glass{background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.6));box-shadow:0 20px 50px -25px rgba(60,30,120,.25)}
+[data-theme="light"] .pf{background:rgba(255,255,255,.85);box-shadow:0 40px 100px -30px rgba(91,33,182,.35)}
+[data-theme="light"] .mc{background:linear-gradient(180deg,#ffffff,#f1edfb)}
+[data-theme="light"] .dash{background:rgba(255,255,255,.85)}
+[data-theme="light"] .side{background:rgba(11,11,11,.03)}
+[data-theme="light"] .minis div,[data-theme="light"] .pbk{background:rgba(11,11,11,.03)}
+[data-theme="light"] .fstep{background:linear-gradient(180deg,#ffffff,#f3effc)}
+[data-theme="light"] .pc{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.75))}
+[data-theme="light"] .drawer{background:rgba(255,255,255,.96)}
+[data-theme="light"] .toast{background:linear-gradient(160deg,#fff,#f1edfb);color:var(--tx)}
+[data-theme="light"] .trust .av span{border-color:#f5f5f3}
+[data-theme="light"] #heroChart{opacity:.35}
+[data-theme="light"] .dotsw span{background:rgba(11,11,11,.06)}
+[data-theme="light"] .swoosh{filter:drop-shadow(0 20px 30px rgba(60,30,120,.25))}
+[data-theme="light"] .floor{opacity:.5}
+[data-theme="light"] .fstep p{color:#3d3652}
+[data-theme="light"] .pc li{color:#3d3652}
+.btn-vi,.btn-or,.tabs button.on,.rrsel button.on,.fac.on .ic{color:#fff!important}
+.thm{width:40px;height:40px;border-radius:12px;border:1px solid var(--bd2);background:var(--card);display:grid;place-items:center;transition:.3s;position:relative;overflow:hidden}
+.thm:hover{border-color:var(--vi)}
+.thm svg{width:18px;height:18px;stroke:var(--tx);fill:none;stroke-width:1.8;position:absolute;transition:transform .5s cubic-bezier(.7,0,.2,1),opacity .4s}
+.thm .sun{transform:translateY(30px) rotate(90deg);opacity:0}
+[data-theme="light"] .thm .sun{transform:none;opacity:1}
+[data-theme="light"] .thm .moon{transform:translateY(-30px) rotate(-90deg);opacity:0}
+.navr{display:flex;gap:10px;align-items:center}
+
+/* ===== nav extras: language, backtest, burger + mega menu ===== */
+.lng{width:auto;padding:0 12px;font:600 12px/1 var(--m,monospace);letter-spacing:.06em}
+.btbtn{display:inline-flex;align-items:center;gap:7px;padding:10px 15px}.btbtn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.burger{display:grid;place-content:center;gap:4px;position:relative;z-index:102}
+.burger i{display:block;width:16px;height:1.6px;border-radius:2px;background:var(--tx);transition:transform .45s cubic-bezier(.7,0,.2,1),opacity .3s,width .3s}
+.burger i:nth-child(2){width:11px;justify-self:end}
+.burger:hover i:nth-child(2){width:16px}
+body.mopen .burger i:nth-child(1){transform:translateY(5.6px) rotate(45deg)}
+body.mopen .burger i:nth-child(2){opacity:0;width:0}
+body.mopen .burger i:nth-child(3){transform:translateY(-5.6px) rotate(-45deg)}
+body.mopen .navr .btn,body.mopen .navr .lng{position:relative;z-index:102}
+body.mopen .nav{z-index:101}
+.mega{position:fixed;inset:0;z-index:100;pointer-events:none;visibility:hidden;transition:visibility 0s .7s}
+.mega-bg{position:absolute;inset:0;background:radial-gradient(1200px 600px at 85% -10%,rgba(255,255,255,.35),transparent 60%),rgba(var(--bgr,11,11,11),.94);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);clip-path:circle(0 at calc(100% - 56px) 36px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+body.mopen .mega{pointer-events:auto;visibility:visible;transition:none}
+body.mopen .mega-bg{clip-path:circle(150% at calc(100% - 56px) 36px)}
+body.mopen{overflow:hidden}
+.mega-in{position:relative;height:100%;overflow:auto;display:grid;grid-template-columns:1fr 1.25fr 1.25fr 1fr;gap:34px;padding-top:120px;padding-bottom:50px;align-content:start}
+.mcol{display:flex;flex-direction:column;gap:4px}
+.mcol h6{margin:0 0 12px;font:600 11px/1 var(--m,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--vi2,#cccccc)}
+.mcol>a{display:block;padding:10px 12px;margin:0 -12px;border-radius:12px;color:var(--tx);text-decoration:none;transition:background .25s,transform .25s}
+.mcol>a:hover{background:rgba(var(--ink),.06);transform:translateX(4px)}
+.mcol>a b{display:block;font:600 15px/1.3 var(--h);letter-spacing:-.01em}
+.mcol>a small{display:block;margin-top:3px;color:var(--mu);font-size:12.5px}
+.mcol>a.hl{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.35)}
+.mcol:first-child>a{font:600 clamp(22px,2.4vw,32px)/1.25 var(--h);letter-spacing:-.03em;padding:6px 12px}
+.mcol:first-child>a em{font:500 11px var(--m,monospace);font-style:normal;color:var(--mu2);margin-right:12px;vertical-align:middle}
+.mlinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mlinks a{font-size:12px;padding:6px 10px;border-radius:99px;border:1px solid rgba(var(--ink),.12);color:var(--mu);text-decoration:none;transition:color .2s,border-color .2s,background .2s}
+.mlinks a:hover{color:var(--tx);border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.12)}
+.mcol>*{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),filter .5s}
+body.mopen .mcol>*{opacity:1;transform:none;filter:none;transition-delay:calc(.25s + var(--d,0) * 45ms)}
+@media(max-width:1100px){.btbtn{display:none}.mega-in{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.mega-in{grid-template-columns:1fr;padding-top:96px;gap:26px}.navr [data-open]{display:none}}
+@media(prefers-reduced-motion:reduce){.mega-bg,.mcol>*{transition:none!important}}
+body.lswap :is(h1,h2,h3,p,b,small,a,button,label){animation:lsw .45s ease}
+@keyframes lsw{0%{opacity:.25;filter:blur(4px)}100%{opacity:1;filter:none}}
+
+/* ================= FEY STYLE + PERFORMANCE ================= */
+:root{--bg:#0b0b0b;--tx:#ffffff;--mu:#868f97;--mu2:#525252;--ink:255,255,255;--surf:19,19,19;
+ --card:#131313;--card2:#191919;--bd:rgba(255,255,255,.08);--bd2:rgba(255,255,255,.14);
+ --vi:#2a2a2a;--vi2:#868f97;--vi3:#cccccc;--or:rgba(255,255,255,.55);--or2:#ffffff;--glow:255,255,255;
+ --gr:#16c784;--rd:#ea3943;--em:#b15cff;--sig:var(--neo);
+ --halo:rgba(0,0,0,.8) 0 0 44px 0;--bhalo:rgba(0,0,0,.85) 0 1px 0 0,rgba(255,255,255,.25) 0 0 14px 0}
+[data-theme="light"]{--bg:#f5f5f3;--tx:#0b0b0b;--mu:#5f666d;--mu2:#8a9097;--ink:11,11,11;--card:#ffffff;--card2:#efefed;
+ --bd:rgba(11,11,11,.08);--bd2:rgba(11,11,11,.15);--vi:#e6e6e6;--vi2:#5f666d;--vi3:#3d4248;--or:rgba(11,11,11,.45);--or2:#0b0b0b;
+ --em:#d9692c;--halo:rgba(11,11,11,.08) 0 10px 40px 0;--bhalo:rgba(11,11,11,.12) 0 1px 0 0,rgba(11,11,11,.06) 0 0 14px 0}
+body{font-feature-settings:"ss01" on,"tnum" on;font-family:'Inter',system-ui,sans-serif}
+/* typography: compressed display */
+.hero h1,.giant,.h2,.giantw{font-weight:700!important;letter-spacing:-.055em!important}
+.hero h1,.giant{line-height:1.02!important}
+.h2{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:var(--tx)!important;letter-spacing:-.045em!important}
+.swapw{background:linear-gradient(#b15cff,#b15cff)!important;-webkit-background-clip:text!important;background-clip:text!important}
+[data-theme="light"] .swapw{background:linear-gradient(#8f3df0,#8f3df0)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.giant em{color:var(--em)!important}
+.tb b,.bignum,.tstep .time{background:none!important;color:var(--tx)!important;-webkit-text-fill-color:currentColor}
+/* buttons: ghost pills with light halo, no chromatic fill */
+.btn,.thm,.lng,.btbtn,.chip,.mchips button,.radios button,.rrsel button,.rbtn,.tabs,.tabs button{border-radius:99px!important}
+.btn-vi,.btn-or{background:transparent!important;border:1px solid rgba(var(--ink),.22)!important;color:var(--tx)!important;box-shadow:var(--bhalo)!important}
+.btn-vi:hover,.btn-or:hover{background:rgba(var(--ink),.06)!important;transform:translateY(-1px)}
+.btn-gh{background:transparent!important;border:1px solid var(--bd2)!important}
+.tabs .ind{background:rgba(var(--ink),.1)!important;box-shadow:none!important;border-radius:99px!important}
+.tabs button.on,.rrsel button.on,.fac.on .ic{color:var(--tx)!important}
+.nav ul a.on{box-shadow:inset 0 -1px 0 var(--sig)}
+.pill i{box-shadow:none!important}
+.logo .mk{background:var(--tx)!important;box-shadow:none!important}
+.logo .mk b{background:var(--bg)!important}
+/* cards: matte surfaces, 16px, single black halo */
+.glass,.pc,.pf,.drawer,.toast,.fstep,.dash,.mc{border-radius:16px!important}
+.glass{background:var(--card)!important;border:1px solid var(--bd)!important;box-shadow:var(--halo)}
+.pc{background:var(--card2)!important;box-shadow:var(--halo)!important}
+.pf{background:var(--card2)!important;box-shadow:var(--halo)!important;animation:none!important}
+.fac.on,.fstep.lit{border-color:rgba(var(--ink),.35)!important;background:rgba(var(--ink),.04)!important;box-shadow:var(--halo)!important}
+.mchips button.on,.radios button.on{border-color:rgba(var(--ink),.5)!important;background:rgba(var(--ink),.06)!important;box-shadow:none!important;color:var(--tx)!important}
+.chip:hover{border-color:rgba(var(--ink),.4)!important;box-shadow:none!important}
+.tstep.lit .dot{background:var(--tx)!important;border-color:var(--tx)!important;box-shadow:0 0 0 6px rgba(var(--ink),.08)!important}
+.sumbox{background:var(--card2)!important;border-color:var(--bd2)!important}
+.verdict.v1,.verdict.v2{background:rgba(22,199,132,.12)!important;color:var(--gr)!important}
+.range{accent-color:var(--tx)}
+.sw::after{box-shadow:none!important}
+.hold .ic{background:rgba(var(--ink),.08)!important;color:var(--tx)!important}
+.glass.spot::before{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(var(--ink),.05),transparent 45%)!important}
+/* ---------- performance: no live blur, no huge blurred layers ---------- */
+.glass,.nav.sc,.pc,.veil,.drawer,.mega-bg{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.nav.sc{background:rgba(var(--bgr,11,11,11),.97)!important}
+[data-theme="light"] .nav.sc{background:rgba(245,245,243,.97)!important}
+.drawer{background:var(--card2)!important}
+.veil{background:rgba(0,0,0,.8)!important}
+.mega-bg{background:var(--bg)!important}
+.orbs,.floor,.stage .glowbg{display:none!important}
+.rv{filter:none!important;transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)!important;transform:translateY(24px)}
+.rv.in{transform:none}
+.swapw.out,.giant.out,.panel,.mcol>*{filter:none!important}
+.swoosh{filter:none!important;animation:none!important}
+body.lswap :is(h1,h2,h3,p,b,small,a,button,label){animation:none!important}
+.ticker .row,.mrow{will-change:transform}
+#heroChart{opacity:.4}
+@media (max-width:760px){.glass,.pc,.pf{box-shadow:none!important}#heroChart{opacity:.3}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* monochrome icons (Fey restraint) */
+.chip .coin{background:var(--card2)!important;color:var(--tx)!important;border:1px solid var(--bd2)}
+.tc .who span{background:transparent!important;border:1px solid var(--bd2);color:var(--gr)!important}
+.av span{background:var(--card2)!important;color:var(--tx)!important}
+
+
+/* TradeWise candle mark */
+.logo .mk{background:none!important;box-shadow:none!important;padding:0!important;width:1.25em!important;height:1.6em!important;border-radius:0!important;color:var(--tx);display:inline-block!important}
+.logo .mk svg{width:100%;height:100%;display:block}
+.logo .wm{font-weight:700;letter-spacing:-.04em}
+
+/* glossy black: faint top sheen on matte surfaces */
+.glass,.pc,.pf,.drawer,.dash,.mc{background-image:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 38%)!important}
+[data-theme="light"] .glass,[data-theme="light"] .pc,[data-theme="light"] .pf{background-image:linear-gradient(180deg,rgba(255,255,255,1),rgba(250,250,249,1))!important}
+
+/* TradingView symbol logos */
+.coin,.hold .ic,.tvic{overflow:hidden;background:var(--card2)!important}
+.coin img,.hold .ic img,.tvic img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
+
+.nav ul a .nfree{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:99px;border:1px solid rgba(22,199,132,.5);color:#16c784;font-size:10px;font-weight:600;vertical-align:1px}
+.nav ul a[href="/tools"]{color:var(--tx)}
+.nav ul a{white-space:nowrap}.nav ul{flex-wrap:nowrap}.navr .btn{white-space:nowrap}@media(max-width:1500px){.nav ul a{padding:8px 11px}.nav ul a .nfree{display:none}}
+
+/* ================= V2: COLOUR, TYPE, NAV, MEGA, PRICING, FOOTER ================= */
+:root{--blue:var(--neo);--ember:#b15cff;--grn:#16c784;--volt:#d6fe51;--frost:var(--neo2);--rose:#ff6b9a;
+ --h:'Be Vietnam Pro','Inter',system-ui,sans-serif;--serif:'Playfair Display',Georgia,serif;
+ --g-ember:linear-gradient(#b15cff,#b15cff);--g-frost:linear-gradient(var(--neo),var(--neo));--g-volt:linear-gradient(#d6fe51,#d6fe51);
+ --g-brand:linear-gradient(var(--neo),var(--neo))}
+[data-theme="light"]{--blue:#1f7ae0;--ember:#8f3df0;--grn:#0f9d63;--volt:#6a8f00;--frost:#2f6fb8;--rose:#d63b6d}
+/* headline type: Be Vietnam Pro + Playfair italic accent */
+.hero h1,.giant,.h2,.giantw,.bx h3,.pc .hd,.pc .price,.pf .val,.bignum,.tb b,.mf b,.mcol .ml b{font-family:var(--h)!important}
+.hero h1{font-weight:800!important;letter-spacing:-.045em!important}
+.h2{font-weight:800!important;letter-spacing:-.04em!important;line-height:1.06!important}
+.swapw,.giant em{font-family:var(--serif)!important;font-style:italic!important;font-weight:600!important;letter-spacing:-.02em!important;padding-right:.08em}
+.swapw{background:var(--g-ember)!important;-webkit-background-clip:text!important;background-clip:text!important}
+/* section accents */
+.hero{--acc:var(--blue)}#live{--acc:var(--ember)}#game{--acc:var(--volt)}#platform{--acc:var(--frost)}.bento{--acc:var(--blue)}#builder{--acc:var(--grn)}#process{--acc:var(--ember)}section.mk{--acc:var(--blue)}.testi{--acc:var(--grn)}#pricing{--acc:var(--rose)}
+.pill{color:var(--acc,var(--blue))!important;border-color:color-mix(in srgb,var(--acc,var(--blue)) 45%,transparent)!important;background:color-mix(in srgb,var(--acc,var(--blue)) 10%,transparent)!important;font-weight:600;font-size:12px!important;padding:7px 14px!important;letter-spacing:.02em}
+.pill i{background:var(--acc,var(--blue))!important;box-shadow:0 0 10px var(--acc,var(--blue))!important}
+.sec-head .h2::after{content:"";display:block;width:64px;height:3px;border-radius:3px;margin:18px auto 0;background:var(--g-brand)}
+/* boxes: coloured title edge + glow */
+.bgrid .bx:nth-child(1){--acc:var(--blue)}.bgrid .bx:nth-child(2){--acc:var(--ember)}.bgrid .bx:nth-child(3){--acc:var(--grn)}.bgrid .bx:nth-child(4){--acc:var(--volt)}.bgrid .bx:nth-child(5){--acc:var(--rose)}
+.bx,.tc,.fstep,.pc{position:relative}
+.bx::after,.tc::after,.fstep::after,.pc::after{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--acc,var(--blue)),transparent);opacity:.9;pointer-events:none}
+.bx h3{display:flex;align-items:center;gap:10px}
+.bx h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--acc);box-shadow:0 0 14px var(--acc)}
+.bx .bignum{background:linear-gradient(var(--acc),var(--acc))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent}
+.tc .who span{color:var(--acc)!important;border-color:color-mix(in srgb,var(--acc) 55%,transparent)!important;background:color-mix(in srgb,var(--acc) 12%,transparent)!important}
+.tc .who i{color:var(--acc)!important}
+.fstep:nth-of-type(1){--acc:var(--blue)}.fstep:nth-of-type(2){--acc:var(--ember)}.fstep:nth-of-type(3){--acc:var(--grn)}
+.tstep .time{background:var(--g-frost)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent}
+.av span{overflow:hidden}.av span img{width:100%;height:100%;border-radius:50%;display:block}
+/* CTA: coloured primary */
+.btn-vi,.btn-or{background:var(--g-frost)!important;color:#0b0b0b!important;border:0!important;box-shadow:0 10px 30px -10px rgba(var(--neo-rgb),.7)!important;font-weight:700!important}
+.btn-vi:hover,.btn-or:hover{box-shadow:0 14px 36px -10px rgba(var(--neo-rgb),.9)!important;transform:translateY(-1px)}
+.btn-vi *,.btn-or *{color:#0b0b0b!important}
+/* nav */
+.nav ul{gap:2px}
+.nav ul a{font-size:13.5px!important;font-weight:500}
+.nav ul a:hover{color:var(--tx)!important}
+.nav ul a[href="/backtest/"]{color:var(--blue)!important}
+/* ---------- MEGA v2 ---------- */
+.mega-in{grid-template-columns:1.25fr 1fr 1fr 1fr!important;gap:22px!important;padding-top:104px!important;align-content:start}
+.mega .mcol{gap:2px}
+.mega .mcol h6{display:flex;align-items:center;gap:8px;font:700 11px/1 'Inter',sans-serif!important;letter-spacing:.14em;color:var(--c,var(--mu))!important;margin:0 0 10px!important}
+.mega .mcol h6::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,var(--mu));box-shadow:0 0 8px var(--c,transparent)}
+.mega .ml{display:flex!important;gap:12px;align-items:flex-start;padding:10px!important;margin:0 -10px!important;border-radius:12px;font:inherit!important}
+.mega .ml .mi{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.mega .mi svg{width:18px;height:18px}
+.mega .ml b{font:600 14px/1.3 var(--h)!important;color:var(--tx)}
+.mega .ml small{font-size:12px!important;line-height:1.45;color:var(--mu)}
+.mega .mfeat{gap:12px!important}
+.mega .mf{display:block;position:relative;padding:18px!important;margin:0!important;border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 18%,#131313),#131313 70%)!important;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);font:inherit!important}
+[data-theme="light"] .mega .mf{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,#fff),#fff 70%)!important}
+.mega .mf .mi{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);margin-bottom:12px}
+.mega .mf b{display:block;font:700 17px/1.2 var(--h)!important;letter-spacing:-.02em;color:var(--tx)}
+.mega .mf small{display:block;font-size:12.5px;color:var(--mu);margin:6px 0 10px;line-height:1.5}
+.mega .mf em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--c)}
+.mega .mf:hover{transform:translateY(-2px)!important}
+.mega .mbar{grid-column:1/-1;border-top:1px solid var(--bd);padding-top:16px;flex-direction:row!important;align-items:center;gap:14px!important;flex-wrap:wrap}
+.mega .mbar h6{margin:0!important}
+.mega .mbar .mlinks{margin:0}
+.mega .mcol:first-child>a{font:inherit!important}
+@media(max-width:960px){.mega-in{grid-template-columns:1fr 1fr!important;padding-top:88px!important}.mega .mfeat{grid-column:1/-1;display:grid!important;grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.mega-in{grid-template-columns:1fr!important;gap:18px!important}.mega .mfeat{grid-template-columns:1fr}.mega .mf{padding:14px!important}.mega .mf small{display:none}}
+/* ---------- PRICING v2 ---------- */
+.pgrid .pc{border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)!important;background-image:linear-gradient(170deg,color-mix(in srgb,var(--acc) 14%,transparent),transparent 45%)!important}
+.pc .ic{background:var(--acc)!important;color:#0b0b0b!important;box-shadow:0 8px 24px -6px var(--acc)!important}
+.pc .hd{color:var(--tx)}
+.pc .price{background:linear-gradient(var(--acc),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.pc .price small{-webkit-text-fill-color:var(--mu)}
+.pc li::before{color:var(--acc)!important}
+.pc li{color:var(--tx)!important;opacity:.85}
+.pc.hot{transform:scale(1.04);border:1px solid transparent!important;background:linear-gradient(var(--card2),var(--card2)) padding-box,linear-gradient(#b15cff,#b15cff) border-box!important;box-shadow:0 30px 80px -30px rgba(255,107,154,.55)!important}
+.pc.hot .badge{background:var(--g-ember)!important;color:#0b0b0b!important;font-weight:700;border-radius:0 15px 0 12px}
+.pc.hot .btn{background:var(--g-ember)!important;box-shadow:0 10px 30px -10px rgba(255,107,154,.8)!important}
+.pc .btn-gh{border-color:color-mix(in srgb,var(--acc) 50%,transparent)!important;color:var(--tx)!important}
+.pc .btn-gh:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)!important}
+.tagx{background:var(--g-volt);color:#0b0b0b;font-weight:700;border-radius:99px;padding:3px 9px}
+.giantw{background:var(--g-brand)!important;-webkit-background-clip:text!important;background-clip:text!important;opacity:.16}
+@media(max-width:760px){.pc.hot{transform:none}}
+/* ---------- FOOTER v2 ---------- */
+.fg{grid-template-columns:1.6fr 1fr 1fr 1fr 1fr!important;gap:28px!important}
+.fbrand p{margin-top:14px;max-width:300px;line-height:1.6}
+.fmail a{color:var(--blue);font-size:13px}
+footer.site h5{display:flex;align-items:center;gap:8px;font-family:var(--h);letter-spacing:.02em}
+footer.site h5::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+footer.site li a{color:var(--mu);transition:color .2s}
+footer.site li a:hover{color:var(--tx)}
+footer.site .btn{width:auto!important}
+@media(max-width:900px){.fg{grid-template-columns:1fr 1fr!important}.fbrand{grid-column:1/-1}}
+
+/* ===== purple small details ===== */
+:root{--pu:#a78bfa}
+.pill{color:#c4b5fd!important;border-color:rgba(167,139,250,.45)!important;background:rgba(167,139,250,.1)!important}
+.pill i{background:#a78bfa!important;box-shadow:0 0 10px #a78bfa!important}
+[data-theme="light"] .pill{color:#6d4fd8!important;background:rgba(124,92,230,.08)!important}
+[data-theme="light"] .pill i{background:#7c5ce6!important}
+.sec-head .h2::after{background:#a78bfa!important}
+.prog i,#sprog{background:#a78bfa!important;box-shadow:0 0 10px rgba(167,139,250,.7)}
+.tagx{background:#a78bfa!important;color:#0b0b0b!important}
+.tog.on .sw,.tog .sw.on,.sw.on{background:#a78bfa!important}
+.nav ul a:hover{color:#c4b5fd!important}
+.mega .mbar .mlinks a:hover{border-color:#a78bfa!important;color:#c4b5fd!important}
+.ft a:hover,footer a:hover{color:#c4b5fd!important}
+
+/* neon purple accent words */
+.swapw,.giantw{filter:drop-shadow(0 0 14px rgba(177,92,255,.55))}
+[data-theme="light"] .swapw{filter:none}
+
+/* filled purple boxes -> black / white neon */
+.pc.hot .btn,.pc.hot .badge,.tagx{background:#fff!important;color:#0b0b0b!important;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 22px rgba(255,255,255,.35)!important}
+[data-theme="light"] .pc.hot .btn,[data-theme="light"] .pc.hot .badge,[data-theme="light"] .tagx{background:#0b0b0b!important;color:#fff!important;box-shadow:0 8px 22px -6px rgba(11,11,11,.45)!important}
+
+/* neon purple primary CTA */
+.btn-vi,.btn-or{background:#b15cff!important;color:#fff!important;border:0!important;box-shadow:0 0 0 1px rgba(214,170,255,.55),0 0 18px rgba(177,92,255,.65),0 10px 34px -6px rgba(177,92,255,.8)!important;font-weight:700!important;text-shadow:0 0 10px rgba(255,255,255,.35)}
+.btn-vi *,.btn-or *{color:#fff!important}
+.btn-vi:hover,.btn-or:hover{background:#bd73ff!important;box-shadow:0 0 0 1px rgba(230,200,255,.8),0 0 26px rgba(177,92,255,.9),0 14px 40px -6px rgba(177,92,255,.95)!important;transform:translateY(-1px)}
+html[data-theme="light"] .btn-vi,html[data-theme="light"] .btn-or{background:#8f3df0!important;box-shadow:0 0 0 1px rgba(143,61,240,.35),0 10px 28px -8px rgba(143,61,240,.7)!important}
+
+.curx{display:inline-flex;margin-left:12px;padding:3px;border-radius:99px;border:1px solid rgba(var(--ink),.16);background:rgba(var(--ink),.04);vertical-align:middle}
+.curx button{border:0;background:transparent;color:var(--mu);font:600 12px/1 inherit;font-family:inherit;padding:6px 10px;border-radius:99px;cursor:pointer}
+.curx button.on{background:#b15cff;color:#fff;box-shadow:0 0 14px rgba(177,92,255,.55)}
+html[data-theme="light"] .curx button.on{background:#8f3df0}
+@media(max-width:560px){.curx{margin:10px 0 0;display:flex;width:max-content}}
+
+html[data-theme="light"] .pgrid .pc:first-child .ic{color:#fff!important}
+</style>
+<link rel="stylesheet" href="/tw/chat-skin.css?v=1">
+<script>window.__vis={};document.addEventListener('DOMContentLoaded',()=>{const m={hero:'.hero',ring:'#stage3d',pf:'#pfSvg'};for(const k in m){const el=document.querySelector(m[k]);if(!el)continue;new IntersectionObserver(es=>{window.__vis[k]=es[0].isIntersecting},{rootMargin:'120px'}).observe(el)}});</script><link rel="icon" href="/assets/logo.svg"><script src="/tw/protect.js?v=4218d3a" defer></script></head>
+<body>
+<div class="orbs"><i class="o1"></i><i class="o2"></i></div>
+
+<nav class="nav" id="nav"><div class="wrap">
+  <a href="#top" class="logo"><span class="mk"><svg class="twlogo" viewBox="0 0 155 200" aria-hidden="true"><g fill="currentColor"><rect x="7" y="118.6" width="37" height="0.7"/><rect x="7" y="122.5" width="37" height="0.8"/><rect x="7" y="126.4" width="37" height="0.9"/><rect x="7" y="130.3" width="37" height="1.0"/><rect x="7" y="134.2" width="37" height="1.1"/><rect x="7" y="138.1" width="37" height="1.3"/><rect x="7" y="142.0" width="37" height="1.4"/><rect x="7" y="145.9" width="37" height="1.5"/><rect x="7" y="149.8" width="37" height="1.6"/><rect x="7" y="153.7" width="37" height="1.7"/><rect x="7" y="157.6" width="37" height="1.8"/><rect x="7" y="161.5" width="37" height="1.9"/><rect x="7" y="165.4" width="37" height="2.0"/><rect x="7" y="169.3" width="37" height="2.1"/><rect x="7" y="173.2" width="37" height="2.2"/><rect x="7" y="177.0" width="37" height="2.4"/><rect x="7" y="180.9" width="37" height="2.5"/><rect x="7" y="184.8" width="37" height="2.6"/><rect x="7" y="188.7" width="37" height="2.7"/><rect x="7" y="192.6" width="37" height="2.8"/><rect x="59" y="46" width="37" height="108"/><rect x="111" y="8.6" width="37" height="0.7"/><rect x="111" y="12.4" width="37" height="0.8"/><rect x="111" y="16.3" width="37" height="0.9"/><rect x="111" y="20.1" width="37" height="1.0"/><rect x="111" y="24.0" width="37" height="1.1"/><rect x="111" y="27.8" width="37" height="1.3"/><rect x="111" y="31.7" width="37" height="1.4"/><rect x="111" y="35.5" width="37" height="1.5"/><rect x="111" y="39.4" width="37" height="1.6"/><rect x="111" y="43.2" width="37" height="1.7"/><rect x="111" y="47.0" width="37" height="1.8"/><rect x="111" y="50.9" width="37" height="1.9"/><rect x="111" y="54.7" width="37" height="2.0"/><rect x="111" y="58.6" width="37" height="2.1"/><rect x="111" y="62.4" width="37" height="2.2"/><rect x="111" y="66.3" width="37" height="2.4"/><rect x="111" y="70.1" width="37" height="2.5"/><rect x="111" y="74.0" width="37" height="2.6"/><rect x="111" y="77.8" width="37" height="2.7"/><rect x="111" y="81.6" width="37" height="2.8"/></g></svg></span><span class="wm">TradeWise<small>Invest · Grow · Build</small></span></a>
+  <ul id="navl">
+    <li><a href="/markets">Thị trường</a></li>
+    <li><a href="/tools">Công cụ <span class="nfree">9 miễn phí</span></a></li>
+    <li><a href="/backtest/">Backtest</a></li>
+    <li><a href="https://app.jointradewise.com/tradewise-app/">App</a></li>
+    <li><a href="/blog">Học</a></li>
+    <li><a href="/academy">Học viện</a></li>
+    <li><a href="/product">Cửa hàng</a></li>
+  </ul>
+  <div class="navr"><button class="thm" id="thm" aria-label="Chuyển chế độ sáng/tối"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="thm lng" id="lng" aria-label="Đổi ngôn ngữ"><span>EN</span></button><button class="btn btn-vi" data-open style="padding:10px 18px">Bắt đầu</button><button class="thm burger" id="burger" aria-label="Mở menu" aria-expanded="false"><i></i><i></i><i></i></button></div>
+</div></nav>
+<div class="mega" id="mega" aria-hidden="true"><div class="mega-bg"></div><div class="mega-in wrap">
+  <div class="mcol mfeat">
+    <a href="/backtest/" class="mf" style="--c:var(--neo)"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg></span><b>Backtest · Replay Lab</b><small>Chạy lại biểu đồ từng nến và luyện vào lệnh, miễn phí.</small><em>Mở Backtest →</em></a>
+    <a href="https://app.jointradewise.com/tradewise-app/" class="mf" style="--c:#b15cff"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2"/></svg></span><b>App TradeWise</b><small>Nhật ký giao dịch và máy tính rủi ro trên điện thoại.</small><em>Xem App →</em></a>
+  </div>
+  <div class="mcol"><h6 style="--c:#16c784">Giao dịch</h6>
+    <a href="/markets" class="ml" style="--c:#16c784"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 14l4-4 3 3 6-6"/></svg></span><span><b>Thị trường hôm nay</b><small>Heatmap, giá và tin chính</small></span></a>
+    <a href="/tools" class="ml" style="--c:#16c784"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 10h16M10 4v16"/></svg></span><span><b>Công cụ miễn phí</b><small>9 máy tính: khối lượng, rủi ro, chuỗi thua</small></span></a>
+    <a href="/calendar" class="ml" style="--c:#16c784"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"/></svg></span><span><b>Lịch kinh tế</b><small>CPI, NFP, FOMC theo giờ của bạn</small></span></a>
+    <a href="/dashboard" class="ml" style="--c:#16c784"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg></span><span><b>Dashboard demo</b><small>Nhật ký và thống kê mẫu</small></span></a></div>
+  <div class="mcol"><h6 style="--c:var(--neo)">Học</h6>
+    <a href="/academy" class="ml" style="--c:var(--neo)"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg></span><span><b>Học viện</b><small>Khoá học miễn phí theo 5 cấp độ</small></span></a>
+    <a href="/blog" class="ml" style="--c:var(--neo)"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span><span><b>Bài học</b><small>Hơn 50 bài viết cho trader</small></span></a>
+    <a href="/glossary" class="ml" style="--c:var(--neo)"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 5v16"/></svg></span><span><b>Thuật ngữ</b><small>Từ điển trading dễ hiểu</small></span></a>
+    <div class="mlinks"><a href="/learn/risk-management-for-traders">Quản lý rủi ro</a><a href="/learn/trading-expectancy-formula">Công thức kỳ vọng</a><a href="/learn/losing-streak-probability">Xác suất chuỗi thua</a><a href="/learn/how-to-build-a-trading-plan">Kế hoạch giao dịch</a></div></div>
+  <div class="mcol"><h6 style="--c:#d6fe51">TradeWise</h6>
+    <a href="/product" class="ml" style="--c:#d6fe51"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg></span><span><b>Cửa hàng</b><small>NOTE TRADING Complete Edition</small></span></a>
+    <a href="/about" class="ml" style="--c:#d6fe51"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 11v6M12 7h0"/></svg></span><span><b>Giới thiệu</b><small>Câu chuyện và cách chúng tôi làm</small></span></a>
+    <a href="/contact" class="ml" style="--c:#d6fe51"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></span><span><b>Liên hệ</b><small>Hỗ trợ, đơn hàng, hoàn tiền</small></span></a>
+    <div class="mlinks"><a href="/terms">Điều khoản</a><a href="/privacy">Bảo mật</a><a href="/risk-disclosure">Công bố rủi ro</a></div></div>
+  <div class="mcol mbar"><h6>Trên trang này</h6><div class="mlinks"><a href="#live">Thị trường</a><a href="#game">Đoán nến</a><a href="#platform">Nền tảng</a><a href="#builder">Xác suất</a><a href="#process">3 bước</a><a href="#pricing">Bảng giá</a></div></div>
+</div></div>
+
+<main>
+<section class="hero" id="top">
+  <canvas id="heroChart"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="pill rv"><i></i>Thị trường đang mở · dữ liệu mô phỏng</span>
+      <h1 class="rv">Giao dịch bằng<br><span class="swapw" id="swapw">xác suất</span>,<br>không bằng cảm xúc.</h1>
+      <p class="lead rv">TradeWise đo winrate, R:R và kỳ vọng của từng setup, rồi cho bạn biết khi nào nên bóp cò và khi nào nên đứng ngoài.</p>
+      <div class="cta rv"><a href="#game" class="btn btn-vi">Chơi thử: đoán nến →</a><a href="#builder" class="btn btn-gh">Tính xác suất</a></div>
+      <div class="trust rv"><div class="av"><span><img src="https://s3-symbol-logo.tradingview.com/indices/nasdaq-100.svg" alt="N"></span><span><img src="https://s3-symbol-logo.tradingview.com/metal/gold.svg" alt="X"></span><span><img src="https://s3-symbol-logo.tradingview.com/crypto/XTVCBTC.svg" alt="B"></span><span><img src="https://s3-symbol-logo.tradingview.com/country/EU.svg" alt="F"></span></div><span>Xây cho trader <b>NQ, vàng, crypto &amp; forex</b></span></div>
+      <p class="rv" style="margin:16px 0 0;font-size:13px;line-height:1.55;color:var(--mu);max-width:520px">TradeWise là phần mềm học tập, không phải sàn giao dịch. Chúng tôi không nhận tiền gửi và không quản lý vốn.</p>
+    </div>
+    <div class="glass pf spot rv" id="pf">
+      <div class="top">
+        <div><div class="lbl">Tổng tài sản <small style="opacity:.6;font-size:.85em">· ví dụ</small> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div class="val" id="pfVal">$0.00</div><div class="chg" id="pfChg"></div></div>
+        <div class="sel">Tất cả ▾</div>
+      </div>
+      <div style="position:relative"><div id="pfTip" class="pftip"><small id="pfTipD"></small><b id="pfTipV"></b></div><svg class="main" id="pfSvg" viewBox="0 0 500 190" preserveAspectRatio="none"></svg></div>
+      <div class="tabs" id="tabs"><span class="ind" id="ind"></span><button>1D</button><button>1W</button><button>1M</button><button>3M</button><button>1Y</button><button class="on">ALL</button></div>
+      <div class="kpis"><div class="kpi"><span>Đã đầu tư</span><b data-count="21616.72" data-pre="$" data-dec="2">$0</b></div><div class="kpi"><span>Winrate</span><b data-count="61.4" data-suf="%" data-dec="1">0%</b></div><div class="kpi"><span>Kỳ vọng / lệnh</span><b data-count="0.82" data-pre="+" data-suf="R" data-dec="2">0R</b></div></div>
+    </div>
+  </div>
+  <div class="xhint">⌖ Di chuột trên biểu đồ nền để xem crosshair</div>
+</section>
+
+<div class="ticker"><div class="row" id="tick"></div></div>
+
+<section class="trustbar"><div class="wrap tgrid">
+  <div class="tb rv"><b data-count="18" data-suf="+">0</b><span>Thị trường hỗ trợ</span></div>
+  <div class="tb rv"><b data-count="10">0</b><span>Yếu tố hợp lưu Bayes</span></div>
+  <div class="tb rv"><b data-count="2" data-suf="%">0</b><span>Rủi ro tối đa / lệnh (¼ Kelly)</span></div>
+  <div class="tb rv"><b>$0</b><span>Tiền của bạn TradeWise giữ</span></div>
+  <div class="tb rv sec"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.4 9.3-8 10-4.6-.7-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Không hứa lợi nhuận<br>Không nhận uỷ thác</span></div>
+</div></section>
+
+<section class="ringsec" id="live">
+  <div class="wrap sec-head rv"><span class="pill"><i></i>Live Market</span><h2 class="h2">Kéo để xoay thị trường.<br>Bấm mã phía trước để vào lệnh.</h2></div>
+  <div class="stage3d" id="stage3d"><div class="floor"></div><div class="carousel" id="carousel"></div></div>
+  <div class="ringnav"><button class="rbtn" id="prev" aria-label="Trước">←</button><div class="ringinfo" id="ringinfo"></div><button class="rbtn" id="next" aria-label="Sau">→</button></div>
+</section>
+
+<section class="game" id="game"><div class="wrap">
+  <div class="sec-head rv"><span class="pill"><i></i>Mini-game</span><h2 class="h2">Đoán nến tiếp theo.<br>Bạn có thắng được 50%?</h2><p>Nhìn chart, chọn LONG hoặc SHORT. 6 nến kế tiếp sẽ lộ diện. Chơi 10 lượt và xem winrate thật của bạn khi không có hợp lưu.</p></div>
+  <div class="gbox">
+    <div class="glass gchart rv"><div class="bar"><span id="gSym">NQ1! · M5</span><span id="gPx"></span></div><svg id="gSvg" viewBox="0 0 600 330" preserveAspectRatio="none"></svg></div>
+    <div class="glass gside rv">
+      <div class="gbtns"><button class="gbtn l" id="gL">▲ LONG</button><button class="gbtn s" id="gS">▼ SHORT</button></div>
+      <div class="gstats"><div><b id="gScore">0/0</b><span>Đúng / Lượt</span></div><div><b id="gRate">–</b><span>Winrate</span></div><div><b id="gStreak">0</b><span>Chuỗi thắng</span></div></div>
+      <div class="gmsg" id="gMsg">Chọn hướng để bắt đầu lượt 1/10.</div>
+      <button class="btn btn-gh" id="gNext" style="justify-content:center">Lượt mới ↻</button>
+      <p class="ginsight">💡 Đoán mù trên giá ngẫu nhiên chỉ quanh 50%. Lợi thế thật đến từ hợp lưu: thanh khoản, killzone, bias HTF. Xem máy tính xác suất bên dưới.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="scenes" id="platform">
+  <div class="stage" id="stage"><div class="glowbg"></div><div class="wrap">
+    <div>
+      <span class="pill"><i></i>Nền tảng</span>
+      <div class="giant" id="giant" style="margin-top:20px"></div>
+      <p class="desc" id="sdesc"></p>
+      <div class="prog"><i id="sprog"></i></div>
+      <ul class="snav" id="snav"></ul>
+    </div>
+    <div class="glass dash">
+      <div class="side">
+        <div class="logo" style="font-size:15px"><span class="mk"><svg class="twlogo" viewBox="0 0 155 200" aria-hidden="true"><g fill="currentColor"><rect x="7" y="118.6" width="37" height="0.7"/><rect x="7" y="122.5" width="37" height="0.8"/><rect x="7" y="126.4" width="37" height="0.9"/><rect x="7" y="130.3" width="37" height="1.0"/><rect x="7" y="134.2" width="37" height="1.1"/><rect x="7" y="138.1" width="37" height="1.3"/><rect x="7" y="142.0" width="37" height="1.4"/><rect x="7" y="145.9" width="37" height="1.5"/><rect x="7" y="149.8" width="37" height="1.6"/><rect x="7" y="153.7" width="37" height="1.7"/><rect x="7" y="157.6" width="37" height="1.8"/><rect x="7" y="161.5" width="37" height="1.9"/><rect x="7" y="165.4" width="37" height="2.0"/><rect x="7" y="169.3" width="37" height="2.1"/><rect x="7" y="173.2" width="37" height="2.2"/><rect x="7" y="177.0" width="37" height="2.4"/><rect x="7" y="180.9" width="37" height="2.5"/><rect x="7" y="184.8" width="37" height="2.6"/><rect x="7" y="188.7" width="37" height="2.7"/><rect x="7" y="192.6" width="37" height="2.8"/><rect x="59" y="46" width="37" height="108"/><rect x="111" y="8.6" width="37" height="0.7"/><rect x="111" y="12.4" width="37" height="0.8"/><rect x="111" y="16.3" width="37" height="0.9"/><rect x="111" y="20.1" width="37" height="1.0"/><rect x="111" y="24.0" width="37" height="1.1"/><rect x="111" y="27.8" width="37" height="1.3"/><rect x="111" y="31.7" width="37" height="1.4"/><rect x="111" y="35.5" width="37" height="1.5"/><rect x="111" y="39.4" width="37" height="1.6"/><rect x="111" y="43.2" width="37" height="1.7"/><rect x="111" y="47.0" width="37" height="1.8"/><rect x="111" y="50.9" width="37" height="1.9"/><rect x="111" y="54.7" width="37" height="2.0"/><rect x="111" y="58.6" width="37" height="2.1"/><rect x="111" y="62.4" width="37" height="2.2"/><rect x="111" y="66.3" width="37" height="2.4"/><rect x="111" y="70.1" width="37" height="2.5"/><rect x="111" y="74.0" width="37" height="2.6"/><rect x="111" y="77.8" width="37" height="2.7"/><rect x="111" y="81.6" width="37" height="2.8"/></g></svg></span><span class="wm">TradeWise</span></div>
+        <div class="hi">Chào mừng trở lại</div><small>Đăng nhập lần cuối: hôm nay</small>
+        <div class="grp">Tổng quan</div><div id="sideItems"></div>
+      </div>
+      <div class="dmain">
+        <div class="crumb"><span>Tổng quan / <b id="crumb">Danh mục</b></span><span class="srch">Tìm kiếm…</span></div>
+        <div class="panel" data-p="0"><div class="mini-t">Cập nhật: 2 phút trước</div><div class="ptitle">Danh mục nắm giữ</div><div id="holds"></div></div>
+        <div class="panel" data-p="1">
+          <div class="mini-t">Monte Carlo · 1.000 lần · p = 40%, R = 2</div><div class="ptitle">Phân phối kết quả 100 lệnh</div>
+          <div class="bars" id="bars"></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mu);margin-top:8px"><span>−40R</span><span>Trung vị <b id="med" style="color:#fff"></b></span><span>+70R</span></div>
+          <div class="kpis"><div class="kpi"><span>P(lợi nhuận)</span><b class="up" id="mcP"></b></div><div class="kpi"><span>Tệ nhất</span><b class="dn" id="mcW"></b></div><div class="kpi"><span>Tốt nhất</span><b id="mcB"></b></div></div>
+        </div>
+        <div class="panel" data-p="2">
+          <div class="mini-t">NQ · Footprint realtime</div><div class="ptitle">Order Flow &amp; Delta</div>
+          <div class="ofgrid"><div class="ofbox"><div class="ladder" id="ladder"></div></div>
+          <div class="ofbox"><div style="font-size:11px;color:var(--mu)">Cumulative Delta</div><svg id="cvd" viewBox="0 0 200 150" style="width:100%;height:150px"></svg><div style="font-size:12px">Hấp thụ phía bán · <b class="up">Nghiêng mua</b></div></div></div>
+        </div>
+        <div class="panel" data-p="3"><div class="mini-t">Tuần này · 7 lệnh</div><div class="ptitle">Nhật ký kỷ luật</div><div id="journal"></div></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="bento"><div class="wrap">
+  <div class="sec-head rv"><span class="pill"><i></i>Công cụ</span><h2 class="h2">Mọi thứ bạn cần<br>để giao dịch có lợi thế</h2></div>
+  <div class="bgrid">
+    <div class="glass bx og spot b1 rv"><h3>Quản lý danh mục</h3><p>Theo dõi từng vị thế, phân bổ rủi ro và lãi lỗ theo thời gian thực.</p><div class="minis" id="minis"></div></div>
+    <div class="glass bx og spot b2 rv"><h3>Biểu đồ nâng cao</h3><p>Nến, volume profile, vùng thanh khoản và FVG tự động đánh dấu.</p><svg class="candles" id="bigc" viewBox="0 0 400 170" preserveAspectRatio="none"></svg></div>
+    <div class="glass bx og spot b3 rv"><h3>Mô phỏng tức thì</h3><p>Monte Carlo chuỗi lệnh chạy ngay trên trình duyệt.</p><div class="bignum" data-count="50" data-suf=" lệnh">0</div></div>
+    <div class="glass bx og spot b4 rv"><h3>Điểm kỷ luật</h3><p>Chấm điểm mỗi lệnh theo checklist của bạn.</p><svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" stroke="rgba(255,255,255,.08)" stroke-width="10" fill="none"/><circle id="ring" cx="60" cy="60" r="50" stroke="url(#rg)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1)"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#cccccc"/><stop offset="1" stop-color="#cccccc"/></linearGradient></defs><text x="60" y="68" text-anchor="middle" fill="currentColor" font-family="Inter" font-size="24" font-weight="700">87</text></svg></div>
+    <div class="glass bx og spot b5 rv"><h3>Cảnh báo thông minh</h3><p>Báo trước tin đỏ, khoá lệnh khi bạn vừa thua 2 lần liên tiếp.</p><div class="bignum" data-count="2" data-suf=" lần thua → khoá">0</div></div>
+  </div>
+</div></section>
+
+<section class="builder" id="builder"><div class="wrap">
+  <div class="sec-head rv"><span class="pill"><i></i>Máy tính xác suất</span><h2 class="h2">Bạn chọn điều kiện,<br>TradeWise tính xác suất.</h2><p>Định lý Bayes: odds sau = odds nền × tích các hệ số hợp lưu (LR). Kỳ vọng EV = p·R − (1 − p).</p></div>
+  <div class="bld">
+    <div class="glass fgrid rv" id="facs"></div>
+    <div class="glass res rv">
+      <div class="gwrap">
+        <svg class="gauge" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" stroke="rgba(255,255,255,.07)" stroke-width="12" fill="none"/><circle id="gArc" cx="75" cy="75" r="62" stroke="url(#gg)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="389.6" transform="rotate(-90 75 75)" style="transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#cccccc"/><stop offset="1" stop-color="#16c784"/></linearGradient></defs><text class="t" id="gTxt" x="75" y="84" text-anchor="middle">45%</text></svg>
+        <div><div style="font-size:12px;color:var(--mu)">Xác suất thắng ước tính</div><div class="verdict" id="verdict"></div></div>
+      </div>
+      <div class="rrsel" id="rrsel"></div>
+      <div class="rrow"><span>Xác suất nền (prior)</span><b>45%</b></div>
+      <div class="rrow"><span>Hệ số hợp lưu (∏ LR)</span><b id="oLR">×1.00</b></div>
+      <div class="rrow"><span>Kỳ vọng mỗi lệnh</span><b id="oEV">0R</b></div>
+      <div class="rrow"><span>Rủi ro đề xuất (¼ Kelly, tối đa 2%)</span><b id="oK">0%</b></div>
+      <svg class="eqsvg" id="eq" viewBox="0 0 400 120" preserveAspectRatio="none"></svg>
+      <div style="display:flex;gap:10px;margin-top:12px"><button class="btn btn-vi" data-open>Vào lệnh với setup này →</button><button class="btn btn-gh" id="reset">Làm lại</button></div>
+      <p class="note">Các hệ số LR chỉ là ước lượng minh hoạ, kết quả giới hạn tối đa 85%. Hãy thay bằng thống kê thật từ nhật ký của bạn.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="flow" id="process"><div class="wrap">
+  <div class="sec-head rv"><span class="pill"><i></i>Bắt đầu trong 3 bước</span><h2 class="h2">Từ trader cảm tính<br>đến trader có hệ thống</h2></div>
+  <div class="fbox" id="fbox">
+    <svg class="circuit" id="circuit" preserveAspectRatio="none"><defs><filter id="cglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+      <path id="cBase" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="2"/>
+      <path id="cLine" fill="none" stroke="#cccccc" stroke-width="2.5" filter="url(#cglow)" stroke-linecap="round"/>
+      <circle id="cPulse" r="5" fill="#fff" filter="url(#cglow)"/>
+      <g id="cNodes"></g></svg>
+    <div class="fstep glass s1 rv" id="st1"><div class="dotsw"><i></i><i></i><i></i><span></span></div>
+      <div class="fin"><div class="fk">BƯỚC 1</div><h3>Bài test phong cách</h3><div class="hr"></div><p>Bạn giao dịch thị trường nào nhiều nhất?</p>
+      <div class="mchips" id="q1"><button class="on">NQ / ES</button><button>Vàng</button><button>Forex</button><button>Crypto</button></div></div>
+      <svg class="swoosh" viewBox="0 0 120 160"><defs><linearGradient id="sw1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset=".5" stop-color="#b15cff"/><stop offset="1" stop-color="#55291b"/></linearGradient></defs><path d="M100 10 C 60 40, 20 90, 30 150 C 50 110, 90 60, 110 30 Z" fill="url(#sw1)"/></svg></div>
+    <div class="fstep glass s2 rv" id="st2">
+      <div><div class="fk">BƯỚC 2</div><h3>Chọn khẩu vị rủi ro</h3><p class="sub">Quyết định size lệnh và ngưỡng xác suất tối thiểu.</p></div>
+      <div class="radios" id="q2">
+        <button data-v="0"><i></i>Thận trọng<span>0.5% · p ≥ 60%</span></button>
+        <button data-v="1" class="on"><i></i>Cân bằng<span>1% · p ≥ 55%</span></button>
+        <button data-v="2"><i></i>Tấn công<span>2% · p ≥ 50%</span></button>
+      </div></div>
+    <div class="fstep glass s3 rv" id="st3">
+      <div><div class="fk">BƯỚC 3</div><h3>Playbook<br>cá nhân hoá</h3><p class="sub" id="q3txt"></p><button class="btn btn-or" data-open>Bắt đầu với playbook này →</button></div>
+      <div class="pbk" id="q3card"></div></div>
+  </div>
+</div></section>
+
+<section class="mk"><div class="wrap">
+  <div class="sec-head rv"><span class="pill"><i></i>Thị trường</span><h2 class="h2">Hỗ trợ 18 thị trường</h2></div>
+  <div class="chips rv" id="chips"></div>
+</div></section>
+
+<section class="testi">
+  <div class="wrap sec-head rv"><span class="pill"><i></i>Cam kết</span><h2 class="h2">Điều TradeWise<br>cam kết với trader</h2></div>
+  <div class="fade-x"><div class="mrow" id="m1"></div><div class="mrow rev" id="m2"></div></div>
+</section>
+
+<section class="pricing" id="pricing"><span id="plans"></span><div class="wrap">
+  <div class="sec-head rv"><span class="pill"><i></i>Bảng giá</span><h2 class="h2">Chọn gói phù hợp<br>với phong cách của bạn</h2>
+    <p class="lead" style="margin-inline:auto">Giá tính bằng USD. Thanh toán qua Payhip (PayPal hoặc thẻ). <a href="/refund" style="text-decoration:underline">Chính sách hoàn tiền</a></p></div>
+  <div class="pstage"><div class="giantw" id="giantw">Bảng giá</div><div class="pgrid rv" id="pgrid"></div></div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <div class="fg">
+    <div class="fbrand"><a class="logo" href="#top"><span class="mk"><svg class="twlogo" viewBox="0 0 155 200" aria-hidden="true"><g fill="currentColor"><rect x="7" y="118.6" width="37" height="0.7"/><rect x="7" y="122.5" width="37" height="0.8"/><rect x="7" y="126.4" width="37" height="0.9"/><rect x="7" y="130.3" width="37" height="1.0"/><rect x="7" y="134.2" width="37" height="1.1"/><rect x="7" y="138.1" width="37" height="1.3"/><rect x="7" y="142.0" width="37" height="1.4"/><rect x="7" y="145.9" width="37" height="1.5"/><rect x="7" y="149.8" width="37" height="1.6"/><rect x="7" y="153.7" width="37" height="1.7"/><rect x="7" y="157.6" width="37" height="1.8"/><rect x="7" y="161.5" width="37" height="1.9"/><rect x="7" y="165.4" width="37" height="2.0"/><rect x="7" y="169.3" width="37" height="2.1"/><rect x="7" y="173.2" width="37" height="2.2"/><rect x="7" y="177.0" width="37" height="2.4"/><rect x="7" y="180.9" width="37" height="2.5"/><rect x="7" y="184.8" width="37" height="2.6"/><rect x="7" y="188.7" width="37" height="2.7"/><rect x="7" y="192.6" width="37" height="2.8"/><rect x="59" y="46" width="37" height="108"/><rect x="111" y="8.6" width="37" height="0.7"/><rect x="111" y="12.4" width="37" height="0.8"/><rect x="111" y="16.3" width="37" height="0.9"/><rect x="111" y="20.1" width="37" height="1.0"/><rect x="111" y="24.0" width="37" height="1.1"/><rect x="111" y="27.8" width="37" height="1.3"/><rect x="111" y="31.7" width="37" height="1.4"/><rect x="111" y="35.5" width="37" height="1.5"/><rect x="111" y="39.4" width="37" height="1.6"/><rect x="111" y="43.2" width="37" height="1.7"/><rect x="111" y="47.0" width="37" height="1.8"/><rect x="111" y="50.9" width="37" height="1.9"/><rect x="111" y="54.7" width="37" height="2.0"/><rect x="111" y="58.6" width="37" height="2.1"/><rect x="111" y="62.4" width="37" height="2.2"/><rect x="111" y="66.3" width="37" height="2.4"/><rect x="111" y="70.1" width="37" height="2.5"/><rect x="111" y="74.0" width="37" height="2.6"/><rect x="111" y="77.8" width="37" height="2.7"/><rect x="111" y="81.6" width="37" height="2.8"/></g></svg></span><span class="wm">TradeWise</span></a><p>Không phải đoán đúng, mà là đặt cược đúng xác suất. Giáo dục giao dịch cho cổ phiếu, crypto, forex, vàng và futures.</p>
+      <a class="btn btn-vi" href="/backtest/" style="margin-top:16px">Backtest miễn phí →</a>
+      <p class="fmail"><a href="mailto:hello@jointradewise.com">hello@jointradewise.com</a></p></div>
+    <div><h5 style="--c:var(--neo)">Sản phẩm</h5><ul><li><a href="/backtest/">Backtest miễn phí</a></li><li><a href="https://app.jointradewise.com/app/">App Notebook</a></li><li><a href="https://app.jointradewise.com/tradewise-app/">App Pro · $9.99/năm</a></li><li><a href="/product">NOTE TRADING Complete Edition</a></li><li><a href="/dashboard">Dashboard demo</a></li></ul></div>
+    <div><h5 style="--c:#16c784">Công cụ</h5><ul><li><a href="/tools">9 công cụ miễn phí</a></li><li><a href="/markets">Thị trường &amp; heatmap</a></li><li><a href="/calendar">Lịch kinh tế</a></li><li><a href="#builder">Máy tính xác suất</a></li><li><a href="#game">Mini-game đoán nến</a></li></ul></div>
+    <div><h5 style="--c:#b15cff">Học</h5><ul><li><a href="/academy">Học viện miễn phí</a></li><li><a href="/blog">Tất cả bài học</a></li><li><a href="/glossary">Thuật ngữ trading</a></li><li><a href="/learn/risk-management-for-traders">Quản lý rủi ro</a></li><li><a href="/learn/trading-expectancy-formula">Công thức kỳ vọng</a></li></ul></div>
+    <div><h5 style="--c:#d6fe51">Công ty</h5><ul><li><a href="/about">Giới thiệu</a></li><li><a href="/contact">Liên hệ</a></li><li><a href="/terms">Điều khoản sử dụng</a></li><li><a href="/privacy">Chính sách bảo mật</a></li><li><a href="/refund">Chính sách hoàn tiền</a></li><li><a href="/risk-disclosure">Công bố rủi ro</a></li></ul></div>
+  </div>
+  <p class="disc">TradeWise là phần mềm học tập, không phải sàn giao dịch. Chúng tôi không nhận tiền gửi và không quản lý vốn.</p>
+  <p class="disc">Cảnh báo rủi ro: Giao dịch tài chính có rủi ro mất vốn cao. Mọi giá, biểu đồ, đánh giá và xác suất trên trang là dữ liệu mô phỏng để minh hoạ, không phải giá thị trường thật và không phải lời khuyên đầu tư. © 2026 TradeWise.</p>
+</div></footer>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Phiếu lệnh">
+  <header><span>Phiếu lệnh mô phỏng</span><button id="dClose" aria-label="Đóng">✕</button></header>
+  <div class="dbody">
+    <div class="dhd" id="dHd"></div>
+    <div class="dprice" id="dPx"></div>
+    <div class="dlabel">Hướng lệnh</div>
+    <div class="seg"><button class="buy on" id="bBuy">Mua / Long</button><button class="sell" id="bSell">Bán / Short</button></div>
+    <div class="dlabel">Rủi ro mỗi lệnh: <b id="riskV" style="color:#fff"></b></div>
+    <input type="range" class="range" id="risk" min="0.25" max="3" step="0.25" value="1" aria-label="Rủi ro mỗi lệnh" />
+    <div class="dlabel">Tỷ lệ R:R</div>
+    <div class="inp"><button id="rrM" aria-label="Giảm R:R">−</button><b id="rrV"></b><button id="rrP" aria-label="Tăng R:R">+</button></div>
+    <div class="dlabel">Vốn tài khoản</div>
+    <div class="inp"><button id="capM" aria-label="Giảm vốn">−</button><b id="capV"></b><button id="capP" aria-label="Tăng vốn">+</button></div>
+    <div class="sumbox">
+      <div><span>Xác suất thắng (setup)</span><b id="sP"></b></div>
+      <div><span>Rủi ro ($)</span><b id="sRisk"></b></div>
+      <div><span>Mục tiêu ($)</span><b id="sTgt" class="up"></b></div>
+      <div><span>Kỳ vọng / lệnh</span><b id="sEV"></b></div>
+    </div>
+  </div>
+  <footer><button class="btn btn-vi" id="submit">Xác nhận lệnh mô phỏng →</button></footer>
+</aside>
+<div class="toast" id="toast"><div class="ck">✓</div><h4>Lệnh đã được ghi nhận</h4><p>Chúc bạn giao dịch kỷ luật. Lệnh đã vào nhật ký để cập nhật xác suất.</p></div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const usd=(n,d=2)=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+function rng(s){s=Math.abs(Math.floor(s))%2147483646+1;return()=>(s=(s*16807)%2147483647)/2147483647}
+function walk(seed,n,drift=.6,vol=1){const r=rng(seed);let v=0;const a=[0];for(let i=1;i<n;i++){v+=drift+(r()-.5)*4*vol;a.push(v)}return a}
+function pathOf(a,W,H,pad=6){const mn=Math.min(...a),mx=Math.max(...a);const pts=a.map((v,i)=>[i*W/(a.length-1),H-pad-(v-mn)/((mx-mn)||1)*(H-pad*2)]);return{d:pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(''),pts}}
+let uid=0;
+function spark(seed,up=true,W=110,H=30,col){const {d,pts}=pathOf(walk(seed,24,up?.5:-.5),W,H,3);const c=col||(up?'#cccccc':'#ea3943');const id='sg'+(uid++);const l=pts[pts.length-1];
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${W} ${H}L0 ${H}Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="${l[0]}" cy="${l[1]}" r="2.5" fill="#fff"/></svg>`}
+function countUp(el,to,{pre='',suf='',dec=0,dur=1800}={}){const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4),v=to*e;el.textContent=pre+v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+const cuOpts=el=>({pre:el.dataset.pre||'',suf:el.dataset.suf||'',dec:+(el.dataset.dec||0)});
+
+/* theme toggle */
+$('thm').onclick=()=>{const h=document.documentElement,n=h.getAttribute('data-theme')==='light'?'dark':'light';h.setAttribute('data-theme',n);try{localStorage.setItem('tw-theme',n)}catch(e){}};
+/* spotlight */
+document.addEventListener('pointermove',e=>{const g=e.target.closest&&e.target.closest('.spot');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px')});
+
+/* ===== HERO live chart + crosshair ===== */
+const hc=$('heroChart'),hx=hc.getContext('2d');const hero=$('top');
+let HW=0,HH=0,DPR=1,cand=[],mouse=null,shift=0,lastT=0;const CW=14;const hr=rng(424242);let lastClose=21480;
+function newCandle(){const o=lastClose,c=o+(hr()-.49)*18,h=Math.max(o,c)+hr()*8,l=Math.min(o,c)-hr()*8;lastClose=c;return{o,c,h,l}}
+function hsize(){DPR=Math.min(2,devicePixelRatio||1);HW=hero.clientWidth;HH=hero.clientHeight;hc.width=HW*DPR;hc.height=HH*DPR;hx.setTransform(DPR,0,0,DPR,0,0);const need=Math.ceil(HW/CW)+3;while(cand.length<need)cand.push(newCandle())}
+hsize();addEventListener('resize',hsize);
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mouse=[e.clientX-r.left,e.clientY-r.top]});
+hero.addEventListener('pointerleave',()=>mouse=null);
+function hdraw(t){if(innerWidth<760&&(window.__hf=!window.__hf)){requestAnimationFrame(hdraw);return}if(!lastT)lastT=t;const dt=Math.min(64,t-lastT);lastT=t;shift+=dt*.012;if(shift>=CW){shift-=CW;cand.shift();cand.push(newCandle())}
+  const vis=cand;let mn=Infinity,mx=-Infinity;for(const c of vis){mn=Math.min(mn,c.l);mx=Math.max(mx,c.h)}const pad=(mx-mn)*.15;mn-=pad;mx+=pad;
+  const sy=v=>HH*.18+(1-(v-mn)/(mx-mn))*HH*.64;
+  hx.clearRect(0,0,HW,HH);
+  hx.strokeStyle='rgba(255,255,255,.035)';hx.lineWidth=1;for(let y=0;y<HH;y+=60){hx.beginPath();hx.moveTo(0,y+.5);hx.lineTo(HW,y+.5);hx.stroke()}for(let x=0;x<HW;x+=120){hx.beginPath();hx.moveTo(x+.5,0);hx.lineTo(x+.5,HH);hx.stroke()}
+  vis.forEach((c,i)=>{const x=i*CW-shift,up=c.c>=c.o;hx.strokeStyle=hx.fillStyle=up?'rgba(22,199,132,.8)':'rgba(234,57,67,.75)';hx.beginPath();hx.moveTo(x+CW/2,sy(c.h));hx.lineTo(x+CW/2,sy(c.l));hx.stroke();const y1=sy(Math.max(c.o,c.c)),y2=sy(Math.min(c.o,c.c));hx.fillRect(x+3,y1,CW-6,Math.max(1.5,y2-y1))});
+  const last=vis[vis.length-1],ly=sy(last.c);hx.setLineDash([4,4]);hx.strokeStyle='rgba(255,255,255,.6)';hx.beginPath();hx.moveTo(0,ly);hx.lineTo(HW,ly);hx.stroke();hx.setLineDash([]);
+  hx.fillStyle='#262626';hx.fillRect(HW-74,ly-10,74,20);hx.fillStyle='#fff';hx.font='600 11px JetBrains Mono, monospace';hx.fillText(last.c.toFixed(2),HW-68,ly+4);
+  if(mouse){const [x,y]=mouse;hx.setLineDash([3,4]);hx.strokeStyle='rgba(255,255,255,.35)';hx.beginPath();hx.moveTo(0,y);hx.lineTo(HW,y);hx.moveTo(x,0);hx.lineTo(x,HH);hx.stroke();hx.setLineDash([]);
+    const price=mn+(1-(y-HH*.18)/(HH*.64))*(mx-mn);hx.fillStyle='#1f1a2e';hx.fillRect(HW-74,y-10,74,20);hx.fillStyle='#e6e6e6';hx.fillText(price.toFixed(2),HW-68,y+4);
+    const idx=Math.floor((x+shift)/CW),c=vis[idx];if(c){const tm=new Date(Date.now()-(vis.length-idx)*300000);const lab=`O ${c.o.toFixed(2)}  H ${c.h.toFixed(2)}  L ${c.l.toFixed(2)}  C ${c.c.toFixed(2)}  ${String(tm.getHours()).padStart(2,'0')}:${String(tm.getMinutes()).padStart(2,'0')}`;
+      hx.fillStyle='rgba(19,19,19,.85)';hx.fillRect(x+12,y+12,hx.measureText(lab).width+16,22);hx.fillStyle=c.c>=c.o?'#16c784':'#e6e6e6';hx.fillText(lab,x+20,y+27)}}
+  (window.__vis.hero!==false&&!document.hidden?requestAnimationFrame(hdraw):setTimeout(()=>{lastT=0;requestAnimationFrame(hdraw)},300))} requestAnimationFrame(hdraw);
+
+/* word swap */
+const words=['xác suất','kỷ luật','dữ liệu','lợi thế'];let wi=0;const swe=$('swapw');
+setInterval(()=>{swe.classList.add('out');setTimeout(()=>{wi=(wi+1)%words.length;swe.textContent=words[wi];swe.classList.remove('out')},450)},2800);
+
+/* portfolio chart morph */
+const ranges={'1D':[11,.15,.6],'1W':[22,-.05,.8],'1M':[33,.4,1],'3M':[44,.5,1],'1Y':[55,.55,1.1],'ALL':[66,.65,1.1]};
+const chg={'1D':212.4,'1W':-318.9,'1M':1104.2,'3M':1688.5,'1Y':2402.7,'ALL':2915.46};const TOT=24532.18,N=60;let curA=null;
+$('pfSvg').innerHTML=`<defs><linearGradient id="pfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16c784" stop-opacity=".55"/><stop offset=".6" stop-color="#16c784" stop-opacity=".12"/><stop offset="1" stop-color="#16c784" stop-opacity="0"/></linearGradient><filter id="glf"><feGaussianBlur stdDeviation="4"/></filter></defs>${[0,1,2,3].map(i=>`<line x1="0" x2="500" y1="${20+i*50}" y2="${20+i*50}" stroke="rgba(255,255,255,.05)"/>`).join('')}<path id="pfA" fill="url(#pfg)"/><path id="pfG" fill="none" stroke="#16c784" stroke-width="5" opacity=".5" filter="url(#glf)"/><path id="pfL" fill="none" stroke="#5ee0a8" stroke-width="2.2" stroke-linejoin="round"/><line id="pfV" y1="0" y2="190" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 4"/><circle id="pfH" r="6" fill="#fff" stroke="#cccccc" stroke-width="3"/><circle id="pfD" r="5" fill="#fff" style="filter:drop-shadow(0 0 6px #cccccc)"/>`;
+const norm=a=>{const mn=Math.min(...a),mx=Math.max(...a);return a.map(v=>(v-mn)/((mx-mn)||1))};
+function drawPf(a){const W=500,H=190;const pts=a.map((v,i)=>[i*W/(a.length-1),H-12-v*(H-30)]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');$('pfL').setAttribute('d',d);$('pfG').setAttribute('d',d);$('pfA').setAttribute('d',d+`L${W} ${H}L0 ${H}Z`);const l=pts[pts.length-1];$('pfD').setAttribute('cx',l[0]);$('pfD').setAttribute('cy',l[1])}
+let pfHover=null,pfAuto=0;
+function pfScrub(i){if(!curA)return;const W=500,H=190,x=i*W/(curA.length-1),y=H-12-curA[i]*(H-30);$('pfV').setAttribute('x1',x);$('pfV').setAttribute('x2',x);$('pfH').setAttribute('cx',x);$('pfH').setAttribute('cy',y);
+  const r=$('pfSvg').getBoundingClientRect();const tip=$('pfTip');tip.style.left=Math.min(r.width-60,Math.max(60,x/W*r.width))+'px';tip.style.top=(y/H*r.height)+'px';
+  const on=document.querySelector('#tabs button.on');const k=on?on.textContent:'ALL';const span={'1D':1,'1W':7,'1M':30,'3M':90,'1Y':365,'ALL':900}[k];const dt=new Date(Date.now()-(curA.length-1-i)/(curA.length-1)*span*864e5);
+  const ch=chg[k];const v=(TOT-ch)+(curA[i]-.15)*ch*1.15;$('pfTipD').textContent=dt.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'});$('pfTipV').textContent=usd(Math.max(1000,v))+' USD'}
+$('pfSvg').addEventListener('pointermove',e=>{const r=$('pfSvg').getBoundingClientRect();pfHover=Math.max(0,Math.min(N-1,Math.round((e.clientX-r.left)/r.width*(N-1))));pfScrub(pfHover)});
+$('pfSvg').addEventListener('pointerleave',()=>pfHover=null);
+setInterval(()=>{if(pfHover!==null||document.hidden||window.__vis.pf===false)return;pfAuto=(pfAuto+1)%120;pfScrub(Math.round(N*.1+(Math.sin(pfAuto/120*Math.PI*2)*.5+.5)*N*.85)%N)},110);
+function placeInd(){const on=$('tabs').querySelector('button.on');$('ind').style.left=on.offsetLeft+'px';$('ind').style.width=on.offsetWidth+'px'}
+function setRange(k,first){const [s,dr,vo]=ranges[k];const tgt=norm(walk(s,N,dr,vo));const from=curA||tgt.map(()=>0);const t0=performance.now(),dur=first?1600:700;
+  (function f(t){const q=Math.min(1,(t-t0)/dur),e=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;curA=from.map((v,i)=>v+(tgt[i]-v)*e);drawPf(curA);if(q<1)requestAnimationFrame(f)})(t0);
+  const ch=chg[k],pct=ch/(TOT-ch)*100,c=$('pfChg');c.className='chg '+(ch>=0?'up':'dn');c.textContent=(ch>=0?'+ ':'− ')+usd(Math.abs(ch))+' ('+Math.abs(pct).toFixed(2)+'%) '+(ch>=0?'▲':'▼');
+  $('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.textContent===k));placeInd()}
+$('tabs').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')setRange(e.target.textContent)});
+setRange('ALL',true);countUp($('pfVal'),TOT,{pre:'$',dec:2,dur:2000});
+$('pf').querySelectorAll('[data-count]').forEach(c=>countUp(c,+c.dataset.count,cuOpts(c)));
+addEventListener('resize',placeInd);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeInd);
+
+/* ===== market data (simulated) ===== */
+const TVL=(k,f)=>`<img src="https://s3-symbol-logo.tradingview.com/${k}.svg" alt="${f}" loading="lazy" decoding="async" onerror="this.parentNode.textContent=this.alt">`;
+const M=[
+ {s:'BTC/USDT',lg:'crypto/XTVCBTC',n:'Bitcoin',p:104347.43,c:1.09,col:'247,147,26',bg:'#f7931a',t:'₿',wr:58},
+ {s:'ETH/USDT',lg:'crypto/XTVCETH',n:'Ethereum',p:3529.42,c:-2.01,col:'98,126,234',bg:'#627eea',t:'Ξ',wr:54},
+ {s:'NQ1!',lg:'indices/nasdaq-100',n:'Nasdaq 100',p:21480.25,c:0.84,col:'255,255,255',bg:'#262626',t:'NQ',wr:62},
+ {s:'XAU/USD',lg:'metal/gold',n:'Vàng',p:2687.30,c:0.42,col:'234,179,8',bg:'#ca8a04',t:'Au',wr:57},
+ {s:'ES1!',lg:'indices/s-and-p-500',n:'S&P 500',p:6045.50,c:0.31,col:'22,199,132',bg:'#059669',t:'ES',wr:59},
+ {s:'SOL/USDT',lg:'crypto/XTVCSOL',n:'Solana',p:176.34,c:3.44,col:'20,241,149',bg:'#9945ff',t:'S',wr:55},
+ {s:'EUR/USD',lg:'country/EU',n:'Euro',p:1.0842,c:-0.18,col:'59,130,246',bg:'#2563eb',t:'€',wr:53},
+ {s:'GBP/USD',lg:'country/GB',n:'Bảng Anh',p:1.2714,c:0.12,col:'236,72,153',bg:'#db2777',t:'£',wr:52},
+];
+const dp=m=>m.p<10?4:2;
+$('tick').innerHTML=[...M,...M].map((m,i)=>`<span class="it"><span class="coin">${TVL(m.lg,m.t)}</span><b>${m.s}</b><span class="tp" data-i="${i%M.length}">${usd(m.p,dp(m))}</span><span class="${m.c>=0?'up':'dn'} tc2" data-i="${i%M.length}">${m.c>=0?'+':''}${m.c.toFixed(2)}%</span></span>`).join('');
+
+/* ===== 3D ring ===== */
+const car=$('carousel'),n=M.length,step=360/n;
+let R=Math.round(125/Math.tan(Math.PI/n))+70;
+car.innerHTML=M.map((m,i)=>`<div class="mc" data-i="${i}" style="--c:${m.col}"><div class="hd"><span class="ic tvic">${TVL(m.lg,m.t)}</span><div><small>${m.s}</small><b>${m.n}</b></div></div><div class="pr">Giá<b class="lp" data-i="${i}">${usd(m.p,dp(m))}</b></div><span class="ch ${m.c>=0?'up':'dn'}">${m.c>=0?'+':'−'} ${Math.abs(m.c).toFixed(2)}%</span>${spark(i*97+5,m.c>=0,210,80,m.c>=0?'#16c784':'#ea3943')}<div class="prob"><span>Xác suất setup</span><b>${m.wr}%</b></div></div>`).join('');
+const cards=[...car.children];let ang=0,tgtAng=0,drag=null,moved=0,idle=0,front=0;
+function layout(){R=innerWidth<600?Math.round(125/Math.tan(Math.PI/n))-10:Math.round(125/Math.tan(Math.PI/n))+70;
+  cards.forEach((c,i)=>{c.style.transform=`rotateY(${i*step}deg) translateZ(${R}px)`})}
+layout();addEventListener('resize',layout);
+function ringTick(){if(!drag){idle++;if(idle>240)tgtAng-=.12}ang+=(tgtAng-ang)*.08;car.style.transform=`translateZ(${-R}px) rotateY(${ang}deg)`;
+  const f=((Math.round(-ang/step)%n)+n)%n;
+  cards.forEach((c,i)=>{const rel=((i*step+ang)%360+540)%360-180;const k=Math.cos(rel*Math.PI/180);c.style.opacity=(.25+.75*Math.max(0,k)).toFixed(3);c.style.filter=k>.95?'none':`blur(${((1-k)*2).toFixed(2)}px)`});
+  if(f!==front||!$('ringinfo').innerHTML){front=f;cards.forEach((c,i)=>c.classList.toggle('front',i===f));const m=M[f];$('ringinfo').innerHTML=`<b>${m.s}</b> · xác suất setup <b>${m.wr}%</b>`}
+  (window.__vis.ring!==false&&!document.hidden?requestAnimationFrame(ringTick):setTimeout(()=>requestAnimationFrame(ringTick),300))} requestAnimationFrame(ringTick);
+const st3=$('stage3d');
+st3.addEventListener('pointerdown',e=>{drag={x:e.clientX,a:tgtAng};moved=0;idle=0;st3.setPointerCapture(e.pointerId)});
+st3.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));tgtAng=drag.a+dx*.35});
+st3.addEventListener('pointerup',e=>{if(!drag)return;tgtAng=Math.round(tgtAng/step)*step;drag=null;idle=0;
+  if(moved<6){const el=document.elementFromPoint(e.clientX,e.clientY);const c=el&&el.closest('.mc');if(c){const i=+c.dataset.i;if(i===front)openD(i);else{const rel=((i*step+tgtAng)%360+540)%360-180;tgtAng-=rel}}}});
+st3.addEventListener('pointercancel',()=>{drag=null});
+$('prev').onclick=()=>{tgtAng=Math.round(tgtAng/step)*step+step;idle=0};
+$('next').onclick=()=>{tgtAng=Math.round(tgtAng/step)*step-step;idle=0};
+
+/* live ticks */
+let dIdx=0;
+setInterval(()=>{const i=Math.floor(Math.random()*M.length),m=M[i];const d=(Math.random()-.48)*m.p*.0012;m.p+=d;m.c+=d/m.p*100;
+  document.querySelectorAll(`.tp[data-i="${i}"],.lp[data-i="${i}"]`).forEach(el=>{el.textContent=usd(m.p,dp(m));el.classList.remove('flash-up','flash-dn');void el.offsetWidth;el.classList.add(d>=0?'flash-up':'flash-dn')});
+  document.querySelectorAll(`.tc2[data-i="${i}"]`).forEach(el=>{el.className=(m.c>=0?'up':'dn')+' tc2';el.textContent=(m.c>=0?'+':'')+m.c.toFixed(2)+'%'});
+  if($('drawer').classList.contains('open')&&i===dIdx)calcD();
+},900);
+
+/* ===== GAME ===== */
+const G={round:0,score:0,streak:0,busy:false,c:[],seed:Date.now()%100000};const SHOWN=34,HIDE=6;
+function genGame(){const r=rng(G.seed+G.round*7919);let p=21480;G.c=[];for(let i=0;i<SHOWN+HIDE;i++){const o=p,c=o+(r()-.5)*22,h=Math.max(o,c)+r()*8,l=Math.min(o,c)-r()*8;G.c.push({o,c,h,l});p=c}}
+function drawGame(reveal,dir){const W=600,H=330,cs=G.c.slice(0,SHOWN+reveal);let mn=Infinity,mx=-Infinity;G.c.forEach(c=>{mn=Math.min(mn,c.l);mx=Math.max(mx,c.h)});const pad=(mx-mn)*.08;mn-=pad;mx+=pad;
+  const cw=W/(SHOWN+HIDE+1),sy=v=>H-(v-mn)/(mx-mn)*H;let s='';
+  for(let y=0;y<H;y+=55)s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.04)"/>`;
+  const ex=SHOWN*cw;s+=`<rect x="${ex}" y="0" width="${W-ex}" height="${H}" fill="rgba(255,255,255,.06)"/><line x1="${ex}" x2="${ex}" y1="0" y2="${H}" stroke="rgba(255,255,255,.5)" stroke-dasharray="4 4"/><text x="${ex+8}" y="18" fill="#cccccc" font-size="11" font-family="JetBrains Mono">${reveal?'KẾT QUẢ':'?'}</text>`;
+  const entry=G.c[SHOWN-1].c,ey=sy(entry);s+=`<line x1="0" x2="${W}" y1="${ey}" y2="${ey}" stroke="rgba(255,255,255,.25)" stroke-dasharray="2 4"/>`;
+  cs.forEach((c,i)=>{const x=i*cw+cw/2,up=c.c>=c.o,col=up?'#16c784':'#ea3943',isNew=i>=SHOWN;
+    s+=`<g${isNew?' style="animation:none"':''}><line x1="${x}" x2="${x}" y1="${sy(c.h)}" y2="${sy(c.l)}" stroke="${col}" stroke-width="1"/><rect x="${x-cw*.32}" y="${sy(Math.max(c.o,c.c))}" width="${cw*.64}" height="${Math.max(1.5,Math.abs(sy(c.o)-sy(c.c)))}" fill="${col}" rx="1"${isNew?' stroke="#fff" stroke-width=".6"':''}/></g>`});
+  if(dir){s+=`<text x="${ex-10}" y="${ey+(dir>0?-12:22)}" text-anchor="end" fill="${dir>0?'#16c784':'#ea3943'}" font-size="13" font-weight="700" font-family="Inter">${dir>0?'▲ LONG':'▼ SHORT'}</text>`}
+  $('gSvg').innerHTML=s;$('gPx').textContent='Giá vào: '+entry.toFixed(2)}
+function gNew(){if(G.busy)return;if(G.round>=10){G.round=0;G.score=0;G.streak=0;G.seed=Date.now()%100000}genGame();drawGame(0);$('gL').disabled=$('gS').disabled=false;
+  const m=$('gMsg');m.className='gmsg';m.textContent=`Lượt ${G.round+1}/10 · Chọn hướng: giá sẽ lên hay xuống sau 6 nến?`;updStats()}
+function updStats(){$('gScore').textContent=G.score+'/'+G.round;$('gRate').textContent=G.round?Math.round(G.score/G.round*100)+'%':'–';$('gStreak').textContent=G.streak}
+function confetti(el){const r=el.getBoundingClientRect();const cols=['#cccccc','#16c784','#ffffff','#fff','#e6e6e6'];for(let i=0;i<36;i++){const s=document.createElement('i');s.className='conf';s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';s.style.background=cols[i%cols.length];s.style.setProperty('--dx',(Math.random()-.5)*420+'px');s.style.setProperty('--dy',(-Math.random()*260-40)+'px');s.style.setProperty('--r',(Math.random()*720)+'deg');document.body.appendChild(s);setTimeout(()=>s.remove(),1500)}}
+function guess(dir,btn){if(G.busy||$('gL').disabled)return;G.busy=true;$('gL').disabled=$('gS').disabled=true;let k=0;
+  const m=$('gMsg');m.className='gmsg';m.textContent='Đang chạy nến…';
+  (function rev(){k++;drawGame(k,dir);if(k<HIDE){setTimeout(rev,260);return}
+    const entry=G.c[SHOWN-1].c,exit=G.c[SHOWN+HIDE-1].c,mv=exit-entry,win=Math.sign(mv)===dir;G.round++;
+    if(win){G.score++;G.streak++;m.className='gmsg win';m.innerHTML=`<b class="up">Chính xác!</b> Giá ${mv>0?'tăng':'giảm'} ${Math.abs(mv).toFixed(2)} điểm. ${G.streak>=3?'🔥 Chuỗi '+G.streak+' lượt!':''}`;confetti(btn)}
+    else{G.streak=0;m.className='gmsg lose';m.innerHTML=`<b class="dn">Trật rồi.</b> Giá ${mv>0?'tăng':'giảm'} ${Math.abs(mv).toFixed(2)} điểm. Không có hợp lưu thì chỉ là tung đồng xu.`}
+    if(G.round>=10)m.innerHTML+=`<br><b>Tổng kết: ${G.score}/10 (${G.score*10}%).</b> Bấm "Lượt mới" để chơi lại.`;
+    updStats();G.busy=false})()}
+$('gL').onclick=e=>guess(1,e.currentTarget);$('gS').onclick=e=>guess(-1,e.currentTarget);$('gNext').onclick=()=>{G.busy=false;gNew()};
+gNew();
+
+/* ===== SCENES ===== */
+const S=[
+ {g:'Danh mục<br><em>trong một chạm.</em>',d:'Tổng tài sản, lãi lỗ và phân bổ rủi ro theo thời gian thực, gọn trong một màn hình.',c:'255,255,255',side:'Danh mục'},
+ {g:'Xác suất<br><em>trước khi bấm.</em>',d:'Mô phỏng Monte Carlo 1.000 lần để thấy trước phân phối lãi lỗ của 100 lệnh tiếp theo.',c:'212,165,201',side:'Phân tích'},
+ {g:'Đọc dòng tiền<br><em>như đọc chữ.</em>',d:'Footprint, delta và lực hấp thụ cho bạn biết phe nào đang thật sự kiểm soát.',c:'22,199,132',side:'Order Flow'},
+ {g:'Kỷ luật<br><em>được ghi lại.</em>',d:'Mỗi lệnh là một dòng dữ liệu: dữ liệu hôm nay là prior của ngày mai.',c:'129,140,248',side:'Nhật ký'},
+];
+const ico=['<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>','<path d="M3 20h18M6 16v-5M11 16V7M16 16v-8M21 16V4"/>','<path d="M4 7h16M4 12h10M4 17h6"/>','<path d="M5 3h14v18H5zM9 7h6M9 11h6M9 15h4"/>'];
+$('sideItems').innerHTML=S.map((s,i)=>`<div class="itm" data-i="${i}"><svg viewBox="0 0 24 24">${ico[i]}</svg>${s.side}</div>`).join('')+`<div class="grp">Hoạt động</div><div class="itm"><svg viewBox="0 0 24 24"><path d="M7 7h10l-3-3M17 17H7l3 3"/></svg>Giao dịch</div><div class="itm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Cài đặt</div>`;
+$('snav').innerHTML=S.map(s=>`<li>${s.side}</li>`).join('');
+$('holds').innerHTML=[['AAPL','Apple',20,6842,18.24,'apple'],['MSFT','Microsoft',15,5298.75,12.67,'microsoft'],['NVDA','NVIDIA',10,4120.3,20.14,'nvidia'],['GOOGL','Alphabet',8,3406.88,9.81,'alphabet'],['VOO','S&P 500 ETF',12,1999.98,8.45,'vanguard']].map((h,i)=>`<div class="hold"><span class="ic">${TVL(h[5],h[0][0])}</span><div class="nmx"><b>${h[0]}</b><small>${h[1]} · ${h[2]} cổ phiếu</small></div>${spark(300+i*13,true)}<div class="v"><b>${usd(h[3])}</b><span class="up">+${h[4]}%</span></div></div>`).join('');
+(function(){const r=rng(777),bins=new Array(28).fill(0),res=[];for(let k=0;k<1000;k++){let s=0;for(let j=0;j<100;j++)s+=r()<.40?2:-1;res.push(s);bins[Math.max(0,Math.min(27,Math.floor((s+40)/4)))]++}
+  res.sort((a,b)=>a-b);$('med').textContent=(res[500]>=0?'+':'')+res[500]+'R';$('mcP').textContent=(res.filter(v=>v>0).length/10).toFixed(1)+'%';$('mcW').textContent=(res[0]>=0?'+':'')+res[0]+'R';$('mcW').className=res[0]>=0?'up':'dn';$('mcB').textContent='+'+res[999]+'R';$('mcB').className='up';const mx=Math.max(...bins);
+  $('bars').innerHTML=bins.map((v,i)=>`<i data-h="${(v/mx*100).toFixed(1)}" style="height:0;background:linear-gradient(${i*4-40<0?'#ea3943,#3a1512':'#cccccc,#1a1a1a'})"></i>`).join('')})();
+const lr=rng(99);function ladder(){const p=21480.25;$('ladder').innerHTML=Array.from({length:12},(_,i)=>{const b=Math.floor(lr()*400),a=Math.floor(lr()*400);return `<div><span style="text-align:right;color:var(--rd)">${a}</span><span>${(p+(6-i)*.25).toFixed(2)}</span><span class="up">${b}</span><i class="bb" style="right:calc(50% + 30px);width:${(a/10).toFixed(1)}%;background:var(--rd)"></i><i class="bb" style="left:calc(50% + 30px);width:${(b/10).toFixed(1)}%;background:var(--gr)"></i></div>`}).join('')}
+ladder();setInterval(ladder,1500);
+(function(){const {d}=pathOf(walk(42,40,.4,1.4),200,150,8);$('cvd').innerHTML=`<path d="${d}L200 150L0 150Z" fill="rgba(22,199,132,.12)"/><path d="${d}" fill="none" stroke="#16c784" stroke-width="2"/>`})();
+$('journal').innerHTML=[['T2','NQ · Silver Bullet · đủ checklist',2.5],['T2','XAU · đảo chiều H1',-1],['T3','NQ · London sweep',2],['T4','ES · tin CPI, đứng ngoài',0],['T5','BTC · FVG H4',3],['T6','NQ · vào lệnh cảm xúc ⚠',-1]].map(j=>`<div class="jr"><span class="d">${j[0]}</span><span class="s">${j[1]}</span><span class="r ${j[2]>0?'up':j[2]<0?'dn':''}">${j[2]>0?'+':''}${j[2]}R</span></div>`).join('')+'<div class="jr"><span class="d"></span><span class="s"><b>Tổng tuần</b> · Winrate 60% · Điểm kỷ luật 87</span><span class="r up">+5.5R</span></div>';
+let si=-1;const stage=$('stage');
+function setScene(i){if(i===si)return;const first=si<0;si=i;const s=S[i];stage.style.setProperty('--sc',s.c);
+  const g=$('giant'),d=$('sdesc');
+  if(first){g.innerHTML=s.g;d.textContent=s.d}else{g.classList.add('out');d.classList.add('out');setTimeout(()=>{if(si!==i)return;g.innerHTML=s.g;d.textContent=s.d;g.classList.remove('out');d.classList.remove('out')},420)}
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',+p.dataset.p===i));
+  document.querySelectorAll('#sideItems .itm[data-i]').forEach(p=>p.classList.toggle('on',+p.dataset.i===i));
+  $('snav').querySelectorAll('li').forEach((l,k)=>l.classList.toggle('on',k===i));$('crumb').textContent=s.side;
+  document.querySelectorAll('#bars i').forEach((b,k)=>{b.style.transitionDelay=k*25+'ms';b.style.height=i===1?b.dataset.h+'%':'0'});
+  document.querySelector('.orbs .o1').style.background=`rgb(${s.c})`}
+setScene(0);
+
+/* ===== BENTO ===== */
+$('minis').innerHTML=[['Nuburu','4.44',1.4],['Pharma U.','155.44',-.53],['Aspire Bio','2.56',-1.8],['Mobile H.','111.75',.22],['Nova Ltd','48.10',2.9],['Orbit AI','92.30',1.1]].map(m=>`<div>${m[0]}<b>${m[1]} usd</b><span class="${m[2]>=0?'up':'dn'}">${m[2]>=0?'+':''}${m[2]}%</span></div>`).join('');
+(function(){const r=rng(2024);let p=100;const C=[];for(let i=0;i<44;i++){const op=p,cl=op+(r()-.47)*6,hi=Math.max(op,cl)+r()*2.5,lo=Math.min(op,cl)-r()*2.5;p=cl;C.push([op,cl,hi,lo])}const mn=Math.min(...C.map(c=>c[3])),mx=Math.max(...C.map(c=>c[2]));let o='';C.forEach(([op,cl,hi,lo],i)=>{const sy=v=>160-((v-mn)/(mx-mn))*150,x=i*9+4,up=cl>=op;
+  o+=`<g class="cnd" style="opacity:0;transition:opacity .4s ${i*40}ms"><line x1="${x}" x2="${x}" y1="${sy(hi)}" y2="${sy(lo)}" stroke="${up?'#16c784':'#ea3943'}" stroke-width="1"/><rect x="${x-3}" y="${sy(Math.max(op,cl))}" width="6" height="${Math.max(1.5,Math.abs(sy(op)-sy(cl)))}" fill="${up?'#16c784':'#ea3943'}" rx="1"/></g>`});$('bigc').innerHTML=o})();
+
+/* ===== BUILDER ===== */
+const F=[['◎','Quét thanh khoản','Sweep đỉnh/đáy',1.45],['▭','FVG / Imbalance','Khoảng trống giá',1.3],['◷','Đúng Killzone','London / NY AM',1.35],['↗','Cùng bias HTF','H4 / Daily',1.5],['⇅','SMT Divergence','NQ vs ES',1.25],['Δ','Delta xác nhận','Order flow',1.3],['φ','OTE 62–79%','Fibonacci',1.15],['▥','Volume Profile','POC / VAH / VAL',1.2],['!','Trước tin đỏ','CPI · FOMC · NFP',.55,1],['✕','Vừa thua 2 lệnh','Trạng thái cảm xúc',.7,1]];
+const sel=new Set([0,2]);let RR=2;const PRI=.45;let lastP=PRI;
+$('facs').innerHTML=F.map((f,i)=>`<button class="fac ${f[4]?'neg':''}" data-i="${i}"><span class="ic">${f[0]}</span><span><b>${f[1]}</b><span>${f[2]} · LR ×${f[3]}</span></span></button>`).join('');
+$('rrsel').innerHTML=[1,1.5,2,3,4].map(v=>`<button data-v="${v}">1:${v}</button>`).join('');
+$('facs').onclick=e=>{const b=e.target.closest('.fac');if(!b)return;const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);calc()};
+$('rrsel').onclick=e=>{const b=e.target.closest('button');if(b){RR=+b.dataset.v;calc()}};
+$('reset').onclick=()=>{sel.clear();RR=2;calc()};
+function prob(){let l=1;sel.forEach(i=>l*=F[i][3]);const o=PRI/(1-PRI)*l;return{p:Math.min(o/(1+o),.85),l}}
+function calc(){document.querySelectorAll('.fac').forEach((b,i)=>b.classList.toggle('on',sel.has(i)));document.querySelectorAll('#rrsel button').forEach(b=>b.classList.toggle('on',+b.dataset.v===RR));
+  const {p,l}=prob(),ev=p*RR-(1-p),k=Math.max(0,ev/RR)/4;
+  $('gArc').style.strokeDashoffset=(389.6*(1-p)).toFixed(1);
+  const a=lastP,t0=performance.now();(function f(t){const q=Math.min(1,(t-t0)/700);$('gTxt').textContent=Math.round((a+(p-a)*q)*100)+'%';if(q<1)requestAnimationFrame(f)})(t0);lastP=p;
+  $('oLR').textContent='×'+l.toFixed(2);$('oEV').textContent=(ev>=0?'+':'')+ev.toFixed(2)+'R';$('oEV').className=ev>=0?'up':'dn';$('oK').textContent=Math.min(k*100,2).toFixed(2)+'%';
+  const [txt,lv]=ev>.8?['Setup A+ · được phép vào lệnh',0]:ev>.2?['Setup ổn · vào size chuẩn',1]:ev>0?['Lợi thế mỏng · giảm size',2]:['Không có lợi thế · đứng ngoài',3];
+  const v=$('verdict');v.textContent=txt;v.className='verdict v'+lv;
+  const r=rng(Math.round(p*1000)+RR*31);let s=0;const a2=[0];for(let i=0;i<50;i++){s+=r()<p?RR:-1;a2.push(s)}const {d}=pathOf(a2,400,120,8);const col=s>=0?'#cccccc':'#ea3943';
+  $('eq').innerHTML=`<defs><linearGradient id="eqg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path d="${d}L400 120L0 120Z" fill="url(#eqg)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="1s" fill="freeze"/></path><text x="6" y="14" fill="#868f97" font-size="10" font-family="Inter">Mô phỏng 50 lệnh: ${s>=0?'+':''}${s.toFixed(1)}R</text>`}
+calc();
+
+/* ===== FLOW (circuit) ===== */
+const Q={m:0,r:1};const MK=['NQ / ES','Vàng','Forex','Crypto'];
+const PB=[['ICT Silver Bullet','NQ · 21:00–22:00 VN',62,2.5],['Gold Liquidity Reversal','XAU · London + NY',57,3],['London Breakout','EUR/USD · GBP/USD',54,2.2],['Crypto FVG H4','BTC · ETH · SOL',55,2.4]];
+const RK=[['Thận trọng',.5,.60],['Cân bằng',1,.55],['Tấn công',2,.50]];
+function q3(){const c=$('q3card');c.classList.add('swap');setTimeout(()=>{const pb=PB[Q.m],rk=RK[Q.r],p=pb[2]/100,ev=p*pb[3]-(1-p);
+  $('q3txt').textContent=`Thị trường ${MK[Q.m]}, khẩu vị ${rk[0].toLowerCase()}: TradeWise chọn playbook có kỳ vọng tốt nhất cho bạn.`;
+  c.innerHTML=`<small>Playbook đề xuất</small><div class="t">${pb[0]}</div><small>${pb[1]}</small><div style="margin-top:10px"><div class="row"><span>Winrate lịch sử</span><b>${pb[2]}%</b></div><div class="row"><span>R:R mục tiêu</span><b>1 : ${pb[3]}</b></div><div class="row"><span>Kỳ vọng / lệnh</span><b class="up">+${ev.toFixed(2)}R</b></div><div class="row"><span>Rủi ro / lệnh</span><b>${rk[1]}%</b></div><div class="row"><span>Ngưỡng vào lệnh</span><b>p ≥ ${Math.round(rk[2]*100)}%</b></div></div>${spark(1000+Q.m*7+Q.r,true,240,60,'#cccccc')}`;c.classList.remove('swap')},250)}
+$('q1').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('q1').children].forEach((x,i)=>{x.classList.toggle('on',x===b);if(x===b)Q.m=i});q3()};
+$('q2').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('q2').children].forEach(x=>x.classList.toggle('on',x===b));Q.r=+b.dataset.v;q3()};
+q3();
+let cLen=0;
+function buildCircuit(){const fb=$('fbox'),R0=fb.getBoundingClientRect();
+  if(innerWidth<=960){$('circuit').style.display='none';cLen=0;return}$('circuit').style.display='';
+  const g=id=>{const el=$(id);return{l:el.offsetLeft,t:el.offsetTop,w:el.offsetWidth,h:el.offsetHeight}};
+  const a=g('st1'),b=g('st2'),c=g('st3');$('circuit').setAttribute('viewBox',`0 0 ${fb.offsetWidth} ${fb.offsetHeight}`);
+  const r=26,x1=a.l+a.w*.42,y1=a.t+a.h,ym1=b.t+b.h*.45,x2=b.l;const x3=b.l+b.w*.55,y3=b.t+b.h,ym2=c.t+c.h*.45,x4=c.l+c.w;
+  const d=`M${x1} ${y1} L${x1} ${ym1-r} Q${x1} ${ym1} ${x1+r} ${ym1} L${x2} ${ym1} M${x3} ${y3} L${x3} ${ym2-r} Q${x3} ${ym2} ${x3-r} ${ym2} L${x4} ${ym2}`;
+  const d2=`M${x1} ${y1} L${x1} ${ym1-r} Q${x1} ${ym1} ${x1+r} ${ym1} L${x3} ${ym1} L${x3} ${ym2-r} Q${x3} ${ym2} ${x3-r} ${ym2} L${x4} ${ym2}`;
+  $('cBase').setAttribute('d',d);$('cLine').setAttribute('d',d2);cLen=$('cLine').getTotalLength();$('cLine').style.strokeDasharray=cLen;
+  $('cNodes').innerHTML=[[x1,y1],[x2,ym1],[x3,y3],[x4,ym2]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#0b0b0b" stroke="#cccccc" stroke-width="3" filter="url(#cglow)"/>`).join('');
+  onScroll()}
+/* ===== chips / testimonials / pricing ===== */
+$('chips').innerHTML=['Nasdaq 100','S&P 500','Dow Jones','Vàng XAU','Bạc XAG','Dầu WTI','EUR/USD','GBP/USD','USD/JPY','Bitcoin','Ethereum','Solana','DAX 40','Nikkei 225','VN30','Hang Seng','AUD/USD','Khí gas'].map((c,i)=>`<span class="chip"><span class="coin">${TVL(['indices/nasdaq-100','indices/s-and-p-500','indices/dow-30','metal/gold','metal/silver','crude-oil','country/EU','country/GB','country/US','crypto/XTVCBTC','crypto/XTVCETH','crypto/XTVCSOL','indices/dax','indices/nikkei-225','country/VN','indices/hang-seng','country/AU','natural-gas'][i],c[0])}</span>${c}</span>`).join('');
+const RV=[['Không hứa lợi nhuận','Chỉ đưa ra xác suất và kỳ vọng. Quyết định vào lệnh luôn là của bạn.','var(--neo)'],['Không giữ tiền','Không nhận tiền, không uỷ thác, không cần mật khẩu tài khoản sàn.','#16c784'],['Rủi ro có trần','Khối lượng gợi ý theo ¼ Kelly, tối đa 2% vốn mỗi lệnh.','#b15cff'],['Công thức minh bạch','Bayes, EV và Monte Carlo hiện rõ cách tính, tự kiểm tra được.','var(--neo2)'],['Ghi rõ dữ liệu mô phỏng','Số nào là mô phỏng đều được ghi chú, không trộn với kết quả thật.','#ff6b9a'],['Kỷ luật trước lợi nhuận','Khoá lệnh khi thua 2 lần liên tiếp, nhắc đứng ngoài trước tin đỏ.','#d6fe51']];
+const tc=r=>`<div class="glass tc spot" style="--acc:${r[2]}"><div class="who"><span>✓</span><div><b>${r[0]}</b><i>CAM KẾT</i></div></div><p>${r[1]}</p><small>Cam kết TradeWise</small></div>`;
+$('m1').innerHTML=[...RV,...RV].map(tc).join('');const RV2=[...RV.slice(3),...RV.slice(0,3)];$('m2').innerHTML=[...RV2,...RV2].map(tc).join('');
+const PL=[
+ ['Backtest','B','$0','miễn phí','Luyện mắt và thử setup trước khi vào lệnh thật.',['45 phút replay mỗi ngày','Lệnh thị trường với SL/TP','Báo cáo thống kê và xuất CSV'],0,'/backtest/','Mở Backtest →'],
+ ['Notebook Pro','P','$9.99','/ năm · không tự gia hạn','App nhật ký biến lệnh của bạn thành kế hoạch.',['Replay không giới hạn','Nhập lệnh từ backtest và CSV của sàn','Theo dõi tài khoản prop firm','Dùng trên tối đa 3 thiết bị'],1,'https://payhip.com/b/v9Ark','Mua Notebook Pro →'],
+ ['Complete Edition','C','$27','trả một lần','Khoá học, sách, file Excel và Notebook Pro trọn đời.',['24 module + 3 phụ lục trong app','Sách Full Context Trading (PDF)','Trading Journal Pro và 8 công cụ Excel','Sửa lỗi hoặc hoàn tiền trong 14 ngày'],0,'/product','Xem Complete Edition →']];
+$('pgrid').innerHTML=PL.map((p,k)=>`<div class="glass pc spot ${p[6]?'hot':''}" style="--acc:${['var(--neo)','#b15cff','#d6fe51'][k]};--acc2:${['var(--neo2)','#ff6b9a','#16c784'][k]}"><div class="hd"><span class="ic">${p[1]}</span>${p[0]}</div><div class="price">${p[2]} <small>${p[3]}</small></div><p>${p[4]}</p><ul>${p[5].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p[6]?'btn-or':'btn-gh'}" href="${p[7]}">${p[8]}</a></div>`).join('');
+
+/* ===== DRAWER ===== */
+const D={long:true,risk:1,rr:2,cap:10000};
+function calcD(){const m=M[dIdx];
+  $('dHd').innerHTML=`<span class="ic tvic">${TVL(m.lg,m.t)}</span><div><small>${m.s}</small><b>${m.n}</b></div>`;
+  $('dPx').textContent=usd(m.p,dp(m));
+  const p=m.wr/100,risk=D.cap*D.risk/100,ev=p*D.rr-(1-p);
+  $('riskV').textContent=D.risk.toFixed(2)+'%';$('rrV').textContent='1 : '+D.rr.toFixed(1);$('capV').textContent=usd(D.cap,0);
+  $('sP').textContent=m.wr+'%';$('sRisk').textContent=usd(risk);$('sTgt').textContent=usd(risk*D.rr);
+  $('sEV').textContent=(ev>=0?'+':'')+ev.toFixed(2)+'R ('+(ev>=0?'+':'−')+usd(Math.abs(ev*risk))+')';$('sEV').className=ev>=0?'up':'dn'}
+function openD(i){if(typeof i==='number')dIdx=i;else dIdx=front;calcD();$('drawer').classList.add('open');$('veil').classList.add('open')}
+function closeD(){$('drawer').classList.remove('open');$('veil').classList.remove('open')}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-open]');if(t){e.preventDefault();openD()}});
+$('dClose').onclick=closeD;$('veil').onclick=closeD;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+$('bBuy').onclick=()=>{D.long=true;$('bBuy').classList.add('on');$('bSell').classList.remove('on')};
+$('bSell').onclick=()=>{D.long=false;$('bSell').classList.add('on');$('bBuy').classList.remove('on')};
+$('risk').oninput=e=>{D.risk=+e.target.value;calcD()};
+$('rrM').onclick=()=>{D.rr=Math.max(.5,D.rr-.5);calcD()};$('rrP').onclick=()=>{D.rr=Math.min(6,D.rr+.5);calcD()};
+$('capM').onclick=()=>{D.cap=Math.max(1000,D.cap-1000);calcD()};$('capP').onclick=()=>{D.cap+=1000;calcD()};
+$('submit').onclick=()=>{closeD();$('toast').classList.add('show');confetti($('toast'));setTimeout(()=>$('toast').classList.remove('show'),2600)};
+
+/* ===== reveal & scroll ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
+  el.querySelectorAll('[data-count]').forEach(c=>{if(!el.closest('#pf'))countUp(c,+c.dataset.count,cuOpts(c))});
+  if(el.querySelector('#ring'))$('ring').style.strokeDashoffset=(314*(1-.87)).toFixed(1);
+  if(el.querySelector('#bigc'))el.querySelectorAll('.cnd').forEach(g=>g.style.opacity=1);
+  io.unobserve(el)}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=((i%4)*90)+'ms';if(el.closest('.hero'))requestAnimationFrame(()=>el.classList.add('in'));else io.observe(el)});
+
+const nav=$('nav'),links=[...document.querySelectorAll('#navl a')];
+function onScroll(){nav.classList.toggle('sc',scrollY>30);
+  if(innerWidth>960){const sc=$('platform'),r=sc.getBoundingClientRect();const pr=Math.min(.999,Math.max(0,-r.top/(sc.offsetHeight-innerHeight)));setScene(Math.floor(pr*S.length));$('sprog').style.width=(pr*100)+'%'}
+  if(cLen){const fb=$('fbox').getBoundingClientRect(),k=Math.min(1,Math.max(0,(innerHeight*.7-fb.top)/(fb.height*.85)));$('cLine').style.strokeDashoffset=(cLen*(1-k)).toFixed(1);const pt=$('cLine').getPointAtLength(cLen*k);$('cPulse').setAttribute('cx',pt.x);$('cPulse').setAttribute('cy',pt.y);$('cPulse').style.opacity=k>0&&k<1?1:0;
+    ['st1','st2','st3'].forEach((id,i)=>$(id).classList.toggle('lit',k>=[0.02,.45,.97][i]))}
+  const ps=document.querySelector('.pstage').getBoundingClientRect();$('giantw').style.setProperty('--gy',Math.max(-10,Math.min(90,(ps.top-innerHeight*.25)*.25)).toFixed(1)+'px');
+  let act=null;for(const a of links){const hr=a.getAttribute('href');const t=hr.startsWith('#')&&document.querySelector(hr);if(t){const b=t.getBoundingClientRect();if(b.top<innerHeight*.4&&b.bottom>innerHeight*.4)act=a}}links.forEach(a=>a.classList.toggle('on',a===act))}
+let __sq=0;addEventListener('scroll',()=>{if(__sq)return;__sq=1;requestAnimationFrame(()=>{__sq=0;onScroll()})},{passive:true});buildCircuit();addEventListener('resize',buildCircuit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(buildCircuit);setTimeout(buildCircuit,1200);
+if(innerWidth<=960){let k=0;setInterval(()=>{k=(k+1)%S.length;setScene(k)},3500)}
+})();
+
+/* ===== mega menu ===== */
+(()=>{const $=id=>document.getElementById(id),b=$('burger'),m=$('mega');
+document.querySelectorAll('.mcol').forEach(c=>[...c.children].forEach((e,i)=>e.style.setProperty('--d',i)));
+const set=o=>{document.body.classList.toggle('mopen',o);b.setAttribute('aria-expanded',o);m.setAttribute('aria-hidden',!o)};
+b.onclick=()=>set(!document.body.classList.contains('mopen'));
+m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();
+/* ===== i18n: VI (source) <-> EN ===== */
+(()=>{
+const SRC='vi',KEY='tw-lang';
+const D={
+'Thị trường hôm nay':'Markets today','Heatmap, giá và tin chính':'Heatmaps, prices and headlines','9 máy tính: khối lượng, rủi ro, chuỗi thua':'9 calculators: size, risk, losing streaks','Lịch kinh tế':'Economic calendar','CPI, NFP, FOMC theo giờ của bạn':'CPI, NFP, FOMC in your time zone','Dashboard demo':'Dashboard demo','Nhật ký và thống kê mẫu':'Sample journal and stats','Khoá học miễn phí theo 5 cấp độ':'Free course in 5 levels','Bài học':'Lessons','Hơn 50 bài viết cho trader':'50+ articles for traders','Thuật ngữ':'Glossary','Từ điển trading dễ hiểu':'Trading terms, explained simply','Quản lý rủi ro':'Risk management','Công thức kỳ vọng':'Expectancy formula','Xác suất chuỗi thua':'Losing-streak odds','Kế hoạch giao dịch':'Trading plan','NOTE TRADING Complete Edition':'NOTE TRADING Complete Edition','Giới thiệu':'About','Câu chuyện và cách chúng tôi làm':'Our story and how we work','Liên hệ':'Contact','Hỗ trợ, đơn hàng, hoàn tiền':'Support, orders, refunds','Điều khoản':'Terms','Bảo mật':'Privacy','Công bố rủi ro':'Risk disclosure','Giao dịch':'Trade','Học':'Learn','Chạy lại biểu đồ từng nến và luyện vào lệnh, miễn phí.':'Replay charts candle by candle and practise entries, free.','Mở Backtest →':'Open Backtest →','App TradeWise':'TradeWise App','Nhật ký giao dịch và máy tính rủi ro trên điện thoại.':'Trading journal and risk calculator on your phone.','Xem App →':'See the App →','Không phải đoán đúng, mà là đặt cược đúng xác suất. Giáo dục giao dịch cho cổ phiếu, crypto, forex, vàng và futures.':'Not about guessing right, but betting the right odds. Trading education for stocks, crypto, forex, gold and futures.','Backtest miễn phí →':'Free backtest →','Sản phẩm':'Products','Backtest miễn phí':'Free backtest','App Notebook':'Notebook app','App Pro · $9.99/năm':'App Pro · $9.99/yr','9 công cụ miễn phí':'9 free tools','Thị trường & heatmap':'Markets & heatmaps','Máy tính xác suất':'Probability calculator','Mini-game đoán nến':'Candle-guess mini-game','Học viện miễn phí':'Free academy','Tất cả bài học':'All lessons','Thuật ngữ trading':'Trading glossary','Công ty':'Company','Điều khoản sử dụng':'Terms of use','Chính sách bảo mật':'Privacy policy',
+'TradeWise — Backtest miễn phí và nhật ký giao dịch':'TradeWise — Free backtesting simulator and trading journal',
+'TradeWise là phần mềm học tập: luyện backtest, ghi nhật ký giao dịch và tính rủi ro. Không phải sàn giao dịch, không nhận tiền gửi, không quản lý vốn.':'TradeWise is educational software: practise backtesting, journal your trades and calculate risk. Not a broker or exchange, no deposits, no managed funds.',
+'TradeWise là phần mềm học tập, không phải sàn giao dịch. Chúng tôi không nhận tiền gửi và không quản lý vốn.':'TradeWise is educational software, not a broker or exchange. We do not take deposits or manage money.',
+'Giá tính bằng USD. Thanh toán qua Payhip (PayPal hoặc thẻ).':'Prices are in USD. Checkout by Payhip (PayPal or card).','Chính sách hoàn tiền':'Refund policy','miễn phí':'free','/ năm · không tự gia hạn':'/ year · no auto-renew','trả một lần':'one payment',
+'Luyện mắt và thử setup trước khi vào lệnh thật.':'Train your eye and test a setup before you trade it.','45 phút replay mỗi ngày':'45 minutes of replay a day','Lệnh thị trường với SL/TP':'Market orders with SL/TP','Báo cáo thống kê và xuất CSV':'Statistics report and CSV export',
+'App nhật ký biến lệnh của bạn thành kế hoạch.':'The journal app that turns your trades into a plan.','Replay không giới hạn':'Unlimited replay','Nhập lệnh từ backtest và CSV của sàn':'Import backtest trades and broker CSV files','Theo dõi tài khoản prop firm':'Prop firm account tracking','Dùng trên tối đa 3 thiết bị':'Use on up to 3 devices','Mua Notebook Pro →':'Get Notebook Pro →',
+'Khoá học, sách, file Excel và Notebook Pro trọn đời.':'The course, the book, the Excel files and lifetime Notebook Pro.','24 module + 3 phụ lục trong app':'24 modules + 3 appendices in the app','Sách Full Context Trading (PDF)':'Full Context Trading guide (PDF)','Trading Journal Pro và 8 công cụ Excel':'Trading Journal Pro and 8 Excel tools','Sửa lỗi hoặc hoàn tiền trong 14 ngày':'14-day fix-or-refund','Xem Complete Edition →':'See the Complete Edition →',
+'Thị trường':'Markets','Đoán nến':'Guess the candle','Nền tảng':'Platform','Xác suất':'Probability','3 bước':'3 steps','Bảng giá':'Pricing','Bắt đầu':'Get started',
+'Trên trang này':'On this page','Công cụ':'Tools','Học viện':'Academy','Cửa hàng':'Shop','9 miễn phí':'9 free','Backtest · Replay Lab':'Backtest · Replay Lab',
+'Chạy lại biểu đồ từng nến, luyện vào lệnh':'Replay charts candle by candle and practise entries',
+'Công cụ miễn phí':'Free tools','Khối lượng lệnh, rủi ro, chuỗi thua':'Position size, risk, losing streaks',
+'Thị trường hôm nay':'Markets today','Heatmap, giá và tin chính':'Heatmaps, prices and headlines',
+'Lịch kinh tế':'Economic calendar','Tin đỏ trong tuần':'High-impact news this week',
+'Tổng quan thị trường':'Market overview','App TradeWise ↗':'TradeWise App ↗',
+'Nhật ký và máy tính rủi ro trên điện thoại':'Journal and risk calculators on your phone',
+'Kiến thức':'Learn','Khoá học giao dịch miễn phí từng bước':'Free step-by-step trading course',
+'Bài học':'Lessons','Bài viết cho trader futures':'Articles for futures traders','Thuật ngữ':'Glossary','Từ điển trading':'Trading dictionary',
+'Công thức kỳ vọng':'Expectancy formula','Xác suất chuỗi thua':'Losing-streak probability','Quản lý rủi ro':'Risk management',
+'Xây kế hoạch giao dịch':'Build a trading plan','MNQ và NQ':'MNQ vs NQ',
+'Sản phẩm':'Product','Bộ NOTE TRADING đầy đủ':'NOTE TRADING Complete Edition','Giới thiệu':'About','Câu chuyện TradeWise':'The TradeWise story',
+'Hỗ trợ':'Support','Liên hệ đội ngũ':'Contact the team','Điều khoản':'Terms','Bảo mật':'Privacy','Công bố rủi ro':'Risk disclosure',
+'Thị trường đang mở · dữ liệu mô phỏng':'Market open · simulated data',
+'Giao dịch bằng':'Trade with','xác suất':'probability','kỷ luật':'discipline','dữ liệu':'data','lợi thế':'an edge','không bằng cảm xúc.':'not emotion.',
+'TradeWise đo winrate, R:R và kỳ vọng của từng setup, rồi cho bạn biết khi nào nên bóp cò và khi nào nên đứng ngoài.':'TradeWise measures the win rate, R:R and expectancy of every setup, then tells you when to pull the trigger and when to stay out.',
+'Chơi thử: đoán nến →':'Try it: guess the candle →','Tính xác suất':'Calculate probability',
+'Xây cho trader':'Built for traders in','NQ, vàng, crypto & forex':'NQ, gold, crypto & forex',
+'Tổng tài sản':'Total balance','· ví dụ':'· example','Tất cả ▾':'All ▾','Đã đầu tư':'Invested','Kỳ vọng / lệnh':'Expectancy / trade',
+'⌖ Di chuột trên biểu đồ nền để xem crosshair':'⌖ Hover the background chart to see the crosshair',
+'Thị trường hỗ trợ':'Markets supported','Yếu tố hợp lưu Bayes':'Bayesian confluence factors','Rủi ro tối đa / lệnh (¼ Kelly)':'Max risk / trade (¼ Kelly)',
+'Tiền của bạn TradeWise giữ':'Of your money held by TradeWise','Không hứa lợi nhuận':'No profit promises','Không nhận uỷ thác':'No managed accounts',
+'Kéo để xoay thị trường.':'Drag to spin the markets.','Bấm mã phía trước để vào lệnh.':'Tap the front ticker to place a trade.',
+'Giá':'Price','Xác suất setup':'Setup probability','Vàng':'Gold','Bảng Anh':'British pound','· xác suất setup':'· setup probability',
+'Đoán nến tiếp theo.':'Guess the next candle.','Bạn có thắng được 50%?':'Can you beat 50%?',
+'Nhìn chart, chọn LONG hoặc SHORT. 6 nến kế tiếp sẽ lộ diện. Chơi 10 lượt và xem winrate thật của bạn khi không có hợp lưu.':'Read the chart, pick LONG or SHORT, and the next 6 candles are revealed. Play 10 rounds and see your real win rate without confluence.',
+'Đúng / Lượt':'Correct / Rounds','Chuỗi thắng':'Win streak','Lượt mới ↻':'New round ↻',
+'💡 Đoán mù trên giá ngẫu nhiên chỉ quanh 50%. Lợi thế thật đến từ hợp lưu: thanh khoản, killzone, bias HTF. Xem máy tính xác suất bên dưới.':'💡 Blind guesses on random prices hover around 50%. A real edge comes from confluence: liquidity, killzones, HTF bias. See the probability calculator below.',
+'KẾT QUẢ':'RESULT','Đang chạy nến…':'Running candles…','Chính xác!':'Correct!','Trật rồi.':'Missed.','Bấm "Lượt mới" để chơi lại.':'Press "New round" to play again.',
+'Danh mục':'Your portfolio','trong một chạm.':'in one tap.',
+'Tổng tài sản, lãi lỗ và phân bổ rủi ro theo thời gian thực, gọn trong một màn hình.':'Balance, P&L and risk allocation in real time, on a single screen.',
+'trước khi bấm.':'before you click.','Mô phỏng Monte Carlo 1.000 lần để thấy trước phân phối lãi lỗ của 100 lệnh tiếp theo.':'1,000 Monte Carlo runs show the P&L distribution of your next 100 trades in advance.',
+'Đọc dòng tiền':'Read order flow','như đọc chữ.':'like plain text.',
+'Footprint, delta và lực hấp thụ cho bạn biết phe nào đang thật sự kiểm soát.':'Footprint, delta and absorption show which side is really in control.',
+'Kỷ luật':'Discipline','được ghi lại.':'on record.','Mỗi lệnh là một dòng dữ liệu: dữ liệu hôm nay là prior của ngày mai.':'Every trade is a data point: today\'s data is tomorrow\'s prior.',
+'Phân tích':'Analytics','Nhật ký':'Journal','Chào mừng trở lại':'Welcome back','Đăng nhập lần cuối: hôm nay':'Last login: today',
+'Tổng quan':'Overview','Hoạt động':'Activity','Giao dịch':'Trading','Cài đặt':'Settings','Tổng quan /':'Overview /','Tìm kiếm…':'Search…',
+'Cập nhật: 2 phút trước':'Updated 2 minutes ago','Danh mục nắm giữ':'Holdings',
+'Monte Carlo · 1.000 lần · p = 40%, R = 2':'Monte Carlo · 1,000 runs · p = 40%, R = 2','Phân phối kết quả 100 lệnh':'Outcome distribution of 100 trades',
+'Trung vị':'Median','P(lợi nhuận)':'P(profit)','Tệ nhất':'Worst','Tốt nhất':'Best',
+'Hấp thụ phía bán ·':'Sell-side absorption ·','Nghiêng mua':'Buy-leaning','Tuần này · 7 lệnh':'This week · 7 trades','Nhật ký kỷ luật':'Discipline journal',
+'T2':'Mon','T3':'Tue','T4':'Wed','T5':'Thu','T6':'Fri',
+'NQ · Silver Bullet · đủ checklist':'NQ · Silver Bullet · full checklist','XAU · đảo chiều H1':'XAU · H1 reversal',
+'ES · tin CPI, đứng ngoài':'ES · CPI news, stayed out','NQ · vào lệnh cảm xúc ⚠':'NQ · emotional entry ⚠','Tổng tuần':'Week total',
+'Mọi thứ bạn cần':'Everything you need','để giao dịch có lợi thế':'to trade with an edge',
+'Quản lý danh mục':'Portfolio management','Theo dõi từng vị thế, phân bổ rủi ro và lãi lỗ theo thời gian thực.':'Track every position, risk allocation and P&L in real time.',
+'Biểu đồ nâng cao':'Advanced charts','Nến, volume profile, vùng thanh khoản và FVG tự động đánh dấu.':'Candles, volume profile, liquidity zones and auto-marked FVGs.',
+'Mô phỏng tức thì':'Instant simulation','Monte Carlo chuỗi lệnh chạy ngay trên trình duyệt.':'Monte Carlo trade sequences run right in your browser.',
+'Điểm kỷ luật':'Discipline score','Chấm điểm mỗi lệnh theo checklist của bạn.':'Score every trade against your checklist.',
+'Cảnh báo thông minh':'Smart alerts','Báo trước tin đỏ, khoá lệnh khi bạn vừa thua 2 lần liên tiếp.':'Warns before high-impact news and locks trading after 2 losses in a row.',
+'2 lần thua → khoá':'2 losses → lock',
+'Máy tính xác suất':'Probability calculator','Bạn chọn điều kiện,':'You pick the conditions,','TradeWise tính xác suất.':'TradeWise does the math.',
+'Định lý Bayes: odds sau = odds nền × tích các hệ số hợp lưu (LR). Kỳ vọng EV = p·R − (1 − p).':'Bayes\' theorem: posterior odds = prior odds × product of confluence factors (LR). Expectancy EV = p·R − (1 − p).',
+'Quét thanh khoản':'Liquidity sweep','Sweep đỉnh/đáy · LR ×1.45':'High/low sweep · LR ×1.45','Khoảng trống giá · LR ×1.3':'Price gap · LR ×1.3',
+'Đúng Killzone':'In a killzone','Cùng bias HTF':'Aligned with HTF bias','Delta xác nhận':'Delta confirms','Order flow · LR ×1.3':'Order flow · LR ×1.3',
+'Trước tin đỏ':'Before high-impact news','Vừa thua 2 lệnh':'Just lost 2 trades','Trạng thái cảm xúc · LR ×0.7':'Emotional state · LR ×0.7',
+'Xác suất thắng ước tính':'Estimated win probability',
+'Setup A+ · được phép vào lệnh':'A+ setup · cleared to trade','Setup ổn · vào size chuẩn':'Solid setup · standard size',
+'Lợi thế mỏng · giảm size':'Thin edge · reduce size','Không có lợi thế · đứng ngoài':'No edge · stay out',
+'Xác suất nền (prior)':'Base rate (prior)','Hệ số hợp lưu (∏ LR)':'Confluence factor (∏ LR)','Kỳ vọng mỗi lệnh':'Expectancy per trade',
+'Rủi ro đề xuất (¼ Kelly, tối đa 2%)':'Suggested risk (¼ Kelly, max 2%)','Vào lệnh với setup này →':'Trade this setup →','Làm lại':'Reset',
+'Các hệ số LR chỉ là ước lượng minh hoạ, kết quả giới hạn tối đa 85%. Hãy thay bằng thống kê thật từ nhật ký của bạn.':'LR factors are illustrative estimates and results are capped at 85%. Replace them with real statistics from your own journal.',
+'Bắt đầu trong 3 bước':'Get started in 3 steps','Từ trader cảm tính':'From gut-feel trader','đến trader có hệ thống':'to systematic trader',
+'BƯỚC 1':'STEP 1','BƯỚC 2':'STEP 2','BƯỚC 3':'STEP 3','Bài test phong cách':'Style quiz','Bạn giao dịch thị trường nào nhiều nhất?':'Which market do you trade most?',
+'Chọn khẩu vị rủi ro':'Choose your risk appetite','Quyết định size lệnh và ngưỡng xác suất tối thiểu.':'Sets your position size and minimum probability threshold.',
+'Thận trọng':'Conservative','Cân bằng':'Balanced','Tấn công':'Aggressive','cá nhân hoá':'personalised',
+'Bắt đầu với playbook này →':'Start with this playbook →','Playbook đề xuất':'Recommended playbook',
+'Winrate lịch sử':'Historical win rate','R:R mục tiêu':'Target R:R','Rủi ro / lệnh':'Risk / trade','Ngưỡng vào lệnh':'Entry threshold',
+'Dầu WTI':'WTI crude','Vàng XAU':'Gold XAU','Bạc XAG':'Silver XAG','Khí gas':'Natural gas',
+'Cam kết':'Commitments','Điều TradeWise':'What TradeWise','cam kết với trader':'commits to traders','CAM KẾT':'COMMITMENT','Cam kết TradeWise':'TradeWise commitment',
+'Chỉ đưa ra xác suất và kỳ vọng. Quyết định vào lệnh luôn là của bạn.':'We only provide probability and expectancy. The decision to trade is always yours.',
+'Không giữ tiền':'We never hold funds','Không nhận tiền, không uỷ thác, không cần mật khẩu tài khoản sàn.':'No deposits, no managed accounts, no broker passwords needed.',
+'Rủi ro có trần':'Capped risk','Khối lượng gợi ý theo ¼ Kelly, tối đa 2% vốn mỗi lệnh.':'Suggested size follows ¼ Kelly, at most 2% of capital per trade.',
+'Công thức minh bạch':'Transparent formulas','Bayes, EV và Monte Carlo hiện rõ cách tính, tự kiểm tra được.':'Bayes, EV and Monte Carlo show their math so you can check it yourself.',
+'Ghi rõ dữ liệu mô phỏng':'Simulated data is labelled','Số nào là mô phỏng đều được ghi chú, không trộn với kết quả thật.':'Every simulated number is labelled and never mixed with real results.',
+'Kỷ luật trước lợi nhuận':'Discipline before profit','Khoá lệnh khi thua 2 lần liên tiếp, nhắc đứng ngoài trước tin đỏ.':'Locks trading after 2 straight losses and reminds you to stay out before major news.',
+'Chọn gói phù hợp':'Choose the plan that fits','với phong cách của bạn':'your trading style','Tháng':'Monthly','Năm':'Yearly','/ tháng':'/ month',
+'Bắt đầu giao dịch có kỷ luật.':'Start trading with discipline.','Máy tính xác suất ':'Probability calculator ','Nhật ký 50 lệnh/tháng':'Journal 50 trades/month','2 playbook cơ bản':'2 core playbooks',
+'Phổ biến nhất':'Most popular','Cho trader nghiêm túc mỗi ngày.':'For serious daily traders.','Mọi thứ của Starter':'Everything in Starter',
+'Monte Carlo không giới hạn':'Unlimited Monte Carlo','Cảnh báo tin đỏ':'High-impact news alerts','Kèm mentor 1:1 và review lệnh.':'With 1:1 mentoring and trade reviews.',
+'Mọi thứ của Pro':'Everything in Pro','Mentor 1:1 hằng tuần':'Weekly 1:1 mentoring','Review nhật ký':'Journal reviews','Cộng đồng VIP':'VIP community',
+'Không phải đoán đúng, mà là đặt cược đúng xác suất.':'It is not about guessing right, it is about betting the right odds.',
+'Học':'Learn','Playbook ICT':'ICT playbooks','Quản lý vốn':'Money management','Tâm lý giao dịch':'Trading psychology','Liên hệ':'Contact',
+'Cảnh báo rủi ro: Giao dịch tài chính có rủi ro mất vốn cao. Mọi giá, biểu đồ, đánh giá và xác suất trên trang là dữ liệu mô phỏng để minh hoạ, không phải giá thị trường thật và không phải lời khuyên đầu tư. © 2026 TradeWise.':'Risk warning: trading financial markets carries a high risk of losing capital. All prices, charts, ratings and probabilities on this page are simulated for illustration. They are not real market prices and not investment advice. © 2026 TradeWise.',
+'Phiếu lệnh mô phỏng':'Simulated order ticket','Hướng lệnh':'Direction','Mua / Long':'Buy / Long','Bán / Short':'Sell / Short',
+'Rủi ro mỗi lệnh:':'Risk per trade:','Tỷ lệ R:R':'R:R ratio','Vốn tài khoản':'Account capital','Xác suất thắng (setup)':'Win probability (setup)',
+'Rủi ro ($)':'Risk ($)','Mục tiêu ($)':'Target ($)','Xác nhận lệnh mô phỏng →':'Confirm simulated order →','Lệnh đã được ghi nhận':'Order recorded',
+'Chúc bạn giao dịch kỷ luật. Lệnh đã vào nhật ký để cập nhật xác suất.':'Trade with discipline. The order is in your journal to update your probabilities.',
+'Chuyển chế độ sáng/tối':'Toggle light/dark mode','Đổi ngôn ngữ':'Switch language','Mở menu':'Open menu','Trước':'Previous','Sau':'Next',
+'Đổi chu kỳ thanh toán':'Switch billing period','Phiếu lệnh':'Order ticket','Đóng':'Close','Rủi ro mỗi lệnh':'Risk per trade',
+'Giảm R:R':'Decrease R:R','Tăng R:R':'Increase R:R','Giảm vốn':'Decrease capital','Tăng vốn':'Increase capital',
+'Hỗ trợ 8:00–23:00':'Support 8:00–23:00 (GMT+7)','Euro':'Euro'
+};
+const MK={'NQ / ES':'NQ / ES','Vàng':'Gold','Forex':'Forex','Crypto':'Crypto'},RK={'thận trọng':'conservative','cân bằng':'balanced','tấn công':'aggressive'};
+const RX=[
+[/^Giá vào: (.+)$/,'Entry: $1'],
+[/^Lượt (\d+)\/10 · Chọn hướng: giá sẽ lên hay xuống sau 6 nến\?$/,'Round $1/10 · Pick a side: will price be higher or lower after 6 candles?'],
+[/^Giá (tăng|giảm) ([\d.]+) điểm\.(.*)$/,(m,d,n,r)=>`Price ${d==='tăng'?'rose':'fell'} ${n} points.`+r.replace(/ ?Không có hợp lưu thì chỉ là tung đồng xu\./,' Without confluence it is just a coin flip.').replace(/🔥 Chuỗi (\d+) lượt!/,'🔥 $1-round streak!')],
+[/^Tổng kết: (.+)$/,'Final score: $1'],
+[/^Mô phỏng 50 lệnh: (.+)$/,'50-trade simulation: $1'],
+[/^Thị trường (.+), khẩu vị (.+): TradeWise chọn playbook có kỳ vọng tốt nhất cho bạn\.$/,(m,a,b)=>`${MK[a]||a} market, ${RK[b]||b} risk: TradeWise picks the playbook with the best expectancy for you.`],
+[/^(.+) · (\d+) cổ phiếu$/,'$1 · $2 shares'],
+[/^(\d+) lệnh$/,'$1 trades'],
+[/^Hỗ trợ (\d+) thị trường$/,'Supporting $1 markets'],
+[/^· Winrate (\S+) · Điểm kỷ luật (\d+)$/,'· Win rate $1 · Discipline score $2'],
+[/^Chọn gói (.+)$/,'Choose $1'],
+[/^(.+) · LR ×(.+)$/,(m,a,b)=>(D[a]||a)+' · LR ×'+b]
+];
+Object.assign(D,{'Sweep đỉnh/đáy':'High/low sweep','Khoảng trống giá':'Price gap','Trạng thái cảm xúc':'Emotional state'});
+const C={'Ask TradeWise':'Hỏi TradeWise','TradeWise Support':'Hỗ trợ TradeWise','AI assistant · replies in seconds':'Trợ lý AI · trả lời trong vài giây',
+"Hi! I'm the TradeWise assistant. Ask me about plans, prices, Replay Lab, the app, your order or refunds.":'Xin chào! Mình là trợ lý TradeWise. Hỏi mình về gói, giá, Replay Lab, app, đơn hàng hoặc hoàn tiền nhé.',
+'What do I get for free?':'Bản miễn phí có gì?','Pro vs Complete Edition?':'Pro khác gì Bản đầy đủ?',"I didn't get my files":'Tôi chưa nhận được file','How do refunds work?':'Hoàn tiền thế nào?',
+'Send':'Gửi','Thinking…':'Đang suy nghĩ…','Email us':'Email cho chúng tôi','Built with Llama':'Xây dựng với Llama',"Sorry, I can't answer right now.":'Xin lỗi, mình chưa trả lời được lúc này.',
+'AI answers can be wrong. Education only, not financial advice. Never share card details or passwords. Need a person?':'AI có thể trả lời sai. Chỉ để học tập, không phải lời khuyên tài chính. Đừng chia sẻ thông tin thẻ hay mật khẩu. Cần người thật?',
+'Type your question…':'Nhập câu hỏi của bạn…','Your question':'Câu hỏi của bạn','Close chat':'Đóng chat','Open TradeWise support chat':'Mở chat hỗ trợ TradeWise','TradeWise support chat':'Chat hỗ trợ TradeWise'};
+const isChat=n=>{const e=n.nodeType===1?n:n.parentElement;return !!(e&&e.closest('.twsa-p,.twsa-b'))};
+const trC=t=>{const m=t.match(/^(\s*)([\s\S]*?)(\s*)$/),k=m[2].replace(/\s+/g,' ');const v=C[k];return v===undefined?t:m[1]+v+m[3]};
+const AT=['placeholder','aria-label','title','alt','content'];
+let lang;try{lang=localStorage.getItem(KEY)}catch(e){}
+if(lang!=='vi'&&lang!=='en')lang=(navigator.language||'').toLowerCase().startsWith('vi')?'vi':'en';
+const tr=t=>{const m=t.match(/^(\s*)([\s\S]*?)(\s*)$/),k=m[2];if(!k)return t;let v=D[k];if(v===undefined)for(const [r,f] of RX){if(r.test(k)){v=k.replace(r,f);break}}return v===undefined?t:m[1]+v+m[3]};
+const orig=new Map(),last=new WeakMap(),attrs=new WeakMap();
+const skip=n=>{const p=n.parentElement;return !p||p.closest('script,style,[data-notr]')};
+function doText(n){if(skip(n))return;const ch=isChat(n),S=ch?'en':SRC,T=ch?trC:tr;const cur=n.nodeValue,known=orig.has(n)&&last.get(n)===cur,src=known?orig.get(n):cur;
+  if(lang===S){orig.delete(n);if(known&&cur!==src)n.nodeValue=src;return}
+  const out=T(src);if(out===src){orig.delete(n);return}orig.set(n,src);last.set(n,out);if(cur!==out)n.nodeValue=out}
+function doEl(e){if(e.closest('[data-notr]'))return;for(const a of AT){if(!e.hasAttribute(a))continue;if(a==='content'&&e.getAttribute('name')!=='description')continue;
+  const ch=isChat(e),cur=e.getAttribute(a),st=attrs.get(e)||{},known=st[a]&&st[a].o===cur,src=known?st[a].s:cur,out=lang===(ch?'en':SRC)?src:(ch?trC:tr)(src);
+  if(out!==src){st[a]={s:src,o:out};attrs.set(e,st)}else delete st[a];if(out!==cur)e.setAttribute(a,out)}}
+function walk(root){if(root.nodeType===3){doText(root);return}if(root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())doText(n);doEl(root);root.querySelectorAll('*').forEach(doEl)}
+let titleSrc=document.title;
+function apply(){document.documentElement.lang=lang;document.title=lang===SRC?titleSrc:tr(titleSrc);walk(document.body);const md=document.querySelector('meta[name=description]');if(md)doEl(md);
+  const b=document.getElementById('lng');if(b){b.querySelector('span').textContent=lang==='vi'?'EN':'VI';b.title=lang==='vi'?'Switch to English':'Chuyển sang tiếng Việt'}}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')doText(m.target);else if(m.type==='attributes')doEl(m.target);else m.addedNodes.forEach(walk)}})
+  .observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:AT});
+const lb=document.getElementById('lng');if(lb){lb.setAttribute('data-notr','');lb.onclick=()=>{lang=lang==='vi'?'en':'vi';try{localStorage.setItem(KEY,lang)}catch(e){}
+  document.body.classList.add('lswap');apply();setTimeout(()=>document.body.classList.remove('lswap'),450)}}
+apply();
+})();
+</script>
+<script src="/assets/support.js?v=85" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4d60a509a0374990847af01b1e6c11e5","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

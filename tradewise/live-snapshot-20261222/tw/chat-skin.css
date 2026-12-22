@@ -1,0 +1,42 @@
+:root{--neo:#f5f5f5;--neo2:#ffffff;--neo-rgb:245,245,245;--neo-ink:#0b0b0b}html[data-theme=light],html[data-theme="light"]{--neo:#0b0b0b;--neo2:#2a2a2a;--neo-rgb:11,11,11;--neo-ink:#ffffff}
+/* TradeWise skin for the "Ask TradeWise" support chat (support.js). */
+html .twsa-b{background:linear-gradient(135deg,#2a2a2a,#cccccc)!important;color:#fff!important;box-shadow:0 14px 34px -10px rgba(255,255,255,0.28)!important;transition:transform .25s,box-shadow .25s,bottom .3s!important}
+html .twsa-b:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px rgba(255,255,255,0.332)!important}
+html .twsa-b::before{content:"";position:absolute;inset:-4px;border-radius:inherit;border:2px solid rgba(255,255,255,0.193);animation:twsaring 2.4s ease-out infinite;pointer-events:none}
+@keyframes twsaring{0%{opacity:.9;transform:scale(.96)}100%{opacity:0;transform:scale(1.18)}}
+html .twsa-p{background:#0b0b0b!important;color:#f5f5f3!important;border:1px solid rgba(255,255,255,0.098)!important;border-radius:20px!important;box-shadow:0 40px 100px -30px rgba(255,255,255,0.262)!important}
+html .twsa-p.open{animation:twsain .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes twsain{from{opacity:0;transform:translateY(18px) scale(.97)}}
+html .twsa-h{background:linear-gradient(135deg,#191919,#1f1f1f)!important;color:#fff!important}
+html .twsa-h small{color:#dddddb!important}
+html .twsa-dot{background:#16c784!important;box-shadow:0 0 0 0 rgba(22,199,132,.6);animation:twsadot 2s infinite}
+@keyframes twsadot{70%{box-shadow:0 0 0 8px rgba(22,199,132,0)}}
+html .twsa-m{background:#0b0b0b!important}
+html .twsa-a{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.08)!important;color:#ececea!important;animation:twsamsg .35s ease}
+html .twsa-q{background:var(--neo)!important;color:var(--neo-ink)!important;border:0!important;animation:twsamsg .35s ease}
+@keyframes twsamsg{from{opacity:0;transform:translateY(8px)}}
+html .twsa-a a{color:#e6e6e6!important}
+html .twsa-s button{background:rgba(255,255,255,0.035)!important;color:#e6e6e6!important;border:1px solid rgba(255,255,255,0.122)!important;transition:background .2s}
+html .twsa-s button:hover{background:rgba(255,255,255,0.087)!important}
+html .twsa-f,html .twsa-n{background:#0b0b0b!important;border-color:rgba(255,255,255,.08)!important;color:#868f97!important}
+html .twsa-f textarea{background:rgba(255,255,255,.04)!important;color:#f5f5f3!important;border:1px solid rgba(255,255,255,.12)!important}
+html .twsa-f textarea:focus{outline:0;border-color:#cccccc!important;box-shadow:0 0 0 3px rgba(255,255,255,0.087)}
+html .twsa-f button{background:var(--neo)!important;color:var(--neo-ink)!important}
+html[data-theme="light"] .twsa-p{background:#fff!important;color:#0b0b0b!important;border-color:rgba(255,255,255,0.087)!important}
+html[data-theme="light"] .twsa-m{background:#f7f7f5!important}
+html[data-theme="light"] .twsa-a{background:#fff!important;border-color:rgba(11,11,11,.1)!important;color:#0b0b0b!important}
+html[data-theme="light"] .twsa-a a{color:#1f1f1f!important}
+html[data-theme="light"] .twsa-s button{background:#efefed!important;color:#191919!important;border-color:rgba(255,255,255,0.105)!important}
+html[data-theme="light"] .twsa-f,html[data-theme="light"] .twsa-n{background:#fff!important;color:#5f666d!important;border-color:rgba(11,11,11,.08)!important}
+html[data-theme="light"] .twsa-f textarea{background:#fafaf9!important;color:#0b0b0b!important;border-color:rgba(11,11,11,.15)!important}
+@media(prefers-reduced-motion:reduce){html .twsa-b::before,html .twsa-dot{animation:none!important}}
+
+/* compact glowing FAB tucked in the corner */
+html .twsa-b{width:56px!important;height:56px!important;padding:0!important;justify-content:center!important;gap:0!important;font-size:0!important;right:16px!important;bottom:16px!important;border-radius:50%!important;
+ background:var(--neo)!important;color:var(--neo-ink)!important;box-shadow:0 12px 32px -8px rgba(var(--neo-rgb),.75),0 0 0 3px rgba(11,11,11,.9)!important}
+html .twsa-b svg{width:24px!important;height:24px!important;stroke:#0b0b0b!important;color:#0b0b0b!important}
+html .twsa-b::before{inset:-6px!important;border-radius:50%!important;border:2px solid rgba(var(--neo-rgb),.6)!important}
+html .twsa-b::after{background:#a78bfa!important;box-shadow:0 0 8px #a78bfa!important;content:"";position:absolute;top:3px;right:3px;width:12px;height:12px;border-radius:50%;background:#16c784;border:2px solid #0b0b0b}
+html .twsa-b:hover{transform:scale(1.07)!important}
+html .twsa-h{background:#131a24!important}
+@media(max-width:600px){html .twsa-b{width:50px!important;height:50px!important;right:12px!important;bottom:12px!important}}

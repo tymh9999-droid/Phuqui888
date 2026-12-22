@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><script>/*tw-theme*/(function(){var d=document.documentElement,t;try{t=localStorage.getItem("tw-theme")}catch(e){}if(t!=="dark"&&t!=="light")t="light";d.dataset.theme=t;d.classList.toggle("dark",t==="dark");window.TW_TH=function(){return d.dataset.theme==="dark"?"dark":"light"};if(t==="dark"&&window.MutationObserver){var o=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==="SCRIPT"&&/tradingview\.com\/external-embedding/.test(n.src||"")&&n.textContent)n.textContent=n.textContent.replace(/"colorTheme":\s*"light"/g,'"colorTheme": "dark"')})})});o.observe(d,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",function(){o.disconnect()})}})()</script><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Long to Become a Profitable Trader? The Math</title>
+<link rel="icon" href="/assets/logo.svg">
+<link rel="stylesheet" href="/assets/tw.css?v=84">
+<style>
+.ahead{max-width:780px;padding:50px 0 30px}
+.ahead h1{font-size:clamp(36px,5.4vw,60px);margin:16px 0 18px}
+.ahead .dek{font:italic 500 23px/1.45 var(--serif2);color:var(--ink2)}
+.ahead .meta{margin-top:22px;display:flex;gap:14px;align-items:center;font-size:13px;color:var(--mute)}
+.alay{display:grid;gap:50px;padding:10px 0 100px;border-top:1px solid var(--line)}
+@media(min-width:1000px){.alay{grid-template-columns:minmax(0,700px) 1fr;gap:80px}.aside{position:sticky;top:120px;align-self:start}}
+.prose{padding-top:36px}
+.aside .box{border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px;background:var(--card)}
+.aside h4{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.aside .board{box-shadow:none;border:0;border-radius:0}
+.aside .row{grid-template-columns:1.2fr 1fr .8fr;padding:10px 14px}.aside .row svg{display:none}
+@media(min-width:760px){.aside .rows{grid-template-columns:1fr}.aside .row:nth-child(odd){border-right:0}}
+.series a{display:block;padding:9px 0;border-bottom:1px solid var(--line);font:500 15px/1.35 var(--serif);color:var(--ink2)}
+.series a.on{color:var(--ink);font-weight:600}.series a:hover{color:var(--ink)}
+.cta{margin-top:44px;padding:30px;border-radius:18px;background:var(--ink);color:var(--bg)}
+.cta h3{font-size:26px;margin-bottom:8px}.cta p{color:#c9c9c9;margin-bottom:20px}
+.cta .btn-dark{background:var(--card);color:var(--ink)}.cta .btn-line{background:transparent;color:#fff;border-color:#555}
+.pn{display:grid;gap:14px;margin-top:30px}
+@media(min-width:640px){.pn{grid-template-columns:1fr 1fr}}
+.pn a{border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:border-color .2s}.pn a:hover{border-color:var(--ink)}
+.pn small{font-size:12px;color:var(--mute);display:block;margin-bottom:6px}.pn b{font:500 17px/1.35 var(--serif)}
+</style>
+<meta name="description" content="How long it takes to become a profitable trader, measured in trades: win-rate confidence ranges at 20 to 500 trades, when an edge is proven, and a free edge…">
+<link rel="canonical" href="https://jointradewise.com/learn/how-long-to-become-a-profitable-trader">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TradeWise">
+<meta property="og:title" content="How long does it take to become a profitable trader? The sample-size math">
+<meta property="og:description" content="How long it takes to become a profitable trader, measured in trades: win-rate confidence ranges at 20 to 500 trades, when an edge is proven, and a free edge…">
+<meta property="og:url" content="https://jointradewise.com/learn/how-long-to-become-a-profitable-trader">
+<meta property="og:image" content="https://jointradewise.com/assets/covers/how-long-to-become-a-profitable-trader.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How long does it take to become a profitable trader? The sample-size math","description":"How long it takes to become a profitable trader, measured in trades: win-rate confidence ranges at 20 to 500 trades, when an edge is proven, and a free edge calculator.","mainEntityOfPage":"https://jointradewise.com/learn/how-long-to-become-a-profitable-trader","image":"https://jointradewise.com/assets/covers/how-long-to-become-a-profitable-trader.jpg","datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@type":"Organization","name":"TradeWise","url":"https://jointradewise.com/"},"publisher":{"@type":"Organization","name":"TradeWise","logo":{"@type":"ImageObject","url":"https://jointradewise.com/assets/logo.svg"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TradeWise","item":"https://jointradewise.com/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://jointradewise.com/blog"},{"@type":"ListItem","position":3,"name":"How long does it take to become a profitable trader? The sample-size math","item":"https://jointradewise.com/learn/how-long-to-become-a-profitable-trader"}]}</script>
+<script>window.ml=window.ml||function(){(window.ml.q=window.ml.q||[]).push(arguments)};ml('account','2749047');addEventListener('load',function(){setTimeout(function(){var l=document.createElement('script');l.async=1;l.src='https://assets.mailerlite.com/js/universal.js';document.head.appendChild(l)},1500)});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-P0R4V9TG0G');(function(){var d=0;function L(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-P0R4V9TG0G';document.head.appendChild(s)}addEventListener('load',function(){setTimeout(L,2500)});['scroll','pointerdown','keydown','touchstart'].forEach(function(e){addEventListener(e,L,{once:true,passive:true})})})();</script>
+</head>
+<body>
+<div id="tw-nav"></div>
+<main class="wrap">
+  <div class="ahead" id="ahead"><a href="/blog" class="by">← All articles</a><div style="margin-top:22px"><span class="cat">Risk &amp; journaling</span></div><h1>How long does it take to become a profitable trader? The sample-size math</h1><p class="dek">Count trades, not months. How many trades you need before your win rate means anything, with a free calculator for your own journal.</p><div class="meta"><svg class="mark" style="width:14px;height:18px" viewBox="0 0 155 200" aria-hidden="true"><g fill="currentColor"><rect x="7" y="118.6" width="37" height="0.7"></rect><rect x="7" y="122.5" width="37" height="0.8"></rect><rect x="7" y="126.4" width="37" height="0.9"></rect><rect x="7" y="130.3" width="37" height="1.0"></rect><rect x="7" y="134.2" width="37" height="1.1"></rect><rect x="7" y="138.1" width="37" height="1.3"></rect><rect x="7" y="142.0" width="37" height="1.4"></rect><rect x="7" y="145.9" width="37" height="1.5"></rect><rect x="7" y="149.8" width="37" height="1.6"></rect><rect x="7" y="153.7" width="37" height="1.7"></rect><rect x="7" y="157.6" width="37" height="1.8"></rect><rect x="7" y="161.5" width="37" height="1.9"></rect><rect x="7" y="165.4" width="37" height="2.0"></rect><rect x="7" y="169.3" width="37" height="2.1"></rect><rect x="7" y="173.2" width="37" height="2.2"></rect><rect x="7" y="177.0" width="37" height="2.4"></rect><rect x="7" y="180.9" width="37" height="2.5"></rect><rect x="7" y="184.8" width="37" height="2.6"></rect><rect x="7" y="188.7" width="37" height="2.7"></rect><rect x="7" y="192.6" width="37" height="2.8"></rect><rect x="59" y="46" width="37" height="108"></rect><rect x="111" y="8.6" width="37" height="0.7"></rect><rect x="111" y="12.4" width="37" height="0.8"></rect><rect x="111" y="16.3" width="37" height="0.9"></rect><rect x="111" y="20.1" width="37" height="1.0"></rect><rect x="111" y="24.0" width="37" height="1.1"></rect><rect x="111" y="27.8" width="37" height="1.3"></rect><rect x="111" y="31.7" width="37" height="1.4"></rect><rect x="111" y="35.5" width="37" height="1.5"></rect><rect x="111" y="39.4" width="37" height="1.6"></rect><rect x="111" y="43.2" width="37" height="1.7"></rect><rect x="111" y="47.0" width="37" height="1.8"></rect><rect x="111" y="50.9" width="37" height="1.9"></rect><rect x="111" y="54.7" width="37" height="2.0"></rect><rect x="111" y="58.6" width="37" height="2.1"></rect><rect x="111" y="62.4" width="37" height="2.2"></rect><rect x="111" y="66.3" width="37" height="2.4"></rect><rect x="111" y="70.1" width="37" height="2.5"></rect><rect x="111" y="74.0" width="37" height="2.6"></rect><rect x="111" y="77.8" width="37" height="2.7"></rect><rect x="111" y="81.6" width="37" height="2.8"></rect></g></svg><span>By TradeWise Editorial</span><span>·</span><span>7 min read</span><span>·</span><span>Article 29 of 47</span><span>·</span><span class="upd">Updated <time datetime="2026-12-03">Dec 3, 2026</time></span></div></div>
+  <div class="alay">
+    <div>
+      <div class="prose" id="body"><img class="acover" src="/assets/covers/how-long-to-become-a-profitable-trader.webp" alt="How long does it take to become a profitable trader? The sample-size math" width="1200" height="630" fetchpriority="high"><nav class="toc" aria-label="In this article"><b>In this article</b><ol><li><a href="#why-months-are-the-wrong-unit">Why months are the wrong unit</a></li><li><a href="#the-problem-small-samples-lie">The problem: small samples lie</a></li><li><a href="#when-is-the-edge-proven">When is the edge "proven"?</a></li><li><a href="#a-practical-path-to-a-proven-edge">A practical path to a proven edge</a></li><li><a href="#expect-the-bad-stretches">Expect the bad stretches</a></li><li><a href="#so-how-long-does-it-take">So, how long does it take?</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></nav><p>"How long did it take you to become profitable?" gets asked on trading forums every week. The answers range from six months to ten years, and none of them help you, because they measure the wrong thing. Profitability is not a date on the calendar. It is a <strong>number of trades</strong>: enough trades, taken the same way, to show that your results are not luck. This article shows how many.</p>
+<h2 id="why-months-are-the-wrong-unit">Why months are the wrong unit</h2>
+<p>One trader takes 3 trades a week, another takes 15. After six months the first has about 75 trades, the second about 375. They have learned very different amounts. Count trades, not time. And only count trades that follow the same written plan. Twenty different setups with five trades each tell you nothing about any of them.</p>
+<div class="tw-cap" data-place="article"><div class="cap-in"><div class="cap-t"><span class="eyebrow">Free preview</span><h3>Get the first 14 pages of <em>Full Context Trading</em></h3><ul class="cap-l"><li>The 14-page preview of <em>Full Context Trading</em></li><li>3 short lessons: risk in R, the numbers that show your edge, a pre-session checklist</li><li>No signals, no hype. Unsubscribe in one click.</li></ul></div><form class="cap-f" data-place="article" novalidate><label class="cap-sr" for="cap-article">Email address</label><input id="cap-article" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required><input type="text" name="website" tabindex="-1" autocomplete="off" class="cap-hp" aria-hidden="true"><button type="submit" class="btn btn-dark">Send me the preview</button><p class="cap-msg" role="status" aria-live="polite"></p></form></div></div>
+<h2 id="the-problem-small-samples-lie">The problem: small samples lie</h2>
+<p>Say you take 20 trades and win 10. Your win rate is 50%. But with only 20 trades, the true win rate of your strategy could easily be anywhere from about 30% to 70%. Statistics gives a range for this, called a confidence interval. Here is the 95% range for a strategy that is winning exactly half its trades:</p>
+<table>
+<thead><tr><th>Trades logged</th><th>Observed win rate</th><th>95% range of the true win rate</th></tr></thead>
+<tbody>
+<tr><td>20</td><td>50%</td><td>29.9% – 70.1%</td></tr>
+<tr><td>50</td><td>50%</td><td>36.6% – 63.4%</td></tr>
+<tr><td>100</td><td>50%</td><td>40.4% – 59.6%</td></tr>
+<tr><td>200</td><td>50%</td><td>43.1% – 56.9%</td></tr>
+<tr><td>500</td><td>50%</td><td>45.6% – 54.4%</td></tr>
+</tbody>
+</table>
+<p>The range narrows slowly. Doubling your sample does not halve the uncertainty.</p>
+<h2 id="when-is-the-edge-proven">When is the edge "proven"?</h2>
+<p>Your edge depends on win rate <em>and</em> payoff. If your average winner is 1.8R and your average loser is 1R, you break even at a win rate of 1 ÷ (1 + 1.8) ≈ <strong>35.7%</strong>. The question is whether the <em>low end</em> of your range is still above that line.</p>
+<ul>
+<li>At 50% over <strong>20 trades</strong>, the low end (29.9%) is below breakeven. Not proven.</li>
+<li>At 50% over <strong>50 trades</strong>, the low end (36.6%) is just above breakeven. Barely positive.</li>
+<li>At 50% over <strong>100 trades</strong>, the low end (40.4%) gives at least +0.13R per trade. Now you have evidence.</li>
+</ul>
+<p>With a 45% win rate and the same payoff, you need about 200 trades before the low end clears breakeven. The thinner your edge, the more trades you need to see it. Test your own numbers:</p>
+<div class="tw-calc" data-calc="edge"></div>
+<h2 id="a-practical-path-to-a-proven-edge">A practical path to a proven edge</h2>
+<ol>
+<li><strong>Write one setup down.</strong> Entry trigger, stop, target, session and the conditions that disqualify the trade. See <a href="/learn/how-to-build-a-trading-plan">how to build a trading plan</a>.</li>
+<li><strong>Trade it small.</strong> Micros and 0.5% risk or less. At this stage you are buying data, not income. See <a href="/learn/how-much-money-to-day-trade-futures">how much money you need</a>.</li>
+<li><strong>Log every trade.</strong> Result in R, whether you followed the plan, and a screenshot. A <a href="/learn/trading-journal-template">trading journal template</a> makes this a 2-minute habit.</li>
+<li><strong>Review weekly, judge at 100.</strong> Fix execution errors weekly, but don't change the strategy until you have a full sample. Changing rules every 15 trades resets the clock.</li>
+<li><strong>Scale slowly.</strong> Only when the low end of your range is above breakeven, and only one step at a time.</li>
+</ol>
+<h2 id="expect-the-bad-stretches">Expect the bad stretches</h2>
+<p>Even a proven edge produces losing streaks. With a 45% win rate, the chance of at least one streak of 8 losses in 200 trades is about 53%, slightly more likely than not. That is normal variance, not a broken strategy. Read <a href="/learn/losing-streak-probability">losing streak probability</a> so a streak doesn't make you abandon a good plan.</p>
+<h2 id="so-how-long-does-it-take">So, how long does it take?</h2>
+<p>If you take about 5 valid setups a week, 100 trades takes roughly five months and 200 trades about ten. Add the time to find and write a setup worth testing, and a year is a realistic first milestone for many part-time traders. The traders who say "years" usually spent most of that time switching strategies, never finishing a sample.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Measure progress in trades taken the same way, not in months.</li>
+<li>Under 50 trades, your win rate is mostly noise.</li>
+<li>Your edge is proven when the low end of the range still beats breakeven.</li>
+<li>Trade small, journal everything, and judge only at full samples.</li>
+</ul>
+<p><em>Education only. Not financial advice. Ranges use the Wilson score interval and assume independent trades with a stable win rate.</em></p></div>
+      <div class="cta"><span class="eyebrow" style="color:#a9a9ad">From theory to the chart</span><h3 style="margin-top:12px">Know the why. Now learn the how.</h3><p>NOTE TRADING turns this background into a daily process: bias, liquidity, entry, fixed risk and a journal. Covered by a 14-day fix-or-refund promise.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/backtest/" class="btn btn-dark btn-sm">Backtest it free</a><a href="/#plans" class="btn btn-line btn-sm">Journal app · $9.99/yr</a><a data-buy="bundle" class="btn btn-line btn-sm">Complete Edition · <span data-price="bundle"></span></a></div></div>
+      <div class="pn" id="pn"><a href="/learn/es-vs-nq-which-to-trade"><small>← Previous</small><b>ES vs NQ: which index future should you trade?</b></a><a href="/learn/dca-and-market-liquidity" style="text-align:right"><small>Next →</small><b>DCA and market liquidity: how market makers and big funds really buy</b></a></div>
+    </div>
+    <aside class="aside">
+      <div class="box" style="padding:0;overflow:hidden"><div style="padding:16px 18px 0"><h4>Markets in this story</h4></div><div class="board" id="board"></div></div>
+      <div class="box series"><h4>The series</h4><div id="series"><a href="/learn/warren-buffett-1930-2026">1. Warren Buffett 1930–2026</a><a href="/learn/history-of-money">2. A short history of money</a><a href="/learn/gold-standard">3. The gold standard</a><a href="/learn/bretton-woods">4. Bretton Woods 1944</a><a href="/learn/nixon-shock">5. The Nixon Shock</a><a href="/learn/petrodollar">6. The petrodollar</a><a href="/learn/what-is-inflation">7. What is inflation, really?</a><a href="/learn/hyperinflation">8. Hyperinflation</a><a href="/learn/great-depression">9. The Great Depression</a><a href="/learn/volcker">10. Volcker's war on inflation (1979–1982)</a><a href="/learn/crisis-2008">11. 2008</a><a href="/learn/origin-of-bitcoin">12. The origin of Bitcoin</a><a href="/learn/fed-and-rates">13. The Fed and interest rates</a><a href="/learn/how-to-keep-a-trading-journal">14. How to keep a trading journal that actually improves your results</a><a href="/learn/position-sizing-how-much-to-risk-per-trade">15. Position sizing</a><a href="/learn/risk-management-for-traders">16. Risk management for traders</a><a href="/learn/futures-position-size-calculator">17. Futures position size</a><a href="/learn/how-to-build-a-trading-plan">18. How to build a trading plan you will actually follow</a><a href="/learn/trading-journal-template">19. Trading journal template</a><a href="/learn/mnq-vs-nq">20. MNQ vs NQ</a><a href="/learn/ict-silver-bullet-strategy">21. ICT Silver Bullet strategy explained</a><a href="/learn/prop-firm-drawdown-rules">22. Prop firm drawdown rules explained</a><a href="/learn/how-to-trade-nfp">23. How to trade NFP</a><a href="/learn/how-to-trade-cpi">24. How to trade CPI</a><a href="/learn/losing-streak-probability">25. Losing streak probability</a><a href="/learn/how-much-money-to-day-trade-futures">26. How much money do you need to day trade futures?</a><a href="/learn/topstep-consistency-rule-explained">27. Topstep consistency rule explained</a><a href="/learn/es-vs-nq-which-to-trade">28. ES vs NQ</a><a href="/learn/how-long-to-become-a-profitable-trader" class="on">29. How long does it take to become a profitable trader? The sample-size math</a><a href="/learn/dca-and-market-liquidity">30. DCA and market liquidity</a><a href="/learn/bitcoin-quantum-computing">31. Can quantum computers crack Bitcoin? What is real in 2026</a><a href="/learn/bitcoin-crash-december-2026">32. Bitcoin crashes to $42,000</a><a href="/learn/nvidia-jensen-huang-testimony-takeaways">33. Jensen Huang testimony</a><a href="/learn/good-win-rate-day-trading">34. What is a good win rate for day trading? The breakeven math</a><a href="/learn/trading-expectancy-formula">35. Trading expectancy formula</a><a href="/learn/futures-tick-value-cheat-sheet">36. Futures tick value cheat sheet</a><a href="/learn/best-time-to-trade-nasdaq-futures">37. Best time to trade Nasdaq futures (NQ and MNQ) in your time zone</a><a href="/learn/ai-quantum-computers-hack-bitcoin">38. Can AI and quantum computers hack Bitcoin in 2026?</a><a href="/learn/bitcoin-halving-explained">39. Bitcoin halving explained</a><a href="/learn/crypto-scam-red-flags">40. Crypto scam red flags: 12 warning signs</a><a href="/learn/compound-interest-explained">41. Compound interest explained + calculator</a><a href="/learn/crypto-profit-calculator">42. Crypto profit calculator</a><a href="/learn/dca-calculator">43. DCA calculator: average cost</a><a href="/learn/how-much-to-risk-per-crypto-trade">44. How much to risk per crypto trade</a><a href="/learn/risk-reward-ratio-calculator">45. Risk-reward ratio calculator</a><a href="/learn/how-to-read-candlestick-charts">46. How to read candlestick charts</a><a href="/learn/trading-psychology-mistakes">47. Trading psychology: 7 costly mistakes</a></div></div>
+    </aside>
+  </div>
+  <section style="padding:40px 0 100px;border-top:1px solid var(--line)"><span class="eyebrow">Keep reading</span><div class="grid g3" id="rel" style="margin-top:26px"><a class="relx" href="/learn/warren-buffett-1930-2026"><b>Warren Buffett 1930–2026: life, record and lessons</b><span>The Oracle of Omaha has died at 96. A look back at his life, his 60-year record at Berkshire Hathaway and the lessons every trader can take from him.</span></a><a class="relx" href="/learn/great-depression"><b>The Great Depression: what really happened after 1929</b><span>The crash was only the start. Bank failures, policy mistakes and trade wars turned a recession into a decade-long collapse.</span></a><a class="relx" href="/learn/crisis-2008"><b>2008: the financial crisis and the birth of QE</b><span>Bad mortgages, hidden leverage and one bankruptcy that froze the world. And the new tool central banks have used ever since.</span></a></div></section>
+</main>
+<section class="wrap" id="free-chapter" style="padding:40px 0 72px"><div class="tw-cap" data-place="article-end"></div></section>
+<div id="tw-foot"><nav aria-label="Site links" style="max-width:1180px;margin:0 auto;padding:30px 24px;font-size:13px;line-height:2"><a href="/backtest/">Free backtest simulator</a> · <a href="/tools">Trading tools</a> · <a href="/markets">Live markets</a> · <a href="/calendar">Economic calendar</a> · <a href="/blog">Learn</a> · <a href="/academy">Academy</a> · <a href="/glossary">Glossary</a> · <a href="/product">NOTE TRADING</a> · <a href="/dashboard">Journal demo</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refund">Refunds</a> · <a href="/risk-disclosure">Risk disclosure</a></nav></div>
+<script src="/assets/articles-index.js?v=85"></script>
+<script src="/assets/tw.js?v=86"></script>
+<script>
+const A=TW_ARTICLES,hl=TW_board(document.getElementById('board'));
+function render(){
+  const ps=location.pathname.replace(/\/$/,'').split('/').pop().replace(/\.html$/,''),hs=location.hash.slice(1),slug=A.some(x=>x.slug===ps)?ps:hs,i=Math.max(0,A.findIndex(a=>a.slug===slug)),a=A[i];
+  if(!A.some(x=>x.slug===slug)) return; // stale data (e.g. cached articles.js): keep the static, correct HTML
+  
+  document.getElementById('ahead').innerHTML=`<a href="/blog" class="by">← All articles</a><div style="margin-top:22px"><span class="cat">${TW_CATS[a.cat]}</span></div><h1>${a.title}</h1><p class="dek">${a.dek}</p><div class="meta">${TW_MARK.replace('class="mark"','class="mark" style="width:14px;height:18px"')}<span>By TradeWise Editorial</span><span>·</span><span>${a.mins} min read</span><span>·</span><span>Article ${i+1} of ${A.length}</span>${(document.querySelector("#ahead .upd")?"<span>·</span>"+document.querySelector("#ahead .upd").outerHTML:"")}</div>`;
+  if(a.body)document.getElementById('body').innerHTML=a.body;
+  document.getElementById('series').innerHTML=A.map((x,k)=>`<a href="/learn/${x.slug}"${k===i?' class="on"':''}>${k+1}. ${x.title.split(':')[0]}</a>`).join('');
+  const p=A[i-1],n=A[i+1];
+  document.getElementById('pn').innerHTML=(p?`<a href="/learn/${p.slug}"><small>← Previous</small><b>${p.title}</b></a>`:'<span></span>')+(n?`<a href="/learn/${n.slug}" style="text-align:right"><small>Next →</small><b>${n.title}</b></a>`:'');
+  const rel=A.filter((x,k)=>k!==i&&(x.cat===a.cat||x.tk.some(t=>a.tk.includes(t)))).slice(0,3);
+  document.getElementById('rel').innerHTML=rel.map((x,k)=>TW_card(x,k)).join('');document.querySelectorAll('#rel .rv').forEach(e=>e.classList.add('in'));
+  hl(a.cat);scrollTo(0,0);
+}
+addEventListener('hashchange',render);render();
+</script>
+
+
+<script src="/assets/calc.js?v=30" defer></script>
+<script src="/assets/engage.js?v=30" defer></script>
+<script src="/assets/capture.js?v=82" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "072d26436703463683e6d17c8c14b881"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/assets/support.js?v=86" defer></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4d60a509a0374990847af01b1e6c11e5","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body></html>

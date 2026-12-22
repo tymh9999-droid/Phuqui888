@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en"><head><script>try{if(!localStorage.getItem("tw-theme"))localStorage.setItem("tw-theme","dark")}catch(e){}</script>
+<meta charset="utf-8"><script>/*tw-theme*/(function(){var d=document.documentElement,t;try{t=localStorage.getItem("tw-theme")}catch(e){}if(t!=="dark"&&t!=="light")t="light";d.dataset.theme=t;d.classList.toggle("dark",t==="dark");window.TW_TH=function(){return d.dataset.theme==="dark"?"dark":"light"};if(t==="dark"&&window.MutationObserver){var o=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==="SCRIPT"&&/tradingview\.com\/external-embedding/.test(n.src||"")&&n.textContent)n.textContent=n.textContent.replace(/"colorTheme":\s*"light"/g,'"colorTheme": "dark"')})})});o.observe(d,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",function(){o.disconnect()})}})()</script><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DCA and Market Liquidity Explained | TradeWise</title>
+<link rel="icon" href="/assets/logo.svg">
+<link rel="stylesheet" href="/assets/tw.css?v=84">
+<style>
+.ahead{max-width:780px;padding:50px 0 30px}
+.ahead h1{font-size:clamp(36px,5.4vw,60px);margin:16px 0 18px}
+.ahead .dek{font:italic 500 23px/1.45 var(--serif2);color:var(--ink2)}
+.ahead .meta{margin-top:22px;display:flex;gap:14px;align-items:center;font-size:13px;color:var(--mute)}
+.alay{display:grid;gap:50px;padding:10px 0 100px;border-top:1px solid var(--line)}
+@media(min-width:1000px){.alay{grid-template-columns:minmax(0,700px) 1fr;gap:80px}.aside{position:sticky;top:120px;align-self:start}}
+.prose{padding-top:36px}
+.aside .box{border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px;background:var(--card)}
+.aside h4{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.aside .board{box-shadow:none;border:0;border-radius:0}
+.aside .row{grid-template-columns:1.2fr 1fr .8fr;padding:10px 14px}.aside .row svg{display:none}
+@media(min-width:760px){.aside .rows{grid-template-columns:1fr}.aside .row:nth-child(odd){border-right:0}}
+.series a{display:block;padding:9px 0;border-bottom:1px solid var(--line);font:500 15px/1.35 var(--serif);color:var(--ink2)}
+.series a.on{color:var(--ink);font-weight:600}.series a:hover{color:var(--ink)}
+.cta{margin-top:44px;padding:30px;border-radius:18px;background:var(--ink);color:var(--bg)}
+.cta h3{font-size:26px;margin-bottom:8px}.cta p{color:#c9c9c9;margin-bottom:20px}
+.cta .btn-dark{background:var(--card);color:var(--ink)}.cta .btn-line{background:transparent;color:#fff;border-color:#555}
+.pn{display:grid;gap:14px;margin-top:30px}
+@media(min-width:640px){.pn{grid-template-columns:1fr 1fr}}
+.pn a{border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:border-color .2s}.pn a:hover{border-color:var(--ink)}
+.pn small{font-size:12px;color:var(--mute);display:block;margin-bottom:6px}.pn b{font:500 17px/1.35 var(--serif)}
+</style>
+<meta name="description" content="Dollar-cost averaging explained with a full worked example, plus how liquidity works: order books, market makers, and why big funds slice orders like an…">
+<link rel="canonical" href="https://jointradewise.com/learn/dca-and-market-liquidity">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TradeWise">
+<meta property="og:title" content="DCA and market liquidity: how market makers and big funds really buy">
+<meta property="og:description" content="Dollar-cost averaging explained with a full worked example, plus how liquidity works: order books, market makers, and why big funds slice orders like an…">
+<meta property="og:url" content="https://jointradewise.com/learn/dca-and-market-liquidity">
+<meta property="og:image" content="https://jointradewise.com/assets/covers/dca-and-market-liquidity.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "DCA and market liquidity: how market makers and big funds really buy", "description": "Dollar-cost averaging explained with a full worked example, plus how liquidity works: order books, market makers, and why big funds slice orders like an institutional DCA.", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "mainEntityOfPage": "https://jointradewise.com/learn/dca-and-market-liquidity", "image": "https://jointradewise.com/assets/covers/dca-and-market-liquidity.jpg", "author": {"@type": "Organization", "name": "TradeWise"}, "publisher": {"@type": "Organization", "name": "TradeWise", "logo": {"@type": "ImageObject", "url": "https://jointradewise.com/assets/logo.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TradeWise", "item": "https://jointradewise.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://jointradewise.com/blog"}, {"@type": "ListItem", "position": 3, "name": "DCA and market liquidity: how market makers and big funds really buy", "item": "https://jointradewise.com/learn/dca-and-market-liquidity"}]}</script>
+<script>window.ml=window.ml||function(){(window.ml.q=window.ml.q||[]).push(arguments)};ml('account','2749047');addEventListener('load',function(){setTimeout(function(){var l=document.createElement('script');l.async=1;l.src='https://assets.mailerlite.com/js/universal.js';document.head.appendChild(l)},1500)});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-P0R4V9TG0G');(function(){var d=0;function L(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-P0R4V9TG0G';document.head.appendChild(s)}addEventListener('load',function(){setTimeout(L,2500)});['scroll','pointerdown','keydown','touchstart'].forEach(function(e){addEventListener(e,L,{once:true,passive:true})})})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is DCA better than investing all at once?", "acceptedAnswer": {"@type": "Answer", "text": "Not on average. Lump sum has historically won about two times in three because markets tend to rise. DCA lowers the risk of bad timing and is the natural choice when your money arrives over time."}}, {"@type": "Question", "name": "Do market makers trade against me?", "acceptedAnswer": {"@type": "Answer", "text": "They take the other side of trades, but their business is earning the spread, not betting on your direction. They do adjust prices and spreads to manage risk, which is why spreads widen around news."}}, {"@type": "Question", "name": "How do big funds hide their orders?", "acceptedAnswer": {"@type": "Answer", "text": "They slice them with VWAP, TWAP or percent-of-volume algorithms, and use dark pools and block trades so the full size never appears in the public order book."}}, {"@type": "Question", "name": "What is the best time to trade for liquidity?", "acceptedAnswer": {"@type": "Answer", "text": "During the main session of each market, especially near the open and close. For US index futures like MNQ and ES, that means the New York cash session."}}]}</script>
+<meta name="theme-color" content="#0b0b0b"><link rel="stylesheet" href="/tw/gf?family=Be+Vietnam+Pro:wght@600;700;800&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap"><link rel="stylesheet" href="/tw/fey-site.css?v=4218d3a"><link rel="stylesheet" href="/tw/chat-skin.css?v=4218d3a"><script src="/tw/protect.js?v=4218d3a" defer></script></head>
+<body>
+<div id="tw-nav"></div>
+<main class="wrap">
+  <div class="ahead" id="ahead"><a href="/blog" class="by">← All articles</a><div style="margin-top:22px"><span class="cat">Risk &amp; journaling</span></div><h1>DCA and market liquidity: how market makers and big funds really buy</h1><p class="dek">Dollar-cost averaging with a full worked example, then the order book, market makers and why big funds slice orders like an institutional DCA.</p><div class="meta"><svg class="mark" style="width:14px;height:18px" viewBox="0 0 155 200" aria-hidden="true"><g fill="currentColor"><rect x="7" y="118.6" width="37" height="0.7"></rect><rect x="7" y="122.5" width="37" height="0.8"></rect><rect x="7" y="126.4" width="37" height="0.9"></rect><rect x="7" y="130.3" width="37" height="1.0"></rect><rect x="7" y="134.2" width="37" height="1.1"></rect><rect x="7" y="138.1" width="37" height="1.3"></rect><rect x="7" y="142.0" width="37" height="1.4"></rect><rect x="7" y="145.9" width="37" height="1.5"></rect><rect x="7" y="149.8" width="37" height="1.6"></rect><rect x="7" y="153.7" width="37" height="1.7"></rect><rect x="7" y="157.6" width="37" height="1.8"></rect><rect x="7" y="161.5" width="37" height="1.9"></rect><rect x="7" y="165.4" width="37" height="2.0"></rect><rect x="7" y="169.3" width="37" height="2.1"></rect><rect x="7" y="173.2" width="37" height="2.2"></rect><rect x="7" y="177.0" width="37" height="2.4"></rect><rect x="7" y="180.9" width="37" height="2.5"></rect><rect x="7" y="184.8" width="37" height="2.6"></rect><rect x="7" y="188.7" width="37" height="2.7"></rect><rect x="7" y="192.6" width="37" height="2.8"></rect><rect x="59" y="46" width="37" height="108"></rect><rect x="111" y="8.6" width="37" height="0.7"></rect><rect x="111" y="12.4" width="37" height="0.8"></rect><rect x="111" y="16.3" width="37" height="0.9"></rect><rect x="111" y="20.1" width="37" height="1.0"></rect><rect x="111" y="24.0" width="37" height="1.1"></rect><rect x="111" y="27.8" width="37" height="1.3"></rect><rect x="111" y="31.7" width="37" height="1.4"></rect><rect x="111" y="35.5" width="37" height="1.5"></rect><rect x="111" y="39.4" width="37" height="1.6"></rect><rect x="111" y="43.2" width="37" height="1.7"></rect><rect x="111" y="47.0" width="37" height="1.8"></rect><rect x="111" y="50.9" width="37" height="1.9"></rect><rect x="111" y="54.7" width="37" height="2.0"></rect><rect x="111" y="58.6" width="37" height="2.1"></rect><rect x="111" y="62.4" width="37" height="2.2"></rect><rect x="111" y="66.3" width="37" height="2.4"></rect><rect x="111" y="70.1" width="37" height="2.5"></rect><rect x="111" y="74.0" width="37" height="2.6"></rect><rect x="111" y="77.8" width="37" height="2.7"></rect><rect x="111" y="81.6" width="37" height="2.8"></rect></g></svg><span>By TradeWise Editorial</span><span>·</span><span>8 min read</span><span>·</span><span>Article 30 of 47</span><span>·</span><span class="upd">Updated <time datetime="2026-12-05">Dec 5, 2026</time></span></div></div>
+  <div class="alay">
+    <div>
+      <div class="prose" id="body"><img class="acover" src="/assets/covers/dca-and-market-liquidity.webp" alt="DCA and market liquidity: how market makers and big funds really buy" width="1200" height="630" fetchpriority="high"><nav class="toc"><strong>In this lesson</strong>
+<ol>
+<li><a href="#dca">What DCA is: a full example</a></li>
+<li><a href="#lump">DCA vs lump sum: the honest answer</a></li>
+<li><a href="#liquidity">What liquidity actually is</a></li>
+<li><a href="#mm">How a market maker makes money (and loses it)</a></li>
+<li><a href="#funds">Why big funds cannot just hit "buy"</a></li>
+<li><a href="#pools">Where liquidity sits on a chart</a></li>
+<li><a href="#calc">DCA calculator</a></li>
+<li><a href="#rules">Rules you can use</a></li>
+</ol></nav>
+
+<h2 id="dca">1. What DCA is: a full example</h2>
+<p>With DCA you pick an amount, a schedule and a market, then you stick to them whatever the price does. Say you put <strong>$500 into Bitcoin on the first day of each month for six months</strong>. The prices below are made up for teaching, not a forecast.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Month</th><th>Price</th><th>Amount</th><th>BTC bought</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>$60,000</td><td>$500</td><td>0.00833</td></tr>
+<tr><td>2</td><td>$52,000</td><td>$500</td><td>0.00962</td></tr>
+<tr><td>3</td><td>$45,000</td><td>$500</td><td>0.01111</td></tr>
+<tr><td>4</td><td>$50,000</td><td>$500</td><td>0.01000</td></tr>
+<tr><td>5</td><td>$58,000</td><td>$500</td><td>0.00862</td></tr>
+<tr><td>6</td><td>$66,000</td><td>$500</td><td>0.00758</td></tr>
+<tr class="total"><td>Total</td><td>avg price $55,167</td><td>$3,000</td><td>0.05526</td></tr>
+</tbody></table></div>
+
+<figure class="fig">
+<svg viewBox="0 0 720 340" role="img" aria-labelledby="f1t" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">
+<title id="f1t">DCA example: the same $500 buys more Bitcoin when the price is low</title>
+<rect width="720" height="340" fill="#ffffff"/>
+<text x="24" y="32" font-size="17" font-weight="700" fill="#111">Same $500 every month: more coins when price is low</text>
+<g stroke="#e5e7eb"><line x1="60" y1="70" x2="690" y2="70"/><line x1="60" y1="140" x2="690" y2="140"/><line x1="60" y1="210" x2="690" y2="210"/><line x1="60" y1="280" x2="690" y2="280"/></g>
+<g font-size="11" fill="#6b7280" text-anchor="end"><text x="54" y="74">$70k</text><text x="54" y="144">$60k</text><text x="54" y="214">$50k</text><text x="54" y="284">$40k</text></g>
+<!-- bars: BTC bought (scaled) -->
+<g fill="#089981" fill-opacity=".22" stroke="#089981">
+<rect x="88" y="197" width="56" height="83"/><rect x="193" y="184" width="56" height="96"/><rect x="298" y="169" width="56" height="111"/><rect x="403" y="180" width="56" height="100"/><rect x="508" y="194" width="56" height="86"/><rect x="613" y="204" width="56" height="76"/></g>
+<!-- price line: y = 280 - (p-40000)/10000*70 -->
+<polyline fill="none" stroke="#111" stroke-width="3" points="116,140 221,196 326,245 431,210 536,154 641,98"/>
+<g fill="#111"><circle cx="116" cy="140" r="5"/><circle cx="221" cy="196" r="5"/><circle cx="326" cy="245" r="5"/><circle cx="431" cy="210" r="5"/><circle cx="536" cy="154" r="5"/><circle cx="641" cy="98" r="5"/></g>
+<line x1="60" y1="179" x2="690" y2="179" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="688" y="172" font-size="12" fill="#2563eb" text-anchor="end" font-weight="700">Your average cost $54,292</text>
+<g font-size="12" fill="#374151" text-anchor="middle"><text x="116" y="300">M1</text><text x="221" y="300">M2</text><text x="326" y="300">M3</text><text x="431" y="300">M4</text><text x="536" y="300">M5</text><text x="641" y="300">M6</text></g>
+<g font-size="12"><rect x="60" y="314" width="14" height="10" fill="#089981" fill-opacity=".3" stroke="#089981"/><text x="80" y="323" fill="#374151">BTC bought that month</text><line x1="250" y1="319" x2="274" y2="319" stroke="#111" stroke-width="3"/><text x="280" y="323" fill="#374151">BTC price</text></g>
+</svg>
+<figcaption>The tallest green bar is month 3, when the price was lowest. That is the whole mechanism of DCA.</figcaption>
+</figure>
+
+<p>Now the result:</p>
+<ul>
+<li><strong>Total invested:</strong> $3,000. <strong>Coins held:</strong> 0.05526 BTC.</li>
+<li><strong>Your average cost:</strong> $3,000 ÷ 0.05526 = <strong>$54,292</strong>.</li>
+<li><strong>The average of the six prices:</strong> $55,167.</li>
+<li><strong>Value at month 6</strong> (price $66,000): 0.05526 × 66,000 = <strong>$3,647, up 21.6%</strong>.</li>
+</ul>
+<p>Your average cost ($54,292) is <em>lower</em> than the average price ($55,167). That gap is not luck. A fixed dollar amount automatically buys more units when the price is low and fewer when it is high. Mathematically your cost is the harmonic mean of the prices, which is always at or below the simple average.</p>
+
+<div class="tw-cap" data-place="article"><div class="cap-in"><div class="cap-t"><span class="eyebrow">Free preview</span><h3>Get the first 14 pages of <em>Full Context Trading</em></h3><ul class="cap-l"><li>The 14-page preview of <em>Full Context Trading</em></li><li>3 short lessons: risk in R, the numbers that show your edge, a pre-session checklist</li><li>No signals, no hype. Unsubscribe in one click.</li></ul></div><form class="cap-f" data-place="article" novalidate><label class="cap-sr" for="cap-article">Email address</label><input id="cap-article" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required><input type="text" name="website" tabindex="-1" autocomplete="off" class="cap-hp" aria-hidden="true"><button type="submit" class="btn btn-dark">Send me the preview</button><p class="cap-msg" role="status" aria-live="polite"></p></form></div></div>
+<h2 id="lump">2. DCA vs lump sum: the honest answer</h2>
+<p>If you had put the full $3,000 in at month 1 ($60,000), you would hold 0.05 BTC worth $3,300 at month 6, up 10%. In this example DCA won, because the price dipped in the middle.</p>
+<p>That is not the usual result. Markets that rise over time tend to reward getting money in early. Vanguard's well-known 2012 study of US, UK and Australian markets found that investing a lump sum beat spreading it over 12 months about two times in three. So the honest summary is:</p>
+<div class="callout"><strong>DCA is a risk tool, not a return booster.</strong> It lowers the chance that you put everything in right before a crash, and it removes the urge to time the market. You pay for that with a lower expected return in markets that trend up. If your money arrives monthly (a salary), DCA is simply the natural way to invest it.</div>
+
+<h2 id="liquidity">3. What liquidity actually is</h2>
+<p>Liquidity is how much you can buy or sell <strong>right now</strong> without moving the price much. You can see it in the order book, the list of resting limit orders:</p>
+<ul>
+<li><strong>Bids</strong> (green): people waiting to buy, at or below the current price.</li>
+<li><strong>Asks</strong> (red): people waiting to sell, at or above it.</li>
+<li><strong>Spread:</strong> the gap between the best bid and the best ask.</li>
+<li><strong>Depth:</strong> how many shares or contracts sit at each price.</li>
+</ul>
+
+<figure class="fig">
+<svg viewBox="0 0 720 360" role="img" aria-labelledby="f2t" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">
+<title id="f2t">Order book for stock XYZ with bids in green and asks in red</title>
+<rect width="720" height="360" fill="#ffffff"/>
+<text x="24" y="32" font-size="17" font-weight="700" fill="#111">Order book: stock XYZ (example)</text>
+<line x1="360" y1="50" x2="360" y2="330" stroke="#9ca3af"/>
+<text x="180" y="62" font-size="13" font-weight="700" fill="#089981" text-anchor="middle">BIDS: buyers waiting</text>
+<text x="540" y="62" font-size="13" font-weight="700" fill="#f23645" text-anchor="middle">ASKS: sellers waiting</text>
+<g font-size="12" fill="#111">
+<!-- asks: price, size; bar width = size/30000*280 -->
+<rect x="360" y="80" width="47" height="30" fill="#f23645" fill-opacity=".75"/><text x="414" y="100">$100.01 · 5,000</text>
+<rect x="360" y="120" width="75" height="30" fill="#f23645" fill-opacity=".65"/><text x="442" y="140">$100.02 · 8,000</text>
+<rect x="360" y="160" width="112" height="30" fill="#f23645" fill-opacity=".55"/><text x="479" y="180">$100.03 · 12,000</text>
+<rect x="360" y="200" width="187" height="30" fill="#f23645" fill-opacity=".45"/><text x="554" y="220">$100.05 · 20,000</text>
+<rect x="360" y="240" width="233" height="30" fill="#f23645" fill-opacity=".35"/><text x="600" y="260">$100.10 · 25,000</text>
+<rect x="360" y="280" width="280" height="30" fill="#f23645" fill-opacity=".25"/><text x="566" y="300">$100.20 · 30,000</text>
+<!-- bids mirrored -->
+<g text-anchor="end">
+<rect x="304" y="80" width="56" height="30" fill="#089981" fill-opacity=".75"/><text x="298" y="100">6,000 · $99.99</text>
+<rect x="276" y="120" width="84" height="30" fill="#089981" fill-opacity=".65"/><text x="270" y="140">9,000 · $99.98</text>
+<rect x="234" y="160" width="126" height="30" fill="#089981" fill-opacity=".55"/><text x="228" y="180">13,500 · $99.97</text>
+<rect x="173" y="200" width="187" height="30" fill="#089981" fill-opacity=".45"/><text x="167" y="220">20,000 · $99.95</text>
+<rect x="117" y="240" width="243" height="30" fill="#089981" fill-opacity=".35"/><text x="111" y="260">26,000 · $99.90</text>
+<rect x="80" y="280" width="280" height="30" fill="#089981" fill-opacity=".25"/><text x="160" y="300">30,000 · $99.80</text>
+</g></g>
+<text x="360" y="350" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700">Spread = $100.01 − $99.99 = 2 cents. Mid price = $100.00</text>
+</svg>
+<figcaption>A thin book near the price, thicker further away. This shape is normal and it is why big orders move prices.</figcaption>
+</figure>
+
+<p>A market buy of 3,000 shares fills entirely at $100.01. Fine. But what if you need <strong>100,000 shares now</strong>? Your order eats through every ask level:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Price</th><th>Shares filled</th><th>Running total</th></tr></thead>
+<tbody>
+<tr><td>$100.01</td><td>5,000</td><td>5,000</td></tr>
+<tr><td>$100.02</td><td>8,000</td><td>13,000</td></tr>
+<tr><td>$100.03</td><td>12,000</td><td>25,000</td></tr>
+<tr><td>$100.05</td><td>20,000</td><td>45,000</td></tr>
+<tr><td>$100.10</td><td>25,000</td><td>70,000</td></tr>
+<tr><td>$100.20</td><td>30,000</td><td>100,000</td></tr>
+</tbody></table></div>
+<p>Your average fill is <strong>$100.10</strong>, about 10 cents above the $100.00 mid price. On 100,000 shares that is roughly <strong>$10,000 of cost</strong> just from crossing the book, and the last trade printed at $100.20, so everyone now sees a higher price. This cost is called <strong>slippage</strong> or <strong>market impact</strong>.</p>
+
+<h2 id="mm">4. How a market maker makes money (and loses it)</h2>
+<p>Market makers are the firms that keep those bids and asks in the book all day. They are not betting on direction. They are selling immediacy: you can trade instantly, and they charge the spread for it.</p>
+<p><strong>Worked example.</strong> A market maker quotes XYZ at $99.99 bid / $100.01 ask. Over a day it buys 200,000 shares from sellers at $99.99 and sells 200,000 to buyers at $100.01.</p>
+<ul>
+<li>Profit per share bought and sold: 2 cents.</li>
+<li>200,000 × $0.02 = <strong>$4,000 gross</strong>, before exchange fees and rebates.</li>
+</ul>
+<p><strong>The risk is inventory.</strong> Suppose news hits while the market maker is holding 50,000 shares it just bought. The price drops 30 cents before it can sell: 50,000 × $0.30 = <strong>−$15,000</strong>, almost four days of spread income gone in seconds. That is why market makers:</p>
+<ul>
+<li><strong>widen spreads</strong> before CPI, NFP or FOMC releases, and pull size from the book;</li>
+<li><strong>hedge</strong> their inventory with futures, options or related stocks;</li>
+<li><strong>shift their quotes</strong> to unload inventory, for example lowering both bid and ask to attract buyers when they hold too much.</li>
+</ul>
+<div class="callout"><strong>What this means for you:</strong> spreads are widest and the book is thinnest right around big news and outside main sessions. A stop or market order in those moments can fill far from where you expected. Learn more in <a href="/learn/how-to-trade-cpi">How to trade CPI</a> and <a href="/learn/how-to-trade-nfp">How to trade NFP</a>.</div>
+
+<h2 id="funds">5. Why big funds cannot just hit "buy"</h2>
+<p>Now scale up. A pension fund wants <strong>2,000,000 shares of XYZ</strong>, about $200 million. XYZ trades roughly <strong>10,000,000 shares a day</strong>. The visible book above holds only 100,000 shares within 20 cents. A single market order would rip the price higher and the fund would buy most of its position at terrible prices.</p>
+<p>A common rule of thumb used by trading desks, the <strong>square-root impact model</strong>, estimates the cost like this:</p>
+<p class="formula">impact ≈ daily volatility × √(order size ÷ daily volume)</p>
+<p>With 2% daily volatility and an order equal to 20% of daily volume: 2% × √0.20 ≈ <strong>0.89%</strong>. That is about 89 cents a share, or roughly <strong>$1.8 million</strong> on a $200 million order. Real costs vary a lot with the stock and the market, but the shape holds: <strong>the bigger the order compared with liquidity, the more it costs</strong>, and it grows with the square root of size.</p>
+<p>So the fund does what you do with your salary: it <strong>spreads the buying over time</strong>. Its execution algorithms slice the parent order into thousands of small child orders:</p>
+<ul>
+<li><strong>VWAP</strong> (volume-weighted average price): trade in proportion to normal volume, more at the open and close, less at lunch. The goal is to match the day's VWAP.</li>
+<li><strong>TWAP</strong> (time-weighted): equal slices every few minutes.</li>
+<li><strong>Percent of volume (POV):</strong> never be more than, say, 10% of what trades. At 10% of 10 million shares a day, 2,000,000 shares takes about <strong>two trading days</strong>.</li>
+<li><strong>Dark pools and block trades:</strong> match large orders privately so the public book never sees the full size.</li>
+</ul>
+
+<figure class="fig">
+<svg viewBox="0 0 720 330" role="img" aria-labelledby="f3t" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">
+<title id="f3t">A fund's 2,000,000 share order sliced across two days following the normal intraday volume curve</title>
+<rect width="720" height="330" fill="#ffffff"/>
+<text x="24" y="32" font-size="17" font-weight="700" fill="#111">Institutional DCA: one big order, thousands of small slices</text>
+<text x="24" y="54" font-size="12" fill="#6b7280">2,000,000 shares over 2 days at ~10% of volume, following the U-shaped volume curve</text>
+<line x1="40" y1="270" x2="690" y2="270" stroke="#9ca3af"/>
+<g fill="#9ca3af" fill-opacity=".35">
+<rect x="50" y="110" width="20" height="160"/><rect x="74" y="160" width="20" height="110"/><rect x="98" y="190" width="20" height="80"/><rect x="122" y="210" width="20" height="60"/><rect x="146" y="220" width="20" height="50"/><rect x="170" y="225" width="20" height="45"/><rect x="194" y="215" width="20" height="55"/><rect x="218" y="200" width="20" height="70"/><rect x="242" y="175" width="20" height="95"/><rect x="266" y="120" width="20" height="150"/>
+<rect x="390" y="115" width="20" height="155"/><rect x="414" y="165" width="20" height="105"/><rect x="438" y="192" width="20" height="78"/><rect x="462" y="212" width="20" height="58"/><rect x="486" y="222" width="20" height="48"/><rect x="510" y="226" width="20" height="44"/><rect x="534" y="214" width="20" height="56"/><rect x="558" y="198" width="20" height="72"/><rect x="582" y="172" width="20" height="98"/><rect x="606" y="118" width="20" height="152"/></g>
+<g fill="#089981">
+<rect x="50" y="254" width="20" height="16"/><rect x="74" y="259" width="20" height="11"/><rect x="98" y="262" width="20" height="8"/><rect x="122" y="264" width="20" height="6"/><rect x="146" y="265" width="20" height="5"/><rect x="170" y="265.5" width="20" height="4.5"/><rect x="194" y="264.5" width="20" height="5.5"/><rect x="218" y="263" width="20" height="7"/><rect x="242" y="260.5" width="20" height="9.5"/><rect x="266" y="255" width="20" height="15"/>
+<rect x="390" y="254.5" width="20" height="15.5"/><rect x="414" y="259.5" width="20" height="10.5"/><rect x="438" y="262.2" width="20" height="7.8"/><rect x="462" y="264.2" width="20" height="5.8"/><rect x="486" y="265.2" width="20" height="4.8"/><rect x="510" y="265.6" width="20" height="4.4"/><rect x="534" y="264.4" width="20" height="5.6"/><rect x="558" y="262.8" width="20" height="7.2"/><rect x="582" y="260.2" width="20" height="9.8"/><rect x="606" y="254.8" width="20" height="15.2"/></g>
+<g font-size="12" fill="#374151" text-anchor="middle"><text x="168" y="290">Day 1 · open → close</text><text x="508" y="290">Day 2 · open → close</text></g>
+<g font-size="12"><rect x="40" y="304" width="14" height="10" fill="#9ca3af" fill-opacity=".5"/><text x="60" y="313" fill="#374151">Total market volume</text><rect x="210" y="304" width="14" height="10" fill="#089981"/><text x="230" y="313" fill="#374151">Fund's slices (~10%)</text></g>
+</svg>
+<figcaption>The fund hides inside normal volume. Each slice is small enough that the book refills before the next one.</figcaption>
+</figure>
+
+<p>Market makers often take the other side of these slices, then lay off the risk elsewhere. The two businesses fit together: the fund pays a little spread many times instead of a large impact cost once, and the market maker earns that spread while managing inventory.</p>
+
+<h2 id="pools">6. Where liquidity sits on a chart</h2>
+<p>A big buyer needs sellers. On a chart, the most obvious clusters of resting orders are:</p>
+<ul>
+<li><strong>Below recent swing lows:</strong> stop-losses from long traders, which become sell orders when hit.</li>
+<li><strong>Above recent swing highs:</strong> stop-losses from short traders and breakout buy orders.</li>
+<li><strong>Round numbers and prior-day highs and lows</strong>, where many traders place orders.</li>
+</ul>
+<p>When price briefly pushes through one of these levels, triggers those orders and then reverses, traders call it a <strong>liquidity sweep</strong> or stop run. A large participant who wanted to buy can fill size against the wave of triggered sell stops. Sweeps happen often, but not every break of a high or low is a sweep, and nobody can prove who caused a given move. Treat it as a probability idea and wait for confirmation. The <a href="/learn/ict-silver-bullet-strategy">ICT Silver Bullet lesson</a> shows one structured way to trade it.</p>
+
+<figure class="fig">
+<svg viewBox="0 0 720 320" role="img" aria-labelledby="f4t" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Arial,sans-serif">
+<title id="f4t">Candlestick chart showing a sweep below a swing low followed by a reversal</title>
+<rect width="720" height="320" fill="#ffffff"/>
+<text x="24" y="32" font-size="17" font-weight="700" fill="#111">Liquidity sweep: stops below the low get triggered, then price reverses</text>
+<line x1="40" y1="214" x2="690" y2="214" stroke="#f23645" stroke-dasharray="6 5"/>
+<text x="44" y="232" font-size="12" fill="#f23645">Swing low: sell stops rest here</text>
+<g stroke-width="2">
+<line x1="70" y1="90" x2="70" y2="150" stroke="#f23645"/><rect x="62" y="100" width="16" height="38" fill="#f23645"/>
+<line x1="100" y1="120" x2="100" y2="185" stroke="#f23645"/><rect x="92" y="130" width="16" height="45" fill="#f23645"/>
+<line x1="130" y1="160" x2="130" y2="216" stroke="#f23645"/><rect x="122" y="170" width="16" height="38" fill="#f23645"/>
+<line x1="160" y1="150" x2="160" y2="214" stroke="#089981"/><rect x="152" y="160" width="16" height="44" fill="#089981"/>
+<line x1="190" y1="120" x2="190" y2="170" stroke="#089981"/><rect x="182" y="128" width="16" height="32" fill="#089981"/>
+<line x1="220" y1="115" x2="220" y2="165" stroke="#f23645"/><rect x="212" y="125" width="16" height="30" fill="#f23645"/>
+<line x1="250" y1="140" x2="250" y2="195" stroke="#f23645"/><rect x="242" y="150" width="16" height="36" fill="#f23645"/>
+<line x1="280" y1="165" x2="280" y2="206" stroke="#f23645"/><rect x="272" y="172" width="16" height="26" fill="#f23645"/>
+<line x1="310" y1="175" x2="310" y2="262" stroke="#f23645"/><rect x="302" y="190" width="16" height="50" fill="#f23645"/>
+<line x1="340" y1="160" x2="340" y2="258" stroke="#089981"/><rect x="332" y="172" width="16" height="70" fill="#089981"/>
+<line x1="370" y1="120" x2="370" y2="180" stroke="#089981"/><rect x="362" y="130" width="16" height="44" fill="#089981"/>
+<line x1="400" y1="95" x2="400" y2="140" stroke="#089981"/><rect x="392" y="104" width="16" height="30" fill="#089981"/>
+<line x1="430" y1="90" x2="430" y2="125" stroke="#f23645"/><rect x="422" y="98" width="16" height="20" fill="#f23645"/>
+<line x1="460" y1="72" x2="460" y2="118" stroke="#089981"/><rect x="452" y="80" width="16" height="30" fill="#089981"/>
+<line x1="490" y1="58" x2="490" y2="96" stroke="#089981"/><rect x="482" y="64" width="16" height="26" fill="#089981"/>
+</g>
+<path d="M318 266 q 40 30 120 20" fill="none" stroke="#2563eb" stroke-width="2"/>
+<text x="446" y="292" font-size="12" fill="#2563eb" font-weight="700">Sweep: wick below the low, stops filled, close back above</text>
+</svg>
+<figcaption>The long lower wick shows sell orders being absorbed. The close back above the level is the confirmation, not the wick itself.</figcaption>
+</figure>
+
+<h2 id="calc">7. DCA calculator</h2>
+<p>Enter your fixed amount and the prices you bought at (one per period). The calculator shows your average cost against the simple average price, and your result at the last price.</p>
+<div class="tw-calc" id="dca-calc"><div class="ck">Free calculator</div><h3>DCA average cost</h3><p class="cs">Fixed amount each period. Enter the price of each buy.</p><div class="cg">
+<div><label for="dca-amt">Amount per buy ($)</label><input type="number" id="dca-amt" value="500" min="1" step="any" inputmode="decimal"></div>
+<div><label for="dca-now">Current price (optional)</label><input type="number" id="dca-now" placeholder="last price if empty" step="any" inputmode="decimal"></div>
+</div>
+<label for="dca-prices">Prices, comma separated</label><input type="text" id="dca-prices" value="60000, 52000, 45000, 50000, 58000, 66000">
+<div class="co" id="dca-out" aria-live="polite"></div>
+</div>
+<script>
+(function(){
+  var f=function(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});};
+  function run(){
+    var a=parseFloat(document.getElementById('dca-amt').value);
+    var ps=document.getElementById('dca-prices').value.split(/[,;\s]+/).map(parseFloat).filter(function(x){return x>0;});
+    var out=document.getElementById('dca-out');
+    if(!(a>0)||!ps.length){out.innerHTML='Enter an amount and at least one price.';return;}
+    var now=parseFloat(document.getElementById('dca-now').value); if(!(now>0)) now=ps[ps.length-1];
+    var units=ps.reduce(function(s,p){return s+a/p;},0), inv=a*ps.length;
+    var avgCost=inv/units, avgPx=ps.reduce(function(s,p){return s+p;},0)/ps.length, val=units*now, pnl=val-inv;
+    out.innerHTML='<div class="kv"><span>Invested</span><b>$'+f(inv,2)+'</b></div>'+
+      '<div class="kv"><span>Units held</span><b>'+f(units,6)+'</b></div>'+
+      '<div class="kv"><span>Your average cost</span><b>$'+f(avgCost,2)+'</b></div>'+
+      '<div class="kv"><span>Simple average price</span><b>$'+f(avgPx,2)+'</b></div>'+
+      '<div class="kv"><span>Value now</span><b>$'+f(val,2)+'</b></div>'+
+      '<div class="kv"><span>Profit / loss</span><b style="color:'+(pnl>=0?'#089981':'#f23645')+'">'+(pnl>=0?'+':'−')+'$'+f(Math.abs(pnl),2)+' ('+(pnl>=0?'+':'−')+f(Math.abs(pnl/inv*100),1)+'%)</b></div>';
+  }
+  ['dca-amt','dca-prices','dca-now'].forEach(function(id){document.getElementById(id).addEventListener('input',run);});
+  run();
+})();
+</script>
+
+<h2 id="rules">8. Rules you can use</h2>
+<ol>
+<li><strong>For long-term investing, automate DCA.</strong> Same amount, same day, no exceptions. The plan only works if you keep buying in the red months.</li>
+<li><strong>Only DCA into things you would hold for years.</strong> DCA lowers timing risk. It does not fix a bad asset.</li>
+<li><strong>Do not DCA into a losing trade.</strong> Adding to a short-term trade that is going against you is averaging down, not DCA. For trading, your stop and your size decide your risk. Use the <a href="/learn/position-sizing-how-much-to-risk-per-trade">position sizing guide</a>.</li>
+<li><strong>Trade when liquidity is deep.</strong> The main session open and close have the tightest spreads. Avoid market orders in the minutes around big releases.</li>
+<li><strong>Use limit orders when size matters,</strong> and split larger orders the way funds do.</li>
+<li><strong>Expect sweeps around obvious highs and lows.</strong> Place stops where your idea is wrong, not exactly where everyone else's stop sits.</li>
+</ol>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>Is DCA better than investing all at once?</summary><p>Not on average. Lump sum has historically won about two times in three because markets tend to rise. DCA lowers the risk of bad timing and is the natural choice when your money arrives over time.</p></details>
+<details><summary>Do market makers trade against me?</summary><p>They take the other side of trades, but their business is earning the spread, not betting on your direction. They do adjust prices and spreads to manage risk, which is why spreads widen around news.</p></details>
+<details><summary>How do big funds hide their orders?</summary><p>They slice them with VWAP, TWAP or percent-of-volume algorithms, and use dark pools and block trades so the full size never appears in the public order book.</p></details>
+<details><summary>What is the best time to trade for liquidity?</summary><p>During the main session of each market, especially near the open and close. For US index futures like MNQ and ES, that means the New York cash session.</p></details>
+
+<p class="disclaimer">Educational content only, not financial advice. Prices in the examples are hypothetical. Trading and investing involve risk of loss.</p>
+</div>
+      <div class="cta"><span class="eyebrow" style="color:#a9a9ad">From theory to the chart</span><h3 style="margin-top:12px">Know the why. Now learn the how.</h3><p>NOTE TRADING turns this background into a daily process: bias, liquidity, entry, fixed risk and a journal. Covered by a 14-day fix-or-refund promise.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/backtest/" class="btn btn-dark btn-sm">Backtest it free</a><a href="/#plans" class="btn btn-line btn-sm">Journal app · $9.99/yr</a><a data-buy="bundle" class="btn btn-line btn-sm">Complete Edition · <span data-price="bundle"></span></a></div></div>
+      <div class="pn" id="pn"><a href="/learn/how-long-to-become-a-profitable-trader"><small>← Previous</small><b>How long does it take to become a profitable trader? The sample-size math</b></a><a href="/learn/bitcoin-quantum-computing" style="text-align:right"><small>Next →</small><b>Can quantum computers crack Bitcoin? What is real in 2026</b></a></div>
+    </div>
+    <aside class="aside">
+      <div class="box" style="padding:0;overflow:hidden"><div style="padding:16px 18px 0"><h4>Markets in this story</h4></div><div class="board" id="board"></div></div>
+      <div class="box series"><h4>The series</h4><div id="series"><a href="/learn/warren-buffett-1930-2026">1. Warren Buffett 1930–2026</a><a href="/learn/history-of-money">2. A short history of money</a><a href="/learn/gold-standard">3. The gold standard</a><a href="/learn/bretton-woods">4. Bretton Woods 1944</a><a href="/learn/nixon-shock">5. The Nixon Shock</a><a href="/learn/petrodollar">6. The petrodollar</a><a href="/learn/what-is-inflation">7. What is inflation, really?</a><a href="/learn/hyperinflation">8. Hyperinflation</a><a href="/learn/great-depression">9. The Great Depression</a><a href="/learn/volcker">10. Volcker's war on inflation (1979–1982)</a><a href="/learn/crisis-2008">11. 2008</a><a href="/learn/origin-of-bitcoin">12. The origin of Bitcoin</a><a href="/learn/fed-and-rates">13. The Fed and interest rates</a><a href="/learn/how-to-keep-a-trading-journal">14. How to keep a trading journal that actually improves your results</a><a href="/learn/position-sizing-how-much-to-risk-per-trade">15. Position sizing</a><a href="/learn/risk-management-for-traders">16. Risk management for traders</a><a href="/learn/futures-position-size-calculator">17. Futures position size</a><a href="/learn/how-to-build-a-trading-plan">18. How to build a trading plan you will actually follow</a><a href="/learn/trading-journal-template">19. Trading journal template</a><a href="/learn/mnq-vs-nq">20. MNQ vs NQ</a><a href="/learn/ict-silver-bullet-strategy">21. ICT Silver Bullet strategy explained</a><a href="/learn/prop-firm-drawdown-rules">22. Prop firm drawdown rules explained</a><a href="/learn/how-to-trade-nfp">23. How to trade NFP</a><a href="/learn/how-to-trade-cpi">24. How to trade CPI</a><a href="/learn/losing-streak-probability">25. Losing streak probability</a><a href="/learn/how-much-money-to-day-trade-futures">26. How much money do you need to day trade futures?</a><a href="/learn/topstep-consistency-rule-explained">27. Topstep consistency rule explained</a><a href="/learn/es-vs-nq-which-to-trade">28. ES vs NQ</a><a href="/learn/how-long-to-become-a-profitable-trader">29. How long does it take to become a profitable trader? The sample-size math</a><a href="/learn/dca-and-market-liquidity" class="on">30. DCA and market liquidity</a><a href="/learn/bitcoin-quantum-computing">31. Can quantum computers crack Bitcoin? What is real in 2026</a><a href="/learn/bitcoin-crash-december-2026">32. Bitcoin crashes to $42,000</a><a href="/learn/nvidia-jensen-huang-testimony-takeaways">33. Jensen Huang testimony</a><a href="/learn/good-win-rate-day-trading">34. What is a good win rate for day trading? The breakeven math</a><a href="/learn/trading-expectancy-formula">35. Trading expectancy formula</a><a href="/learn/futures-tick-value-cheat-sheet">36. Futures tick value cheat sheet</a><a href="/learn/best-time-to-trade-nasdaq-futures">37. Best time to trade Nasdaq futures (NQ and MNQ) in your time zone</a><a href="/learn/ai-quantum-computers-hack-bitcoin">38. Can AI and quantum computers hack Bitcoin in 2026?</a><a href="/learn/bitcoin-halving-explained">39. Bitcoin halving explained</a><a href="/learn/crypto-scam-red-flags">40. Crypto scam red flags: 12 warning signs</a><a href="/learn/compound-interest-explained">41. Compound interest explained + calculator</a><a href="/learn/crypto-profit-calculator">42. Crypto profit calculator</a><a href="/learn/dca-calculator">43. DCA calculator: average cost</a><a href="/learn/how-much-to-risk-per-crypto-trade">44. How much to risk per crypto trade</a><a href="/learn/risk-reward-ratio-calculator">45. Risk-reward ratio calculator</a><a href="/learn/how-to-read-candlestick-charts">46. How to read candlestick charts</a><a href="/learn/trading-psychology-mistakes">47. Trading psychology: 7 costly mistakes</a></div></div>
+    </aside>
+  </div>
+  <section style="padding:40px 0 100px;border-top:1px solid var(--line)"><span class="eyebrow">Keep reading</span><div class="grid g3" id="rel" style="margin-top:26px"><a class="relx" href="/learn/warren-buffett-1930-2026"><b>Warren Buffett 1930–2026: life, record and lessons</b><span>The Oracle of Omaha has died at 96. A look back at his life, his 60-year record at Berkshire Hathaway and the lessons every trader can take from him.</span></a><a class="relx" href="/learn/hyperinflation"><b>Hyperinflation: Weimar Germany and Zimbabwe</b><span>When prices double in days, money stops being money. Two famous cases and what they teach.</span></a><a class="relx" href="/learn/great-depression"><b>The Great Depression: what really happened after 1929</b><span>The crash was only the start. Bank failures, policy mistakes and trade wars turned a recession into a decade-long collapse.</span></a></div></section>
+</main>
+<section class="wrap" id="free-chapter" style="padding:40px 0 72px"><div class="tw-cap" data-place="article-end"></div></section>
+<div id="tw-foot"><nav aria-label="Site links" style="max-width:1180px;margin:0 auto;padding:30px 24px;font-size:13px;line-height:2"><a href="/backtest/">Free backtest simulator</a> · <a href="/tools">Trading tools</a> · <a href="/markets">Live markets</a> · <a href="/calendar">Economic calendar</a> · <a href="/blog">Learn</a> · <a href="/academy">Academy</a> · <a href="/glossary">Glossary</a> · <a href="/product">NOTE TRADING</a> · <a href="/dashboard">Journal demo</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refund">Refunds</a> · <a href="/risk-disclosure">Risk disclosure</a></nav></div>
+<script src="/assets/articles-index.js?v=85"></script>
+<script src="/assets/tw.js?v=86"></script>
+<script>
+const A=TW_ARTICLES,hl=TW_board(document.getElementById('board'));
+function render(){
+  const ps=location.pathname.replace(/\/$/,'').split('/').pop().replace(/\.html$/,''),hs=location.hash.slice(1),slug=A.some(x=>x.slug===ps)?ps:hs,i=Math.max(0,A.findIndex(a=>a.slug===slug)),a=A[i];
+  if(!A.some(x=>x.slug===slug)) return; // stale data (e.g. cached articles.js): keep the static, correct HTML
+  
+  document.getElementById('ahead').innerHTML=`<a href="/blog" class="by">← All articles</a><div style="margin-top:22px"><span class="cat">${TW_CATS[a.cat]}</span></div><h1>${a.title}</h1><p class="dek">${a.dek}</p><div class="meta">${TW_MARK.replace('class="mark"','class="mark" style="width:14px;height:18px"')}<span>By TradeWise Editorial</span><span>·</span><span>${a.mins} min read</span><span>·</span><span>Article ${i+1} of ${A.length}</span>${(document.querySelector("#ahead .upd")?"<span>·</span>"+document.querySelector("#ahead .upd").outerHTML:"")}</div>`;
+  if(a.body)document.getElementById('body').innerHTML=a.body;
+  document.getElementById('series').innerHTML=A.map((x,k)=>`<a href="/learn/${x.slug}"${k===i?' class="on"':''}>${k+1}. ${x.title.split(':')[0]}</a>`).join('');
+  const p=A[i-1],n=A[i+1];
+  document.getElementById('pn').innerHTML=(p?`<a href="/learn/${p.slug}"><small>← Previous</small><b>${p.title}</b></a>`:'<span></span>')+(n?`<a href="/learn/${n.slug}" style="text-align:right"><small>Next →</small><b>${n.title}</b></a>`:'');
+  const rel=A.filter((x,k)=>k!==i&&(x.cat===a.cat||x.tk.some(t=>a.tk.includes(t)))).slice(0,3);
+  document.getElementById('rel').innerHTML=rel.map((x,k)=>TW_card(x,k)).join('');document.querySelectorAll('#rel .rv').forEach(e=>e.classList.add('in'));
+  hl(a.cat);scrollTo(0,0);
+}
+addEventListener('hashchange',render);render();
+</script>
+
+
+<script src="/assets/calc.js?v=30" defer></script>
+<script src="/assets/engage.js?v=30" defer></script>
+<script src="/assets/capture.js?v=82" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "072d26436703463683e6d17c8c14b881"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/assets/support.js?v=86" defer></script>
+<script src="/tw/site-nav.js?v=4218d3a" defer></script><script src="/tw/page-fx.js?v=4218d3a" defer></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4d60a509a0374990847af01b1e6c11e5","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body></html>

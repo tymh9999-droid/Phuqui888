@@ -1,0 +1,147 @@
+OK 200 https://jointradewise.com/about -> about.html
+OK 200 https://jointradewise.com/academy -> academy.html
+OK 200 https://jointradewise.com/blog -> blog.html
+OK 200 https://jointradewise.com/calendar -> calendar.html
+OK 200 https://jointradewise.com/contact -> contact.html
+OK 200 https://jointradewise.com/dashboard -> dashboard.html
+OK 200 https://jointradewise.com/glossary -> glossary.html
+OK 200 https://jointradewise.com/ -> index.html
+OK 200 https://jointradewise.com/markets -> markets.html
+OK 200 https://jointradewise.com/privacy -> privacy.html
+OK 200 https://jointradewise.com/product -> product.html
+OK 200 https://jointradewise.com/refund -> refund.html
+OK 200 https://jointradewise.com/risk-disclosure -> risk-disclosure.html
+OK 200 https://jointradewise.com/terms -> terms.html
+OK 200 https://jointradewise.com/tools -> tools.html
+OK 200 https://jointradewise.com/learn/warren-buffett-1930-2026 -> learn/warren-buffett-1930-2026.html
+OK 200 https://jointradewise.com/learn/history-of-money -> learn/history-of-money.html
+OK 200 https://jointradewise.com/learn/gold-standard -> learn/gold-standard.html
+OK 200 https://jointradewise.com/learn/bretton-woods -> learn/bretton-woods.html
+OK 200 https://jointradewise.com/learn/nixon-shock -> learn/nixon-shock.html
+OK 200 https://jointradewise.com/learn/petrodollar -> learn/petrodollar.html
+OK 200 https://jointradewise.com/learn/what-is-inflation -> learn/what-is-inflation.html
+OK 200 https://jointradewise.com/learn/hyperinflation -> learn/hyperinflation.html
+OK 200 https://jointradewise.com/learn/great-depression -> learn/great-depression.html
+OK 200 https://jointradewise.com/learn/volcker -> learn/volcker.html
+OK 200 https://jointradewise.com/learn/crisis-2008 -> learn/crisis-2008.html
+OK 200 https://jointradewise.com/learn/origin-of-bitcoin -> learn/origin-of-bitcoin.html
+OK 200 https://jointradewise.com/learn/fed-and-rates -> learn/fed-and-rates.html
+OK 200 https://jointradewise.com/learn/how-to-keep-a-trading-journal -> learn/how-to-keep-a-trading-journal.html
+OK 200 https://jointradewise.com/learn/position-sizing-how-much-to-risk-per-trade -> learn/position-sizing-how-much-to-risk-per-trade.html
+OK 200 https://jointradewise.com/learn/risk-management-for-traders -> learn/risk-management-for-traders.html
+OK 200 https://jointradewise.com/learn/futures-position-size-calculator -> learn/futures-position-size-calculator.html
+OK 200 https://jointradewise.com/learn/how-to-build-a-trading-plan -> learn/how-to-build-a-trading-plan.html
+OK 200 https://jointradewise.com/learn/trading-journal-template -> learn/trading-journal-template.html
+OK 200 https://jointradewise.com/learn/mnq-vs-nq -> learn/mnq-vs-nq.html
+OK 200 https://jointradewise.com/learn/ict-silver-bullet-strategy -> learn/ict-silver-bullet-strategy.html
+OK 200 https://jointradewise.com/learn/prop-firm-drawdown-rules -> learn/prop-firm-drawdown-rules.html
+OK 200 https://jointradewise.com/learn/how-to-trade-nfp -> learn/how-to-trade-nfp.html
+OK 200 https://jointradewise.com/learn/how-to-trade-cpi -> learn/how-to-trade-cpi.html
+OK 200 https://jointradewise.com/learn/losing-streak-probability -> learn/losing-streak-probability.html
+OK 200 https://jointradewise.com/learn/how-much-money-to-day-trade-futures -> learn/how-much-money-to-day-trade-futures.html
+OK 200 https://jointradewise.com/learn/topstep-consistency-rule-explained -> learn/topstep-consistency-rule-explained.html
+OK 200 https://jointradewise.com/learn/es-vs-nq-which-to-trade -> learn/es-vs-nq-which-to-trade.html
+OK 200 https://jointradewise.com/learn/how-long-to-become-a-profitable-trader -> learn/how-long-to-become-a-profitable-trader.html
+OK 200 https://jointradewise.com/learn/dca-and-market-liquidity -> learn/dca-and-market-liquidity.html
+OK 200 https://jointradewise.com/learn/bitcoin-quantum-computing -> learn/bitcoin-quantum-computing.html
+OK 200 https://jointradewise.com/learn/bitcoin-crash-december-2026 -> learn/bitcoin-crash-december-2026.html
+OK 200 https://jointradewise.com/learn/nvidia-jensen-huang-testimony-takeaways -> learn/nvidia-jensen-huang-testimony-takeaways.html
+OK 200 https://jointradewise.com/learn/good-win-rate-day-trading -> learn/good-win-rate-day-trading.html
+OK 200 https://jointradewise.com/learn/trading-expectancy-formula -> learn/trading-expectancy-formula.html
+OK 200 https://jointradewise.com/learn/futures-tick-value-cheat-sheet -> learn/futures-tick-value-cheat-sheet.html
+OK 200 https://jointradewise.com/learn/best-time-to-trade-nasdaq-futures -> learn/best-time-to-trade-nasdaq-futures.html
+OK 200 https://jointradewise.com/learn/ai-quantum-computers-hack-bitcoin -> learn/ai-quantum-computers-hack-bitcoin.html
+OK 200 https://jointradewise.com/learn/bitcoin-halving-explained -> learn/bitcoin-halving-explained.html
+OK 200 https://jointradewise.com/learn/crypto-scam-red-flags -> learn/crypto-scam-red-flags.html
+OK 200 https://jointradewise.com/learn/compound-interest-explained -> learn/compound-interest-explained.html
+OK 200 https://jointradewise.com/learn/crypto-profit-calculator -> learn/crypto-profit-calculator.html
+OK 200 https://jointradewise.com/learn/dca-calculator -> learn/dca-calculator.html
+OK 200 https://jointradewise.com/learn/how-much-to-risk-per-crypto-trade -> learn/how-much-to-risk-per-crypto-trade.html
+OK 200 https://jointradewise.com/learn/risk-reward-ratio-calculator -> learn/risk-reward-ratio-calculator.html
+OK 200 https://jointradewise.com/learn/how-to-read-candlestick-charts -> learn/how-to-read-candlestick-charts.html
+OK 200 https://jointradewise.com/learn/trading-psychology-mistakes -> learn/trading-psychology-mistakes.html
+OK 200 https://jointradewise.com/backtest/ -> backtest/index.html
+OK 200 https://jointradewise.com/learn/ai-chips-explained -> learn/ai-chips-explained.html
+OK 200 https://jointradewise.com/learn/ai-chip-stocks-nasdaq-nq -> learn/ai-chip-stocks-nasdaq-nq.html
+OK 200 https://jointradewise.com/learn/ai-chip-export-controls-memory-shortage -> learn/ai-chip-export-controls-memory-shortage.html
+OK 200 https://jointradewise.com/learn/nasdaq-100-reconstitution-2026 -> learn/nasdaq-100-reconstitution-2026.html
+OK 200 https://jointradewise.com/learn/fed-rate-hike-december-2026 -> learn/fed-rate-hike-december-2026.html
+OK 200 https://jointradewise.com/learn/santa-claus-rally-2026 -> learn/santa-claus-rally-2026.html
+ASSET 200 /assets/articles-index.js 17101
+ASSET 200 /assets/calc.js 17734
+ASSET 200 /assets/capture.js 7514
+ASSET 200 /assets/covers/ai-chip-export-controls-memory-shortage.webp 34344
+ASSET 200 /assets/covers/ai-chip-stocks-nasdaq-nq.webp 34896
+ASSET 200 /assets/covers/ai-chips-explained.webp 32208
+ASSET 200 /assets/covers/ai-quantum-computers-hack-bitcoin.webp 44356
+ASSET 200 /assets/covers/best-time-to-trade-nasdaq-futures.webp 22502
+ASSET 200 /assets/covers/bitcoin-crash-december-2026.webp 24658
+ASSET 200 /assets/covers/bitcoin-halving-explained.webp 32824
+ASSET 200 /assets/covers/bitcoin-quantum-computing.webp 25074
+ASSET 200 /assets/covers/bretton-woods.webp 21278
+ASSET 200 /assets/covers/compound-interest-explained.webp 28710
+ASSET 200 /assets/covers/crisis-2008.webp 22180
+ASSET 200 /assets/covers/crypto-profit-calculator.webp 29880
+ASSET 200 /assets/covers/crypto-scam-red-flags.webp 30062
+ASSET 200 /assets/covers/dca-and-market-liquidity.webp 23400
+ASSET 200 /assets/covers/dca-calculator.webp 32820
+ASSET 200 /assets/covers/es-vs-nq-which-to-trade.webp 22026
+ASSET 200 /assets/covers/fed-and-rates.webp 21298
+ASSET 200 /assets/covers/fed-rate-hike-december-2026.webp 35668
+ASSET 200 /assets/covers/futures-position-size-calculator.webp 20998
+ASSET 200 /assets/covers/futures-tick-value-cheat-sheet.webp 22280
+ASSET 200 /assets/covers/gold-standard.webp 21428
+ASSET 200 /assets/covers/good-win-rate-day-trading.webp 22756
+ASSET 200 /assets/covers/great-depression.webp 20658
+ASSET 200 /assets/covers/history-of-money.webp 20634
+ASSET 200 /assets/covers/how-long-to-become-a-profitable-trader.webp 20844
+ASSET 200 /assets/covers/how-much-money-to-day-trade-futures.webp 23118
+ASSET 200 /assets/covers/how-much-to-risk-per-crypto-trade.webp 29564
+ASSET 200 /assets/covers/how-to-build-a-trading-plan.webp 21140
+ASSET 200 /assets/covers/how-to-keep-a-trading-journal.webp 21150
+ASSET 200 /assets/covers/how-to-read-candlestick-charts.webp 28604
+ASSET 200 /assets/covers/how-to-trade-cpi.webp 20426
+ASSET 200 /assets/covers/how-to-trade-nfp.webp 21570
+ASSET 200 /assets/covers/hyperinflation.webp 21552
+ASSET 200 /assets/covers/ict-silver-bullet-strategy.webp 19062
+ASSET 200 /assets/covers/losing-streak-probability.webp 21606
+ASSET 200 /assets/covers/mnq-vs-nq.webp 22260
+ASSET 200 /assets/covers/nasdaq-100-reconstitution-2026.webp 41180
+ASSET 200 /assets/covers/nixon-shock.webp 21272
+ASSET 200 /assets/covers/nvidia-jensen-huang-testimony-takeaways.webp 25642
+ASSET 200 /assets/covers/origin-of-bitcoin.webp 21246
+ASSET 200 /assets/covers/petrodollar.webp 20554
+ASSET 200 /assets/covers/position-sizing-how-much-to-risk-per-trade.webp 21228
+ASSET 200 /assets/covers/prop-firm-drawdown-rules.webp 22932
+ASSET 200 /assets/covers/risk-management-for-traders.webp 23328
+ASSET 200 /assets/covers/risk-reward-ratio-calculator.webp 27310
+ASSET 200 /assets/covers/santa-claus-rally-2026.webp 40106
+ASSET 200 /assets/covers/topstep-consistency-rule-explained.webp 22658
+ASSET 200 /assets/covers/trading-expectancy-formula.webp 22558
+ASSET 200 /assets/covers/trading-journal-template.webp 21546
+ASSET 200 /assets/covers/trading-psychology-mistakes.webp 27354
+ASSET 200 /assets/covers/volcker.webp 22428
+ASSET 200 /assets/covers/warren-buffett-1930-2026.webp 26888
+ASSET 200 /assets/covers/what-is-inflation.webp 21314
+ASSET 200 /assets/dash.css 26298
+ASSET 200 /assets/engage.js 8655
+ASSET 200 /assets/logo.svg 3003
+ASSET 200 /assets/mark-light.svg 2960
+ASSET 200 /assets/media/data-center-servers.webp 39010
+ASSET 200 /assets/pins/bitcoin-halving-explained.jpg 131232
+ASSET 200 /assets/pins/compound-interest-explained.jpg 139988
+ASSET 200 /assets/pins/crypto-profit-calculator.jpg 128441
+ASSET 200 /assets/pins/crypto-scam-red-flags.jpg 168063
+ASSET 200 /assets/pins/dca-calculator.jpg 136014
+ASSET 200 /assets/pins/how-much-to-risk-per-crypto-trade.jpg 140705
+ASSET 200 /assets/pins/how-to-read-candlestick-charts.jpg 123956
+ASSET 200 /assets/pins/risk-reward-ratio-calculator.jpg 113465
+ASSET 200 /assets/pins/trading-psychology-mistakes.jpg 153194
+ASSET 200 /assets/support.js 10237
+ASSET 200 /assets/tw.css 40754
+ASSET 200 /assets/tw.js 30245
+ASSET 200 /assets/vendor/htm-3.1.1.umd.js 1364
+ASSET 200 /assets/vendor/react-18.2.0.min.js 10737
+ASSET 200 /assets/vendor/react-dom-18.2.0.min.js 131882
+ASSET 200 /backtest/login.css 2592
+ASSET 200 /backtest/login.js 3446
