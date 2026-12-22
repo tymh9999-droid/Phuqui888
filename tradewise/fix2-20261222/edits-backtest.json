@@ -1,0 +1,13 @@
+{
+ "backtest/studio72.css": [
+  {
+   "append_at_end": "\n@media(max-width:600px){#dock72 #deskPins{display:none}#acct{flex-wrap:wrap;white-space:normal;row-gap:4px;border-radius:12px}}\n"
+  }
+ ],
+ "backtest/ (login page HTML served at /backtest/ without a session)": [
+  [
+   "content=\"Practise trading free in Replay Lab: replay charts candle by candle, place trades with stop loss and take profit, and see your win rate, expectancy and drawdown.\"",
+   "content=\"Practise trading free in Replay Lab: replay charts candle by candle, place trades with stop loss and take profit, and see win rate, expectancy and drawdown.\""
+  ]
+ ]
+}

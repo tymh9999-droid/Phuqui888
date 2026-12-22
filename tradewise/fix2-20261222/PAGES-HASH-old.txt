@@ -1,0 +1,5 @@
+f20b9632d57c361150d38d86f425f2c6 learn/es-vs-nq-which-to-trade.html
+719fdad8263a15806935b734cfed89d9 learn/how-much-money-to-day-trade-futures.html
+fd4b005cf0af0d5dc302f1316885db37 learn/position-sizing-how-much-to-risk-per-trade.html
+5ee85e0e0a981d257dd36774724f77f4 learn/prop-firm-drawdown-rules.html
+5c35f6bdeb1dcf3240202b019ed4b62b backtest/studio72.css
