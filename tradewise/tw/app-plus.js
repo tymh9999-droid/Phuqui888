@@ -28,6 +28,8 @@ var XK=["Review your journal and come back tomorrow fresh.","Unlocks in",". Step
 var XR={'{1} win rate':/^(\S+) win rate$/,'{1} win':/^(\d+%) win$/,'contracts {1}':/^contracts? (.+)$/,'fee {1}':/^fee (\S+)$/};
 function rx(k){return XR[k]||new RegExp('^'+k.replace(/[.*+?^$()|[\]\\\/]/g,'\\$&').replace(/\{\d\}/g,'(.+)')+'$')}
 function extra(c){return load('app-tr-x-'+c.toLowerCase()+'.js').then(function(){var a=W.TW_APPX;W.TW_APPX=null;return Array.isArray(a)&&a.length===XK.length?a:null},function(){return null})}
+/* the chat button's label is not in the app's own dictionary */
+var ASK={"vi": "Hỏi TradeWise", "zh": "咨询 TradeWise", "zh-TW": "諮詢 TradeWise", "th": "ถาม TradeWise", "id": "Tanya TradeWise", "ms": "Tanya TradeWise", "km": "សួរ TradeWise", "tl": "Magtanong sa TradeWise", "lo": "ຖາມ TradeWise", "my": "TradeWise ကို မေးပါ", "ko": "TradeWise에 묻기", "ja": "TradeWiseに質問", "hi": "TradeWise से पूछें", "es": "Pregunta a TradeWise", "pt": "Pergunte ao TradeWise", "fr": "Demandez à TradeWise", "de": "TradeWise fragen", "ru": "Спросить TradeWise", "tr": "TradeWise'a sor", "ar": "اسأل TradeWise"};
 function dict(c){
   if(DICT[c])return Promise.resolve(DICT[c]);
   if(c==='en')return Promise.resolve(null);
@@ -38,6 +40,7 @@ function dict(c){
     var m=new Map(),p=[];
     if(x)XK.forEach(function(k,i){if(k.indexOf('{1}')<0)m.set(k,x[i]);else p.push([rx(k),x[i]])});
     if(a){var n=KEYS.k.length;KEYS.k.forEach(function(k,i){m.set(k,a[i])});KEYS.p.forEach(function(r,i){p.push([r,String(a[n+i]).replace('$$$1','$$$$1').replace(/\$([1-3])(?!\d)/g,'{$1}')])})}
+    if(ASK[c])m.set('Ask TradeWise',ASK[c]);
     return DICT[c]={m:m,p:p}})})}
 function tr(s){
   if(!cur||s==null)return null;s=String(s);var k=s.trim();if(!k)return null;
@@ -90,6 +93,9 @@ var nav=D.createElement('nav');nav.className='twx';nav.setAttribute('aria-label'
 nav.innerHTML='<b aria-current="true">Notebook</b><a data-noi18n href="https://jointradewise.com/academy">Academy</a><a data-noi18n href="https://jointradewise.com/backtest/">Replay Lab</a>';
 function links(){nav.querySelectorAll('a').forEach(function(a){a.href=a.href.split('?')[0]+'?lang='+pub(I.lang)})}
 var top=D.querySelector('.app>.top');if(top)top.after(nav);links();
+
+/* the Replay Lab link inside the Journal carries the language too */
+['pointerdown','click','focusin'].forEach(function(t){D.addEventListener(t,function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="jointradewise.com/backtest/"]');if(a)a.href=a.href.split('?')[0]+'?lang='+pub(I.lang)},true)});
 
 /* ---------- start: ?lang=, storage, cookie, device ---------- */
 var u=new URL(location.href),q=norm(u.searchParams.get('lang')),ls=lsGet(),st=norm(ls),ck=ckGet();
