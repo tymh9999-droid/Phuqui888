@@ -144,13 +144,16 @@ D.addEventListener('keydown',function(e){if(!opened)return;
   var l=items(),i=l.indexOf(D.activeElement),n=e.shiftKey?(i<=0?l.length-1:i-1):(i<0||i===l.length-1?0:i+1);e.preventDefault();l[n].focus()});
 
 /* ---------- language change ---------- */
-function setLang(c){if(known(c))homeLang(c);c=norm(c);if(!c)return;lang=c;BAR.lang=c;lsSet('tw_lang',c);ckSet(c);paint()}
+function dropQ(){try{var u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.delete('lang');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}}
+/* the choice is saved, so an old ?lang= must not win on reload or Back */
+addEventListener('load',function(){setTimeout(dropQ,0)});
+function setLang(c){dropQ();if(known(c))homeLang(c);c=norm(c);if(!c)return;lang=c;BAR.lang=c;lsSet('tw_lang',c);ckSet(c);paint()}
 sel.addEventListener('change',function(){setLang(sel.value);
   var ev=new CustomEvent('tw-lang',{detail:{lang:lang},cancelable:true}),go=W.dispatchEvent(ev);
   if(typeof W.TW_ONLANG==='function'){W.TW_ONLANG(lang);return}
   if(isApp||!go)return;
   var u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(history.state,'',u.href);location.reload()});
-var BAR=W.TW_BAR={lang:lang,setLang:setLang,setActive:function(k){manual=true;active(k)},refresh:function(){streak();if(isApp&&!manual)active(fromUrl())},close:function(){open(false,true)}};
+var BAR=W.TW_BAR={lang:lang,setLang:setLang,setActive:function(k){manual=true;active(k);streak()},refresh:function(){streak();if(isApp&&!manual)active(fromUrl())},close:function(){open(false,true)}};
 
 /* ---------- mount ---------- */
 $('.tb-skip').addEventListener('click',function(e){e.preventDefault();var m=D.querySelector('main')||D.body;m.setAttribute('tabindex','-1');m.focus()});
