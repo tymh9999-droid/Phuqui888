@@ -48,9 +48,9 @@ html body #entry69 .tg input{accent-color:var(--ac)}
 html body #qt button{color:var(--on)}
 html body #qt .qs{background:var(--dn)}html body #qt .qb{background:var(--up)}
 html body #qt small{opacity:1}
-html body :is(.tag71.long72 span,#ctx71 .buy){color:var(--up2)}
+html body .tag71.long72 span{color:var(--up2)}html body #ctx71 .buy{color:var(--up2)}
 html body .tag71.pos77{--tint:var(--up)}html body .tag71.pos77.short72{--tint:var(--dn)}
-html body .tag71.pos77:is(.long72,.short72,*) span{color:var(--on)}
+html body .tag71.pos77 span{color:var(--on)}
 
 /* dialogs */
 html body dialog,html body :is(#port73,#access77,#library,#dec68,#mc){box-shadow:none}
@@ -66,6 +66,7 @@ html body #dec68 #csv68{background:var(--tx);color:var(--bg);border-radius:999px
 html body #metrics68{background:var(--soft);color:var(--ac2)}
 html body.light #dec68 #metrics68{background:var(--soft);color:var(--ac2)}
 html body #list68>div{border-color:var(--ln2)}
+html body #dec68 header button{flex:none}html body #qt small{letter-spacing:0}
 
 @media(min-width:601px){html body #mc .mb.setw{display:grid}}
 /* market search */
@@ -109,12 +110,21 @@ html body #sym83 .t.sim{color:var(--ac2)}html body #sym83 .t.real{color:var(--up
 /* Arabic: words read right to left, the chart and its rulers stay left to right */
 html[lang=ar] body :is(#sym83 .p,#pn,#mc,#port73,#access77,#library,#dec68,#ctx71,.dfly,.dd,#toast,.foot,.twtip,.ovl){direction:rtl;text-align:start}
 html[lang=ar] body :is(#ctx71,.dfly,.dd,#library,#port73) button{text-align:start}
+html[lang=ar] body :is(#oSide,#entry69 .inp,#oSum b,#sym83 input){direction:ltr}
+html[lang=ar] body :is(#sym83 input,#entry69 #oNote){direction:rtl}
+html[lang=ar] body :is(#acct,#tbl .empty){direction:rtl}html[lang=ar] body .acct b{margin:0 5px 0 0}
+html[lang=ar] body :is(#mc,#pn,.acct,#tbl,#dec68) :is(b,strong,td,h3 small,.v){unicode-bidi:plaintext}
+html[lang=ar] body #entry69 .bk select{right:auto;left:0}html[lang=ar] body #entry69 .tg small{margin:0 0 0 85px}
+html[lang=ar] body #access77 #back77,html[lang=ar] body #port73 button:first-child{float:left}
 
 @media(min-width:861px) and (max-width:1320px){.top .twacad{padding:7px 6px}#source80{display:none!important}}
+@media(min-width:861px) and (max-width:1120px){.top #bInd span{display:none}.top #alert72,.top #replay72{font-size:0;gap:0}.top{gap:5px!important}}
 @media(max-width:860px){
  .top .twlang{min-width:40px;height:34px}.top .twacad{padding:9px 6px}
  .twtip{top:86px;left:8px;padding:12px}
 }
+html body #mc h3{overflow-wrap:anywhere}
+@media(max-width:600px){html body #sym83 .r span{white-space:normal}}
 @media(max-width:500px){html body .dfb{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 8px)}
  .twtip{width:216px}.twtip small{display:none}.twtip li button{align-items:center;min-height:40px;padding:4px}
  .top .twacad{font-size:12px}.top #source80{font-size:10px!important;padding:0 3px!important}}

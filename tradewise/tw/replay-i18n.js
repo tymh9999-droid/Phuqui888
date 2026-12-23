@@ -28,6 +28,9 @@ let D=null,P=[],cache=new Map(),dateFmt=null,dayFmt=null;
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const DATE=/^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), (\d\d) ([A-Z][a-z]{2})[a-z]* (\d{4}),? (?:at )?(\d\d):(\d\d)$/;
 const intl=o=>{const opt=Object.assign({calendar:'gregory',numberingSystem:'latn',timeZone:'UTC'},o);try{return new Intl.DateTimeFormat(lang,opt)}catch(e){return new Intl.DateTimeFormat('en-GB',opt)}};
+/* Arabic: keep amounts, ratios and untranslated bits in their own left-to-right order */
+const iso=s=>'\u2066'+s+'\u2069';
+const rtl=s=>lang!=='ar'||s.includes('\u2066')?s:s.replace(/(?<![\w-])[+−-]?\$?[+−-]?\d[\d.,:]*(?:\/\d+)?(?:%|R\b)?/g,m=>/^\d+$/.test(m)?m:iso(m));
 /* order lines such as "Buy 1 unit ALPHA MKT", "BUY 2", "Sell limit @ 101.2" */
 const ORDER=/^(BUY|SELL|Buy|Sell) (?=[\d.]|limit|stop|market|\S+ (?:MKT|LMT|STP)$)/i;
 function order(k){const l=k[0]+k.slice(1).toLowerCase();if(D[l])return D[l];return k.split(' ').map((w,i)=>i?(/^(units?|lot|contract|share|coin|limit|stop)$/i.test(w)&&D[w.toLowerCase()]||w):D[w[0]+w.slice(1).toLowerCase()]||w).join(' ')}
@@ -44,7 +47,7 @@ function find(k){
   if(m&&(m[1]||m[3])&&m[2]){const t=tr1(m[2]);return t===null?null:m[1]+t+m[3]}
   /* several labels in one node: paragraphs, "a · b", wide gaps */
   if((m=k.match(/\n+|\s+[·│]\s+|\s{3,}/g))){const parts=k.split(/\n+|\s+[·│]\s+|\s{3,}/);let hit=false;
-    const o=parts.map((p,i)=>{const t=p.trim()?tr1(p):null;if(t!==null)hit=true;return (t===null?p:t)+(m[i]||'')}).join('');return hit?o:null}
+    const o=parts.map((p,i)=>{const t=p.trim()?tr1(p):null;if(t!==null)hit=true;return (t!==null?t:lang==='ar'&&/\w/.test(p)?iso(p):p)+(m[i]||'')}).join('');return hit?o:null}
   /* a label with a key, number, count or time range behind it */
   if((m=k.match(/^(.+?)( \((?:Alt\+.|Esc|Del|[\d–]+ UTC)\)| #\d+| × \d+)$/))){const t=tr1(m[1]);if(t!==null)return t+m[2]}
   if((m=k.match(/^([\d.,]+) (units?|lot|contract|share|coin)$/)))return m[1]+' '+(D[m[2]]||m[2]);
@@ -58,6 +61,7 @@ function find(k){
 function tr1(s){
   let v=cache.get(s);if(v!==undefined)return v;
   v=find(s.trim());if(v!==null&&/^\s|\s$/.test(s))v=s.match(/^\s*/)[0]+v+s.match(/\s*$/)[0];
+  if(v!==null&&lang==='ar')v=rtl(v);
   if(cache.size>4000)cache.clear();cache.set(s,v);return v;
 }
 const HASWORD=/[A-Za-z]{2}/;
