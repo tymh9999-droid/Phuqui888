@@ -92,13 +92,13 @@ input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--vi)}
 .twp .out{background:none!important;border-top:1px solid var(--line);border-radius:0!important;padding:16px 0 0!important}
 .twp .out b{font-family:var(--mr);font-weight:600;letter-spacing:-.022em}
 .twp .out>b{font-size:26px!important;line-height:1.25;margin-bottom:4px;color:var(--vi)}
-.twp .out .kv,.tw-calc .kv{border-color:var(--line)!important;border-style:solid!important;padding:7px 0 0!important;margin-top:7px!important;color:var(--ink2)}
+.twp .out .kv,.tw-calc .kv{border:0 solid var(--line)!important;border-top-width:1px!important;padding:7px 0 0!important;margin-top:7px!important;color:var(--ink2)}
 .twp .out .v{background:none!important;border:1px solid var(--line2);color:var(--ink)!important;font-weight:600!important}
 .twp .out .v.warn{border-color:var(--am);color:var(--am)!important}.twp .out .v.bad{background:var(--am)!important;border-color:var(--am);color:var(--bg)!important}
 .twp .ck{border-color:var(--line)!important}.twp .ck small{color:var(--am)!important;font-weight:500!important}
 .twp .ck button{min-height:44px;min-width:60px!important;color:var(--ink);border:1px solid var(--line2)!important;background:none!important;font-weight:600!important}
 .twp .ck button.y{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}.twp .ck button.n{background:var(--card2)!important;color:var(--ink)!important;border-color:var(--am)!important}
-.twp .note{color:var(--mute)!important}
+.twp .note{display:block!important;color:var(--mute)!important}
 .twp .lvl{border-left:0!important;border-top:1px solid var(--line);padding:26px 0 0!important;margin-top:34px!important}.twp .lvl h2{margin-top:0!important}
 .twp dt{font-family:var(--mr);font-weight:600!important}
 .twp .tv{overflow:hidden;margin-top:18px}.twp .tradingview-widget-container{background:transparent!important}
@@ -121,7 +121,7 @@ input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--vi)}
 .prose{color:var(--ink2)!important;font-size:17px;line-height:1.72}
 .prose b,.prose strong{color:var(--ink)}
 .prose a:not(.btn){color:var(--ink);text-decoration:underline;text-decoration-color:var(--vi);text-decoration-thickness:1px;text-underline-offset:3px}
-.toc a:not(.btn),.series a{text-decoration:none!important}.toc a{display:inline-block;padding:4px 0}
+.toc a:not(.btn),.series a{text-decoration:none!important}.toc li{padding:4px 0}
 .prose h2{padding-left:0!important;border:0!important;margin-top:52px!important}
 .prose th,.prose td{border-color:var(--line)!important}.prose th{color:var(--mute);font-weight:500!important;font-size:14px}
 .prose .callout,.takeaway{border-radius:16px!important;border:1px solid var(--line)!important;background:var(--card)!important;padding:22px 24px!important}
@@ -148,7 +148,8 @@ input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--vi)}
 .book{animation:none!important}
 footer{border-top:1px solid var(--line)!important;color:var(--mute);padding:56px 0 72px!important;margin-top:0}
 footer h4{color:var(--ink)!important;margin-bottom:8px!important}
-footer li{margin:0!important}footer li a,footer .disc a{display:inline-flex;align-items:center;min-height:36px}
+@media(min-width:801px){body:has(.sub:not(.gone)) footer{padding-bottom:132px!important}}
+footer .logo{color:var(--ink)}footer li{margin:0!important}footer li a,footer .disc a{display:inline-flex;align-items:center;min-height:36px}
 .disc{border-color:var(--line)!important;font-size:13px!important}
 
 /* ---------- shop (/product) ---------- */
@@ -168,7 +169,7 @@ footer li{margin:0!important}footer li a,footer .disc a{display:inline-flex;alig
 .shop .buy h1{font-size:clamp(30px,3.2vw,42px)!important}
 .shop .ic .n,.shop .pb .pr span,.shop .price b,.shop .cmp .pr-row td{font-family:var(--mr)!important;font-weight:600!important;letter-spacing:-.022em}
 .shop .pb .pr span{color:var(--ink)!important}
-.shop .tag,.shop .var .vn em{background:var(--card2)!important;color:var(--ink)!important;border:1px solid var(--line)!important;font-weight:600!important}
+.shop .tag,.shop .var .vn em{background:var(--card2)!important;color:var(--ink)!important;border:1px solid var(--line)!important;font-weight:600!important;box-shadow:none!important;animation:none!important}
 .shop .psale{background:none!important;border:1px solid var(--line2);color:var(--ink)!important}
 .shop .pc:hover,.shop .tools div:hover{transform:none!important;border-color:var(--line2)!important;box-shadow:none!important}
 .shop .art{background:#000!important}.shop .art::after{display:none}
@@ -181,6 +182,23 @@ footer li{margin:0!important}footer li a,footer .disc a{display:inline-flex;alig
 .satc{background:var(--card)!important;border-color:var(--line)!important}.satc .nm b{color:var(--ink)!important}.satc .nm small{color:var(--mute)!important}
 .satc:not(.show){visibility:hidden;transition:transform .35s,visibility 0s .35s!important}
 
+.shop .stage{--line:#232329}.shop .stage :is(.c-b,.c-e){color:#f4f4f6!important}
+.shop div.cmp{background:none!important;border:0!important;border-radius:0!important}.shop .cmp table{overflow:hidden}
+.shop .tw-win{border-color:#232329!important;box-shadow:none!important}
+.shop :is(.tw-rp,.cr.hl span,.lsr.hl span,.lsr.hl b){color:#f4f4f6!important}.shop .tw-tools svg:nth-child(3){stroke:#a98bff!important}
+.shop :is(.tw-rp i,.tw-prog i,.lsr.hl em){background:#a98bff!important;box-shadow:none!important;animation:none!important}
+.shop .cr.hl{background:#151519!important;box-shadow:inset 0 0 0 1px #a98bff!important}
+.shop :is(.pg small,.a2p small){color:#5b5b66!important;letter-spacing:0!important;text-transform:none!important;font-weight:600!important}
+.shop .a2s span{background:#151519!important;color:#f4f4f6!important;border-color:#232329!important}
+.shop .faq details[open]{border-color:var(--line2)!important}
+
+/* ---------- social strip, dashboard demo ---------- */
+#tw-social,html.dark #tw-social{background:var(--bg)!important;color:var(--mute)!important;border-color:var(--line)!important}#tw-social p{letter-spacing:0!important;margin-inline:auto}
+#tw-social a,html.dark #tw-social a{display:inline-flex!important;align-items:center;min-height:44px;color:var(--ink)!important;border-color:var(--line)!important}
+#tw-social a:hover,#tw-social a:focus{background:var(--card2)!important}
+html.dark #app .text-zinc-500,html.dark #app [class*="dark:text-zinc-500"]{color:var(--mute)!important}#app .font-serif{font-family:var(--mr)!important;font-weight:600}
+#app [fill="#089981"]{fill:var(--up)}#app [fill="#f23645"]{fill:var(--down)}
+
 /* ---------- motion ---------- */
 .rv{transform:translateY(14px);transition:opacity .5s ease-out,transform .5s ease-out!important}.rv.in{transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}*{animation:none!important;transition:none!important}}
@@ -190,5 +208,12 @@ footer li{margin:0!important}footer li a,footer .disc a{display:inline-flex;alig
   .sub{display:none!important}
   .satc,.scta{bottom:calc(var(--tb-t,60px) + env(safe-area-inset-bottom,0px))!important}.scta{margin-bottom:10px}
   footer{padding-bottom:40px!important}footer li a{min-height:44px}
+  .shop .stage .chips .c-e{display:none!important}
   .twp h2{margin-top:44px!important}.twp .card{padding:20px 18px!important}
 }
+.satc .atc{white-space:nowrap}
+.shop :is(.stage,.art){--up:#2fbf86;--down:#f0616d}
+#app .text-up{color:var(--up)!important}#app .text-down{color:var(--down)!important}
+main svg{direction:ltr}
+/* keep room for the list the Learn page draws with script, so it does not jump */
+#feat:empty{min-height:430px}#posts:empty{min-height:100vh}@media(max-width:899px){#feat:empty{min-height:690px}}

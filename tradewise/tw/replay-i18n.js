@@ -40,13 +40,13 @@ function find(k){
   if((m=k.match(/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat): (.+)$/)))return find(m[1])+': '+(tr1(m[2])||m[2]);
   if(ORDER.test(k))return order(k);
   /* arrows, colons and other signs around a label */
-  m=k.match(/^([⌕＋+←✓×…\s]*)([^]*?)([\s↗→✓…:×↓]*)$/);
+  m=k.match(/^([⌕＋+←✓×…·\s]*)([^]*?)([\s↗→✓…:×↓·]*)$/);
   if(m&&(m[1]||m[3])&&m[2]){const t=tr1(m[2]);return t===null?null:m[1]+t+m[3]}
   /* several labels in one node: paragraphs, "a · b", wide gaps */
   if((m=k.match(/\n+|\s+[·│]\s+|\s{3,}/g))){const parts=k.split(/\n+|\s+[·│]\s+|\s{3,}/);let hit=false;
     const o=parts.map((p,i)=>{const t=p.trim()?tr1(p):null;if(t!==null)hit=true;return (t===null?p:t)+(m[i]||'')}).join('');return hit?o:null}
   /* a label with a key, number, count or time range behind it */
-  if((m=k.match(/^(.+?)( \((?:Alt\+.|Esc|Del|[\d–]+ UTC)\)| #\d+| × \d+)$/))){const t=tr1(m[1]);return t===null?null:t+m[2]}
+  if((m=k.match(/^(.+?)( \((?:Alt\+.|Esc|Del|[\d–]+ UTC)\)| #\d+| × \d+)$/))){const t=tr1(m[1]);if(t!==null)return t+m[2]}
   if((m=k.match(/^([\d.,]+) (units?|lot|contract|share|coin)$/)))return m[1]+' '+(D[m[2]]||m[2]);
   for(const [re,tpl] of P){m=k.match(re);if(m)return tpl.replace(/\$(\d)/g,(a,i)=>{const t=tr1(m[i]);return t===null?m[i]:t})}
   if((m=k.match(/^([^:.]{2,40}): ([A-Z].*)$/))){const a=tr1(m[1]),b=tr1(m[2]);if(a!==null&&b!==null)return a+': '+b}
@@ -123,7 +123,7 @@ function paint(r){
   root.lang=WS&&lang==='vi'?'vi-VN':lang;root.dir=lang==='ar'&&!WS?'rtl':'ltr';
   document.title=(D&&D[title])||title;
   walk(document.body);mo.takeRecords();
-  const s=$('#twLang');if(s){s.value=lang;s.previousElementSibling.textContent=SHORT[lang]||lang.toUpperCase()}
+  const s=$('#twLang');if(s){s.value=lang;s.previousElementSibling.textContent=SHORT[lang]||lang.toUpperCase();s.setAttribute('aria-label',D&&D.Language||'Language')}
 }
 function use(c,save){
   c=norm(c)||'en';const t=++turn;if(save)remember(c);

@@ -1,8 +1,114 @@
-/* TradeWise purple tint for the Notebook app (app.jointradewise.com/app/). Colour variables only; app logic untouched. */
-:root{--bg:light-dark(#f5f5f3,#0b0b0b)!important;--card:light-dark(#ffffff,#0f0f0f)!important;--soft:light-dark(#efefed,#131313)!important;--line:light-dark(#e4e4e2,#1f1f1f)!important;
---ink:light-dark(#0b0b0b,#f5f5f3)!important;--mute:light-dark(#5f666d,#868f97)!important;--acc:light-dark(#2a2a2a,#cccccc)!important;--accink:#ffffff!important;
---accbg:light-dark(#efefed,#191919)!important;--panel:light-dark(#191919,#131313)!important;--up:light-dark(#0f9d63,#16c784)!important;--dn:light-dark(#d92d38,#ea3943)!important;
---upbg:light-dark(#e3f6ee,#0e2a20)!important;--dnbg:light-dark(#fdeaea,#2a1214)!important}
-body{background-image:radial-gradient(900px 480px at 85% -10%,rgba(255,255,255,0.056),transparent 60%)!important;background-attachment:fixed!important}
-button,.btn,a{transition:transform .2s,box-shadow .25s,background-color .25s,border-color .25s,color .2s}
-button:active{transform:scale(.97)}
+/* TradeWise look for the Notebook app (app.jointradewise.com/app/): black, one violet accent, Manrope + Inter.
+   Presentation only; the app's markup and logic are untouched. Light mode keeps working through light-dark(). */
+@import url('/tw/gf?family=Manrope:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+:root:not([data-theme=light]){color-scheme:dark!important}
+:root{--bg:light-dark(#fafafc,#000)!important;--card:light-dark(#fff,#08080a)!important;--soft:light-dark(#f1f1f4,#151519)!important;--line:light-dark(#e2e2e8,#232329)!important;
+--ink:light-dark(#0b0b0f,#f4f4f6)!important;--mute:light-dark(#5b5b66,#a2a2ae)!important;--acc:light-dark(#6a45d8,#a98bff)!important;--accink:light-dark(#fff,#000)!important;--accbg:light-dark(#f1f1f4,#151519)!important;
+--up:light-dark(#0b7a50,#2fbf86)!important;--dn:light-dark(#c42f3e,#f0616d)!important;--warn:light-dark(#8f5a00,#e0b15c)!important;
+--upbg:light-dark(#e6f5ee,#0b1c15)!important;--dnbg:light-dark(#fcebed,#221013)!important;--warnbg:light-dark(#fbf2e0,#1f190e)!important;
+--panel:light-dark(#0b0b0f,#08080a)!important;--panelink:#f4f4f6!important;--sh:none!important;
+--hf:Manrope,Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:var(--bg)!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,.btn,a{transition:background-color .15s,border-color .15s,color .15s}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* type */
+html h1,html h2,html h3,html .big,html .kpi b,html .kv b,html .kv3 b,html .ac .b,html .brand b,html .ring b,html .pwbig,html .ls .no,html .cm .no{font-family:var(--hf)!important;font-weight:600!important;letter-spacing:-.022em!important}
+html h1{font-size:30px;line-height:1.12;margin:14px 0 6px}
+html h3{font-size:16px}
+html .btn,html .cbtn,html .seg button,html .link,html .ac .t b,html .prow b,html .hist b{letter-spacing:0}
+html:is([lang^=zh],[lang=ja],[lang=ko],[lang=th],[lang=km],[lang=lo],[lang=my],[lang=hi],[lang=ar],[lang=ru]) :is(h1,h2,h3,.big,.kpi b,.kv b,.kv3 b,.ac .b,.ring b){letter-spacing:0!important}
+html:is([lang=th],[lang=km],[lang=lo],[lang=my],[lang=hi]) :is(h1,h2,h3,.bl,.ls b,.cm b,.kpi small,.mt-l,.nav a,.sub,.brand small,.tpk small,.status b){line-height:1.5!important}
+
+/* header + product switcher */
+html .top{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+html .brand b{font-size:18px!important}
+html .ib{width:44px;height:44px;border-radius:999px;background:var(--soft);border-color:transparent}
+html .ib:hover{border-color:var(--line)}
+html .twx{display:flex;gap:4px;margin:2px 0 4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+html .twx::-webkit-scrollbar{display:none}
+html .twx>*{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;font-size:14px;font-weight:500;color:var(--mute);text-decoration:none;white-space:nowrap}
+html .twx>:first-child{padding-inline-start:0}
+html .twx a:hover{color:var(--ink)}
+html .twx b{color:var(--ink);box-shadow:inset 0 -2px var(--acc)}
+html .twx>b:first-child{box-shadow:none;position:relative}
+html .twx>b:first-child::after{content:"";position:absolute;bottom:0;height:2px;border-radius:2px;background:var(--acc);inset-inline:0 12px}
+
+/* buttons: pills */
+html .btn{border-radius:999px;font-weight:600;padding:0 20px;border:1px solid transparent}
+html .btn,html .btn.acc,html .btn.inv{background:var(--ink);color:light-dark(#fff,#000)}
+html .btn:hover{background:light-dark(#2a2a33,#fff)}
+html .btn.ghost{background:var(--soft);color:var(--ink);border-color:transparent}
+html .btn.ghost:hover{border-color:var(--mute)}
+html .btn.buy{color:var(--up);border-color:transparent}html .btn.sell{color:var(--dn);border-color:transparent}
+html .btn.danger{background:none;color:var(--dn);border-color:var(--dn)}
+html .res .btn,html .cover .btn{background:#f4f4f6;color:#000}
+html .res .btn.ghost{background:#151519;color:#f4f4f6}
+html .link{min-height:44px;color:var(--ink);font-weight:500}html .link:hover{color:var(--acc)}
+html .toast button{min-height:44px}
+html .quick .btn{min-height:44px;padding:0 16px}
+html .seg{border-radius:999px;padding:3px;background:var(--soft)}
+html .seg button{min-height:40px;border-radius:999px;font-weight:500}
+html .seg button[aria-pressed=true]{background:var(--ink);color:light-dark(#fff,#000);box-shadow:none}
+html .seg.bs button[aria-pressed=true]{color:light-dark(#fff,#000)!important}
+html .cbtn{min-height:44px;font-weight:500;padding:0 16px}
+html .cbtn[aria-pressed=true],html .cbtn.m[aria-pressed=true]{background:var(--ink);color:light-dark(#fff,#000);border-color:var(--ink)}
+html .drow .seg button{min-height:40px}
+
+/* surfaces: 16px cards, hairlines, nothing coloured */
+html .card,html .kpi,html .kv div,html .tr,html .ls,html .cm,html .res,html .pw,html .tpk button{border-radius:16px;box-shadow:none}
+html .card{padding:18px}
+html .card .kpi{background:none}
+html .ac{border-radius:16px;padding:14px 16px 12px}
+html .ac[aria-pressed=true]{border-color:var(--acc);box-shadow:none}
+html .ac .addA{width:44px;height:44px;margin:-10px -10px -8px 0;border-radius:999px;background:var(--soft);border-color:transparent;color:var(--ink);font-weight:500}
+[dir=rtl] .ac .addA{margin:-10px 0 -8px -10px}
+html .res{border-color:light-dark(#0b0b0f,#232329);background:var(--panel)}
+html .res .lbl,html .res .rs,html .cover p{color:#a2a2ae}
+html .chip{background:#1c1c22}
+html .res .pos{color:#2fbf86}html .res .neg,html .res .wn{color:#f0616d}
+html .status.cool,html .status.stop{background:var(--card)}
+html .status.cool{border-color:var(--warn)}html .status.stop{border-color:var(--dn)}
+html .dot{box-shadow:none!important}
+html .lockc{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0 2px}
+html .lockwrap .lockc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+html .cover svg{color:var(--panelink)}
+html .cover .mb{background:#232329}html .cover .mb i{background:#a98bff}
+html .empty{border-style:solid}
+html .f input,html .f select,html .f textarea,html .jbar input,html .csearch input,html .asel,html .tools select,html .drow input[type=datetime-local],html .imp td select{border-radius:12px;background:light-dark(#fff,#000);min-height:44px}
+html .asel{font-weight:500}
+html .f input:focus,html .f select:focus,html .f textarea:focus,html .jbar input:focus,html .csearch input:focus{outline:2px solid var(--acc);outline-offset:0;border-color:var(--acc)}
+html .pill{font-weight:500}
+html .ls .lk,html .cm .lk{background:var(--soft);color:var(--ink);font-weight:600}
+html .crs .call{border:0;border-inline-start:2px solid var(--acc);border-radius:0;background:none;padding:2px 14px}
+html .arow{border-radius:12px}
+html .alist .arow{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 4px}html .alist .arow:first-child{border-top:0}
+html .alist .arow:hover{color:var(--acc)}
+html .sheet{border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;background:var(--card)}
+html .scrim{background:rgb(0 0 0/.7)}
+html .toast{border:1px solid #232329;box-shadow:none;border-radius:999px;padding-inline:20px 12px}
+html .star.on{color:var(--acc)}
+
+/* bottom tabs */
+html .nav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
+html .nav a{font-weight:500}html .nav a[aria-current=page]{color:var(--ink)}html .nav a[aria-current=page] svg{color:var(--acc)}
+
+/* "Auto" means dark here (see app-plus.js), so show one clear choice instead of two identical ones */
+html #xTheme [data-t=auto]{display:none}
+html #xTheme:has([data-t=auto][aria-pressed=true]) [data-t=dark]{background:var(--ink);color:light-dark(#fff,#000)}
+
+/* long words, right-to-left */
+html .nav a,html .seg button{overflow:hidden;text-overflow:ellipsis}
+html .nav a{max-width:100%;text-align:center}
+html:is([lang=ms],[lang=tr],[lang=tl],[lang=km],[lang=my],[lang=ru],[lang=de]) .tabs button{padding:0 6px;white-space:normal;line-height:1.2}
+[dir=rtl] .brand{margin-right:0;margin-left:auto}
+[dir=rtl] .coach li{padding:10px 20px 10px 0}[dir=rtl] .coach li:first-child{padding-top:2px}[dir=rtl] .coach li::before{left:auto;right:3px}
+[dir=rtl] .num{unicode-bidi:isolate}
+/* spacing and small fixes */
+html .sheet h3{margin-top:22px}html .sheet h2{margin:8px 0 6px;font-size:24px}
+html .sub+.seg{margin-top:14px}
+html .tfile .btn,html .arow .btn,html .status .btn,html .jh .btn,html .lockc .btn,html .hrow .btn{flex:none}
+html .jh{margin-top:8px}
+html body:has(.scrim:not([hidden])) .twsa-b{visibility:hidden}
+html.tw-wait .app,html.tw-wait .nav{visibility:hidden}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

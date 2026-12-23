@@ -1,7 +1,105 @@
-/* TradeWise purple tint for the Replay Lab app (/backtest/ after sign-in). Colour variables only; chart and order logic untouched. */
+/* TradeWise look for the Replay Lab workspace (/backtest/ after sign-in): the same black, lines and violet accent as the
+   Academy, plus the Academy link, language menu and first-use hint from replay-i18n.js.
+   Colours, type and corners only: sizes, layout tracks, chart and order logic stay as they are. */
+@import url('/tw/gf?family=Manrope:wght@600&display=swap');
 @import url('/tw/chat-skin.css?v=1');
-html body:not(.light){--bg:#0b0b0b;--p1:#0b0b0b;--p2:#131313;--p3:#191919;--ln:#191919;--ln2:#262626;--tx:#f5f5f3;--tx2:#d6d6d4;--mu:#868f97;--ac:#cccccc;--ac2:#e6e6e6;--acink:#0f0f0f}
-html body.light{--bg:#fafaf9;--p1:#ffffff;--p2:#f5f5f3;--p3:#ececea;--ln:#ececea;--ln2:#dddddb;--tx:#0b0b0b;--tx2:#333333;--mu:#5f666d;--ac:#2a2a2a;--ac2:#1f1f1f;--acink:#ffffff}
-html body:not(.light) .top,html body:not(.light) header{background-image:linear-gradient(90deg,rgba(255,255,255,0.035),transparent 40%,rgba(255,255,255,0.021))}
-html body button{transition:background-color .2s,border-color .2s,color .2s,box-shadow .25s,transform .15s}
-html body button:active{transform:scale(.97)}
+html body:not(.light){--bg:#000;--p1:#08080a;--p2:#151519;--p3:#212127;--ln:#1a1a1f;--ln2:#26262d;--tx:#f4f4f6;--tx2:#d3d3da;--mu:#a2a2ae;--ac:#a98bff;--ac2:#c4b0ff;--acink:#0b0714;--up:#2fbf86;--up2:#2fbf86;--dn:#f0616d;--dn2:#f0616d;--wa:#e0b15c;--on:#08080a;--soft:rgba(169,139,255,.16)}
+html body.light{--bg:#fff;--p1:#fff;--p2:#f4f4f6;--p3:#e9e9ee;--ln:#ececf0;--ln2:#dcdce2;--tx:#0b0b0f;--tx2:#34343c;--mu:#5b5b66;--ac:#6a45d8;--ac2:#5a37c4;--acink:#fff;--up:#0f7a52;--up2:#0f7a52;--dn:#c62f3d;--dn2:#c62f3d;--wa:#8a5a00;--on:#fff;--soft:rgba(106,69,216,.12)}
+html body{--hd:Manrope,Inter,system-ui,sans-serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+html body button{transition:background-color .16s,border-color .16s,color .16s,opacity .16s}
+html body :focus-visible{outline-color:var(--ac)}
+html body.light .top,html body:not(.light) .top{background:var(--p1);background-image:none}
+
+/* headings and main buttons */
+html body :is(#mc h2,#mc h3,.ovl h2,#port73 h2,#access77 h2,#library header,#dec68 header,#paper72){font-family:var(--hd);font-weight:600;letter-spacing:-.022em}
+html:is(:lang(zh),:lang(ja),:lang(ko),:lang(th),:lang(km),:lang(lo),:lang(my),:lang(hi),:lang(ar)) body :is(h1,h2,h3,button,header,small,label,b,th){letter-spacing:0!important}
+html body :is(#trade72,#bNew){border-radius:999px;font:600 13px var(--hd)}
+html body #trade72{background:var(--tx);color:var(--bg)}
+html body #bNew{background:var(--p2);color:var(--tx);border:1px solid var(--ln2)}
+html body #bNew:hover{background:var(--p3);color:var(--tx);opacity:1}
+html body .btn.pri:not(#bNew){background:var(--tx);border-color:var(--tx);color:var(--bg)}
+html body .btn.grn{color:var(--on)}
+
+/* what is active is violet */
+html body :is(.top .pills button[aria-pressed=true],#replay72[aria-pressed=true],#dtNav .dtb[aria-pressed=true],#dtNav [data-opt][aria-pressed=true]){background:var(--soft);color:var(--ac2)}
+html body :is(#favorite72[aria-pressed=true]){background:var(--soft);color:var(--ac2)}
+html body :is(#switch button.active,#oType button[aria-pressed=true]){color:var(--tx);border-color:var(--ac)}
+html body .ws .tabs button[aria-selected=true]{background:var(--soft);color:var(--ac2);border-radius:999px}
+html body :is(.tfr.on>button:first-child,.ddi.on){color:var(--ac2)}
+html body #rows button[aria-pressed=true]{background:var(--soft);border-color:var(--ac)}
+html body #fast72[aria-pressed=true]{color:var(--ac2)}
+html body .stabs button[aria-pressed=true]{background:var(--soft);color:var(--ac2)}
+html body :is(#float77,.dfb,.dfly,.dd,#ctx71){border-radius:12px;box-shadow:none}
+html body #float77 #bPlay{background:var(--ac);color:var(--acink)}
+html body #float77 #bPlay:hover{background:var(--ac2)}
+html body #float77.held{border-color:var(--ac)}
+html body .ws .splitter:is(:hover,:focus-visible,.moving){--grip:var(--ac)}
+html body .splitter{--grip:var(--ln2)}
+html body :is(#entry69 .inp:focus-within,#entry69 .xi:focus,#oSizeMode:focus){border-color:var(--ac);outline:1px solid var(--ac)}
+html body :is(input,select,textarea){caret-color:var(--ac)}
+html body .ln,html body #desk{border-color:var(--ln2)}
+
+/* buy green, sell red, the same two colours as the candles */
+html body #pn{--buy:var(--up);--sell:var(--dn)}
+html body #oSide button[data-v=long]{--fg:var(--up2)}
+html body #oSide button[aria-pressed=true]{color:var(--on)}
+html body #entry69 #oGo,html body #entry69 #oGo.short{color:var(--on);border-radius:999px;font:600 14px var(--hd)}
+html body #entry69 .tg input{accent-color:var(--ac)}
+html body #qt button{color:var(--on)}
+html body #qt .qs{background:var(--dn)}html body #qt .qb{background:var(--up)}
+html body #qt small{opacity:1}
+html body :is(.tag71.long72 span,#ctx71 .buy){color:var(--up2)}
+html body .tag71.pos77{--tint:var(--up)}html body .tag71.pos77.short72{--tint:var(--dn)}
+html body .tag71.pos77 span{color:var(--on)}
+
+/* dialogs */
+html body dialog,html body :is(#port73,#access77,#library,#dec68,#mc){box-shadow:none}
+html body :is(#port73,#access77,#library,#dec68){background:var(--p1);color:var(--tx);border:1px solid var(--ln2);border-radius:16px}
+html body :is(#port73,#access77,#library,#dec68)::backdrop{background:rgba(0,0,0,.72)}
+html body :is(#access77 div>*,#port73 a,#port73 button:not(:first-child)){border-radius:999px;text-align:center;font:600 13px var(--hd);min-height:42px;display:grid;place-items:center;padding:8px 16px;border:1px solid var(--ln2)}
+html body :is(#access77 div>:first-child,#port73 a.send73){background:var(--tx);color:var(--bg);border-color:var(--tx)}
+html body #access77 .twac{color:var(--ac2);border-color:var(--ac);background:none}
+html body #dec68 :is(header,footer){background:var(--p1);border-color:var(--ln2)}
+html body #dec68 :is(button,input,select){background:var(--p2);color:var(--tx);border-color:var(--ln2);border-radius:10px}
+html body #dec68 :is(p,#store68){color:var(--mu)}
+html body #dec68 #csv68{background:var(--tx);color:var(--bg);border-radius:999px;font:600 14px var(--hd)}
+html body #metrics68{background:var(--soft);color:var(--ac2)}
+html body.light #dec68 #metrics68{background:var(--soft);color:var(--ac2)}
+html body #list68>div{border-color:var(--ln2)}
+
+/* Academy link and language menu in the top bar */
+.top .twacad{font-size:13px;color:var(--tx2);padding:7px 9px;border-radius:999px;white-space:nowrap}
+.top .twacad:hover{background:var(--p3);color:var(--tx)}
+.top .twlang{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:32px;padding:0 9px;border:1px solid var(--ln2);border-radius:999px;color:var(--tx2)}
+.top .twlang:hover{background:var(--p3);color:var(--tx)}
+.top .twlang b{font:600 12px var(--sans)}
+.top .twlang select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;appearance:none;-webkit-appearance:none}
+.top .twlang option{background:var(--p1);color:var(--tx)}
+.top .twlang:has(select:focus-visible){outline:2px solid var(--ac);outline-offset:1px}
+
+/* first-use hint */
+.twtip{position:absolute;z-index:11;top:12px;right:78px;width:272px;max-width:calc(100% - 90px);padding:14px;background:var(--p1);border:1px solid var(--ln2);border-radius:16px;color:var(--tx);animation:twtip .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes twtip{from{opacity:0;transform:translateY(8px)}}
+.twtip strong{display:block;font:600 15px/1.35 var(--hd);padding-inline-end:30px}
+.twtip .twx{position:absolute;top:4px;inset-inline-end:4px;width:40px;height:40px;font-size:19px;color:var(--mu)}
+.twtip ol{list-style:none;margin:8px 0 10px}
+.twtip li button{display:flex;gap:10px;width:100%;padding:7px 6px;border-radius:10px;text-align:start}
+.twtip li button:hover{background:var(--p2)}
+.twtip i{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--ac);color:var(--ac2);font:600 12px/20px var(--sans);text-align:center}
+.twtip li.on i{background:var(--ac);color:var(--acink)}
+.twtip li.on b{color:var(--mu)}
+.twtip span b{display:block;font-weight:600;font-size:13px}.twtip small{display:block;color:var(--mu);font-size:12px;line-height:1.4}
+.twtip .twok{width:100%;min-height:36px;border-radius:999px;background:var(--p2);border:1px solid var(--ln2);font:600 13px var(--hd)}
+.twtip .twok:hover{background:var(--p3)}
+
+/* Arabic: words read right to left, the chart and its rulers stay left to right */
+html[lang=ar] body :is(#pn,#mc,#port73,#access77,#library,#dec68,#ctx71,.dfly,.dd,#toast,.foot,.twtip,.ovl){direction:rtl;text-align:start}
+html[lang=ar] body :is(#ctx71,.dfly,.dd,#library,#port73) button{text-align:start}
+
+@media(min-width:861px) and (max-width:1320px){.top .twacad{padding:7px 6px}#source80{display:none!important}}
+@media(max-width:860px){
+ .top .twlang{min-width:40px;height:34px}.top .twacad{padding:9px 6px}
+ .twtip{top:86px;right:58px;left:8px;width:auto;max-width:300px;padding:12px}
+}
+@media(max-width:500px){.top .twacad{font-size:12px}.top #source80{font-size:10px!important;padding:0 3px!important}}
+@media(prefers-reduced-motion:reduce){.twtip{animation:none}html body button{transition:none}}
