@@ -68,7 +68,7 @@ function tr(s){
 }
 
 /* ---------- walk the page ---------- */
-const SKIP='script,style,textarea,noscript,canvas,#legend,#chart,.wm,.brand,.graph b,.graph span,.twsa-q,.notranslate .twsa-q,[data-noi18n],[data-notr],[data-user]';
+const SKIP='script,style,textarea,noscript,canvas,#legend,#chart,.wm,.brand,.graph b,.twsa-q,.notranslate .twsa-q,[data-noi18n],[data-notr],[data-user]';
 const BAR='#twbar,.twbar,#tw-bar,.tw-bar,[data-twbar]';
 const text=new WeakMap(),attr=new WeakMap(),ATTR=['title','aria-label','placeholder'];
 /* cells that can hold words typed by the user: session names and trade notes */
@@ -175,7 +175,7 @@ function hint(){
   let timer=0;const end=()=>{clearInterval(timer);store.set('tw-rp-tip','1');box.remove()};x.onclick=ok.onclick=end;
   for(const ev of ['pointerdown','contextmenu','wheel'])box.addEventListener(ev,e=>e.stopPropagation());
   box.addEventListener('keydown',e=>{if(e.key==='Escape')end();e.stopPropagation()});
-  timer=setInterval(()=>{let all=true;steps.forEach(([,,done],i)=>{if(!li[i].classList.contains('on')){if(done())li[i].classList.add('on');else all=false}});if(all){clearInterval(timer);setTimeout(end,2500)}},600);
+  timer=setInterval(()=>{let all=true;steps.forEach(([,,done],i)=>{if(!li[i].classList.contains('on')){if(done())li[i].classList.add('on');else all=false}});if(all||S.eng&&S.eng.trades.length){clearInterval(timer);setTimeout(end,2500)}},600);
   host.append(box);
 }
 

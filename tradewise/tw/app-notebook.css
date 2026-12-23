@@ -98,15 +98,21 @@ html #xTheme [data-t=auto]{display:none}
 html #xTheme:has([data-t=auto][aria-pressed=true]) [data-t=dark]{background:var(--ink);color:light-dark(#fff,#000)}
 
 /* long words, right-to-left */
-html .nav a,html .seg button{overflow:hidden;text-overflow:ellipsis}
+html .nav a{overflow:hidden;text-overflow:ellipsis}
 html .nav a{max-width:100%;text-align:center}
-html:is([lang=ms],[lang=tr],[lang=tl],[lang=km],[lang=my],[lang=ru],[lang=de]) .tabs button{padding:0 6px;white-space:normal;line-height:1.2}
+html .seg:not(.bs) button{line-height:1.25;padding-inline:8px;white-space:normal}
+html .tabs button{padding:0 4px;white-space:normal;line-height:1.2}
 [dir=rtl] .brand{margin-right:0;margin-left:auto}
 [dir=rtl] .coach li{padding:10px 20px 10px 0}[dir=rtl] .coach li:first-child{padding-top:2px}[dir=rtl] .coach li::before{left:auto;right:3px}
-[dir=rtl] .num{unicode-bidi:isolate}
+/* amounts keep their own order (+$123, 0 / 2) inside right-to-left text */
+[dir=rtl] :is(.num,.bv,.hb>span){direction:ltr;unicode-bidi:isolate;text-align:right}[dir=rtl] .app svg{direction:ltr}
 /* spacing and small fixes */
 html .sheet h3{margin-top:22px}html .sheet h2{margin:8px 0 6px;font-size:24px}
-html .sub+.seg{margin-top:14px}
+html .sub+.seg{margin-top:14px!important}
+html .seg.bs button{padding:0 4px;font-size:13px}
+html .drow{grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) 44px}
+@media(max-width:560px){html .drow{grid-template-columns:22px minmax(0,1fr) 44px}html .drow input[type=datetime-local]{grid-column:2/-1;grid-row:2}html .drow [data-del]{grid-column:3;grid-row:1}}
+html #c-dca .btn.buy,html #c-dca .btn.sell{padding:6px 10px;font-size:14px;line-height:1.25;min-width:0;white-space:normal}
 html .tfile .btn,html .arow .btn,html .status .btn,html .jh .btn,html .lockc .btn,html .hrow .btn{flex:none}
 html .jh{margin-top:8px}
 html body:has(.scrim:not([hidden])) .twsa-b{visibility:hidden}

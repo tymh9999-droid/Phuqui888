@@ -54,8 +54,10 @@ function apply(c){
   if(on){mo.disconnect();on=false}restore();cur=DICT[c]||null;
   baseSet(c);          /* the app's engine stores tw_lang, redraws and sends "tw-lang" */
   if(cur)overlay();links()}
-function set(c,quiet){c=norm(c);if(!c)return Promise.resolve();var id=++seq;if(!quiet)ckSet(c);
-  return (EXTRA[c]?dict(c):Promise.resolve()).then(function(){if(id===seq)apply(c)},function(){if(id===seq&&I.lang!==c&&!quiet)note()})}
+function set(c,quiet){c=norm(c);if(!c)return Promise.resolve();var id=++seq;
+  return (EXTRA[c]?dict(c):Promise.resolve()).then(function(){if(id===seq){apply(c);if(!quiet||q||st)ckSet(c)}},
+    /* file did not load: keep what is on screen (at start: English) and store nothing */
+    function(){if(id!==seq)return;if(!quiet)note();else{R.lang='en';R.dir='ltr'}})}
 function note(){var t=D.getElementById('toast'),b=t&&t.querySelector('span');if(b){b.textContent='Could not load this language. Please try again.';t.hidden=false;setTimeout(function(){t.hidden=true},3500)}}
 I.set=function(c){set(c)};
 
@@ -75,7 +77,7 @@ var top=D.querySelector('.app>.top');if(top)top.after(nav);links();
 var u=new URL(location.href),q=norm(u.searchParams.get('lang')),ls=lsGet(),st=norm(ls),ck=ckGet();
 if(u.searchParams.has('lang')){u.searchParams.delete('lang');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}
 var want=q||st||ck||(navigator.languages||[navigator.language||'en']).map(norm).filter(Boolean)[0]||'en';
-if(q||st)ckSet(want);
+if((q||st)&&!EXTRA[want])ckSet(want);
 function go(){if(EXTRA[want]||want!==I.lang||(ls&&ls!==want)){if(EXTRA[want]){R.classList.add('tw-wait');setTimeout(done,1500)}set(want,true).then(done,done)}}
 function done(){R.classList.remove('tw-wait')}
 /* the app's engine starts on DOMContentLoaded and was registered first, so this runs right after it */

@@ -50,7 +50,7 @@ html body #qt .qs{background:var(--dn)}html body #qt .qb{background:var(--up)}
 html body #qt small{opacity:1}
 html body :is(.tag71.long72 span,#ctx71 .buy){color:var(--up2)}
 html body .tag71.pos77{--tint:var(--up)}html body .tag71.pos77.short72{--tint:var(--dn)}
-html body .tag71.pos77 span{color:var(--on)}
+html body .tag71.pos77:is(.long72,.short72,*) span{color:var(--on)}
 
 /* dialogs */
 html body dialog,html body :is(#port73,#access77,#library,#dec68,#mc){box-shadow:none}
@@ -67,6 +67,18 @@ html body #metrics68{background:var(--soft);color:var(--ac2)}
 html body.light #dec68 #metrics68{background:var(--soft);color:var(--ac2)}
 html body #list68>div{border-color:var(--ln2)}
 
+@media(min-width:601px){html body #mc .mb.setw{display:grid}}
+/* market search */
+html body #sym83{background:rgba(0,0,0,.72)}
+html body #sym83 .p{background:var(--p1);color:var(--tx);border-color:var(--ln2);border-radius:16px;box-shadow:none}
+html body #sym83 :is(.h,.g,.f,.r){border-color:var(--ln2)}
+html body #sym83 .r:is([aria-selected=true],:hover){background:var(--p2)}
+html body #sym83 :is(.x,.r span,.f,.e){color:var(--mu)}
+html body #sym83 :is(.g button,.f button){border-color:var(--ln2);color:var(--tx2);border-radius:999px}
+html body #sym83 .g button[aria-pressed=true]{background:var(--soft);color:var(--ac2);border-color:var(--ac)}
+html body #sym83 .t{border-radius:999px;background:var(--p2)}
+html body #sym83 .t.sim{color:var(--ac2)}html body #sym83 .t.real{color:var(--up2)}html body #sym83 .t.lock{color:var(--wa)}
+
 /* Academy link and language menu in the top bar */
 .top .twacad{font-size:13px;color:var(--tx2);padding:7px 9px;border-radius:999px;white-space:nowrap}
 .top .twacad:hover{background:var(--p3);color:var(--tx)}
@@ -77,8 +89,10 @@ html body #list68>div{border-color:var(--ln2)}
 .top .twlang option{background:var(--p1);color:var(--tx)}
 .top .twlang:has(select:focus-visible){outline:2px solid var(--ac);outline-offset:1px}
 
+.top #old{color:var(--tx2);font-size:13px}.top .brand .mark{color:var(--tx)}
+
 /* first-use hint */
-.twtip{position:absolute;z-index:11;top:12px;right:78px;width:272px;max-width:calc(100% - 90px);padding:14px;background:var(--p1);border:1px solid var(--ln2);border-radius:16px;color:var(--tx);animation:twtip .4s cubic-bezier(.2,.8,.2,1)}
+.twtip{position:absolute;z-index:11;top:98px;left:9px;width:272px;max-width:calc(100% - 90px);padding:14px;background:var(--p1);border:1px solid var(--ln2);border-radius:16px;color:var(--tx);animation:twtip .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes twtip{from{opacity:0;transform:translateY(8px)}}
 .twtip strong{display:block;font:600 15px/1.35 var(--hd);padding-inline-end:30px}
 .twtip .twx{position:absolute;top:4px;inset-inline-end:4px;width:40px;height:40px;font-size:19px;color:var(--mu)}
@@ -93,13 +107,15 @@ html body #list68>div{border-color:var(--ln2)}
 .twtip .twok:hover{background:var(--p3)}
 
 /* Arabic: words read right to left, the chart and its rulers stay left to right */
-html[lang=ar] body :is(#pn,#mc,#port73,#access77,#library,#dec68,#ctx71,.dfly,.dd,#toast,.foot,.twtip,.ovl){direction:rtl;text-align:start}
+html[lang=ar] body :is(#sym83 .p,#pn,#mc,#port73,#access77,#library,#dec68,#ctx71,.dfly,.dd,#toast,.foot,.twtip,.ovl){direction:rtl;text-align:start}
 html[lang=ar] body :is(#ctx71,.dfly,.dd,#library,#port73) button{text-align:start}
 
 @media(min-width:861px) and (max-width:1320px){.top .twacad{padding:7px 6px}#source80{display:none!important}}
 @media(max-width:860px){
  .top .twlang{min-width:40px;height:34px}.top .twacad{padding:9px 6px}
- .twtip{top:86px;right:58px;left:8px;width:auto;max-width:300px;padding:12px}
+ .twtip{top:86px;left:8px;padding:12px}
 }
-@media(max-width:500px){.top .twacad{font-size:12px}.top #source80{font-size:10px!important;padding:0 3px!important}}
+@media(max-width:500px){html body .dfb{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 8px)}
+ .twtip{width:216px}.twtip small{display:none}.twtip li button{align-items:center;min-height:40px;padding:4px}
+ .top .twacad{font-size:12px}.top #source80{font-size:10px!important;padding:0 3px!important}}
 @media(prefers-reduced-motion:reduce){.twtip{animation:none}html body button{transition:none}}
