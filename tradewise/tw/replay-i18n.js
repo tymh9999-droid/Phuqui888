@@ -80,11 +80,14 @@ function typed(p,s){
   if(p.closest('.sess-row span>b'))return !/^SIM · /.test(s);
   const td=p.closest('#mc td');return !!(td&&td.cellIndex===13);
 }
+/* "Close" on a window is a different word from closing a position in some languages */
+const SHUT={ja:'閉じる',ko:'닫기',fr:'Fermer','zh-CN':'关闭','zh-TW':'關閉'};
+const word=(e,s)=>lang==='en'?null:SHUT[lang]&&D&&s.trim()==='Close'&&!e.closest('#tbl,#levels71,#ctx71')?SHUT[lang]:tr(s);
 function doText(n){
   const p=n.parentElement,cur=n.nodeValue;if(!p)return;
   let o=text.get(n);
   if(!o||(cur!==o.out&&cur!==o.src)){if(!HASWORD.test(cur))return;if(p.closest(SKIP)||p.closest(BAR)||typed(p,cur))return;o={src:cur,out:cur};text.set(n,o)}
-  let t=lang==='en'?null:tr(o.src);
+  let t=word(p,o.src);
   if(t!==null&&p.tagName==='OPTION'){if(!p.hasAttribute('value'))p.setAttribute('value',o.src.trim());if(o.src==='Free'&&D['Free movement'])t=D['Free movement']}
   o.out=t===null?o.src:t;if(cur!==o.out)n.nodeValue=o.out;
 }
@@ -92,7 +95,7 @@ function doAttr(e){
   let st=attr.get(e);
   for(const a of ATTR){const cur=e.getAttribute(a);if(cur===null)continue;
     let o=st&&st[a];if(!o||(cur!==o.out&&cur!==o.src)){if(!HASWORD.test(cur)||e.closest(BAR)||e.closest('.brand')&&WS)continue;o={src:cur,out:cur};if(!st)attr.set(e,st={});st[a]=o}
-    const t=lang==='en'?null:tr(o.src);o.out=t===null?o.src:t;if(cur!==o.out)e.setAttribute(a,o.out)}
+    const t=word(e,o.src);o.out=t===null?o.src:t;if(cur!==o.out)e.setAttribute(a,o.out)}
 }
 const filter={acceptNode:n=>n.nodeType===3?1:n.matches(SKIP)?2:1};
 function walk(r){
