@@ -129,9 +129,32 @@ input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--vi)}
 .prose .fig svg{background:var(--card)!important;border-color:var(--line)!important;border-radius:16px!important}
 .series a{border-color:var(--line)!important;font-size:15px!important;padding:12px 0!important}.series a.on{color:var(--vi)!important}
 .twe-bar{background:var(--vi)!important;height:2px!important;top:var(--tb-h,64px)!important;margin-top:-2px;z-index:903!important}
+.twe-box h4{opacity:1!important}
 .twe-share a,.twe-share button,.twe-vote button{min-height:44px;display:inline-flex;align-items:center;border-color:var(--line2)!important;font-weight:500!important}
 .twe-share a:hover,.twe-share button:hover,.twe-vote button:hover{background:var(--card2)!important;color:var(--ink)!important}.twe-ok,.cap-ok{color:var(--ink)!important;border-color:var(--vi)!important}
 .cap-msg.bad{color:var(--am)!important}.cap-x{width:44px!important;height:44px!important}
+
+/* calculators inside articles: calc.js adds its own light-only colours after this file, so every surface and text colour is set here */
+.tw-calc .ck{color:var(--mute)!important;font:500 14px/1.4 'Inter',system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+.tw-calc :is(label,.cs,.cn,.cf,small,.em small){color:var(--mute)!important}.tw-calc label{font-weight:500!important;font-size:13px!important}
+.tw-calc .co{background:var(--card2)!important;color:var(--ink2)!important}
+.tw-calc .co :is(p,span,small,div){color:var(--ink2)!important}.tw-calc .co :is(b,strong){color:var(--ink)!important}
+.tw-calc .co b.big{font-family:var(--mr)!important;font-weight:600!important;letter-spacing:-.022em}
+.tw-calc .co .ok,.tw-calc .co [style*="#089981"]{color:var(--up)!important}.tw-calc .co .bad,.tw-calc .co [style*="#f23645"]{color:var(--down)!important}.tw-calc .co [style*="#f59e0b"]{color:var(--am)!important}
+.tw-calc :is(.cf button,.cf a,.em button){display:inline-flex;align-items:center;min-height:44px;padding:0 18px!important;border-radius:999px!important;font:600 14px/1.2 var(--mr)!important;background:var(--card2)!important;color:var(--ink)!important;border:1px solid var(--card2)!important;text-decoration:none!important}
+.tw-calc :is(.cf a.dk,.em button){background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+.tw-calc .em{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:16px 0 0!important}
+.tw-calc .em .msg{color:var(--ink2)!important}.tw-calc :is(input,select){min-height:44px}
+
+/* "Up next" card and second progress line added by the tag manager: one progress line only, card clear of the bars and of the chat button */
+#twb-bar{display:none!important}
+#twb-next{left:16px!important;right:auto!important;bottom:16px!important;z-index:890!important;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line2)!important;border-radius:16px!important;box-shadow:none!important;padding:16px 18px!important}
+#twb-next:not(.on){visibility:hidden}body:has(.sub:not(.gone)) #twb-next{bottom:92px!important}
+#twb-next small{font-size:13px!important;letter-spacing:0!important;text-transform:none!important;opacity:1!important;color:var(--mute)}
+#twb-next a.t{color:var(--ink)!important;font:600 16px/1.35 var(--mr)!important;margin-inline-end:32px!important}
+#twb-next .go{display:inline-flex!important;align-items:center;min-height:44px;padding:0 18px!important;border-radius:999px!important;background:var(--ink)!important;color:var(--bg)!important;font:600 14px/1.2 var(--mr)!important}
+#twb-next button{top:2px!important;right:2px!important;width:44px;height:44px;color:var(--mute)!important}
+@media(max-width:800px){#twb-next,body:has(.sub:not(.gone)) #twb-next{left:10px!important;right:76px!important;max-width:none!important;bottom:calc(var(--tb-t,60px) + 10px + env(safe-area-inset-bottom,0px))!important}}
 
 /* ---------- shared blocks ---------- */
 .acc,.acc-i{border-color:var(--line)!important}.acc-q .pm{border-color:var(--line2)!important}
@@ -162,7 +185,7 @@ footer .logo{color:var(--ink)}footer li{margin:0!important}footer li a,footer .d
 .shop .stage .glow,.shop .stage::before,.shop .stage .gridbg,.shop .ic::before,.shop .ic::after,.shop .atc::after{display:none!important}
 .shop .stage .chips span{border-color:rgba(255,255,255,.16)!important;color:#f4f4f6!important;background:rgba(0,0,0,.8)!important}
 .shop .stage .chips i,.shop .vendor i{background:var(--vi)!important;box-shadow:none!important;animation:none!important}
-.shop .thumbs button{min-height:36px}.shop .thumbs button.on{box-shadow:none!important;background:#f4f4f6!important;color:#000!important}
+.shop .thumbs button{min-height:44px}.shop .thumbs button.on{box-shadow:none!important;background:#f4f4f6!important;color:#000!important}
 .shop :is(.buy,.ic,.pc,.tools div,.faq details,.cmp table,.trust div,.var label){background:var(--card)!important;box-shadow:none!important;border-radius:16px!important}
 .shop .var label:has(input:checked){border-color:var(--vi)!important;box-shadow:0 0 0 1px var(--vi)!important}
 .shop .var label:has(input:focus-visible){outline:2px solid var(--vi);outline-offset:3px}

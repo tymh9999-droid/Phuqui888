@@ -97,7 +97,8 @@ function $$(s){return Array.prototype.slice.call(bar.querySelectorAll(s))}
 var sel=$('select'),btn=$('.tb-menu'),sheet=$('.tb-sheet'),theme=$('.tb-theme'),opened=false;
 
 /* ---------- text, streak, active item ---------- */
-function streak(){var n=0;try{n=+JSON.parse(lsGet('tw-academy')||'{}').sk||0}catch(e){}
+function day(i){var d=new Date();d.setHours(12);d.setDate(d.getDate()-i);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function streak(){var n=0;try{var dl=JSON.parse(lsGet('tw-academy')||'{}').dl||{},i=dl[day(0)]?0:1;while(dl[day(i)]){n++;i++}}catch(e){}
   n=n>0?Math.floor(n):0;$$('.tb-sk').forEach(function(i){i.hidden=!n;i.textContent=n;i.title=n?t('streak',n):''});
   $$('[data-nav=profile]').forEach(function(a){if(n)a.setAttribute('aria-label',t('profile')+', '+t('streak',n));else a.removeAttribute('aria-label')})}
 function themeText(){if(theme.hidden=!D.getElementById('twThm'))return;theme.lastChild.textContent=t(R.getAttribute('data-theme')==='light'?'dark':'light')}

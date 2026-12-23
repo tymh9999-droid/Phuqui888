@@ -32,3 +32,8 @@ html .twsa-f button{background:var(--cs-ink)!important;color:var(--cs-bg)!import
 @media(min-width:801px){html body:has(.satc.show) .twsa-b{margin-bottom:76px!important}}
 html.tb-open .twsa-b{visibility:hidden}
 @media(prefers-reduced-motion:reduce){html .twsa-b,html .twsa-p{animation:none!important;transition:none!important}}
+/* shop, laptop widths: round button, so it never sits on "Add to cart" */
+@media(min-width:801px) and (max-width:1500px){
+  html body:has(.shop) .twsa-b{width:50px!important;padding:0!important;justify-content:center!important}
+  html body:has(.shop) .twsa-b span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}

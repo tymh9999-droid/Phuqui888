@@ -143,7 +143,19 @@ const inp=window.prompt.bind(window);window.prompt=(m,v)=>inp(lang==='en'?m:tr(S
 
 /* ---------- workspace extras ---------- */
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+/* market search also understands the translated names shown in the list, with or without accents */
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
+function symbols(box){
+  const f=$('input',box),own=f&&f.oninput;if(!own)return;
+  f.oninput=e=>{own.call(f,e);const q=fold(f.value);if(lang==='en'||!q||$('.r',box)||e.isComposing)return;
+    const names=[...(window.TWSIM?window.TWSIM.list.map(x=>x.n.split(' practice')[0]):[]),'Momentum drill','Trend reversal drill','Range drill','Volatility drill'];
+    const hit=names.filter(n=>fold(tr(n)||tr(n+' (simulated)')||n).includes(q));if(!hit.length)return;
+    const same=hit[0].split(' ').filter(w=>hit.every(n=>n.split(' ').includes(w))).join(' ')||hit[0];
+    const v=f.value,a=f.selectionStart,b=f.selectionEnd;f.value=same;own.call(f,e);f.value=v;try{f.setSelectionRange(a,b)}catch(x){}};
+  f.addEventListener('compositionend',()=>f.oninput({}));
+}
 function added(n){
+  if(n.id==='sym83')symbols(n);
   /* the plan dialog also offers one free exercise, so a finished session is not a dead end */
   const d=n.closest('#access77');if(!d||$('.twac',d))return;const box=d.lastElementChild;if(!box||!box.children.length||window.TW77.tier!=='free')return;
   const a=el('a','twac','Done for today? Practise one decision in the Academy');a.href='/academy#today';box.children[0].after(a);if(lang!=='en')walk(a);
@@ -165,6 +177,10 @@ function extras(){
     const v=f.value,a=f.selectionStart,b=f.selectionEnd;f.value='';own.call(f,e);f.value=v;try{f.setSelectionRange(a,b)}catch(x){}
     for(const r of [...box.children])if(!(tr(r.textContent.replace(/[★☆]|( · Alt\+.)/g,'').trim())||r.textContent).toLowerCase().includes(q))r.remove();
     const m=$('#deskMsg');m.textContent=m.textContent.replace(/\d+/,box.children.length)};
+  if(f)f.addEventListener('compositionend',()=>f.dispatchEvent(new Event('input',{bubbles:true})));
+  /* the Notebook app is another address and cannot see this browser setting: carry the language in the link */
+  for(const ev of ['pointerdown','click','focusin'])document.addEventListener(ev,e=>{const a=e.target.closest&&e.target.closest('a[href*="//app.jointradewise.com"]');if(!a)return;
+    try{const u=new URL(a.href);if(u.searchParams.get('lang')!==lang){u.searchParams.set('lang',lang);a.href=u.href}}catch(x){}},true);
   /* sign-in worked, so this address may be offered next time */
   try{const e=sessionStorage.getItem('tw-bt-try');if(e){sessionStorage.removeItem('tw-bt-try');store.set('tw-bt-email',e)}}catch(e){}
   hint();

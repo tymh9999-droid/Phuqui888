@@ -46,6 +46,9 @@ html .facts{gap:0;margin-top:34px;border-top:1px solid var(--line)}
 html .facts>span{flex:1;padding:16px 14px 0 0}
 html .facts b{font-size:34px;line-height:1.2;color:var(--ink)}
 html .stage img{animation:none}
+/* the old screenshots stay hidden until app-skin.js has swapped them; shown anyway after 2 s */
+html :is(.stage,.shots) img:not([data-tw]){opacity:0;animation:twold 0s 2s forwards}@keyframes twold{to{opacity:1}}
+html .stage .cap{text-align:center;margin:18px 0 0}
 
 /* cards */
 html .card,html .plan{background:var(--pan);border:1px solid var(--line);border-radius:16px;box-shadow:none;padding:26px}

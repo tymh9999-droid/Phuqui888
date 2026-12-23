@@ -1,5 +1,5 @@
 /* TradeWise Notebook add-on for app.jointradewise.com/app/ (deferred, after the app's own scripts).
-   Language carry-over (?lang= / cookie), 7 extra languages, black by default, links to Academy and Replay Lab.
+   Language carry-over (?lang= / cookie), 7 extra languages, strings the app never translated, black by default, links to Academy and Replay Lab.
    The only storage key written here is tw_lang. Trades, accounts and licence are never touched. */
 (function(){
 'use strict';
@@ -23,17 +23,27 @@ function ckSet(c){D.cookie='tw_lang='+pub(c)+';path=/;max-age=31536000;samesite=
 I.LANGS.splice.apply(I.LANGS,[0,I.LANGS.length].concat(LANGS));
 var baseSet=I.set,baseT=I.t,baseLoc=Object.getOwnPropertyDescriptor(I,'locale').get,KEYS=null,DICT={},cur=null,seq=0,on=false;
 function load(f){return new Promise(function(ok,no){var s=D.createElement('script');s.src=BASE+f+V;s.onload=ok;s.onerror=function(){s.remove();no(new Error(f))};D.head.appendChild(s)})}
+/* app-tr-*.js: the app's own strings for the 7 languages it lacks. app-tr-x-*.js: strings its dictionary misses, for every language but English. */
+var XK=["Review your journal and come back tomorrow fresh.","Unlocks in",". Step away and review the last trade.","Reached","gross win ÷ loss","No trades match this filter.","Your journal is empty. Log your first trade after you close it.","Log 5 or more trades to see your edge","Your numbers appear here as you log trades.","No mistakes tagged. Tag them when you log trades.","See exactly what each mistake costs you in money.","Find your best and worst trading session.","No trades yet.","No trades this month.","this month","Stop too wide for 0.01 lot at this risk.","Your risk budget is smaller than one share at this stop.","Risk","Reward","Breakeven win rate","Set a target on the profit side","Enter entry, exit and quantity.","Check the inputs: win rate 0–100, trades 1–1,000.","Show all","Pro lesson","Try again","The full course could not be loaded. Check your connection and try again. Once loaded it stays on this device for offline reading.","Education only, not financial advice.","That doesn't look like a license key. Copy it from your Payhip or Gumroad receipt.","Too many tries. Please wait 10 minutes.","Server busy. Please try again.","Key not found, refunded or disabled. Check your receipt email.","Could not reach the server. Check your connection and try again.","Bought Pro or the Full Context Bundle on Payhip or Gumroad? Paste the license key from your receipt email.","No key yet? Get Pro at","Checking…","The free plan includes one account of your own. Pro unlocks unlimited accounts.","Daily loss limit for this account (optional)","Trailing max loss follows your highest balance and stops at the starting balance, like most prop firms. Check your firm's exact rules.","Prop-firm target and drawdown tracking is a Pro feature.","Keep at least one account","Tap again to delete","Account deleted","Undo","What did you see? What would you repeat or change?","Add a symbol.","Add the result in money, negative for a loss.","Trade deleted","Paste CSV with the same columns as the backup","Select all and copy","License key removed","Select the text and copy it","No valid rows found. Check the header row.","Sample data removed","Tap again to confirm","All trades cleared","Could not open the document","Log 3 or more trades per setup to test its edge.","Could not share the file","That file is not a TradeWise backup","Tap Share, then Add to Home Screen","Use your browser menu: Install app / Add to Home screen","Your Pro license is no longer active","Log at least 5 trades first","210 or -100","GO: all 5 checks pass and R:R is 2 or better","Cool-down after {1} losses in a row","Average win {1}R vs loss {2}R means you break even at a {3} win rate. You're at","No edge yet: {1} per trade","{1} win rate","average win {1}R vs average loss {2}R","{1} win","Stop too wide: 1 contract risks {1}, above your {2} budget.","{1} pts × {2}/pt = {3} risk per contract","{1} pips × $10 per pip per standard lot (USD-quoted pairs)","Position value {1}, {2}× your balance (needs margin)","Position value {1}","size for {1} risk","Locked: {1}","{1}, no valid target","{1}, R:R under 2","P&L is in {1}. Convert it to your account currency.","No section matches “{1}”. Without the full course, search covers section titles only.","No section matches “{1}”.","Next: {1}","Pick the kind of account. Every new account starts at {1}, then you set your own balance.","Result, P&L ({1})","Risk on trade ({1})","{1} already in journal","{1} rows skipped (opening fills, deposits or rows without profit)","{1} duplicates skipped","started {1}","Copied {1} trades as CSV","{1} / year: Edge Lab, Tilt guard, prop firm, unlimited accounts","License key ending {1}","{1} stars","Restored {1} trades","Using {1} journal trades","contracts {1}","fee {1}","shares","units","lots","This trade = {1}"];
+var XR={'{1} win rate':/^(\S+) win rate$/,'{1} win':/^(\d+%) win$/,'contracts {1}':/^contracts? (.+)$/,'fee {1}':/^fee (\S+)$/};
+function rx(k){return XR[k]||new RegExp('^'+k.replace(/[.*+?^$()|[\]\\\/]/g,'\\$&').replace(/\{\d\}/g,'(.+)')+'$')}
+function extra(c){return load('app-tr-x-'+c.toLowerCase()+'.js').then(function(){var a=W.TW_APPX;W.TW_APPX=null;return Array.isArray(a)&&a.length===XK.length?a:null},function(){return null})}
 function dict(c){
   if(DICT[c])return Promise.resolve(DICT[c]);
-  return (KEYS?Promise.resolve():load('app-tr-keys.js').then(function(){KEYS=W.TW_APPKEYS})).then(function(){return load('app-tr-'+c.toLowerCase()+'.js')}).then(function(){
-    var a=W.TW_APPTR,n=KEYS.k.length;if(!Array.isArray(a)||a.length!==n+KEYS.p.length)throw new Error('app-tr '+c);
-    var m=new Map();KEYS.k.forEach(function(k,i){m.set(k,a[i])});
-    return DICT[c]={m:m,p:KEYS.p.map(function(r,i){return [r,String(a[n+i]).replace('$$$1','$$$$1')]})}})}
+  if(c==='en')return Promise.resolve(null);
+  var main=!EXTRA[c]?Promise.resolve(null):(KEYS?Promise.resolve():load('app-tr-keys.js').then(function(){KEYS=W.TW_APPKEYS})).then(function(){return load('app-tr-'+c.toLowerCase()+'.js')}).then(function(){
+    var a=W.TW_APPTR;W.TW_APPTR=null;if(!Array.isArray(a)||a.length!==KEYS.k.length+KEYS.p.length)throw new Error('app-tr '+c);return a});
+  return main.then(function(a){return extra(c).then(function(x){
+    if(!a&&!x)return null;
+    var m=new Map(),p=[];
+    if(x)XK.forEach(function(k,i){if(k.indexOf('{1}')<0)m.set(k,x[i]);else p.push([rx(k),x[i]])});
+    if(a){var n=KEYS.k.length;KEYS.k.forEach(function(k,i){m.set(k,a[i])});KEYS.p.forEach(function(r,i){p.push([r,String(a[n+i]).replace('$$$1','$$$$1').replace(/\$([1-3])(?!\d)/g,'{$1}')])})}
+    return DICT[c]={m:m,p:p}})})}
 function tr(s){
   if(!cur||s==null)return null;s=String(s);var k=s.trim();if(!k)return null;
   var i=s.indexOf(k),wrap=function(o){return s.slice(0,i)+o+s.slice(i+k.length)};
   if(cur.m.has(k))return wrap(cur.m.get(k));
-  for(var j=0;j<cur.p.length;j++){var m=k.match(cur.p[j][0]);if(m)return wrap(cur.p[j][1].replace(/\$([1-3])/g,function(_,g){var x=m[g];return x==null?'':tr(x)||x}))}
+  for(var j=0;j<cur.p.length;j++){var m=k.match(cur.p[j][0]);if(m)return wrap(cur.p[j][1].replace(/\{([1-3])\}/g,function(_,g){var x=m[g];return x==null?'':tr(x)||baseT(x)}))}
   if(k.indexOf(' · ')>0){var hit=false,o=k.split(' · ').map(function(p){var t=tr(p);if(t!==null){hit=true;return t}return p}).join(' · ');if(hit)return wrap(o)}
   return null}
 var SKIP='SCRIPT,STYLE,TEXTAREA,INPUT,.prose,[data-noi18n]',AT=['placeholder','aria-label'],txt=new Map(),att=new Map();
@@ -48,14 +58,14 @@ function restore(){txt.forEach(function(o,n){if(n.nodeValue===o.o)n.nodeValue=o.
 var mo=new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')doText(m.target);else if(m.type==='attributes')doEl(m.target);else m.addedNodes.forEach(walk)});
   if(txt.size>4000)txt.forEach(function(o,n){if(!n.isConnected)txt.delete(n)});if(att.size>1500)att.forEach(function(o,n){if(!n.isConnected)att.delete(n)})});
 function overlay(){walk(D.body);if(!on){on=true;mo.observe(D.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:AT})}}
-I.t=function(k){if(!cur)return baseT(k);var t=tr(k);return t===null?k:t};
+I.t=function(k){var b=baseT(k),t=cur?tr(b):null;return t===null?b:t};
 Object.defineProperty(I,'locale',{configurable:true,get:function(){return EXTRA[I.lang]||baseLoc.call(I)}});
 function apply(c){
   if(on){mo.disconnect();on=false}restore();cur=DICT[c]||null;
   baseSet(c);          /* the app's engine stores tw_lang, redraws and sends "tw-lang" */
   if(cur)overlay();links()}
 function set(c,quiet){c=norm(c);if(!c)return Promise.resolve();var id=++seq;
-  return (EXTRA[c]?dict(c):Promise.resolve()).then(function(){if(id===seq){apply(c);if(!quiet||q||st)ckSet(c)}},
+  return dict(c).then(function(){if(id===seq){apply(c);if(!quiet||q||st)ckSet(c)}},
     /* file did not load: keep what is on screen (at start: English) and store nothing */
     function(){if(id!==seq)return;if(!quiet)note();else{R.lang='en';R.dir='ltr'}})}
 function note(){var t=D.getElementById('toast'),b=t&&t.querySelector('span');if(b){b.textContent='Could not load this language. Please try again.';t.hidden=false;setTimeout(function(){t.hidden=true},3500)}}
@@ -78,7 +88,9 @@ var u=new URL(location.href),q=norm(u.searchParams.get('lang')),ls=lsGet(),st=no
 if(u.searchParams.has('lang')){u.searchParams.delete('lang');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}
 var want=q||st||ck||(navigator.languages||[navigator.language||'en']).map(norm).filter(Boolean)[0]||'en';
 if((q||st)&&!EXTRA[want])ckSet(want);
-function go(){if(EXTRA[want]||want!==I.lang||(ls&&ls!==want)){if(EXTRA[want]){R.classList.add('tw-wait');setTimeout(done,1500)}set(want,true).then(done,done)}}
+/* a language the app already speaks: only add the missing strings, nothing is stored or redrawn */
+function top_up(){var c=I.lang,id=++seq;dict(c).then(function(d){if(id===seq&&d){cur=d;overlay()}})}
+function go(){if(EXTRA[want]||want!==I.lang||(ls&&ls!==want)){if(EXTRA[want]){R.classList.add('tw-wait');setTimeout(done,1500)}set(want,true).then(done,done)}else top_up()}
 function done(){R.classList.remove('tw-wait')}
 /* the app's engine starts on DOMContentLoaded and was registered first, so this runs right after it */
 if(D.readyState==='complete')go();else D.addEventListener('DOMContentLoaded',go);

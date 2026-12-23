@@ -19,6 +19,12 @@ var tm=$('meta[name=theme-color]');function color(){if(tm)tm.content=R.getAttrib
 var tb=D.createElement('button');tb.id='twThm';tb.type='button';tb.hidden=true;D.body.appendChild(tb);
 tb.onclick=function(){var t=R.getAttribute('data-theme')==='light'?'dark':'light';R.setAttribute('data-theme',t);D.cookie='tw_theme='+t+';path=/;max-age=31536000;samesite=lax'+(location.protocol==='https:'?';secure':'');color()};
 
+/* ---------- screenshots of the current app (sample data) ---------- */
+var PIC={'app-hero':['app-hero-dark',1275,1300],'screen-home':['app-screen-home',540,1169],'screen-calc':['app-screen-calc',540,1169],'screen-stats':['app-screen-stats',540,1169]};
+D.querySelectorAll('.stage img,.shots img').forEach(function(i){var k=((i.getAttribute('src')||'').match(/([a-z-]+)\.webp/)||[])[1],n=PIC[k],old=i.src;if(!n)return;
+  i.onerror=function(){i.onerror=null;i.src=old};i.width=n[1];i.height=n[2];i.src=BASE+n[0]+'.webp'+V;i.setAttribute('data-tw','')});
+if($('.stage')){var cap=D.createElement('p');cap.className='fine cap';cap.textContent='App screens show sample data.';$('.stage').appendChild(cap)}
+
 /* ---------- language ---------- */
 var CODES='en vi zh-CN zh-TW th id ms tl km lo my ja ko hi es pt fr de ru tr ar'.split(' ');
 function norm(v){v=String(v||'').toLowerCase().replace('_','-');if(!v)return '';if(v.indexOf('zh')===0)return /tw|hk|mo|hant/.test(v)?'zh-TW':'zh-CN';
@@ -65,6 +71,8 @@ if(!calm&&'IntersectionObserver' in W){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -5% 0px'});
   D.querySelectorAll('.head,.card,.st,.shots img,.plans,.faq details,.final .w>*').forEach(function(e){if(e.getBoundingClientRect().top<innerHeight)return;
     e.classList.add('twrv');e.style.setProperty('--d',Math.min(Array.prototype.indexOf.call(e.parentElement.children,e),5)*.06+'s');io.observe(e)});
+  /* jumped past (End key, #links): never leave a skipped block invisible */
+  var late=0;addEventListener('scroll',function(){clearTimeout(late);late=setTimeout(function(){D.querySelectorAll('.twrv:not(.in)').forEach(function(e){if(e.getBoundingClientRect().top<innerHeight)e.classList.add('in')})},120)},{passive:true});
   var st=$('.stage'),tick=false;if(st){st.classList.add('twst');addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;st.style.setProperty('--p',Math.min(1,scrollY/innerHeight).toFixed(3))})},{passive:true})}
 }
 })();

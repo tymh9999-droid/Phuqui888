@@ -284,7 +284,7 @@ let S={L:0,lc:null,hist:[],learned:false,ci:0,view:'site',d:null,last:null,les:0
 const HOME=!document.documentElement.dataset.twApp,VER='dev',KEY='tw-academy',$=s=>document.querySelector(s),t=k=>X[k][S.L],nm=k=>SETUP[k][S.L];
 const save=()=>{S.sk=stk();S.hist=S.hist.slice(-500);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 // Days are the learner's own local days. dl[day]=[lessons, drills, reviews].
-const DAY=(n=0)=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},DY3=()=>S.dl[DAY()]||[0,0,0],mark=k=>{const a=DY3().slice();a[k]++;S.dl[DAY()]=a};
+const DAY=(n=0)=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},DY3=()=>S.dl[DAY()]||[0,0,0],mark=k=>{const a=DY3().slice();a[k]++;S.dl[DAY()]=a;count(k)};const evq=e=>{try{if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;navigator.sendBeacon('/tw/ev',new Blob([JSON.stringify({e})],{type:'application/json'}))}catch(e){}},count=k=>{let q;try{q=JSON.parse(localStorage.getItem('tw-ac-ev'))||{};const once=e=>{if(!q[e]){q[e]=1;localStorage.setItem('tw-ac-ev',JSON.stringify(q));evq(e)}},ds=Object.keys(S.dl).sort(),n=Math.round((new Date(DAY()+'T12:00')-new Date(ds[0]+'T12:00'))/864e5);if(ds.length===1)once('ac_new');if(n>=1&&n<7)once('ac_r1');if(n>=7&&n<30)once('ac_r7');if(n>=30)once('ac_r30')}catch(e){}if(k===0)evq('ac_lesson');if(k===1)evq('ac_drill')};
 const stk=()=>{let n=0,i=S.dl[DAY()]?0:1;while(S.dl[DAY(i)]){n++;i++}return n},wks=o=>[0,1,2].map(k=>{let n=0;for(let i=0;i<7;i++)n+=(S.dl[DAY(i+o)]||[0,0,0])[k];return n});
 // Missed questions come first; once corrected they return after 1, 3 and 7 days.
 const dueQ=()=>S.miss.concat(S.rp.filter(r=>r[2]<=DAY()&&!S.miss.some(m=>m[0]===r[0]&&m[1]===r[1])).map(r=>[r[0],r[1]]));
@@ -374,10 +374,10 @@ tools(){const N=(id,k,v)=>`<label for="${id}">${t(k)}<input type="number" inputm
  return `<h1 style="margin-bottom:26px">${t('tt')}</h1><div class="rw" id="tl"><section class="pan"><h2>${t('pz')}</h2><div class="f2">${N('ta','ac',10000)}${N('tr','rp',1)}${N('te','en',2650)}${N('ts','sp',2645)}</div><div class="out">${O('tz','sz','vi')}${O('tq','lo','dn')}</div><p class="mut sm" id="tn"></p></section>
  <section class="pan"><h2>${t('od')}</h2>${G('ow','owr',10,90,1,45)}${G('or','orr',.5,5,.1,2)}<div class="out">${O('ob','be')}${O('oe','e1')}${O('oh','e2')}${O('ol','e3')}</div><p class="mut sm">${t('on')}</p></section></div><p style="margin-top:26px"><a class="vi" href="/tools">${t('tl9')} →</a></p>`},
 today(){const s=stats(),a=DY3(),rv=dueQ().length,un=LES.some(l=>S.done[l.id]==null),nx=due(s),Z=[];
- if(rv||a[2])Z.push([t('rvw')+(rv?': '+rv+' '+t('qs'):''),3,!rv,'id="rv"']);
- Z.push(un||a[0]?[t('s1')+LES[a[0]&&S.ll!=null?S.ll:nx].t[S.L],5,a[0]>0,`data-les="${nx}"`]:[t('exm'),8,a[2]>0,'id="ex"']);Z.push([t('s2'),5,a[1]>0,'data-go="drill"']);
+ if(rv||a[2])Z.push([t('rvw')+(rv?': '+rv+' '+t('qs'):''),3,!rv,'data-act="rv"']);
+ Z.push(un||a[0]?[t('s1')+LES[a[0]&&S.ll!=null?S.ll:nx].t[S.L],5,a[0]>0,`data-les="${nx}"`]:[t('exm'),8,a[2]>0,'data-act="ex"']);Z.push([t('s2'),5,a[1]>0,'data-go="drill"']);
  const go1=Z.find(q=>!q[2]),any=a.some(x=>x),wd=new Intl.DateTimeFormat(code(),{weekday:'narrow'});
- return `<section class="two" style="align-items:start"><div class="st"><h1>${t(go1?'h':'dnh')}</h1><p class="mut">${go1?(s.top?t('sub')+`<b class="vi">${t(s.top+'E')}</b>.`:t('nd0')):t('dnp')}</p><ol class="steps">${Z.map(q=>`<li><span class="dot ${q[2]?'on':''}">${q[2]?'✓':''}</span><b>${q[0]}</b><span class="mut sm">${q[1]} ${t('m')}</span></li>`).join('')}</ol>
+ return `<section class="two" style="align-items:start"><div class="st"><h1>${t(go1?'h':'dnh')}</h1><p class="mut">${go1?(s.top?t('sub')+`<b class="vi">${t(s.top+'E')}</b>.`:t('nd0')):t('dnp')}</p><ol class="steps">${Z.map(q=>`<li><span class="dot ${q[2]?'on':''}">${q[2]?'✓':''}</span><button class="pl" ${q[3]}>${q[0]}</button><span class="mut sm">${q[1]} ${t('m')}</span></li>`).join('')}</ol>
  <div class="row">${go1?`<button class="go" id="start" ${go1[3]}>${any?t('cont'):t('start')}</button>`:`<button class="go" id="start" data-next>${t('again')}</button><a class="alt" href="/backtest/">${t('h3a')}</a>`}</div>
  <div class="wkr"><span><b class="fig vi" style="font-size:28px">${s.streak}</b> <span class="mut">${t('streak')}</span></span><ol class="wk" aria-label="${t('wk')}">${[6,5,4,3,2,1,0].map(i=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()-i);const on=S.dl[DAY(i)];return `<li class="${on?'on':''}${i?'':' td'}"><span>${wd.format(d)}</span><i>${on?'✓':''}</i></li>`}).join('')}</ol></div></div>${CH(t('hid'))}</section>${HUB(2)}`},
 drill(){const d=S.d,c=C(),press=v=>`aria-pressed="${v}"`;let r='';
@@ -530,10 +530,10 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  if('back'in D)return go('learn');
  if(D.step){const k=+D.step;if(k===3&&S.qz.end)S.qz=lq(S.les);S.step=k;draw(true);scrollTo(0,0);return}
  if(D.q)return answer(+D.q);if(b.id==='qn')return nextQ();
- if(b.id==='ex'){S.qz=quiz(LES.map((l,i)=>[i,Math.random()*l.q.length|0]));S.qz.exam=true;return go('review')}
+ if(b.id==='ex'||D.act==='ex'){S.qz=quiz(LES.map((l,i)=>[i,Math.random()*l.q.length|0]));S.qz.exam=true;return go('review')}
  if(b.id==='rpl'){document.querySelectorAll('.fg,.fb').forEach(e=>e.replaceWith(e.cloneNode(true)));return}
  if(b.id==='tc'){const q=LES[S.qz.l[S.qz.i][0]].q[S.qz.l[S.qz.i][1]].tap,v=S.qz.v;return answer(v<q.lo?1:v>q.hi?2:0)}
- if(b.id==='rv'){const l=dueQ();if(!l.length)return go('learn');S.qz=quiz(l);return go('review')}
+ if(b.id==='rv'||D.act==='rv'){const l=dueQ();if(!l.length)return go('learn');S.qz=quiz(l);return go('review')}
  if(D.go)return go(D.go);
  if(D.guess){const c=C(),m=c.b[c.b.length-1][3]-c.b[VIS-1][3];clearInterval(timer);document.querySelectorAll('[data-guess]').forEach(q=>{q.disabled=true;q.setAttribute('aria-pressed',q===b)});
   const end=()=>{shown=c.b.length;chart();$('#cap').textContent=c.d;$('#gr').innerHTML=`<p style="font-size:20px">${t('g1')}<b class="${m<0?'dn':'up'}">$${Math.abs(m).toFixed(2)} ${t(m<0?'gd':'gu')}</b>.</p><p class="mut">${t('g2')}</p><div><button class="go" data-go="today">${t('try')}</button></div>`};
