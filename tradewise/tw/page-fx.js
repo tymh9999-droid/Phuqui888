@@ -45,9 +45,11 @@ function fix(r){r.querySelectorAll('a[href^="/#"]').forEach(function(a){var h=a.
   if(h==='/#free-chapter'){if(document.querySelector('script[src*="/capture.js"]'))a.setAttribute('data-buy','free')}else if(MAP[h])a.setAttribute('href',MAP[h])})}
 /* Calculators: a negative amount, or a win rate above 100%, gave a nonsense answer ("OK: trade -1 contracts"). Runs before the page's own handler. */
 var PCT=/^(rr_w|ex_w|ls_w|pf_w|ps_r|ls_r|dd_r|pf_c)$/;
-function clamp(e){var i=e.target;if(!i.matches||!i.matches('.twp .card input[type=number],.tw-calc input[type=number]')||i.value==='')return;
+function clamp(e){var i=e.target;if(!i.matches||!i.matches('.twp .card input[type=number],.tw-calc input[data-k][type=number]')||i.value==='')return;
   var v=+i.value,k=i.getAttribute('data-k'),p=PCT.test(i.id)||k==='r'&&/%/.test((i.previousElementSibling||{}).textContent)||k==='w'&&/%/.test((i.previousElementSibling||{}).textContent);
-  if(v<0&&i.id!=='dd_e')i.value=v=-v;if(p&&v>100)i.value=100}
+  if(v<0&&i.id!=='dd_e')i.value=v=-v;if(p&&v>100)i.value=100;
+  /* the losing-streak calculator crashed the tab on very large numbers */
+  if(i.closest('[data-calc=streak]')){if(k==='N'&&v>10000)i.value=10000;if(k==='n'&&v>100)i.value=100}}
 function run(){fix(document);document.addEventListener('input',clamp,true)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();

@@ -151,3 +151,4 @@ footer nav{display:flex;flex-wrap:wrap;gap:2px 20px;margin-bottom:14px}footer na
 html.tw-w #app{visibility:hidden}
 .days i{flex:0 1 34px!important}main{padding-top:clamp(24px,4vw,48px)!important}.hero{margin-top:calc(-1*clamp(24px,4vw,48px))!important}
 .steps .pl{all:unset;box-sizing:border-box;flex:1;font-weight:600;cursor:pointer;min-height:28px;padding:2px 0}.steps .pl:hover{color:var(--vi)}.steps .pl:focus-visible{outline:2px solid var(--vi);outline-offset:4px;border-radius:6px}
+[dir=rtl] .fig{text-align:right}

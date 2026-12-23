@@ -115,6 +115,14 @@ html .drow{grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) 44px}
 html #c-dca .btn.buy,html #c-dca .btn.sell{padding:6px 10px;font-size:14px;line-height:1.25;min-width:0;white-space:normal}
 html .tfile .btn,html .arow .btn,html .status .btn,html .jh .btn,html .lockc .btn,html .hrow .btn{flex:none}
 html .jh{margin-top:8px}
+/* very large amounts wrap instead of pushing the page sideways */
+html :is(.big,.chip,.rs,.kpi b,.kv b,.kv3 b){overflow-wrap:anywhere;min-width:0}html .chip{max-width:100%}html :is(.res .big,.res .chip) .num,html .res .big.num{white-space:normal}
+/* the symbol list of the right-hand field opens towards the middle, not off the screen */
+html .sbox:has(#pSym) .spk{left:auto;right:0}html[dir=rtl] .sbox:has(#pSym) .spk{right:auto;left:0}
+[dir=rtl] .pill{margin-left:0;margin-right:6px}
+/* account menus and the search hint stay readable on phones */
+html .jh .asel{flex:none;min-width:136px;text-overflow:ellipsis}html .jbar input:placeholder-shown{text-overflow:ellipsis}
+@media(max-width:560px){html #v-stats>.jh{flex-wrap:wrap}html #v-stats>.jh h1{flex:1 1 100%}html #v-stats>.jh .asel{max-width:100%}}
 html body:has(.scrim:not([hidden])) .twsa-b{visibility:hidden}
 html.tw-wait .app,html.tw-wait .nav{visibility:hidden}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

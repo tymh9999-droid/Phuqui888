@@ -185,7 +185,7 @@ footer .logo{color:var(--ink)}footer li{margin:0!important}footer li a,footer .d
 .shop .stage .glow,.shop .stage::before,.shop .stage .gridbg,.shop .ic::before,.shop .ic::after,.shop .atc::after{display:none!important}
 .shop .stage .chips span{border-color:rgba(255,255,255,.16)!important;color:#f4f4f6!important;background:rgba(0,0,0,.8)!important}
 .shop .stage .chips i,.shop .vendor i{background:var(--vi)!important;box-shadow:none!important;animation:none!important}
-.shop .thumbs button{min-height:44px}.shop .thumbs button.on{box-shadow:none!important;background:#f4f4f6!important;color:#000!important}
+.shop .thumbs button{min-height:36px}.shop .thumbs button.on{box-shadow:none!important;background:#f4f4f6!important;color:#000!important}
 .shop :is(.buy,.ic,.pc,.tools div,.faq details,.cmp table,.trust div,.var label){background:var(--card)!important;box-shadow:none!important;border-radius:16px!important}
 .shop .var label:has(input:checked){border-color:var(--vi)!important;box-shadow:0 0 0 1px var(--vi)!important}
 .shop .var label:has(input:focus-visible){outline:2px solid var(--vi);outline-offset:3px}
@@ -240,3 +240,7 @@ html.dark #app .text-zinc-500,html.dark #app [class*="dark:text-zinc-500"]{color
 main svg{direction:ltr}
 /* keep room for the list the Learn page draws with script, so it does not jump */
 #feat:empty{min-height:430px}#posts:empty{min-height:100vh}@media(max-width:899px){#feat:empty{min-height:690px}}
+
+.shop .crumb .notranslate{color:inherit!important}
+/* the "Demo data" label must also show on phones, next to the sample figures */
+@media(max-width:800px){#app span.uppercase.border-dashed{display:inline-flex!important;white-space:nowrap}}

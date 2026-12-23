@@ -77,6 +77,14 @@ var mm=W.matchMedia.bind(W);
 W.matchMedia=function(q){if(/prefers-color-scheme:\s*dark/.test(q))return mm('all');return mm(q)};
 if(typeof W.applyTheme==='function')try{W.applyTheme()}catch(e){}
 
+/* ---------- P&L calculator, USD/JPY and other USD-first pairs ----------
+   The app converts these to dollars at the exit price but only refreshed the multiplier when the pair changed, so a new
+   exit price kept the old rate. Refresh it with the exit price, unless the multiplier was typed by hand. */
+var ownMult=false;
+D.addEventListener('input',function(e){var i=e.target&&e.target.id;
+  if(i==='pMult')ownMult=e.isTrusted;else if(i==='pType'||i==='pSym')ownMult=false;
+  else if(i==='pExit'&&!ownMult&&typeof W.applyMult==='function'&&D.getElementById('pType').value==='Forex'&&/^USD[A-Z]{3}$/.test(D.getElementById('pSym').value.toUpperCase().replace(/[^A-Z]/g,'')))try{W.applyMult()}catch(x){}},true);
+
 /* ---------- links to the rest of TradeWise ---------- */
 var nav=D.createElement('nav');nav.className='twx';nav.setAttribute('aria-label','TradeWise');
 nav.innerHTML='<b aria-current="true">Notebook</b><a data-noi18n href="https://jointradewise.com/academy">Academy</a><a data-noi18n href="https://jointradewise.com/backtest/">Replay Lab</a>';
