@@ -108,6 +108,15 @@ function go(){if(EXTRA[want]||want!==I.lang||(ls&&ls!==want)){if(EXTRA[want]){R.
 function done(){R.classList.remove('tw-wait')}
 /* the app's engine starts on DOMContentLoaded and was registered first, so this runs right after it */
 if(D.readyState==='complete')go();else D.addEventListener('DOMContentLoaded',go);
-/* the in-app course is English only: say so when the app is used in another language */
-(function(){var L=D.getElementById('lCourse');if(!L)return;var p=D.createElement('p');p.className='sub tw-cn';p.textContent='This course text is in English.';L.insertBefore(p,L.children[1]||null);var f=function(){p.hidden=(I.lang||'en')==='en'};f();new MutationObserver(f).observe(R,{attributes:true,attributeFilter:['lang']})})();
+/* one course for web and app: the tab opens jointradewise.com/course in the app's language. The key travels in the #fragment, which is never sent to a server.
+   The older English text below stays readable (also offline). */
+(function(){var L=D.getElementById('lCourse');if(!L)return;
+var E=["The full course now lives on one page: 3D charts, right and wrong decisions, questions and your progress, in your language.","Open the course","All 25 modules","Module 01","The full course comes with the Complete Edition: the book, the Excel journal and lifetime Pro.","Your license key opens it automatically."],
+VN=["Khoá học đầy đủ giờ nằm trên một trang: chart 3D, quyết định đúng và sai, câu hỏi và tiến độ của bạn, bằng ngôn ngữ của bạn.","Mở khoá học"],DC={};
+var c=D.createElement('div'),p=D.createElement('p'),a=D.createElement('a');c.className='card tw-one';c.setAttribute('data-tw-own','');a.className='btn acc';a.target='_blank';a.rel='noopener';a.style.marginTop='12px';c.appendChild(p);c.appendChild(a);L.insertBefore(c,L.firstChild);
+function code(){var l=I.lang||'en';return l==='zh'?'zh-CN':l}
+function put(t){p.textContent=t[0];a.textContent=t[1]}
+function go(){var l=code();a.href='https://jointradewise.com/course?lang='+l;if(l==='en'||l==='vi')return put(l==='vi'?VN:E);put(E);(DC[l]?Promise.resolve(DC[l]):fetch(BASE+'cl-'+l.toLowerCase()+'.json'+V).then(function(r){return r.json()}).then(function(d){return DC[l]=d})).then(function(d){if(code()===l)put([d[E[0]]||E[0],d[E[1]]||E[1]])},function(){})}
+a.addEventListener('click',function(){var k='';try{k=S.pro&&S.pro.course&&S.pro.key||''}catch(e){}a.href='https://jointradewise.com/course?lang='+code()+(/^[\w-]{4,80}$/.test(k)?'#key='+k:'')});
+go();new MutationObserver(go).observe(R,{attributes:true,attributeFilter:['lang']})})();
 })();

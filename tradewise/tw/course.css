@@ -44,3 +44,8 @@ html[data-theme=light] :is(.ah span,.rw h3){color:color-mix(in srgb,var(--k,var(
 html[data-theme=light] .facts div:nth-child(4) b{color:#c2255c}
 .mc .ft em{color:#19d98f}html[data-theme=light] .mc .ft em{color:#0a7a4e}
 .kmsg{position:fixed;inset-inline:16px;bottom:96px;z-index:70;margin:auto;max-width:520px;padding:14px 18px;border-radius:14px;background:var(--pan);border:1px solid var(--vi);font-size:15px;line-height:1.5}
+/* scripts that stack marks or join letters: no tight tracking, more line height */
+html.tw-cx h1,html.tw-cx h2,html.tw-cx h3,html.tw-cx .mc>b{letter-spacing:0;line-height:1.35}
+html[lang=my] body,html[lang=km] body,html[lang=lo] body,html[lang=th] body{line-height:1.8}
+[dir=rtl] .bk{direction:rtl}
+html:lang(ja) h1,html:lang(zh) h1,html:lang(ko) h1{letter-spacing:0;line-height:1.2;word-break:auto-phrase}html:lang(ja) .hero h1{font-size:clamp(32px,4.2vw,54px)}

@@ -10,7 +10,7 @@ var PART=[
  {t:['Methods','Phương pháp'],d:['ICT, Wyckoff, harmonics and Elliott, with their limits','ICT, Wyckoff, harmonic và Elliott, kèm giới hạn của từng loại'],m:[9,12],c:'#ff6b9a',s:'zones'},
  {t:['Risk and execution','Rủi ro và vào lệnh'],d:['Size, orders, style and the playbook','Khối lượng, loại lệnh, phong cách và playbook'],m:[13,16],c:'#ffb454',s:'risk'},
  {t:['Markets','Thị trường'],d:['Forex, stocks, futures, options and crypto','Forex, cổ phiếu, futures, quyền chọn và crypto'],m:[17,20],c:'#16c784',s:'plan'},
- {t:['Trade as a business','Trade như một nghề'],d:['Prop firms, scaling up and full walkthroughs','Prop firm, tăng vốn và những lệnh trọn vẹn'],m:[21,23],c:'#ff7d5c',s:'odds'}];
+ {t:['Trade as a business','Trade như một nghề'],d:['Prop firms, scaling up and full walkthroughs','Prop firm, tăng vốn và những lệnh trọn vẹn'],m:[21,25],c:'#ff7d5c',s:'odds'}];
 var U={
  h:['Trading, taught<br>step by step.','Học trading,<br>từng bước một.'],hs:['The whole Complete Edition as lessons you can work through: 3D charts, worked examples, the right and the wrong decision, questions and checklists.','Toàn bộ Complete Edition thành bài học để bạn làm từng bước: chart 3D, ví dụ có số, quyết định đúng và sai, câu hỏi và checklist.'],
  free:['Start module 01 free','Học module 01 miễn phí'],cont:['Continue','Học tiếp'],key:['I have a key','Tôi có mã'],buy:['Get the full course','Mua trọn khoá'],
@@ -20,9 +20,18 @@ var U={
  all:['All modules','Tất cả module'],goal:['Goal','Mục tiêu'],min:['min','phút'],ex:['Worked example','Ví dụ có số'],ok:['Right','Đúng'],no:['Wrong','Sai'],fail:['When it does not work','Khi nào không hiệu quả'],q:['Check yourself','Kiểm tra lại'],r1:['Correct','Đúng rồi'],r0:['Not this one','Chưa đúng'],do:['Now practise, 10 minutes','Giờ thực hành 10 phút'],drill:['Open practice','Mở phần luyện tập'],rep:['Open Replay Lab','Mở Replay Lab'],
  nx:['Finish and continue','Xong, học tiếp'],pv:['Previous','Bài trước'],ck:['Checklist before you trade this','Checklist trước khi dùng'],ckp:['Tick each line when it is true for you.','Đánh dấu khi dòng đó đã đúng với bạn.'],nm:['Next module','Module tiếp theo'],err:['This part did not load. Check your connection and try again.','Phần này chưa tải được. Kiểm tra mạng rồi thử lại.'],retry:['Try again','Thử lại'],
  lang:['','Nội dung khoá học hiện có tiếng Anh và tiếng Việt.'],edu:['Education only. Not financial advice. Examples use invented prices.','Chỉ để học tập, không phải lời khuyên đầu tư. Ví dụ dùng giá giả định.']};
-var u=function(k){return U[k][L]},x=function(v){return Array.isArray(v)?v[L]:v},esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')},T=function(v){return esc(x(v))};
+/* 21 languages: every text is an [English, Vietnamese] pair; other languages hang on the pair as .tr (an array property, so lists never see it) */
+var G='en',TRN=false,DC={},MT={},CODES='es zh-CN zh-TW pt fr de ru ja ko id ms tr ar tl hi th lo km my'.split(' ');
+function walk(o,f){if(Array.isArray(o)){if(o.length===2&&typeof o[0]==='string'&&typeof o[1]==='string')f(o);else o.forEach(function(i){walk(i,f)})}else if(o&&typeof o==='object')Object.keys(o).forEach(function(k){walk(o[k],f)})}
+function jf(url,h){return fetch(url,h?{headers:h}:{}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function setG(l){l=CODES.indexOf(l)>=0||l==='vi'?l:l==='zh'?'zh-CN':'en';G=l;L=l==='vi'?1:0;TRN=l!=='en'&&l!=='vi';if(!TRN)return Promise.resolve();
+ return(DC[l]?Promise.resolve(DC[l]):jf('/tw/cl-'+l.toLowerCase()+'.json?v='+ver).then(function(d){return DC[l]=d})).then(function(d){if(G===l)walk([PART,U,OUT||[]],function(p){p.tr=d[p[0]]||''})},function(){if(G===l){G='en';TRN=false}})}
+function trMod(m,d){if(!TRN||d.__g===G)return Promise.resolve(d);var g=G,k=g+m,c=g.toLowerCase(),h={};if(m!==1){h['x-tw-key']=get(K)||''}
+ return(MT[k]?Promise.resolve(MT[k]):jf(m===1?'/tw/c01-'+c+'.json?v='+ver:'/tw/course/'+pad(m)+'?l='+c+'&v='+ver,h).then(function(a){return MT[k]=a})).then(function(a){if(G===g){var i=0;walk(d,function(p){p.tr=a[i++]||''});d.__g=g}return d},function(){walk(d,function(p){p.tr=''});return d})}
+var x=function(v){return Array.isArray(v)?(TRN&&v.tr||v[L]):v},u=function(k){return x(U[k])},esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')},T=function(v){return esc(x(v))};
 var part=function(m){return PART.findIndex(function(p){return m>=p.m[0]&&m<=p.m[1]})},pad=function(n){return(n<10?'0':'')+n},dn=function(m){return(P.d[m]||[]).filter(Boolean).length},open=function(m){return m===1||!!get(K)};
-function data(m){if(MOD[m])return Promise.resolve(MOD[m]);var h={},k=get(K);if(k&&m!==1){h['x-tw-key']=k;h['x-tw-dev']=dev()}
+function data(m){return base(m).then(function(d){return trMod(m,d)})}
+function base(m){if(MOD[m])return Promise.resolve(MOD[m]);var h={},k=get(K);if(k&&m!==1){h['x-tw-key']=k;h['x-tw-dev']=dev()}
  return fetch(m===1?'/tw/course-01.json?v='+ver:'/tw/course/'+pad(m)+'?v='+ver,{headers:h}).then(function(r){if(r.status===401||r.status===403)throw{locked:1};if(!r.ok)throw{net:1};return r.json()}).then(function(j){return MOD[m]=j})}
 function dev(){var d=get('tw_dev');if(!d){d=W.crypto&&crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now();set('tw_dev',d)}return d}
 /* ---------- figures ---------- */
@@ -44,8 +53,7 @@ function home(){var tot=0,qs=0,cs=0,d=0;OUT.forEach(function(m,i){tot+=m.l.lengt
  +'<div class="facts">'+[[OUT.length,'mods'],[tot,'les'],[qs,'qs'],[cs,'chs']].map(function(f){return '<div><b>'+f[0]+'</b><span>'+u(f[1])+'</span></div>'}).join('')+'</div>'
  +PART.map(function(p,i){return '<section class="part" style="--c:'+p.c+'"><div class="sc"><canvas data-3d="'+p.s+'" data-c="'+p.c+'" data-t="'+i*2+'" aria-hidden="true"></canvas><div><h2>'+T(p.t)+'</h2><p>'+T(p.d)+'</p></div></div><div class="mods">'+OUT.map(function(m,k){k++;if(k<p.m[0]||k>p.m[1])return '';var n=m.l.length,g=dn(k);return '<a class="mc" href="#m'+k+'"><span class="nm">'+pad(k)+'</span><b>'+T(m.t)+'</b><small>'+T(m.s)+'</small><span class="ft">'+(k===1&&!own?'<em>'+u('fr')+'</em>':'')+'<span>'+(g?g+'/'+n+' ':n+' ')+u('les')+'</span>'+(open(k)?'':LOCK)+'</span><i class="pb"><u style="width:'+g/n*100+'%"></u></i></a>'}).join('')+'</div></section>'}).join('')+foot()}
 var LOCK='<svg class="lk" viewBox="0 0 24 24" role="img" aria-label="locked"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg>';
-function foot(){return '<p class="edu">'+u('edu')+(other()?' <span lang="en">This course is available in English and Vietnamese for now.</span>':'')+'</p>'}
-function other(){var l=lang();return l!=='en'&&l!=='vi'}
+function foot(){return '<p class="edu">'+u('edu')+'</p>'}
 function next(){for(var i=0;i<OUT.length;i++){if(!open(i+1))break;for(var j=0;j<OUT[i].l.length;j++)if(!(P.d[i+1]||[])[j])return[i+1,j]}return get(K)?[1,0]:[2,0]}
 function shell(m,inner){var o=OUT[m-1],p=PART[part(m)],n=o.l.length;return '<div class="mod" style="--c:'+p.c+'"><aside><a class="bk" href="#">← '+u('all')+'</a><div class="ah"><span>'+T(p.t)+'</span><b>'+pad(m)+'. '+T(o.t)+'</b></div><nav>'+o.l.map(function(l,i){return '<a href="#m'+m+'.'+(i+1)+'"'+(V.l===i?' aria-current="page"':'')+'><i'+((P.d[m]||[])[i]?' class="y">✓':'>'+(i+1))+'</i>'+T(l)+'</a>'}).join('')+'<a href="#m'+m+'.'+(n+1)+'"'+(V.l===n?' aria-current="page"':'')+'><i>☰</i>'+u('ck')+'</a></nav></aside><article>'+inner+'</article></div>'}
 function lesson(m,d){var l=d.lessons[V.l],p=PART[part(m)],f=fig(l.fig,p.c),at=Math.min(2,l.body.length-1),B=l.body.map(body);
@@ -61,7 +69,7 @@ var c=$('#c'),seq=0;
 function draw(html,keep){c.innerHTML=html;$$('.go,.alt',c);W.TW3D&&TW3D.scan(c);reveal();if(!keep)scrollTo(0,0)}
 var io='IntersectionObserver'in W?new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add('on');io.unobserve(i.target)}})},{threshold:.12}):null;
 function reveal(){$$('.sc,.mc,.fl,.fbr,.ffl,.ex,.rw>div,.facts>div',c).forEach(function(e,i){io?io.observe(e):e.classList.add('on')})}
-function go(keep){var h=location.hash.match(/^#m(\d+)(?:\.(\d+))?$/),my=++seq;R.lang=['en','vi'][L];
+function go(keep){var h=location.hash.match(/^#m(\d+)(?:\.(\d+))?$/),my=++seq;R.lang=G;R.dir=G==='ar'?'rtl':'ltr';
  if(!h||+h[1]<1||+h[1]>OUT.length){V.m=0;return draw(home(),keep)}V.m=+h[1];V.l=h[2]?h[2]-1:-1;
  if(!open(V.m))return draw(locked(V.m),keep);
  if(!MOD[V.m])c.innerHTML='<div class="ld" role="status"><i></i></div>';
@@ -76,8 +84,7 @@ D.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest(
 D.addEventListener('change',function(e){var i=e.target.dataset&&e.target.dataset.ck;if(i==null)return;(P.c[V.m]=P.c[V.m]||[])[i]=e.target.checked?1:0;save()});
 addEventListener('hashchange',function(){go()});
 function lang(){return(W.TW_BAR&&TW_BAR.lang)||new URLSearchParams(location.search).get('lang')||get('tw_lang')||(navigator.language||'en').slice(0,2)}
-W.TW_ONLANG=function(k){L=k==='vi'?1:0;if(OUT)go(true)};
-L=lang()==='vi'?1:0;
-var qk=new URLSearchParams(location.search).get('key');
-fetch('/tw/course-toc.json?v='+ver).then(function(r){return r.json()}).then(function(j){OUT=j;L=lang()==='vi'?1:0;if(qk){history.replaceState(null,'',location.pathname+location.hash);return try1(qk).then(function(r){go();if(r!==1){var m=D.createElement('p');m.className='kmsg';m.setAttribute('role','status');m.textContent=u(r===0?'kn':'kc');D.body.appendChild(m);setTimeout(function(){m.remove()},9000)}})}go()}).catch(function(){draw('<div class="ld"><p>'+u('err')+'</p></div>')});
+W.TW_ONLANG=function(k){setG(k).then(function(){if(OUT)go(true)})};
+var qk=new URLSearchParams(location.search).get('key'),hk=location.hash.match(/^#key=([\w-]{4,80})$/);if(hk){qk=hk[1];history.replaceState(null,'',location.pathname+location.search)}
+fetch('/tw/course-toc.json?v='+ver).then(function(r){return r.json()}).then(function(j){OUT=j;return setG(lang())}).then(function(){if(qk){history.replaceState(null,'',location.pathname+location.hash);return try1(qk).then(function(r){go();if(r!==1){var m=D.createElement('p');m.className='kmsg';m.setAttribute('role','status');m.textContent=u(r===0?'kn':'kc');D.body.appendChild(m);setTimeout(function(){m.remove()},9000)}})}go()}).catch(function(){draw('<div class="ld"><p>'+u('err')+'</p></div>')});
 })();
