@@ -30,3 +30,4 @@ html[data-theme=light] :is(.twp .grid,.tools,.inside,.band .grid)>:nth-child(5n+
 @media(max-width:560px){.crs-p{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){:is(.tools>div,.inside>.ic,.band .grid>.card,.pc):hover{transform:none!important}}
 @media(min-width:801px){.has3h .tnav a,.has3h .az a,.has3h .chips a,.has3h .chips button:not(.on):not([aria-pressed=true]){background:color-mix(in srgb,var(--p1) 88%,transparent)!important}.has3h .twp>.lead,.has3h .twp .lead{max-width:560px!important}}
+.row.dim{opacity:.88!important}

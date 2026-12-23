@@ -37,3 +37,6 @@ html.tb-open .twsa-b{visibility:hidden}
   html body:has(.shop) .twsa-b{width:50px!important;padding:0!important;justify-content:center!important}
   html body:has(.shop) .twsa-b span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
+html .twsa-b{transition:transform .3s,opacity .3s!important}
+html.cs-away .twsa-b:not(:focus-visible){opacity:0;pointer-events:none;transform:translateY(24px)}
+@media(min-width:801px) and (max-width:1500px){html .twsa-b{width:50px!important;padding:0!important;justify-content:center!important}html .twsa-b span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}

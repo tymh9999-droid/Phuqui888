@@ -38,3 +38,9 @@ figure{border-radius:24px;border:1px solid color-mix(in srgb,var(--c) 32%,transp
 @media(max-width:640px){.go,.alt{padding:0 18px}main{padding-top:16px}.hero,.lockp{align-items:start;min-height:700px;border-radius:22px}.hero canvas,.lockp canvas{inset:auto 0 0;height:46%}.lockp canvas{opacity:.35}.in{padding:26px 22px}.facts{grid-template-columns:1fr 1fr;margin-bottom:36px}.mods{grid-template-columns:minmax(0,1fr)}.rw{grid-template-columns:minmax(0,1fr)}.f3{aspect-ratio:1/1}.tx{font-size:17px}th,td{padding:11px 12px;font-size:15px;min-width:110px}.nv .go,.nv .alt{flex:1}}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}.ffl div,.fbr i{opacity:1;transform:none}.dr{stroke-dashoffset:0}.tl{transform:none!important}}
 html[data-theme=light] :is(.ah span,.rw h3){color:color-mix(in srgb,var(--k,var(--c)) 55%,#000)}
+/* text and 3D never share the same area below 1100px */
+@media(max-width:1100px){.hero,.lockp{align-items:start;min-height:760px}.hero canvas,.lockp canvas{inset:auto 0 0;height:46%}.lockp canvas{opacity:.35}}
+@media(max-width:640px){.hero,.lockp{min-height:700px}}
+html[data-theme=light] .facts div:nth-child(4) b{color:#c2255c}
+.mc .ft em{color:#19d98f}html[data-theme=light] .mc .ft em{color:#0a7a4e}
+.kmsg{position:fixed;inset-inline:16px;bottom:96px;z-index:70;margin:auto;max-width:520px;padding:14px 18px;border-radius:14px;background:var(--pan);border:1px solid var(--vi);font-size:15px;line-height:1.5}

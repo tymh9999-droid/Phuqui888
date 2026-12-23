@@ -165,3 +165,7 @@ function mount(){if(D.getElementById('twbar'))return;D.body.insertBefore(bar,D.b
   D.addEventListener('focusin',typing);D.addEventListener('focusout',typing)}
 if(D.body)mount();else D.addEventListener('DOMContentLoaded',mount);
 })();
+
+/* chat button hides while scrolling down; app links always go to the app host */
+(function(){var y=0,h=document.documentElement;addEventListener('scroll',function(){var d=scrollY-y;if(Math.abs(d)>6){h.classList.toggle('cs-away',d>0&&scrollY>300);y=scrollY}},{passive:true});
+if(location.hostname.indexOf('app.')!==0)addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="/tradewise-app/"]');if(a&&a.host===location.host)a.host='app.jointradewise.com'},true)})();
