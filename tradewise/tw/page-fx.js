@@ -2,7 +2,7 @@
    Drawn once from the page's own title (illustrative candles, no prices), no running animation. */
 (function(){
 if(window.__twFx)return;window.__twFx=1;
-var UP='#2fbf86',DN='#f0616d',VI='#a98bff';
+var UP='#2fbf86',DN='#f0616d',VI='#b15cff';
 function hash(s){var h=2166136261;for(var i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0}
 function rng(x){return function(){x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -21,8 +21,8 @@ function cover(title,label){
   return '<svg class="twcov notranslate" translate="no" viewBox="0 0 1200 630" role="img" aria-label="'+esc(title)+'"><rect width="1200" height="630" fill="#000"/>'+grid(1200,630,105)+
     '<g>'+chart(hash(title),660,130,480,370,30,2.5)+'</g>'+
     '<text x="64" y="96" font-family="Inter,sans-serif" font-weight="500" font-size="24" fill="#a2a2ae">'+esc(label)+'</text>'+
-    L.map(function(l,i){return '<text x="64" y="'+(top+i*68)+'" font-family="Manrope,Inter,sans-serif" font-weight="600" font-size="'+fs+'" letter-spacing="-1.6" fill="#f4f4f6">'+esc(l)+'</text>'}).join('')+
-    '<text x="64" y="566" font-family="Manrope,Inter,sans-serif" font-weight="600" font-size="24" fill="#f4f4f6">TradeWise</text></svg>'}
+    L.map(function(l,i){return '<text x="64" y="'+(top+i*68)+'" font-family="Be Vietnam Pro,Inter,sans-serif" font-weight="600" font-size="'+fs+'" letter-spacing="-1.6" fill="#f4f4f6">'+esc(l)+'</text>'}).join('')+
+    '<text x="64" y="566" font-family="Be Vietnam Pro,Inter,sans-serif" font-weight="600" font-size="24" fill="#f4f4f6">TradeWise</text></svg>'}
 function thumb(title){return '<svg class="twthumb" viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="#000"/>'+grid(320,200,40)+chart(hash(title),16,30,288,140,20,1.8)+'</svg>'}
 var CSS='.twcov{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:0 0 28px}'+
  '#feat .cv{height:auto!important;aspect-ratio:2/1;padding:0!important}.twfeat{display:block;width:100%;height:100%;background:#000}'+

@@ -23,10 +23,10 @@ for f,(k,t,d,u,l,at) in P.items():
     open(D+f,'w').write(f'''<!DOCTYPE html>
 <html lang="en" data-theme="dark"{at}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t}</title><meta name="description" content="{d}"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><meta name="theme-color" content="#000000"><link rel="icon" href="/assets/logo.svg">{og(u,t,d)}
 <script>try{{var l=(new URLSearchParams(location.search).get("lang"))||localStorage.getItem("tw_lang")||(document.cookie.match(/(?:^|; )tw_lang=([^;]+)/)||[])[1]||(navigator.languages||[navigator.language])[0]||"en";if(l.toLowerCase().indexOf("en")!==0||(location.hash.length>1)){{document.documentElement.classList.add("tw-w");setTimeout(function(){{document.documentElement.classList.remove("tw-w")}},3000)}}}}catch(e){{}}</script>
-<link rel="stylesheet" href="/tw/gf?family=Manrope:wght@500;600&family=Inter:wght@400;500;600&display=swap"><link rel="stylesheet" href="/tw/bar.css?v={VER}"><link rel="stylesheet" href="/tw/academy.css?v={VER}">
+<link rel="stylesheet" href="/tw/gf?family=Be+Vietnam+Pro:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"><link rel="stylesheet" href="/tw/bar.css?v={VER}"><link rel="stylesheet" href="/tw/academy.css?v={VER}">
 <script type="application/ld+json">{json.dumps(l,ensure_ascii=False)}</script></head><body>
 {b}
-<script src="/tw/bar.js?v={VER}" defer></script><script src="/tw/academy.js?v={VER}" defer></script>
+<script src="/tw/bar.js?v={VER}" defer></script><script>try{{var h=localStorage.getItem("tw-lang"),s=localStorage.getItem("tw_lang");if(h&&h!==localStorage.getItem("tw_hl")){{localStorage.setItem("tw_hl",h);if(h==="vi"&&s!=="vi"||h==="en"&&s==="vi")localStorage.setItem("tw_lang",h)}}}}catch(e){{}}</script><script src="/tw/tw3d.js?v={VER}" defer></script><script src="/tw/academy.js?v={VER}" defer></script>
 </body></html>
 ''')
 print('built',{f:os.path.getsize(D+f) for f in P},os.path.getsize(D+'tw/academy.js'))

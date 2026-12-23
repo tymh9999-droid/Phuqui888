@@ -1,6 +1,6 @@
 /* TradeWise shared navigation. Load in <head>: it also reserves the bar's height so nothing jumps. */
-:root{--tb-h:64px;--tb-t:0px;--tb-bg:#000;--tb-pan:#08080a;--tb-up:#151519;--tb-line:#232329;--tb-ink:#f4f4f6;--tb-mut:#a2a2ae;--tb-vi:#a98bff}
-html[data-theme=light]:not([data-tw-app]){--tb-bg:#fff;--tb-pan:#fff;--tb-up:#f1f1f4;--tb-line:#e2e2e8;--tb-ink:#0b0b0f;--tb-mut:#5b5b66;--tb-vi:#6a45d8}
+:root{--tb-h:64px;--tb-t:0px;--tb-bg:#0b0b0b;--tb-pan:#08080a;--tb-up:#151519;--tb-line:#232329;--tb-ink:#f4f4f6;--tb-mut:#a2a2ae;--tb-vi:#b15cff}
+html[data-theme=light]:not([data-tw-app]){--tb-bg:#fff;--tb-pan:#fff;--tb-up:#f1f1f4;--tb-line:#e2e2e8;--tb-ink:#0b0b0f;--tb-mut:#5b5b66;--tb-vi:#8231d6}
 @media(max-width:800px){:root{--tb-h:56px;--tb-t:60px}}
 html:not([data-tw-nobar]) body{padding-top:var(--tb-h)!important}
 @media(max-width:800px){html:not([data-tw-nobar]) body{padding-bottom:calc(var(--tb-t) + env(safe-area-inset-bottom,0px))!important}}
@@ -22,7 +22,7 @@ html:not([data-tw-nobar]) body{padding-top:var(--tb-h)!important}
 .tb-in{max-width:1200px;height:100%;margin:auto!important;padding:0 max(16px,3vw)!important;display:flex;align-items:center;gap:20px}
 html.tb-open .tb-top{padding-inline-end:var(--tb-gap,0px)!important}
 .tb-logo{flex:none;display:flex;align-items:center;gap:9px;min-height:44px}
-#twbar .tb-logo b{font:600 19px/1 Manrope,Inter,sans-serif;letter-spacing:-.022em}
+#twbar .tb-logo b{font:600 19px/1 "Be Vietnam Pro",Inter,sans-serif;letter-spacing:-.022em}
 .tb-nav{display:flex;gap:2px;margin-inline-start:auto!important}
 #twbar .tb-nav a,#twbar .tb-prof{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;color:var(--tb-mut);white-space:nowrap;position:relative;transition:color .15s}
 #twbar .tb-nav a:hover,#twbar .tb-prof:hover,#twbar .tb-top [aria-current]{color:var(--tb-ink)}
@@ -34,7 +34,7 @@ html.tb-open .tb-top{padding-inline-end:var(--tb-gap,0px)!important}
 #twbar .tb-lang select{position:absolute;inset:0;width:100%!important;height:100%!important;opacity:0;cursor:pointer;font:500 16px Inter,system-ui,sans-serif;appearance:none;-webkit-appearance:none;border:0!important}
 #twbar .tb-lang option{color:#0b0b0f;background:#fff}
 .tb-lang:has(select:focus-visible){outline:2px solid var(--tb-vi);outline-offset:2px}
-#twbar .tb-sk{font:600 12px/20px Manrope,Inter,sans-serif;min-width:20px;height:20px;padding:0 6px;border-radius:999px;text-align:center;color:var(--tb-vi);border:1px solid var(--tb-vi);line-height:18px}
+#twbar .tb-sk{font:600 12px/20px "Be Vietnam Pro",Inter,sans-serif;min-width:20px;height:20px;padding:0 6px;border-radius:999px;text-align:center;color:var(--tb-vi);border:1px solid var(--tb-vi);line-height:18px}
 #twbar .tb-menu{display:flex;align-items:center;gap:9px;height:44px;padding:0 16px;border-radius:999px;background:var(--tb-up);font-weight:600;font-size:14px;white-space:nowrap}
 .tb-menu i{position:relative;width:16px;height:8px;flex:none}
 .tb-menu i::before,.tb-menu i::after{content:"";position:absolute;inset-inline:0;height:1.6px;border-radius:2px;background:currentColor;transition:transform .2s,top .2s}
@@ -50,7 +50,7 @@ html.tb-open .tb-pan{transform:none}
 #twbar .tb-cols h2{font:500 14px/1.4 Inter,system-ui,sans-serif!important;color:var(--tb-mut)!important;letter-spacing:0!important;padding-bottom:12px;border:0;text-transform:none}
 #twbar .tb-cols li{border-top:1px solid var(--tb-line)}
 #twbar .tb-cols a{display:block;padding:14px 0;min-height:44px}
-#twbar .tb-cols b{display:block;font:600 18px/1.35 Manrope,Inter,system-ui,sans-serif;letter-spacing:-.022em;transition:color .15s}
+#twbar .tb-cols b{display:block;font:600 18px/1.35 "Be Vietnam Pro",Inter,system-ui,sans-serif;letter-spacing:-.022em;transition:color .15s}
 #twbar .tb-cols small{display:block;font:400 14px/1.5 Inter,system-ui,sans-serif;color:var(--tb-mut);margin-top:2px}
 #twbar .tb-cols a:hover b,#twbar .tb-cols a[aria-current] b{color:var(--tb-vi)}
 .tb-foot{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;padding-block:8px 20px!important}

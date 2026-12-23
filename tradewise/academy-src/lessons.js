@@ -1,9 +1,9 @@
 const STG=[
-{c:'#4da3ff',n:['Read price','Đọc giá'],d:['What the chart is telling you','Chart đang nói gì']},
-{c:'#2dd4cf',n:['Find the location','Tìm vị trí'],d:['Where a trade makes sense','Chỗ nào đáng vào lệnh']},
-{c:'#ffb52e',n:['Control risk','Kiểm soát rủi ro'],d:['How much you can lose','Bạn có thể mất bao nhiêu']},
-{c:'#b56bff',n:['Plan the trade','Lên kế hoạch'],d:['Decide before you enter','Quyết định trước khi vào']},
-{c:'#ff6fae',n:['Think in odds','Tư duy xác suất'],d:['Judge yourself fairly','Tự đánh giá cho đúng']}];
+{c:'#b15cff',n:['Read price','Đọc giá'],d:['What the chart is telling you','Chart đang nói gì']},
+{c:'#c6ee4a',n:['Find the location','Tìm vị trí'],d:['Where a trade makes sense','Chỗ nào đáng vào lệnh']},
+{c:'#ffb454',n:['Control risk','Kiểm soát rủi ro'],d:['How much you can lose','Bạn có thể mất bao nhiêu']},
+{c:'#16c784',n:['Plan the trade','Lên kế hoạch'],d:['Decide before you enter','Quyết định trước khi vào']},
+{c:'#ff6b9a',n:['Think in odds','Tư duy xác suất'],d:['Judge yourself fairly','Tự đánh giá cho đúng']}];
 // fig.p = closes of an illustrated chart. ok/no = overlays: L lines, Z zone, M mark [bar, label]. bars = rows [label, from, to, text].
 const LES=[
 {id:'candle',s:0,m:6,t:['What one candle tells you','Một cây nến nói gì'],one:['A candle shows who won the fight during that time. Where it appears matters more than its shape.','Nến cho biết bên nào thắng trong khoảng thời gian đó. Vị trí xuất hiện quan trọng hơn hình dáng.'],

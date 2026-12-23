@@ -1,13 +1,13 @@
-/* TradeWise look for the Notebook app (app.jointradewise.com/app/): black, one violet accent, Manrope + Inter.
+/* TradeWise look for the Notebook app (app.jointradewise.com/app/): black, one violet accent, "Be Vietnam Pro" + Inter.
    Presentation only; the app's markup and logic are untouched. Light mode keeps working through light-dark(). */
-@import url('/tw/gf?family=Manrope:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+@import url('/tw/gf?family=Be+Vietnam+Pro:wght@600;700&family=Inter:wght@400;500;600&display=swap');
 :root:not([data-theme=light]){color-scheme:dark!important}
 :root{--bg:light-dark(#fafafc,#000)!important;--card:light-dark(#fff,#08080a)!important;--soft:light-dark(#f1f1f4,#151519)!important;--line:light-dark(#e2e2e8,#232329)!important;
---ink:light-dark(#0b0b0f,#f4f4f6)!important;--mute:light-dark(#5b5b66,#a2a2ae)!important;--acc:light-dark(#6a45d8,#a98bff)!important;--accink:light-dark(#fff,#000)!important;--accbg:light-dark(#f1f1f4,#151519)!important;
+--ink:light-dark(#0b0b0f,#f4f4f6)!important;--mute:light-dark(#5b5b66,#a2a2ae)!important;--acc:light-dark(#8231d6,#b15cff)!important;--accink:light-dark(#fff,#000)!important;--accbg:light-dark(#f1f1f4,#151519)!important;
 --up:light-dark(#0b7a50,#2fbf86)!important;--dn:light-dark(#c42f3e,#f0616d)!important;--warn:light-dark(#8f5a00,#e0b15c)!important;
 --upbg:light-dark(#e6f5ee,#0b1c15)!important;--dnbg:light-dark(#fcebed,#221013)!important;--warnbg:light-dark(#fbf2e0,#1f190e)!important;
 --panel:light-dark(#0b0b0f,#08080a)!important;--panelink:#f4f4f6!important;--sh:none!important;
---hf:Manrope,Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+--hf:"Be Vietnam Pro",Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 body{background:var(--bg)!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 button,.btn,a{transition:background-color .15s,border-color .15s,color .15s}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -73,7 +73,7 @@ html .dot{box-shadow:none!important}
 html .lockc{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0 2px}
 html .lockwrap .lockc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 html .cover svg{color:var(--panelink)}
-html .cover .mb{background:#232329}html .cover .mb i{background:#a98bff}
+html .cover .mb{background:#232329}html .cover .mb i{background:#b15cff}
 html .empty{border-style:solid}
 html .f input,html .f select,html .f textarea,html .jbar input,html .csearch input,html .asel,html .tools select,html .drow input[type=datetime-local],html .imp td select{border-radius:12px;background:light-dark(#fff,#000);min-height:44px}
 html .asel{font-weight:500}

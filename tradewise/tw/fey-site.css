@@ -1,16 +1,16 @@
 /* TradeWise: one look for every classic page (tools, markets, learn, calendar, shop, legal).
-   Tokens match the Academy: true black, hairlines, one violet accent, Manrope + Inter.
+   Tokens match the Academy: true black, hairlines, one violet accent, "Be Vietnam Pro" + Inter.
    Loaded after /assets/tw.css and the inline page styles, so most rules need !important. */
-:root{--mr:'Manrope','Inter',system-ui,-apple-system,sans-serif;--vi:#a98bff;--am:#e0b15c}
+:root{--mr:"Be Vietnam Pro",'Inter',system-ui,-apple-system,sans-serif;--vi:#b15cff;--am:#e0b15c}
 html[data-theme=dark],html.fey-dark{color-scheme:dark;
-  --bg:#000;--paper:#000;--card:#08080a;--card2:#151519;--cream:#151519;
+  --bg:#0b0b0b;--paper:#000;--card:#08080a;--card2:#151519;--cream:#151519;
   --ink:#f4f4f6;--ink2:#d2d2da;--mute:#a2a2ae;--line:#232329;--line2:#3a3a44;
   --up:#2fbf86;--down:#f0616d;--upbg:rgba(47,191,134,.14);--downbg:rgba(240,97,109,.14)}
 html[data-theme=light]{
   --bg:#fff;--paper:#fff;--card:#fff;--card2:#f1f1f4;--cream:#f1f1f4;
   --ink:#0b0b0f;--ink2:#36363f;--mute:#5b5b66;--line:#e2e2e8;--line2:#b9b9c4;
   --up:#0b7a52;--down:#c42f3d;--upbg:rgba(11,122,82,.1);--downbg:rgba(196,47,61,.1);
-  --vi:#6a45d8;--am:#8a5a00}
+  --vi:#8231d6;--am:#8a5a00}
 html:root{--serif:var(--mr);--serif2:'Inter',system-ui,-apple-system,sans-serif;--sans:'Inter',system-ui,-apple-system,sans-serif;
   --r:16px;--max:1200px;--sh:none;--sh2:none;--em:var(--vi);--sig:var(--vi);--neo:var(--ink);--neo2:var(--ink);--neo-rgb:127,127,140;--neo-ink:var(--bg)}
 *{font-synthesis:none}
@@ -208,9 +208,9 @@ footer .logo{color:var(--ink)}footer li{margin:0!important}footer li a,footer .d
 .shop .stage{--line:#232329}.shop .stage :is(.c-b,.c-e){color:#f4f4f6!important}
 .shop div.cmp{background:none!important;border:0!important;border-radius:0!important}.shop .cmp table{overflow:hidden}
 .shop .tw-win{border-color:#232329!important;box-shadow:none!important}
-.shop :is(.tw-rp,.cr.hl span,.lsr.hl span,.lsr.hl b){color:#f4f4f6!important}.shop .tw-tools svg:nth-child(3){stroke:#a98bff!important}
-.shop :is(.tw-rp i,.tw-prog i,.lsr.hl em){background:#a98bff!important;box-shadow:none!important;animation:none!important}
-.shop .cr.hl{background:#151519!important;box-shadow:inset 0 0 0 1px #a98bff!important}
+.shop :is(.tw-rp,.cr.hl span,.lsr.hl span,.lsr.hl b){color:#f4f4f6!important}.shop .tw-tools svg:nth-child(3){stroke:#b15cff!important}
+.shop :is(.tw-rp i,.tw-prog i,.lsr.hl em){background:#b15cff!important;box-shadow:none!important;animation:none!important}
+.shop .cr.hl{background:#151519!important;box-shadow:inset 0 0 0 1px #b15cff!important}
 .shop :is(.pg small,.a2p small){color:#5b5b66!important;letter-spacing:0!important;text-transform:none!important;font-weight:600!important}
 .shop .a2s span{background:#151519!important;color:#f4f4f6!important;border-color:#232329!important}
 .shop .faq details[open]{border-color:var(--line2)!important}

@@ -56,6 +56,9 @@ else if(ck){lang=ck;lsSet('tw_lang',ck);
   if(W.TW_LANG&&norm(W.TW_LANG)!==ck&&lsGet('tw_lang')===ck){ckSet(ck);location.reload();return}}
 else lang=norm(W.TW_LANG)||(function(){var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'];for(var i=0;i<n.length;i++){var x=norm(n[i]);if(x)return x}return 'en'})();
 if(q||saved)ckSet(lang);
+/* the homepage has its own EN/VI switch: keep it on the same language */
+function homeLang(c){var h=c==='vi'?'vi':'en';lsSet('tw-lang',h);lsSet('tw_hl',h)}
+if(q)homeLang(lang);
 
 /* ---------- markup ---------- */
 var P={
@@ -72,6 +75,8 @@ var LOGO='<svg viewBox="0 0 155 200" aria-hidden="true"><g fill="currentColor">'
 var A=isApp?'':'/academy',APP='https://app.jointradewise.com/app/';
 /* Learn on other pages goes to /academy without a hash */
 var NAV=[['learn',isApp?'#learn':'/academy'],['practice',A+'#today'],['replay','/backtest/'],['tools','/tools'],['app',APP]];
+/* same order as the homepage's own menu */
+var TOP=[['markets','/markets'],['tools','/tools'],['replay','/backtest/'],['app','https://app.jointradewise.com/tradewise-app/'],['lessons','/blog'],['academy',isApp?'#learn':'/academy'],['shop','/product']];
 var GROUPS=[['learn',[['academy',isApp?'#learn':'/academy'],['lessons','/blog'],['glossary','/glossary']]],
  ['prep',[['markets','/markets'],['tools','/tools'],['calendar','/calendar'],['demo','/dashboard']]],
  ['TradeWise',[['app',APP],['shop','/product'],['about','/about'],['contact','/contact']]]];
@@ -83,7 +88,7 @@ function name(k,short){return k==='replay'?'<span>'+(short?'Replay':'Replay Lab'
 var bar=D.createElement('div');bar.id='twbar';bar.className='notranslate';bar.setAttribute('translate','no');
 bar.innerHTML='<a class="tb-skip" href="#main" data-k="skip"></a>'+
  '<div class="tb-top"><div class="tb-in"><a class="tb-logo" href="/">'+LOGO+'<b>TradeWise</b></a>'+
- '<nav class="tb-nav">'+NAV.map(function(n){return '<a href="'+n[1]+'" data-nav="'+n[0]+'">'+name(n[0])+'</a>'}).join('')+'</nav>'+
+ '<nav class="tb-nav">'+TOP.map(function(n){return '<a href="'+n[1]+'" data-nav="'+n[0]+'">'+name(n[0])+'</a>'}).join('')+'</nav>'+
  '<div class="tb-end"><label class="tb-lang">'+ic('globe')+'<span class="tb-ln"></span><span class="tb-lc"></span><svg class="tb-ch" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg><select>'+
  LANGS.map(function(l){return '<option value="'+l[0]+'" lang="'+l[0]+'">'+l[1]+'</option>'}).join('')+'</select></label>'+
  '<a class="tb-prof" href="'+A+'#profile" data-nav="profile">'+lab('profile')+'<i class="tb-sk" hidden></i></a>'+
@@ -139,7 +144,7 @@ D.addEventListener('keydown',function(e){if(!opened)return;
   var l=items(),i=l.indexOf(D.activeElement),n=e.shiftKey?(i<=0?l.length-1:i-1):(i<0||i===l.length-1?0:i+1);e.preventDefault();l[n].focus()});
 
 /* ---------- language change ---------- */
-function setLang(c){c=norm(c);if(!c)return;lang=c;BAR.lang=c;lsSet('tw_lang',c);ckSet(c);paint()}
+function setLang(c){if(known(c))homeLang(c);c=norm(c);if(!c)return;lang=c;BAR.lang=c;lsSet('tw_lang',c);ckSet(c);paint()}
 sel.addEventListener('change',function(){setLang(sel.value);
   var ev=new CustomEvent('tw-lang',{detail:{lang:lang},cancelable:true}),go=W.dispatchEvent(ev);
   if(typeof W.TW_ONLANG==='function'){W.TW_ONLANG(lang);return}
@@ -150,8 +155,8 @@ var BAR=W.TW_BAR={lang:lang,setLang:setLang,setActive:function(k){manual=true;ac
 /* ---------- mount ---------- */
 $('.tb-skip').addEventListener('click',function(e){e.preventDefault();var m=D.querySelector('main')||D.body;m.setAttribute('tabindex','-1');m.focus()});
 function mount(){if(D.getElementById('twbar'))return;D.body.insertBefore(bar,D.body.firstChild);R.classList.add('tb-on');paint();active(fromUrl());
-  /* fonts: only when the page head does not already load Manrope */
-  if(!D.querySelector('link[href*="Manrope"],style[data-manrope]')&&/jointradewise\.com$/.test(location.hostname)){var l=D.createElement('link');l.rel='stylesheet';l.href='/tw/gf?family=Manrope:wght@600&family=Inter:wght@400;500;600&display=swap';D.head.appendChild(l)}
+  /* fonts: only when the page head does not already load Be Vietnam Pro */
+  if(!D.querySelector('link[href*="Vietnam"],style[data-manrope]')&&/jointradewise\.com$/.test(location.hostname)){var l=D.createElement('link');l.rel='stylesheet';l.href='/tw/gf?family=Be+Vietnam+Pro:wght@600&family=Inter:wght@400;500;600&display=swap';D.head.appendChild(l)}
   if(isApp){['pushState','replaceState'].forEach(function(m){var o=history[m];history[m]=function(){var r=o.apply(this,arguments);BAR.refresh();return r}});
     ['hashchange','popstate'].forEach(function(e){addEventListener(e,BAR.refresh)})}
   addEventListener('storage',function(e){if(e.key==='tw-academy')streak()});addEventListener('pageshow',function(e){if(e.persisted)streak()});

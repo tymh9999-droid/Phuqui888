@@ -1,11 +1,11 @@
 /* TradeWise look for the Replay Lab workspace (/backtest/ after sign-in): the same black, lines and violet accent as the
    Academy, plus the Academy link, language menu and first-use hint from replay-i18n.js.
    Colours, type and corners only: sizes, layout tracks, chart and order logic stay as they are. */
-@import url('/tw/gf?family=Manrope:wght@600&display=swap');
+@import url('/tw/gf?family=Be+Vietnam+Pro:wght@600;700&display=swap');
 @import url('/tw/chat-skin.css?v=1');
-html body:not(.light){--bg:#000;--p1:#08080a;--p2:#151519;--p3:#212127;--ln:#1a1a1f;--ln2:#26262d;--tx:#f4f4f6;--tx2:#d3d3da;--mu:#a2a2ae;--ac:#a98bff;--ac2:#c4b0ff;--acink:#0b0714;--up:#2fbf86;--up2:#2fbf86;--dn:#f0616d;--dn2:#f0616d;--wa:#e0b15c;--on:#08080a;--soft:rgba(169,139,255,.16)}
-html body.light{--bg:#fff;--p1:#fff;--p2:#f4f4f6;--p3:#e9e9ee;--ln:#ececf0;--ln2:#dcdce2;--tx:#0b0b0f;--tx2:#34343c;--mu:#5b5b66;--ac:#6a45d8;--ac2:#5a37c4;--acink:#fff;--up:#0f7a52;--up2:#0f7a52;--dn:#c62f3d;--dn2:#c62f3d;--wa:#8a5a00;--on:#fff;--soft:rgba(106,69,216,.12)}
-html body{--hd:Manrope,Inter,system-ui,sans-serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+html body:not(.light){--bg:#0b0b0b;--p1:#08080a;--p2:#151519;--p3:#212127;--ln:#1a1a1f;--ln2:#26262d;--tx:#f4f4f6;--tx2:#d3d3da;--mu:#a2a2ae;--ac:#b15cff;--ac2:#c4b0ff;--acink:#0b0714;--up:#2fbf86;--up2:#2fbf86;--dn:#f0616d;--dn2:#f0616d;--wa:#e0b15c;--on:#08080a;--soft:rgba(177,92,255,.16)}
+html body.light{--bg:#fff;--p1:#fff;--p2:#f4f4f6;--p3:#e9e9ee;--ln:#ececf0;--ln2:#dcdce2;--tx:#0b0b0f;--tx2:#34343c;--mu:#5b5b66;--ac:#8231d6;--ac2:#5a37c4;--acink:#fff;--up:#0f7a52;--up2:#0f7a52;--dn:#c62f3d;--dn2:#c62f3d;--wa:#8a5a00;--on:#fff;--soft:rgba(106,69,216,.12)}
+html body{--hd:"Be Vietnam Pro",Inter,system-ui,sans-serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 html body button{transition:background-color .16s,border-color .16s,color .16s,opacity .16s}
 html body :focus-visible{outline-color:var(--ac)}
 html body.light .top,html body:not(.light) .top{background:var(--p1);background-image:none}
