@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><script>/*tw-theme*/(function(){var d=document.documentElement,t;try{t=localStorage.getItem("tw-theme")}catch(e){}if(t!=="dark"&&t!=="light")t="light";d.dataset.theme=t;d.classList.toggle("dark",t==="dark");window.TW_TH=function(){return d.dataset.theme==="dark"?"dark":"light"};if(t==="dark"&&window.MutationObserver){var o=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.tagName==="SCRIPT"&&/tradingview\.com\/external-embedding/.test(n.src||"")&&n.textContent)n.textContent=n.textContent.replace(/"colorTheme":\s*"light"/g,'"colorTheme": "dark"')})})});o.observe(d,{childList:true,subtree:true});document.addEventListener("DOMContentLoaded",function(){o.disconnect()})}})()</script><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fair Value Gap (FVG) Explained: How to Trade It</title>
+<link rel="icon" href="/assets/logo.svg">
+<link rel="stylesheet" href="/assets/tw.css?v=84">
+<style>
+.ahead{max-width:780px;padding:50px 0 30px}
+.ahead h1{font-size:clamp(36px,5.4vw,60px);margin:16px 0 18px}
+.ahead .dek{font:italic 500 23px/1.45 var(--serif2);color:var(--ink2)}
+.ahead .meta{margin-top:22px;display:flex;gap:14px;align-items:center;font-size:13px;color:var(--mute)}
+.alay{display:grid;gap:50px;padding:10px 0 100px;border-top:1px solid var(--line)}
+@media(min-width:1000px){.alay{grid-template-columns:minmax(0,700px) 1fr;gap:80px}.aside{position:sticky;top:120px;align-self:start}}
+.prose{padding-top:36px}
+.aside .box{border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px;background:var(--card)}
+.aside h4{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.aside .board{box-shadow:none;border:0;border-radius:0}
+.aside .row{grid-template-columns:1.2fr 1fr .8fr;padding:10px 14px}.aside .row svg{display:none}
+@media(min-width:760px){.aside .rows{grid-template-columns:1fr}.aside .row:nth-child(odd){border-right:0}}
+.series a{display:block;padding:9px 0;border-bottom:1px solid var(--line);font:500 15px/1.35 var(--serif);color:var(--ink2)}
+.series a.on{color:var(--ink);font-weight:600}.series a:hover{color:var(--ink)}
+.cta{margin-top:44px;padding:30px;border-radius:18px;background:var(--ink);color:var(--bg)}
+.cta h3{font-size:26px;margin-bottom:8px}.cta p{color:#c9c9c9;margin-bottom:20px}
+.cta .btn-dark{background:var(--card);color:var(--ink)}.cta .btn-line{background:transparent;color:#fff;border-color:#555}
+.pn{display:grid;gap:14px;margin-top:30px}
+@media(min-width:640px){.pn{grid-template-columns:1fr 1fr}}
+.pn a{border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:border-color .2s}.pn a:hover{border-color:var(--ink)}
+.pn small{font-size:12px;color:var(--mute);display:block;margin-bottom:6px}.pn b{font:500 17px/1.35 var(--serif)}
+</style>
+<meta name="description" content="What a fair value gap (FVG) is, bullish vs bearish FVGs, which gaps matter, inversion FVGs, and a step-by-step entry plan with stop and size rules.">
+<link rel="canonical" href="https://jointradewise.com/learn/fair-value-gap">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TradeWise">
+<meta property="og:title" content="Fair value gap (FVG) explained: how to find it and how to trade it">
+<meta property="og:description" content="What a fair value gap (FVG) is, bullish vs bearish FVGs, which gaps matter, inversion FVGs, and a step-by-step entry plan with stop and size rules.">
+<meta property="og:url" content="https://jointradewise.com/learn/fair-value-gap">
+<meta property="og:image" content="https://jointradewise.com/assets/covers/fair-value-gap.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>window.ml=window.ml||function(){(window.ml.q=window.ml.q||[]).push(arguments)};ml('account','2749047');addEventListener('load',function(){setTimeout(function(){var l=document.createElement('script');l.async=1;l.src='https://assets.mailerlite.com/js/universal.js';document.head.appendChild(l)},1500)});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-P0R4V9TG0G');(function(){var d=0;function L(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-P0R4V9TG0G';document.head.appendChild(s)}addEventListener('load',function(){setTimeout(L,2500)});['scroll','pointerdown','keydown','touchstart'].forEach(function(e){addEventListener(e,L,{once:true,passive:true})})})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Fair value gap (FVG) explained: how to find it and how to trade it", "description": "What a fair value gap (FVG) is, bullish vs bearish FVGs, which gaps matter, inversion FVGs, and a step-by-step entry plan with stop and size rules.", "image": "https://jointradewise.com/assets/covers/fair-value-gap.jpg", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "TradeWise", "url": "https://jointradewise.com/"}, "publisher": {"@type": "Organization", "name": "TradeWise", "logo": {"@type": "ImageObject", "url": "https://jointradewise.com/assets/logo.svg"}}, "mainEntityOfPage": "https://jointradewise.com/learn/fair-value-gap"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TradeWise", "item": "https://jointradewise.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn", "item": "https://jointradewise.com/blog"}, {"@type": "ListItem", "position": 3, "name": "Fair value gap (FVG) explained: how to find it and how to trade it", "item": "https://jointradewise.com/learn/fair-value-gap"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a fair value gap in trading?", "acceptedAnswer": {"@type": "Answer", "text": "A fair value gap (FVG) is a three-candle pattern where a strong middle candle leaves a gap between the wicks of the first and third candles. Traders see it as an imbalance that price may revisit."}}, {"@type": "Question", "name": "What is the difference between a bullish and a bearish FVG?", "acceptedAnswer": {"@type": "Answer", "text": "A bullish FVG is made by a large up candle and sits between candle 1's high and candle 3's low. A bearish FVG is made by a large down candle and sits between candle 1's low and candle 3's high."}}, {"@type": "Question", "name": "Do fair value gaps always get filled?", "acceptedAnswer": {"@type": "Answer", "text": "No. Many gaps are revisited, but some are never filled and some are filled and broken. That is why traders use them only with context and a fixed stop."}}, {"@type": "Question", "name": "What timeframe is best for fair value gaps?", "acceptedAnswer": {"@type": "Answer", "text": "Many index futures traders read direction on the 15-minute or 1-hour chart and enter on gaps formed on the 1- to 5-minute chart. Test what works for you on historical data."}}, {"@type": "Question", "name": "What is an inversion fair value gap?", "acceptedAnswer": {"@type": "Answer", "text": "An inversion FVG is a gap that price closed through. Some traders then treat it as support or resistance in the opposite direction."}}]}</script>
+</head>
+<body>
+<div id="tw-nav"></div>
+<main class="wrap">
+  <div class="ahead" id="ahead"><a href="/blog" class="by">← All articles</a><div style="margin-top:22px"><span class="cat">Futures</span></div><h1>Fair value gap (FVG) explained: how to find it and how to trade it</h1><p class="dek">A three-candle imbalance that ICT traders use for entries. What a fair value gap is, bullish vs bearish, which ones matter, and a step-by-step plan with a defined stop.</p><div class="meta"><svg class="mark" style="width:14px;height:18px" viewBox="0 0 155 200" aria-hidden="true"><g fill="currentColor"><rect x="7" y="118.6" width="37" height="0.7"></rect><rect x="7" y="122.5" width="37" height="0.8"></rect><rect x="7" y="126.4" width="37" height="0.9"></rect><rect x="7" y="130.3" width="37" height="1.0"></rect><rect x="7" y="134.2" width="37" height="1.1"></rect><rect x="7" y="138.1" width="37" height="1.3"></rect><rect x="7" y="142.0" width="37" height="1.4"></rect><rect x="7" y="145.9" width="37" height="1.5"></rect><rect x="7" y="149.8" width="37" height="1.6"></rect><rect x="7" y="153.7" width="37" height="1.7"></rect><rect x="7" y="157.6" width="37" height="1.8"></rect><rect x="7" y="161.5" width="37" height="1.9"></rect><rect x="7" y="165.4" width="37" height="2.0"></rect><rect x="7" y="169.3" width="37" height="2.1"></rect><rect x="7" y="173.2" width="37" height="2.2"></rect><rect x="7" y="177.0" width="37" height="2.4"></rect><rect x="7" y="180.9" width="37" height="2.5"></rect><rect x="7" y="184.8" width="37" height="2.6"></rect><rect x="7" y="188.7" width="37" height="2.7"></rect><rect x="7" y="192.6" width="37" height="2.8"></rect><rect x="59" y="46" width="37" height="108"></rect><rect x="111" y="8.6" width="37" height="0.7"></rect><rect x="111" y="12.4" width="37" height="0.8"></rect><rect x="111" y="16.3" width="37" height="0.9"></rect><rect x="111" y="20.1" width="37" height="1.0"></rect><rect x="111" y="24.0" width="37" height="1.1"></rect><rect x="111" y="27.8" width="37" height="1.3"></rect><rect x="111" y="31.7" width="37" height="1.4"></rect><rect x="111" y="35.5" width="37" height="1.5"></rect><rect x="111" y="39.4" width="37" height="1.6"></rect><rect x="111" y="43.2" width="37" height="1.7"></rect><rect x="111" y="47.0" width="37" height="1.8"></rect><rect x="111" y="50.9" width="37" height="1.9"></rect><rect x="111" y="54.7" width="37" height="2.0"></rect><rect x="111" y="58.6" width="37" height="2.1"></rect><rect x="111" y="62.4" width="37" height="2.2"></rect><rect x="111" y="66.3" width="37" height="2.4"></rect><rect x="111" y="70.1" width="37" height="2.5"></rect><rect x="111" y="74.0" width="37" height="2.6"></rect><rect x="111" y="77.8" width="37" height="2.7"></rect><rect x="111" y="81.6" width="37" height="2.8"></rect></g></svg><span>By TradeWise Editorial</span><span>·</span><span>7 min read</span><span>·</span><span class="upd">Updated <time datetime="2026-12-24">Dec 24, 2026</time></span></div></div>
+  <div class="alay">
+    <div>
+      <div class="prose" id="body"><img class="acover" src="/assets/covers/fair-value-gap.webp" alt="Fair value gap (FVG) explained: how to find it and how to trade it" width="1200" height="630" fetchpriority="high"><nav class="toc" aria-label="In this article"><b>In this article</b><ol><li><a href="#what">1. What a fair value gap is</a></li><li><a href="#types">2. Bullish and bearish FVGs</a></li><li><a href="#which">3. Which gaps matter</a></li><li><a href="#trade">4. How to trade an FVG, step by step</a></li><li><a href="#risk">5. A worked risk example</a></li><li><a href="#ifvg">6. Inversion FVG and mistakes</a></li><li><a href="#faq">FAQ</a></li></ol></nav><div class="callout"><strong>The short version:</strong> A fair value gap is a three-candle pattern where the middle candle moves so fast that the wicks of the first and third candles do not overlap. The empty space between them is the FVG. Traders treat it as a zone price may return to, and use it for entries only when it comes after a clear move that breaks structure.</div>
+
+<h2 id="what">1. What a fair value gap is</h2>
+<p>A <strong>fair value gap (FVG)</strong> is an imbalance on the chart. It forms when one candle moves so strongly that buying and selling could not meet at every price. You see it as a gap between the wick of candle 1 and the wick of candle 3, with candle 2 in the middle doing all the work.</p>
+<p>ICT (The Inner Circle Trader) popularised the term, and it is now one of the most searched ideas in price action trading. The logic is simple: a fast move often leaves orders unfilled, so price frequently comes back into that zone before it continues. It does not always come back, and it does not always hold. That is why the FVG is an entry tool, not a signal on its own.</p>
+
+<h2 id="types">2. Bullish and bearish FVGs</h2>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Bullish FVG</th><th>Bearish FVG</th></tr></thead>
+<tbody>
+<tr><td>Middle candle</td><td>Large up candle</td><td>Large down candle</td></tr>
+<tr><td>The gap</td><td>Between candle 1's high and candle 3's low</td><td>Between candle 1's low and candle 3's high</td></tr>
+<tr><td>What traders expect</td><td>Price may dip into the gap, then rise</td><td>Price may rally into the gap, then fall</td></tr>
+<tr><td>Invalid when</td><td>A candle closes below the gap</td><td>A candle closes above the gap</td></tr>
+</tbody></table></div>
+<p>Many traders split the gap in half and call the midpoint the "consequent encroachment". It is simply a reference: some enter at the edge of the gap, some wait for the midpoint.</p>
+
+<h2 id="which">3. Which gaps matter</h2>
+<p>Every chart is full of small gaps. Most of them mean nothing. The ones worth your attention usually have three things:</p>
+<ul>
+<li><strong>Displacement.</strong> The gap was made by a strong, fast move, not a slow drift.</li>
+<li><strong>A break of structure.</strong> The move took out a recent swing high or low. See our guide to <a href="/learn/break-of-structure">break of structure and market structure shift</a>.</li>
+<li><strong>Context.</strong> It formed after price ran a pool of stops, a <a href="/learn/liquidity-sweep">liquidity sweep</a>, and it points toward the next obvious target.</li>
+</ul>
+<p>A gap in the middle of a quiet range, against the higher timeframe direction, is usually just noise.</p>
+
+<h2 id="trade">4. How to trade an FVG, step by step</h2>
+<ol>
+<li><strong>Mark the higher timeframe direction</strong> (for example the 1-hour or 15-minute chart) and the liquidity price seems to be heading for.</li>
+<li><strong>Wait for a sweep and displacement</strong> on your entry chart (1 to 5 minutes for NQ or MNQ).</li>
+<li><strong>Mark the FVG</strong> left by that displacement.</li>
+<li><strong>Place a limit order</strong> at the edge or midpoint of the gap, in the direction of the move.</li>
+<li><strong>Put the stop beyond the swing</strong> that started the move, not just beyond the gap.</li>
+<li><strong>Target the next liquidity</strong>: an old high or low, or the other side of the range. Many traders want at least 2R.</li>
+<li><strong>Size from the stop</strong>, never the other way round. Our <a href="/learn/futures-position-size-calculator">futures position size calculator</a> does the maths.</li>
+</ol>
+<p>This is the same entry the <a href="/learn/ict-silver-bullet-strategy">ICT Silver Bullet</a> uses, limited to one-hour windows.</p>
+
+<h2 id="risk">5. A worked risk example</h2>
+<p>Account $25,000, risk 0.5% = $125. A bullish FVG forms on MNQ after a sweep of the overnight low. Your stop below the swing low is 15 points away.</p>
+<ul>
+<li>Risk per MNQ = 15 × $2 = $30</li>
+<li>Contracts = $125 ÷ $30 = 4.1 → <strong>4 MNQ</strong> ($120 at risk)</li>
+<li>Target 30 points away = 2R → about $240 before costs</li>
+</ul>
+<p>On NQ the same stop would cost $300 per contract, more than the whole risk budget. That is why most smaller accounts trade MNQ. See <a href="/learn/mnq-vs-nq">MNQ vs NQ</a>.</p>
+
+<h2 id="ifvg">6. Inversion FVG and common mistakes</h2>
+<p>When price closes through a fair value gap instead of respecting it, some traders flip its meaning: a failed bullish gap becomes resistance. This is called an <strong>inversion fair value gap (IFVG)</strong>. Treat it with the same rules: context, a clear stop and a written plan.</p>
+<p>Mistakes we see most:</p>
+<ul>
+<li>Calling every small gap an FVG.</li>
+<li>Entering against the higher timeframe without a sweep.</li>
+<li>Placing the stop just past the gap, where normal noise takes it out.</li>
+<li>Skipping the backtest. Replay at least 50 setups first; our free <a href="/backtest/">bar-by-bar Replay Lab</a> is built for this.</li>
+</ul>
+<p>Related: <a href="/learn/order-block-trading">order blocks</a> and the full <a href="/learn/smart-money-concepts">smart money concepts guide</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>What is a fair value gap in trading?</summary><p>A fair value gap (FVG) is a three-candle pattern where a strong middle candle leaves a gap between the wicks of the first and third candles. Traders see it as an imbalance that price may revisit.</p></details>
+<details><summary>What is the difference between a bullish and a bearish FVG?</summary><p>A bullish FVG is made by a large up candle and sits between candle 1&#x27;s high and candle 3&#x27;s low. A bearish FVG is made by a large down candle and sits between candle 1&#x27;s low and candle 3&#x27;s high.</p></details>
+<details><summary>Do fair value gaps always get filled?</summary><p>No. Many gaps are revisited, but some are never filled and some are filled and broken. That is why traders use them only with context and a fixed stop.</p></details>
+<details><summary>What timeframe is best for fair value gaps?</summary><p>Many index futures traders read direction on the 15-minute or 1-hour chart and enter on gaps formed on the 1- to 5-minute chart. Test what works for you on historical data.</p></details>
+<details><summary>What is an inversion fair value gap?</summary><p>An inversion FVG is a gap that price closed through. Some traders then treat it as support or resistance in the opposite direction.</p></details>
+
+<p class="disclaimer">Educational content only, not financial advice. Trading futures involves substantial risk of loss. Sources: TradeWise Editorial, based on publicly taught ICT (The Inner Circle Trader) and smart money concepts. CME Group contract specs for MNQ ($2 per point) and NQ ($20 per point).</p>
+</div>
+      <div class="cta"><span class="eyebrow" style="color:#a9a9ad">From theory to the chart</span><h3 style="margin-top:12px">Know the why. Now learn the how.</h3><p>NOTE TRADING turns this background into a daily process: bias, liquidity, entry, fixed risk and a journal. Covered by a 14-day fix-or-refund promise.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/backtest/" class="btn btn-dark btn-sm">Backtest it free</a><a href="/#plans" class="btn btn-line btn-sm">Journal app · $9.99/yr</a><a data-buy="bundle" class="btn btn-line btn-sm">Complete Edition · <span data-price="bundle"></span></a></div></div>
+      <div class="pn" id="pn"><a href="/learn/ict-silver-bullet-strategy"><small>← Previous</small><b>ICT Silver Bullet strategy explained: time windows, entry model and risk rules</b></a><a href="/learn/liquidity-sweep" style="text-align:right"><small>Next →</small><b>Liquidity sweep explained: how stop runs work and how to trade them</b></a></div>
+    </div>
+    <aside class="aside">
+      <div class="box" style="padding:0;overflow:hidden"><div style="padding:16px 18px 0"><h4>Markets in this story</h4></div><div class="board" id="board"></div></div>
+      <div class="box series"><h4>The series</h4><div id="series"><a href="/learn/warren-buffett-1930-2026">1. Warren Buffett 1930–2026</a><a href="/learn/history-of-money">2. A short history of money</a><a href="/learn/gold-standard">3. The gold standard</a><a href="/learn/bretton-woods">4. Bretton Woods 1944</a><a href="/learn/nixon-shock">5. The Nixon Shock</a><a href="/learn/petrodollar">6. The petrodollar</a><a href="/learn/what-is-inflation">7. What is inflation, really?</a><a href="/learn/hyperinflation">8. Hyperinflation</a><a href="/learn/great-depression">9. The Great Depression</a><a href="/learn/volcker">10. Volcker's war on inflation (1979–1982)</a><a href="/learn/crisis-2008">11. 2008</a><a href="/learn/origin-of-bitcoin">12. The origin of Bitcoin</a><a href="/learn/fed-and-rates">13. The Fed and interest rates</a><a href="/learn/how-to-keep-a-trading-journal">14. How to keep a trading journal that actually improves your results</a><a href="/learn/position-sizing-how-much-to-risk-per-trade">15. Position sizing</a><a href="/learn/risk-management-for-traders">16. Risk management for traders</a><a href="/learn/futures-position-size-calculator">17. Futures position size</a><a href="/learn/how-to-build-a-trading-plan">18. How to build a trading plan you will actually follow</a><a href="/learn/trading-journal-template">19. Trading journal template</a><a href="/learn/mnq-vs-nq">20. MNQ vs NQ</a><a href="/learn/ict-silver-bullet-strategy">21. ICT Silver Bullet strategy explained</a><a href="/learn/prop-firm-drawdown-rules">22. Prop firm drawdown rules explained</a><a href="/learn/how-to-trade-nfp">23. How to trade NFP</a><a href="/learn/how-to-trade-cpi">24. How to trade CPI</a><a href="/learn/losing-streak-probability">25. Losing streak probability</a><a href="/learn/how-much-money-to-day-trade-futures">26. How much money do you need to day trade futures?</a><a href="/learn/topstep-consistency-rule-explained">27. Topstep consistency rule explained</a><a href="/learn/es-vs-nq-which-to-trade">28. ES vs NQ</a><a href="/learn/how-long-to-become-a-profitable-trader">29. How long does it take to become a profitable trader? The sample-size math</a><a href="/learn/dca-and-market-liquidity">30. DCA and market liquidity</a><a href="/learn/bitcoin-quantum-computing">31. Can quantum computers crack Bitcoin? What is real in 2026</a><a href="/learn/bitcoin-crash-december-2026">32. Bitcoin crashes to $42,000</a><a href="/learn/nvidia-jensen-huang-testimony-takeaways">33. Jensen Huang testimony</a><a href="/learn/good-win-rate-day-trading">34. What is a good win rate for day trading? The breakeven math</a><a href="/learn/trading-expectancy-formula">35. Trading expectancy formula</a><a href="/learn/futures-tick-value-cheat-sheet">36. Futures tick value cheat sheet</a><a href="/learn/best-time-to-trade-nasdaq-futures">37. Best time to trade Nasdaq futures (NQ and MNQ) in your time zone</a><a href="/learn/ai-quantum-computers-hack-bitcoin">38. Can AI and quantum computers hack Bitcoin in 2026?</a><a href="/learn/bitcoin-halving-explained">39. Bitcoin halving explained</a><a href="/learn/crypto-scam-red-flags">40. Crypto scams</a><a href="/learn/compound-interest-explained">41. Compound interest explained</a><a href="/learn/crypto-profit-calculator">42. Crypto profit calculator</a><a href="/learn/dca-calculator">43. DCA calculator</a><a href="/learn/how-much-to-risk-per-crypto-trade">44. How much should you risk per crypto trade? The 1% rule and a position size calculator</a><a href="/learn/risk-reward-ratio-calculator">45. Risk-reward ratio calculator</a><a href="/learn/how-to-read-candlestick-charts">46. How to read candlestick charts</a><a href="/learn/trading-psychology-mistakes">47. Trading psychology</a><a href="/learn/ai-chips-explained">48. AI chips explained</a><a href="/learn/ai-chip-stocks-nasdaq-nq">49. How AI chip stocks move the Nasdaq-100 and NQ futures</a><a href="/learn/ai-chip-export-controls-memory-shortage">50. AI chip export controls and the memory shortage</a><a href="/learn/nasdaq-100-reconstitution-2026">51. Nasdaq-100 reconstitution 2026</a><a href="/learn/fed-rate-hike-december-2026">52. Fed hikes to 4.25%</a><a href="/learn/santa-claus-rally-2026">53. Santa Claus rally 2026</a></div></div>
+    </aside>
+  </div>
+  <section style="padding:40px 0 100px;border-top:1px solid var(--line)"><span class="eyebrow">Keep reading</span><div class="grid g3" id="rel" style="margin-top:26px"><a class="relx" href="/learn/liquidity-sweep"><b>Liquidity sweep explained: how stop runs work and how to trade them</b><span>Why price so often spikes through an obvious high or low and reverses. Where liquidity sits, a sweep vs a real breakout, and a plan to trade it with a defined stop.</span></a><a class="relx" href="/learn/break-of-structure"><b>Break of structure (BOS) explained: BOS vs change of character and market structure shift</b><span>How to read trend with swing highs and lows. What a break of structure is, how it differs from a change of character (CHoCH) and a market structure shift (MSS), and how traders use each.</span></a><a class="relx" href="/learn/ict-silver-bullet-strategy"><b>ICT Silver Bullet strategy explained: time windows, entry model and risk rules</b><span>A one-hour, time-based setup built on liquidity and fair value gaps.</span></a></div></section>
+</main>
+<section class="wrap" id="free-chapter" style="padding:40px 0 72px"><div class="tw-cap" data-place="article-end"></div></section>
+<div id="tw-foot"><nav aria-label="Site links" style="max-width:1180px;margin:0 auto;padding:30px 24px;font-size:13px;line-height:2"><a href="/backtest/">Free backtest simulator</a> · <a href="/tools">Trading tools</a> · <a href="/markets">Live markets</a> · <a href="/calendar">Economic calendar</a> · <a href="/blog">Learn</a> · <a href="/academy">Academy</a> · <a href="/glossary">Glossary</a> · <a href="/product">NOTE TRADING</a> · <a href="/dashboard">Journal demo</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refund">Refunds</a> · <a href="/risk-disclosure">Risk disclosure</a></nav></div>
+<script src="/assets/articles-index.js?v=85"></script>
+<script src="/assets/tw.js?v=86"></script>
+<script>
+const A=TW_ARTICLES,hl=TW_board(document.getElementById('board'));
+function render(){
+  const ps=location.pathname.replace(/\/$/,'').split('/').pop().replace(/\.html$/,''),hs=location.hash.slice(1),slug=A.some(x=>x.slug===ps)?ps:hs,i=Math.max(0,A.findIndex(a=>a.slug===slug)),a=A[i];
+  if(!A.some(x=>x.slug===slug)) return; // stale data (e.g. cached articles.js): keep the static, correct HTML
+  
+  document.getElementById('ahead').innerHTML=`<a href="/blog" class="by">← All articles</a><div style="margin-top:22px"><span class="cat">${TW_CATS[a.cat]}</span></div><h1>${a.title}</h1><p class="dek">${a.dek}</p><div class="meta">${TW_MARK.replace('class="mark"','class="mark" style="width:14px;height:18px"')}<span>By TradeWise Editorial</span><span>·</span><span>${a.mins} min read</span><span>·</span><span>Article ${i+1} of ${A.length}</span>${(document.querySelector("#ahead .upd")?"<span>·</span>"+document.querySelector("#ahead .upd").outerHTML:"")}</div>`;
+  if(a.body)document.getElementById('body').innerHTML=a.body;
+  document.getElementById('series').innerHTML=A.map((x,k)=>`<a href="/learn/${x.slug}"${k===i?' class="on"':''}>${k+1}. ${x.title.split(':')[0]}</a>`).join('');
+  const p=A[i-1],n=A[i+1];
+  document.getElementById('pn').innerHTML=(p?`<a href="/learn/${p.slug}"><small>← Previous</small><b>${p.title}</b></a>`:'<span></span>')+(n?`<a href="/learn/${n.slug}" style="text-align:right"><small>Next →</small><b>${n.title}</b></a>`:'');
+  const rel=A.filter((x,k)=>k!==i&&(x.cat===a.cat||x.tk.some(t=>a.tk.includes(t)))).slice(0,3);
+  document.getElementById('rel').innerHTML=rel.map((x,k)=>TW_card(x,k)).join('');document.querySelectorAll('#rel .rv').forEach(e=>e.classList.add('in'));
+  hl(a.cat);scrollTo(0,0);
+}
+addEventListener('hashchange',render);render();
+</script>
+
+
+<script src="/assets/calc.js?v=30" defer></script>
+<script src="/assets/engage.js?v=30" defer></script>
+<script src="/assets/capture.js?v=82" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "072d26436703463683e6d17c8c14b881"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/assets/support.js?v=86" defer></script>
+</body></html>
