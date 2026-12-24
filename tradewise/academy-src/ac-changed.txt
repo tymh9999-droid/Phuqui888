@@ -1,0 +1,3 @@
+255	A candle compresses thousands of trades into four prices: open, high, low and close. Many traders give the close the most weight, because it is the last traded price of the period and shows where the move ended. Read the candle last: trend first, location second, candle third.
+375	Traders disagree on whether repeated tests weaken a zone. Some studies found that levels with more past bounces were more likely to hold again, and that the effect fades with time. No zone is certain, so keep the stop.
+901	Below 30 trades a win rate says almost nothing. Below 100 it is still a rough guess.

@@ -116,7 +116,7 @@ VN=["Khoá học đầy đủ giờ nằm trên một trang: chart 3D, quyết �
 var c=D.createElement('div'),p=D.createElement('p'),a=D.createElement('a');c.className='card tw-one';c.setAttribute('data-tw-own','');a.className='btn acc';a.target='_blank';a.rel='noopener';a.style.marginTop='12px';c.appendChild(p);c.appendChild(a);L.insertBefore(c,L.firstChild);
 function code(){var l=I.lang||'en';return l==='zh'?'zh-CN':l}
 function put(t){p.textContent=t[0];a.textContent=t[1]}
-function go(){var l=code();a.href='https://jointradewise.com/course?lang='+l;if(l==='en'||l==='vi')return put(l==='vi'?VN:E);put(E);(DC[l]?Promise.resolve(DC[l]):fetch(BASE+'cl-'+l.toLowerCase()+'.json'+V).then(function(r){return r.json()}).then(function(d){return DC[l]=d})).then(function(d){if(code()===l)put([d[E[0]]||E[0],d[E[1]]||E[1]])},function(){})}
+function go(){var l=code();a.href='https://jointradewise.com/course?lang='+l;if(l==='en'||l==='vi')return put(l==='vi'?VN:E);put(E);(DC[l]?Promise.resolve(DC[l]):fetch(BASE+'cl-'+l.toLowerCase()+'.json'+V).then(function(r){return r.json()}).then(function(d){return DC[l]=d})).then(function(d){if(code()===l)put([d[E[0]]||E[0],d[E[1]]||E[1]])},function(){if(code()===l)put([E[0].replace(', in your language',''),E[1]])})}
 a.addEventListener('click',function(){var k='';try{k=S.pro&&S.pro.course&&S.pro.key||''}catch(e){}a.href='https://jointradewise.com/course?lang='+code()+(/^[\w-]{4,80}$/.test(k)?'#key='+k:'')});
 go();new MutationObserver(go).observe(R,{attributes:true,attributeFilter:['lang']})})();
 })();
